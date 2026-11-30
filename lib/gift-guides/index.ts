@@ -24,6 +24,30 @@ export function giftGuidesFor(lang: Lang): GiftGuide[] {
   return GIFT_GUIDES.filter((g) => g.lang === lang)
 }
 
+/**
+ * Last real change of the gift guide and Black Friday copy (sitemap
+ * lastmod). These pages went online on 1 November 2026, after the
+ * site-wide SITE_LAST_UPDATED_ISO: bump it with the yearly copy refresh.
+ */
+export const SEASONAL_PAGES_UPDATED_ISO = '2026-11-01'
+
+/** The home banner shows a gift guide from this date (once Black Friday is past)… */
+const GIFT_GUIDE_HOME_START_ISO = '2026-11-28T00:00:00Z'
+
+/**
+ * …until the end of its occasion. Evaluated at build time on the
+ * statically rendered home pages, like the Black Friday banner.
+ */
+export function isGiftGuideHomeSeason(guide: Pick<GiftGuide, 'eventDateISO'>, now: Date = new Date()): boolean {
+  const time = now.getTime()
+  return time >= Date.parse(GIFT_GUIDE_HOME_START_ISO) && time <= Date.parse(`${guide.eventDateISO}T23:59:59Z`)
+}
+
+/** The gift guides of a locale to put on its home page now (usually none). */
+export function homeGiftGuidesFor(lang: Lang, now: Date = new Date()): GiftGuide[] {
+  return giftGuidesFor(lang).filter((g) => isGiftGuideHomeSeason(g, now))
+}
+
 export interface GiftGuideCardLink {
   category: string
   name: string

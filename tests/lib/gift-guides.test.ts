@@ -71,3 +71,20 @@ describe('gift guides', () => {
     }
   })
 })
+
+describe('gift guide on the home page', () => {
+  it('shows the market guide from 28 November until its occasion, never on other locales', async () => {
+    const { homeGiftGuidesFor, isGiftGuideHomeSeason, getGiftGuide: get } = await import('@/lib/gift-guides')
+    const sinterklaas = get('sinterklaas')!
+    expect(isGiftGuideHomeSeason(sinterklaas, new Date('2026-11-27T12:00:00Z'))).toBe(false)
+    expect(isGiftGuideHomeSeason(sinterklaas, new Date('2026-11-30T08:00:00Z'))).toBe(true)
+    expect(isGiftGuideHomeSeason(sinterklaas, new Date('2026-12-05T20:00:00Z'))).toBe(true)
+    expect(isGiftGuideHomeSeason(sinterklaas, new Date('2026-12-06T08:00:00Z'))).toBe(false)
+    const now = new Date('2026-11-30T08:00:00Z')
+    expect(homeGiftGuidesFor('nl', now).map((g) => g.slug)).toEqual(['sinterklaas'])
+    expect(homeGiftGuidesFor('ca', now).map((g) => g.slug)).toEqual(['boxing-day'])
+    expect(homeGiftGuidesFor('es', now).map((g) => g.slug)).toEqual(['regalos-de-reyes'])
+    expect(homeGiftGuidesFor('fr', now)).toEqual([])
+    expect(homeGiftGuidesFor('es', new Date('2027-01-07T08:00:00Z'))).toEqual([])
+  })
+})
