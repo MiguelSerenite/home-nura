@@ -17,6 +17,7 @@ import { buildProductListSchema, formatLastUpdated, lastUpdatedLabel, SITE_LAST_
 import Link from 'next/link'
 import { Kicker, SiteFooter, Button } from '@/components/ui'
 import { BlackFridayHomeBanner } from '@/components/black-friday/Promos'
+import { GiftGuideHomeBanner } from '@/components/gift-guides/GiftGuideHomeBanner'
 
 const HERO_CTA: Record<string, { primary: string; secondary: string }> = {
   fr: { primary: 'Voir notre top 3', secondary: 'Trouver mon airfryer en 1 min' },
@@ -191,6 +192,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <ProductSceneBanner photo={products[0]?.visual.photo} />
 
       <BlackFridayHomeBanner lang={lang} />
+
+      <GiftGuideHomeBanner lang={lang} />
 
       {/* Top Products Showcase */}
       <section id="top-picks" className="scroll-mt-20 px-4 sm:px-6 py-12 md:py-16 bg-white">
