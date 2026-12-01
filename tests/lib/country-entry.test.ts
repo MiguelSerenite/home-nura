@@ -116,7 +116,13 @@ describe('entry page copy and metadata', () => {
     const meta = entryPageMetadata(ENTRY_COPY.en)
     expect(ENTRY_URL).toBe(`${BASE_URL}/`)
     expect(meta.alternates?.canonical).toBe(`${BASE_URL}/`)
-    expect(meta.robots).toEqual({ index: true, follow: true })
+    expect(meta.robots).toEqual({
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    })
     expect(meta.openGraph?.url).toBe(`${BASE_URL}/`)
     const languages = entryAlternates()
     expect(languages['x-default']).toBe(`${BASE_URL}/`)
