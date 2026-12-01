@@ -14,6 +14,8 @@ import { ChevronRight } from 'lucide-react'
 interface PillarContent {
   kicker: string
   title: string
+  /** Shorter <title> when `title` (the H1) does not fit in 60 characters. */
+  metaTitle?: string
   subtitle: string
   intro: string
   breadcrumb: string
@@ -136,6 +138,7 @@ const pageContent: Record<string, PillarContent> = {
   es: {
     kicker: 'Cocina conectada',
     title: 'La cocina conectada, comparada con el mismo rigor que las freidoras de aire',
+    metaTitle: 'Cocina conectada, comparada como las freidoras de aire',
     subtitle: 'Ollas, cafeteras, básculas, termómetros y enchufes: el mismo método y la misma exigencia.',
     intro: 'Después de analizar a fondo las freidoras de aire, aplicamos los mismos criterios exigentes a todo lo que las rodea: aparatos que cocinan, pesan, miden y se controlan a distancia. El objetivo: ahorrarte los gadgets que no sirven y quedarnos con lo que de verdad simplifica el día a día.',
     breadcrumb: 'Cocina conectada',
@@ -171,6 +174,7 @@ const pageContent: Record<string, PillarContent> = {
   it: {
     kicker: 'Cucina smart',
     title: 'La cucina smart, valutata con lo stesso metodo delle friggitrici ad aria',
+    metaTitle: 'Cucina smart, valutata come le friggitrici ad aria',
     subtitle: 'Multicooker, macchine da caffè, bilance, termometri, prese: stesso metodo, stesso rigore.',
     intro: 'Dopo aver passato al setaccio le friggitrici ad aria, applichiamo lo stesso metodo rigoroso a tutto ciò che le sta intorno: apparecchi che cuociono, pesano, misurano e si comandano a distanza. L\'obiettivo è evitarti i gadget e tenere solo ciò che semplifica davvero la vita di tutti i giorni.',
     breadcrumb: 'Cucina smart',
@@ -387,7 +391,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return buildPageMetadata({
     lang: safeLang,
     path: '/cuisine-connectee',
-    title: `${c.title} | Home Nura`,
+    title: `${c.metaTitle ?? c.title} | Home Nura`,
     description: c.intro,
   })
 }

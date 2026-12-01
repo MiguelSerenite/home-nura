@@ -3,7 +3,8 @@ import { Geist } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { HTML_LANG, LANGUAGES } from '@/lib/i18n'
 import { EDITION_COUNTRY, buildOrganizationSchema } from '@/lib/organization-schema'
-import { BASE_URL } from '@/lib/seo'
+import { BASE_URL, ORGANIZATION_ID, WEBSITE_ID } from '@/lib/seo'
+import { ENTRY_URL } from '@/lib/country-entry/metadata'
 import { entryCopy } from '@/lib/country-entry/copy'
 import { currentEntryChoices } from './entry-request'
 import '../globals.css'
@@ -40,6 +41,14 @@ const ENTRY_SCHEMAS = [
     alternateName: 'HomeNura',
     url: BASE_URL,
     publisher: { '@id': `${BASE_URL}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': ENTRY_URL,
+    url: ENTRY_URL,
+    isPartOf: { '@id': WEBSITE_ID },
+    publisher: { '@id': ORGANIZATION_ID },
   },
 ]
 

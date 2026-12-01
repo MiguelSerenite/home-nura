@@ -4,8 +4,12 @@ import type { Metadata } from 'next'
 import { BCP47_LOCALE, DEFAULT_LANG, HTML_LANG, LANGUAGES, type Lang, isValidLang, ogLocale, resolveLang } from './i18n'
 import { productPhotoPath, type ProductPhoto } from './product-photo'
 import { AUTHOR_PATH, getAuthor } from './authors'
+import { fitDescription, fitTitle } from './seo-length'
 
 const BASE_URL = 'https://homenura.com'
+/** @id of the site-wide Organization node (lib/organization-schema.ts) and WebSite node (layout). */
+export const ORGANIZATION_ID = `${BASE_URL}/#organization`
+export const WEBSITE_ID = `${BASE_URL}/#website`
 
 /**
  * x-default of a page at `path` (inside the locale prefix): the entry page
@@ -60,23 +64,6 @@ interface BuildPageMetadataInput {
  * semantics for openGraph/twitter objects, so missing fields in a child page
  * silently drop the layout's defaults (siteName, locale, etc.).
  */
-const TITLE_MAX = 60
-const DESCRIPTION_MAX = 155
-const BRAND_SUFFIX = ' | Home Nura'
-
-/** Drop the brand suffix when it would push the title past what SERPs show. */
-function fitTitle(title: string): string {
-  if (title.length <= TITLE_MAX || !title.endsWith(BRAND_SUFFIX)) return title
-  return title.slice(0, -BRAND_SUFFIX.length)
-}
-
-/** Cut long descriptions on a word boundary so SERPs don't truncate mid-word. */
-function fitDescription(description: string): string {
-  if (description.length <= DESCRIPTION_MAX) return description
-  const cut = description.slice(0, DESCRIPTION_MAX - 1)
-  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.—-]+$/, '')}…`
-}
-
 export function buildPageMetadata(input: BuildPageMetadataInput): Metadata {
   const {
     lang,
@@ -93,8 +80,8 @@ export function buildPageMetadata(input: BuildPageMetadataInput): Metadata {
   } = input
 
   const safeLang: Lang = isValidLang(lang) ? lang : 'fr'
-  const title = fitTitle(input.title)
-  const description = fitDescription(input.description)
+  const title = fitTitle(input.title, safeLang)
+  const description = fitDescription(input.description, safeLang)
   const normalizedPath = path.startsWith('/') || path === '' ? path : `/${path}`
   const url = `${BASE_URL}/${safeLang}${normalizedPath}`
   const ogImage = image ?? `${BASE_URL}/og-image.png`
@@ -143,9 +130,14 @@ export function buildPageMetadata(input: BuildPageMetadataInput): Metadata {
       description,
       images: [ogImage],
     },
+    // Same preview directives for every crawler, not only Googlebot: Bing,
+    // ChatGPT search and the other answer engines read <meta name="robots">.
     robots: {
       index,
       follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
       googleBot: {
         index,
         follow: true,
@@ -421,7 +413,7 @@ export function buildAuthorPerson(lang: string) {
     name: author.name,
     url: authorUrl(lang),
     description: author.bio,
-    worksFor: { '@type': 'Organization' as const, name: 'Home Nura', url: BASE_URL },
+    worksFor: { '@type': 'Organization' as const, '@id': ORGANIZATION_ID, name: 'Home Nura', url: BASE_URL },
   }
 }
 
@@ -462,6 +454,7 @@ export function buildArticleSchema(input: BuildArticleSchemaInput) {
     author: buildAuthorPerson(safeLang),
     publisher: {
       '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
       name: 'Home Nura',
       url: BASE_URL,
       logo: {

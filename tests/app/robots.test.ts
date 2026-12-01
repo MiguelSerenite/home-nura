@@ -1,8 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import robots from '@/app/robots'
+import robots, { LLMS_TXT_LINE, robotsTxt } from '@/lib/robots'
 import { BASE_URL } from '@/lib/seo'
+import { GET } from '@/app/robots.txt/route'
+// Next.js's own robots.txt writer, to prove the route serves the same rules.
+import { resolveRobots } from 'next/dist/build/webpack/loaders/metadata/resolve-route-data'
 
-describe('app/robots.ts', () => {
+describe('lib/robots.ts', () => {
   const result = robots()
   const rules = Array.isArray(result.rules) ? result.rules : [result.rules]
   const wildcardRule = rules.find((r) => r.userAgent === '*')
@@ -86,5 +89,22 @@ describe('app/robots.ts', () => {
       const asString = disallow.join(' ')
       expect(asString).not.toMatch(/mentions-legales|politique-confidentialite|politique-cookies/)
     }
+  })
+})
+
+describe('robots.txt route (app/robots.txt/route.ts)', () => {
+  it('writes the rules exactly as the Next.js metadata route did', () => {
+    expect(robotsTxt().startsWith(resolveRobots(robots()))).toBe(true)
+  })
+
+  it('ends with the /llms.txt line for AI assistants, after a blank line', () => {
+    expect(LLMS_TXT_LINE).toBe(`# Fichier pour les assistants IA : ${BASE_URL}/llms.txt`)
+    expect(robotsTxt()).toBe(`${resolveRobots(robots())}\n${LLMS_TXT_LINE}\n`)
+  })
+
+  it('serves the file as plain text', async () => {
+    const res = GET()
+    expect(res.headers.get('content-type')).toBe('text/plain; charset=utf-8')
+    expect(await res.text()).toBe(robotsTxt())
   })
 })

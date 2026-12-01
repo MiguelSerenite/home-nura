@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { BASE_URL } from '@/lib/seo'
+import { BASE_URL } from './seo'
 
 /**
  * robots.txt — Phase U (expands Phase T)
@@ -20,6 +20,12 @@ import { BASE_URL } from '@/lib/seo'
  *     via per-page `robots` metadata instead. Disallowing them in
  *     robots.txt would block Google from *reading* the noindex tag.
  *   - Points to the canonical sitemap and declares the canonical host.
+ *
+ * Served by app/robots.txt/route.ts (robotsTxt below) rather than an
+ * app/robots.ts metadata route, because Next.js cannot write a comment
+ * line: the file ends with the pointer to /llms.txt for AI assistants
+ * (passe SEO du 01/12/2026). robotsTxt writes the rules exactly as
+ * Next.js did (same order, same blank lines).
  *
  * Note: this file REPLACES the legacy `public/robots.txt`. Next.js
  * serves whichever is found first, and `public/*` wins over `app/*`,
@@ -92,4 +98,28 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: `${BASE_URL}/sitemap.xml`,
     host: BASE_URL,
   }
+}
+
+/** Closing comment of robots.txt: where AI assistants find the site summary. */
+export const LLMS_TXT_LINE = `# Fichier pour les assistants IA : ${BASE_URL}/llms.txt`
+
+const asList = (value: string | string[] | undefined): string[] =>
+  value === undefined ? [] : Array.isArray(value) ? value : [value]
+
+/** robots.txt text: the rules as Next.js formats them, then the /llms.txt line. */
+export function robotsTxt(data: MetadataRoute.Robots = robots()): string {
+  const rules = Array.isArray(data.rules) ? data.rules : [data.rules]
+  const blocks = rules.map((rule) =>
+    [
+      ...asList(rule.userAgent ?? '*').map((agent) => `User-Agent: ${agent}`),
+      ...asList(rule.allow).map((path) => `Allow: ${path}`),
+      ...asList(rule.disallow).map((path) => `Disallow: ${path}`),
+      ...(rule.crawlDelay ? [`Crawl-delay: ${rule.crawlDelay}`] : []),
+    ].join('\n') + '\n\n'
+  )
+  const footer = [
+    ...(data.host ? [`Host: ${data.host}`] : []),
+    ...asList(data.sitemap).map((url) => `Sitemap: ${url}`),
+  ]
+  return `${blocks.join('')}${footer.map((line) => `${line}\n`).join('')}\n${LLMS_TXT_LINE}\n`
 }

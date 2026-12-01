@@ -279,7 +279,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Home EV Charger 2026: 6 Smart Chargers Compared", description: "Wallbox Pulsar Max, Easee Charge Lite, Zaptec Go 2 and more: which home EV charger to buy in 2026? 7.4 to 22 kW, load balancing, solar, RFID and OCPP." },
   },
   "traceur-objets-connecte-comparatif": {
-    fr: { title: "Meilleur traceur d’objets 2026 : AirTag, Chipolo…", description: "Clés, sac, valise : quel traceur choisir en 2026 ? AirTag 2, Galaxy SmartTag2, Chipolo POP, Ugreen FineTrack Duo comparés selon votre iPhone ou Android." },
+    fr: { title: "Meilleur traceur d’objets 2026 : AirTag, Chipolo, SmartTag", description: "Clés, sac, valise : quel traceur choisir en 2026 ? AirTag 2, Galaxy SmartTag2, Chipolo POP, Ugreen FineTrack Duo comparés selon votre iPhone ou Android." },
     en: { title: "Best Bluetooth Tracker 2026: AirTag vs Android Picks", description: "Keys, bags, luggage: which tracker should you buy in 2026? AirTag (2nd gen), Galaxy SmartTag2, Chipolo POP and Ugreen FineTrack Duo for iPhone or Android." },
     de: { title: "Bester Bluetooth-Tracker 2026: AirTag & Alternativen", description: "Schlüssel, Tasche, Koffer: Welcher Tracker passt 2026? AirTag (2. Gen.), Galaxy SmartTag2, Chipolo POP und Ugreen FineTrack Duo für iPhone oder Android." },
     es: { title: "Mejor localizador de objetos 2026: AirTag y más", description: "Llaves, bolso, maleta: ¿qué localizador elegir en 2026? AirTag 2, Galaxy SmartTag2, Chipolo POP y Ugreen FineTrack Duo comparados para iPhone y Android." },
