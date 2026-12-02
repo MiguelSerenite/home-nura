@@ -14,6 +14,8 @@ import { ChevronRight } from 'lucide-react'
 interface PillarContent {
   kicker: string
   title: string
+  /** Shorter <title> when `title` (the H1) does not fit in 60 characters. */
+  metaTitle?: string
   subtitle: string
   intro: string
   breadcrumb: string
@@ -21,6 +23,8 @@ interface PillarContent {
   categoryKicker: string
   ctaCategory: string
   comparatorCta: string
+  /** Link to the long buying guide (/guides/cuisine-connectee). */
+  guideCta: string
   comparatorDesc: string
   categories: Record<SmartKitchenCategory, { name: string; tagline: string }>
 }
@@ -36,6 +40,7 @@ const pageContent: Record<string, PillarContent> = {
     categoryKicker: 'Catégorie',
     ctaCategory: 'Voir la sélection',
     comparatorCta: 'Ouvrir le comparateur',
+    guideCta: 'Guide cuisine connectée',
     comparatorDesc: 'Comparez jusqu\'à 3 modèles côte à côte, toutes catégories confondues.',
     categories: {
       multicuiseurs: {
@@ -70,6 +75,7 @@ const pageContent: Record<string, PillarContent> = {
     categoryKicker: 'Category',
     ctaCategory: 'See our picks',
     comparatorCta: 'Open the comparison tool',
+    guideCta: 'Smart kitchen guide',
     comparatorDesc: 'Compare up to 3 models side by side, across every category.',
     categories: {
       multicuiseurs: {
@@ -104,6 +110,7 @@ const pageContent: Record<string, PillarContent> = {
     categoryKicker: 'Kategorie',
     ctaCategory: 'Zu den Empfehlungen',
     comparatorCta: 'Vergleich öffnen',
+    guideCta: 'Ratgeber smarte Küche',
     comparatorDesc: 'Vergleichen Sie bis zu 3 Modelle nebeneinander, auch über Kategorien hinweg.',
     categories: {
       multicuiseurs: {
@@ -131,6 +138,7 @@ const pageContent: Record<string, PillarContent> = {
   es: {
     kicker: 'Cocina conectada',
     title: 'La cocina conectada, comparada con el mismo rigor que las freidoras de aire',
+    metaTitle: 'Cocina conectada, comparada como las freidoras de aire',
     subtitle: 'Ollas, cafeteras, básculas, termómetros y enchufes: el mismo método y la misma exigencia.',
     intro: 'Después de analizar a fondo las freidoras de aire, aplicamos los mismos criterios exigentes a todo lo que las rodea: aparatos que cocinan, pesan, miden y se controlan a distancia. El objetivo: ahorrarte los gadgets que no sirven y quedarnos con lo que de verdad simplifica el día a día.',
     breadcrumb: 'Cocina conectada',
@@ -138,6 +146,7 @@ const pageContent: Record<string, PillarContent> = {
     categoryKicker: 'Categoría',
     ctaCategory: 'Ver la selección',
     comparatorCta: 'Abrir el comparador',
+    guideCta: 'Guía de la cocina conectada',
     comparatorDesc: 'Compara hasta 3 modelos a la vez, de cualquier categoría.',
     categories: {
       multicuiseurs: {
@@ -165,6 +174,7 @@ const pageContent: Record<string, PillarContent> = {
   it: {
     kicker: 'Cucina smart',
     title: 'La cucina smart, valutata con lo stesso metodo delle friggitrici ad aria',
+    metaTitle: 'Cucina smart, valutata come le friggitrici ad aria',
     subtitle: 'Multicooker, macchine da caffè, bilance, termometri, prese: stesso metodo, stesso rigore.',
     intro: 'Dopo aver passato al setaccio le friggitrici ad aria, applichiamo lo stesso metodo rigoroso a tutto ciò che le sta intorno: apparecchi che cuociono, pesano, misurano e si comandano a distanza. L\'obiettivo è evitarti i gadget e tenere solo ciò che semplifica davvero la vita di tutti i giorni.',
     breadcrumb: 'Cucina smart',
@@ -172,6 +182,7 @@ const pageContent: Record<string, PillarContent> = {
     categoryKicker: 'Categoria',
     ctaCategory: 'Vedi la selezione',
     comparatorCta: 'Apri il comparatore',
+    guideCta: 'Guida alla cucina smart',
     comparatorDesc: 'Confronta fino a 3 modelli fianco a fianco, di qualsiasi categoria.',
     categories: {
       multicuiseurs: {
@@ -206,6 +217,7 @@ const pageContent: Record<string, PillarContent> = {
     categoryKicker: 'Categorie',
     ctaCategory: 'Bekijk de selectie',
     comparatorCta: 'Open de vergelijker',
+    guideCta: 'Gids slimme keuken',
     comparatorDesc: 'Vergelijk tot 3 modellen naast elkaar, uit alle categorieën.',
     categories: {
       multicuiseurs: {
@@ -240,6 +252,7 @@ const pageContent: Record<string, PillarContent> = {
     categoryKicker: 'Kategoria',
     ctaCategory: 'Zobacz zestawienie',
     comparatorCta: 'Otwórz porównywarkę',
+    guideCta: 'Przewodnik po inteligentnej kuchni',
     comparatorDesc: 'Porównaj obok siebie do 3 modeli, niezależnie od kategorii.',
     categories: {
       multicuiseurs: {
@@ -274,6 +287,7 @@ const pageContent: Record<string, PillarContent> = {
     categoryKicker: 'Kategori',
     ctaCategory: 'Se urvalet',
     comparatorCta: 'Öppna jämförelseverktyget',
+    guideCta: 'Guide till smart kök',
     comparatorDesc: 'Jämför upp till 3 modeller sida vid sida, oavsett kategori.',
     categories: {
       multicuiseurs: {
@@ -308,6 +322,7 @@ const pageContent: Record<string, PillarContent> = {
     categoryKicker: 'Category',
     ctaCategory: 'See the shortlist',
     comparatorCta: 'Open the comparison tool',
+    guideCta: 'Smart kitchen guide',
     comparatorDesc: 'Compare up to 3 models side by side, across every category.',
     categories: {
       multicuiseurs: {
@@ -342,6 +357,7 @@ const pageContent: Record<string, PillarContent> = {
     categoryKicker: 'Category',
     ctaCategory: 'See the shortlist',
     comparatorCta: 'Open the comparison tool',
+    guideCta: 'Smart kitchen guide',
     comparatorDesc: 'Compare up to 3 models side by side, across every category.',
     categories: {
       multicuiseurs: {
@@ -375,7 +391,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return buildPageMetadata({
     lang: safeLang,
     path: '/cuisine-connectee',
-    title: `${c.title} | Home Nura`,
+    title: `${c.metaTitle ?? c.title} | Home Nura`,
     description: c.intro,
   })
 }
@@ -490,6 +506,14 @@ export default async function CuisineConnecteePage({ params }: { params: Promise
             <span>{c.comparatorCta}</span>
             <span aria-hidden="true">→</span>
           </Button>
+          <p className="mt-5">
+            <Link
+              href={`/${safeLang}/guides/cuisine-connectee`}
+              className="text-sm font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-600"
+            >
+              {c.guideCta}
+            </Link>
+          </p>
         </div>
       </section>
       </main>

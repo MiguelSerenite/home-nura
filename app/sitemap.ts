@@ -25,7 +25,7 @@ import {
   problemImages,
   smartKitchenCategoryImages,
 } from '@/lib/sitemap-images'
-import { GIFT_GUIDES, giftGuidePath } from '@/lib/gift-guides'
+import { GIFT_GUIDES, SEASONAL_PAGES_UPDATED_ISO, giftGuidePath } from '@/lib/gift-guides'
 
 /** Manufacturer photos a page renders, per locale (<image:image> entries). */
 type PageImages = (lang: Lang) => string[]
@@ -61,6 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/quiz', priority: 0.8, changeFrequency: 'weekly' as const, lastModified: today },
     { path: '/blog', priority: 0.8, changeFrequency: 'weekly' as const, lastModified: latestArticleUpdate },
     { path: '/a-propos', priority: 0.5, changeFrequency: 'monthly' as const, lastModified: today },
+    { path: '/contact', priority: 0.4, changeFrequency: 'yearly' as const, lastModified: today },
     // Phase Z: cornerstone EEAT page — priority 0.9 because every
     // product review, comparator and best-for page links back to it,
     // so it accumulates internal link equity and anchors E-E-A-T.
@@ -105,7 +106,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Black Friday hub: evergreen URL (no year), in every locale. Weekly so
     // the yearly copy refresh is picked up before the event. The category
     // pages follow below (each in the locales that have it).
-    { path: blackFridayPath(), priority: 0.7, changeFrequency: 'weekly' as const, lastModified: today },
+    { path: blackFridayPath(), priority: 0.7, changeFrequency: 'weekly' as const, lastModified: SEASONAL_PAGES_UPDATED_ISO },
     // Persona buyer guides and best-for pages are built
     // from shared templates (near-duplicate copy at scale, no products,
     // best-for: 0.5% CTR spread over 771 URLs):
@@ -218,7 +219,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...localized(
         blackFridayPath(category.slug),
         langs,
-        { lastModified: new Date(today), changeFrequency: 'weekly', priority: 0.7 },
+        { lastModified: new Date(SEASONAL_PAGES_UPDATED_ISO), changeFrequency: 'weekly', priority: 0.7 },
         (lang) => blackFridayImages(lang, category),
         { xDefault: langs.includes('fr') },
       ),
@@ -231,7 +232,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...localized(
         giftGuidePath(guide),
         [guide.lang],
-        { lastModified: new Date(today), changeFrequency: 'weekly', priority: 0.7 },
+        { lastModified: new Date(SEASONAL_PAGES_UPDATED_ISO), changeFrequency: 'weekly', priority: 0.7 },
         undefined,
         { xDefault: false },
       ),

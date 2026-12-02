@@ -32,12 +32,13 @@ describe('category hero copy', () => {
 describe('buildPageMetadata SERP limits', () => {
   const long = 'Lorem ipsum dolor sit amet consectetur adipiscing elit '.repeat(6)
 
-  it('caps descriptions at 155 characters on a word boundary', () => {
+  it('caps descriptions at 155 characters on a word boundary, closed by a period, never an ellipsis', () => {
     const m = buildPageMetadata({ lang: 'fr', path: '/x', title: 'T', description: long })
     const d = String(m.description)
     expect(d.length).toBeLessThanOrEqual(155)
-    expect(d.endsWith('…')).toBe(true)
-    expect(long.startsWith(d.slice(0, -1).trimEnd())).toBe(true)
+    expect(d).not.toMatch(/…|\.\.\.$/)
+    expect(d.endsWith('.')).toBe(true)
+    expect(long.startsWith(d.slice(0, -1))).toBe(true)
   })
 
   it('keeps short descriptions untouched', () => {

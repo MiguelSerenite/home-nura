@@ -35,6 +35,12 @@ export function entryPageMetadata(copy: EntryCopy): Metadata {
       images: [{ url: image, width: 1200, height: 630, alt: copy.metaTitle }],
     },
     twitter: { card: 'summary_large_image', title: copy.metaTitle, description: copy.metaDescription, images: [image] },
-    robots: { index: true, follow: true },
+    robots: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   }
 }

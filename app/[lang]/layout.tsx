@@ -5,8 +5,9 @@ import { WebVitalsReporter } from "@/components/WebVitalsReporter";
 import { Analytics } from "@vercel/analytics/next";
 import GeoLocaleSuggestion from "@/components/GeoLocaleSuggestion";
 import BackToTop from "@/components/BackToTop";
+import WebPageJsonLd from "@/components/WebPageJsonLd";
 import { HTML_LANG, LANGUAGES, isValidLang, type Lang } from "@/lib/i18n";
-import { buildPageMetadata, BASE_URL } from "@/lib/seo";
+import { buildPageMetadata, BASE_URL, ORGANIZATION_ID, WEBSITE_ID } from "@/lib/seo";
 import { buildOrganizationSchema } from "@/lib/organization-schema";
 import { COUNTRY_ATTRIBUTE_SCRIPT } from "@/lib/merchant-offers/audience";
 import "../globals.css";
@@ -40,7 +41,7 @@ const geistSans = Geist({
 // "La Maison Connectée Européenne". Airfryers stay in the copy as
 // the flagship category but no longer define the scope.
 const metaTitles: Record<Lang, string> = {
-  fr: 'Home Nura | La Maison Connectée, de l\'Europe à l\'Amérique du Nord',
+  fr: 'Home Nura | La Maison Connectée, Europe et Amérique du Nord',
   en: 'Home Nura | The Smart Home, from Europe to North America',
   de: 'Home Nura | Das Smart Home, von Europa bis Nordamerika',
   es: 'Home Nura | El Hogar Conectado, de Europa a Norteamérica',
@@ -53,12 +54,12 @@ const metaTitles: Record<Lang, string> = {
 };
 
 const metaDescriptions: Record<Lang, string> = {
-  fr: 'Comparatifs indépendants de la maison connectée : cuisine, énergie, sécurité, confort, entretien et extérieur. 10 marchés, en Europe et en Amérique du Nord.',
+  fr: 'Comparatifs indépendants de la maison connectée : cuisine, énergie, sécurité, confort, entretien et extérieur. 10 marchés en Europe et Amérique du Nord.',
   en: 'Independent smart home reviews: kitchen, energy, security, comfort, cleaning and outdoors. Ten markets across Europe and North America, one method.',
   de: 'Unabhängige Smart-Home-Vergleiche: Küche, Energie, Sicherheit, Komfort, Reinigung und Außenbereich. Zehn Märkte in Europa und Nordamerika, eine Methode.',
   es: 'Comparativas independientes del hogar conectado: cocina, energía, seguridad, confort, limpieza y exterior. Diez mercados en Europa y Norteamérica.',
   it: 'Confronti indipendenti sulla casa connessa: cucina, energia, sicurezza, comfort, pulizia ed esterno. Dieci mercati tra Europa e Nord America.',
-  nl: 'Onafhankelijke vergelijkingen van het slimme huis: keuken, energie, beveiliging, comfort, schoonmaak en buitenruimte. Tien markten in Europa en Noord-Amerika.',
+  nl: 'Onafhankelijke vergelijkingen van het slimme huis: keuken, energie, beveiliging, comfort, schoonmaak, buitenruimte. 10 markten in Europa en Noord-Amerika.',
   pl: 'Niezależne rankingi i porównania 2026: air fryer, ekspres do kawy, robot sprzątający, odkurzacz pionowy, oczyszczacz powietrza, czujnik czadu, smart home.',
   sv: 'Oberoende jämförelser av smarta hem: kök, energi, säkerhet, inomhusklimat, städning, trädgård och utomhus. 10 marknader i Europa och Nordamerika.',
   us: 'Independent smart home buying guides for the kitchen, energy, security, comfort, cleaning and the yard. Ten markets, one method, no paid placements.',
@@ -138,6 +139,14 @@ export default async function RootLayout({
           type="application/ld+json"
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <WebPageJsonLd
+          baseUrl={BASE_URL}
+          node={{
+            inLanguage: HTML_LANG[lang],
+            isPartOf: { '@id': WEBSITE_ID },
+            publisher: { '@id': ORGANIZATION_ID },
+          }}
         />
       </head>
       <body className="min-h-full flex flex-col">
