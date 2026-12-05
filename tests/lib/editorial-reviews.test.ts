@@ -13,17 +13,22 @@ describe('locale-specific editorial reviews', () => {
       const entry = entries.find((item) => item.url === `${BASE_URL}${path}`)
       expect(entry, path).toBeDefined()
       expect(new Date(entry!.lastModified!).toISOString().slice(0, 10)).toBe(date)
-      const other = entries.find((item) => item.url === `${BASE_URL}${path.replace('/fr/', '/en/')}`)
+      const other = entries.find((item) => item.url === `${BASE_URL}${path.replace(/^\/[a-z]{2}\//, '/de/')}`)
       expect(new Date(other!.lastModified!).toISOString().slice(0, 10)).not.toBe(date)
     }
-    expect(editorialModifiedIso('/guides/airfryers', 'en', '2026-11-01')).toBe('2026-11-01')
+    expect(editorialModifiedIso('/guides/airfryers', 'de', '2026-11-01')).toBe('2026-11-01')
     expect(editorialModifiedIso('/guides/airfryers', 'fr', '2027-01-01')).toBe('2027-01-01')
   })
-  it('notifies only the four reviewed URLs even when shared templates change', () => {
+  it('notifies only the reviewed URLs even when shared templates change', () => {
     const files = ['data/editorial-reviews.json', 'app/sitemap.ts', 'app/[lang]/blog/[slug]/page.tsx', 'lib/blog/articles/airfryer-economies-energie.ts']
     expect(selectChangedUrls(files, {}, reviews).sort()).toEqual(Object.keys(reviews).map((path) => `${BASE_URL}${path}`).sort())
     expect(selectChangedUrls(['data/editorial-reviews.json', 'app/sitemap.ts'], reviews, reviews)).toEqual([])
     expect(selectChangedUrls(['components/Navbar.tsx'], {}, reviews)).toEqual([])
+  })
+  it('submits the English batch without resubmitting the French batch', () => {
+    const before = Object.fromEntries(Object.entries(reviews).filter(([path]) => path.startsWith('/fr/')))
+    const files = ['data/editorial-reviews.json', 'app/[lang]/guides/airfryers/page.tsx', 'lib/blog/articles/histoire-evolution-airfryer.ts']
+    expect(selectChangedUrls(files, before, reviews).sort()).toEqual(Object.keys(reviews).filter((path) => path.startsWith('/en/')).map((path) => `${BASE_URL}${path}`).sort())
   })
   it('still notifies translations of an article changed without a locale review', () => {
     const urls = selectChangedUrls(['lib/blog/articles/example.ts'], {}, {})

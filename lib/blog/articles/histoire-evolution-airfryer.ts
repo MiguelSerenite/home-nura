@@ -27,7 +27,7 @@ export const article: BlogArticle = {
   ],
   title: {
     fr: "Histoire de l’airfryer : de l’ActiFry et du Philips Airfryer aux modèles de 2026",
-    en: "History of the Air Fryer: From ActiFry and the Philips Airfryer to 2026 Models",
+    en: "Who invented the air fryer? A sourced history and timeline",
     de: "Geschichte des Airfryers: von ActiFry und Philips Airfryer bis zu den Modellen von 2026",
     es: "Historia de la freidora de aire: de la ActiFry y la Philips Airfryer a los modelos de 2026",
     it: "Storia della friggitrice ad aria: dall’ActiFry e dalla Philips Airfryer ai modelli del 2026",
@@ -39,7 +39,7 @@ export const article: BlogArticle = {
   },
   excerpt: {
     fr: "Qui a inventé l’airfryer ? De l’ActiFry de Tefal en 2006 à l’Airfryer de Philips imaginé par Fred van der Weij en 2010, puis la double zone de 2020 : les dates clés et ce qu’elles changent pour choisir en 2026.",
-    en: "Who invented the air fryer? From Tefal’s ActiFry in 2006 to the Philips Airfryer designed by Fred van der Weij in 2010, then dual-zone models in 2020: the key dates and what they mean for choosing one in 2026.",
+    en: "Fred van der Weij, ActiFry in 2006 and Philips in 2010: separate invention from launch with a sourced timeline and the original Philips announcement.",
     de: "Wer hat die Heißluftfritteuse erfunden? Von Tefals ActiFry (2006) über den Philips Airfryer, den Fred van der Weij 2010 entwickelte, bis zu den Doppelkammer-Modellen ab 2020: die wichtigsten Daten und was sie für Ihre Kaufentscheidung 2026 bedeuten.",
     es: "¿Quién inventó la freidora de aire? De la ActiFry de Tefal en 2006 a la Airfryer de Philips ideada por Fred van der Weij en 2010 y la doble zona de 2020: las fechas clave y qué cambian a la hora de elegir en 2026.",
     it: "Chi ha inventato la friggitrice ad aria? Dall’ActiFry di Tefal del 2006 all’Airfryer Philips ideata da Fred van der Weij nel 2010, fino ai modelli a doppia zona del 2020: le date chiave e cosa cambiano nella scelta del 2026.",
@@ -162,118 +162,25 @@ export const article: BlogArticle = {
 
 <h2>Verdict</h2>
 <p>L’histoire de l’airfryer tient en deux dates : <strong>2006</strong>, quand Tefal lance l’ActiFry, et <strong>2010</strong>, quand Philips présente l’Airfryer imaginé par Fred van der Weij et impose le format à tiroir. Depuis, l’appareil a gagné en volume, en zones de cuisson et en connectivité. Pour une famille qui veut tirer parti de toutes ces évolutions, le <strong>Ninja Foodi FlexDrawer</strong> est le plus polyvalent. Pour un usage simple à 2 à 4 personnes, le <strong>Philips Airfryer Série 3000 XL</strong> reste l’héritier le plus direct de l’original. Et pour des frites sans secouer le panier, l’<strong>ActiFry Genius XL 2in1</strong> perpétue l’idée de 2006.</p>`,
-    en: `<p><strong>The air fryer as we know it was developed by the Dutch engineer Fred van der Weij and unveiled by Philips at the IFA trade show in Berlin in September 2010.</strong> It wasn’t the very first hot-air fryer, though: back in 2006, Tefal (Groupe SEB) launched the ActiFry in France, which used a stirring paddle to cook chips with a single spoonful of oil.</p>
-<p>This article follows the main stages of that story, from the convection ovens of the post-war years to the dual-zone and smart models of 2026, then looks at what all this means in practice when you choose an air fryer today. It draws on public sources, manufacturer specifications, independent reviews and verified buyer feedback. To compare current models, see our <a href="/en/guides/airfryers">air fryer guide</a>.</p>
-
-<h2>Before the air fryer: fan-forced hot air is an old idea</h2>
-<p>Using a fan to move hot air around so food cooks faster and more evenly is nothing new. A fan oven was designed as early as 1914, although it never went on sale. The <strong>Maxson Whirlwind Oven</strong>, launched in 1945 to heat meals on board aircraft, is regarded as the first convection oven in wide use. Fan ovens then became standard in home kitchens.</p>
-<p>The challenge stayed the same: getting the crisp outside of a deep-fried chip without the vat of oil. A conventional oven is too big, and the air inside moves too slowly to brown small pieces quickly. The whole point of the air fryer was to concentrate a fast flow of very hot air in a small space, as close to the food as possible.</p>
-
-<h2>2006: Tefal’s ActiFry, the first fryer with no oil bath</h2>
-<p>In 2006, Tefal launched the <strong>ActiFry</strong> in France. The idea: a round bowl, a lid that blows hot air and a <strong>rotating paddle</strong> that keeps the food moving. One spoonful of oil is enough for a portion of chips, and you never need to shake anything.</p>
-<p>The ActiFry planted the idea of an “oil-free fryer” in the public mind, especially in France and southern Europe. Its strong point, automatic stirring, is still the hallmark of the range today. Its long-standing weakness: it’s geared towards chips, vegetables and stews, and is less suited to delicate foods that don’t take kindly to being stirred.</p>
-
-<h2>2010: Fred van der Weij, Philips and Rapid Air technology</h2>
-<p>In the Netherlands, <strong>Fred van der Weij</strong>, an engineer who loved chips but not the smell and grease of a deep fat fryer, was working on a hot-air cooker of his own. His first prototypes, cobbled together from wood, aluminium and chicken wire, produced chips that were burnt on the outside and still frozen in the middle. After several years of fine-tuning, he got results he was happy with and took his concept to <strong>Philips</strong>.</p>
-<p>Philips turned the idea into a product and unveiled it at <strong>IFA Berlin on 3 September 2010</strong> under the name <strong>Airfryer</strong>. The technology was called <strong>Rapid Air</strong>: a heating element just above the food combines radiant heat with air driven by a fan, which circulates at high speed around a perforated basket. Philips holds the patents for this technology.</p>
-<p>The first model, the <strong>Airfryer HD9220</strong>, set the format that became the norm: a compact appliance that sits on the worktop, a drawer with a removable basket, and a mechanical thermostat and timer. It held around 800 g of chips, so it mainly suited two people. Philips made a point of cooking with little or no added oil, a health selling point that would go on to drive the whole category.</p>
-
-<h2>2010–2019: from novelty to everyday habit</h2>
-<p>Over the decade, many brands copied Philips’ drawer format, from entry-level to premium models. The term <em>air fryer</em> gradually became a generic name, like “hoover” or “fridge”. Several changes marked this period:</p>
-<ul>
-<li><strong>The switch to digital</strong>: touchscreens, preset programmes and precise temperature control replaced the dials.</li>
-<li><strong>Bigger baskets</strong>: in the mid-2010s, Philips launched its <strong>Airfryer XXL</strong> range, designed to cook around 1.4 kg of chips, a whole chicken or a family meal.</li>
-<li><strong>Dedicated accessories</strong>: cake tins, racks and skewers, showing that the appliance could do far more than chips.</li>
-<li><strong>The first step towards smart features</strong>: recipe apps (NutriU for Philips, VeSync for Cosori, the Xiaomi ecosystem) and, on some models, control from your phone.</li>
-</ul>
-<p>Competition also brought prices down. First sold as a premium gadget, the air fryer became an everyday purchase, which goes a long way to explaining how quickly it spread across Europe.</p>
-
-<h2>2020: dual zones and the lockdown effect</h2>
-<p>In 2020, <strong>Ninja</strong> (SharkNinja) launched its <strong>Foodi Dual Zone</strong>, billed as the first air fryer with two independent baskets. Each drawer has its own heating element, fan and settings. A sync function lets you start two different cooks that finish at the same time: chips on one side, chicken on the other.</p>
-<p>That same year, Covid-19 lockdowns sent millions of people back into their kitchens. Simple, quick and cheap to run compared with a full-size oven, the air fryer was perfectly placed for this return to home cooking. Social media did the rest: recipe videos turned the appliance into a cultural phenomenon and widened its use to desserts, roast vegetables and reheated leftovers. For everyday ideas, read our guide to <a href="/en/blog/cuisiner-healthy-airfryer">healthy cooking with an air fryer</a>.</p>
-
-<h2>2023–2026: bigger capacities, hybrid formats and smart features</h2>
-<p>Since 2023, innovation has focused less on how the food is cooked and more on <strong>format</strong> and <strong>ease of use</strong>:</p>
-<ul>
-<li><strong>The flexible drawer</strong>: in 2023, Ninja launched the 10.4 L <strong>Foodi FlexDrawer</strong>, whose removable divider gives you either one large drawer or two 5.2 L zones.</li>
-<li><strong>The air fryer oven</strong>: the same year, Philips introduced the 8.3 L <strong>Airfryer Combi XXL Connected</strong>, which brings the air fryer closer to a mini oven, with a cooking probe and control through the NutriU app.</li>
-<li><strong>Stacking</strong>: in 2024, the <strong>Ninja Foodi MAX Double Stack XL</strong> put one drawer on top of the other to offer 9.5 L in the footprint of a standard air fryer.</li>
-<li><strong>Dual heating elements</strong>: models such as the <strong>Cosori Dual Blaze</strong> heat from above and below, so you don’t need to turn food as often.</li>
-</ul>
-<p>Manufacturers are also putting more emphasis on coatings marketed as PFAS-free, dishwasher-safe baskets and viewing windows. These claims vary from one model to the next, so always check the manufacturer’s specifications rather than what it says on the box. Our <a href="/en/blog/comparatif-airfryer-connecte-2026">2026 smart air fryer comparison</a> explains what the apps really add.</p>
-
-<h2>Timeline: key dates in air fryer history</h2>
-<table>
-<thead>
-<tr><th>Year</th><th>Event</th><th>What it changed</th></tr>
-</thead>
-<tbody>
-<tr><td>1945</td><td>Maxson Whirlwind Oven, the first convection oven in wide use</td><td>Fan-forced hot air arrives in cooking</td></tr>
-<tr><td>2006</td><td>Tefal launches the ActiFry in France</td><td>First mass-market hot-air fryer, with a stirring paddle</td></tr>
-<tr><td>2010</td><td>Philips unveils the Airfryer at IFA Berlin (invented by Fred van der Weij)</td><td>Birth of the drawer format and Rapid Air technology</td></tr>
-<tr><td>Mid-2010s</td><td>Philips Airfryer XXL range</td><td>Air fryers become family-sized</td></tr>
-<tr><td>2020</td><td>Ninja Foodi Dual Zone, first model with two independent baskets</td><td>Two dishes at once, finishing together</td></tr>
-<tr><td>2023</td><td>Ninja Foodi FlexDrawer and Philips Airfryer Combi XXL Connected</td><td>Flexible drawer, and a step towards the mini oven</td></tr>
-<tr><td>2024</td><td>Ninja Foodi MAX Double Stack XL</td><td>Large capacity in a small footprint</td></tr>
-</tbody>
-</table>
-
-<h2>What this history means for buying in 2026</h2>
-<p>Fifteen years of development have produced very different types of air fryer. Before you buy, ask yourself these questions:</p>
-<ul>
-<li><strong>How many people?</strong> A 4- to 6-litre basket is enough for 2 to 4 people. For more, a single large drawer or a dual-zone model is more practical.</li>
-<li><strong>One dish or two at once?</strong> Dual zones are useful if you often cook a main and a side together. Otherwise, a single large basket is more versatile for a whole chicken or a gratin.</li>
-<li><strong>Paddle or basket?</strong> The ActiFry paddle saves you shaking the chips, but it’s less suited to breaded or delicate foods.</li>
-<li><strong>How much worktop space?</strong> Models with two drawers side by side are wide; stacked models are taller.</li>
-<li><strong>Do you need an app?</strong> It’s mainly useful for guided recipes and checking on things from another room. If you keep your cooking simple, you can do without one.</li>
-</ul>
-
-<h2>Carrying on the story: 6 current models</h2>
-
-<h3>Ninja Foodi FlexDrawer 10.4L Dual Zone</h3>
-<p><strong>Pros</strong>: the most refined version of the dual-zone idea Ninja launched in 2020. With the divider in, you get two independent zones that can finish together; take it out and you have one large drawer for a whole chicken or a roast. <strong>Cons</strong>: wide and heavy. <strong>Best for</strong>: families who want two cooks at once and a large capacity.</p>
-
-<h3>Philips Airfryer 3000 Series XL - 6.2L</h3>
-<p><strong>Pros</strong>: the direct descendant of the 2010 HD9220. A single 6.2 L basket, Rapid Air technology and very easy to use. <strong>Cons</strong>: one dish at a time. <strong>Best for</strong>: households of 2 to 4 who want a straightforward, reliable air fryer.</p>
-
-<h3>Tefal ActiFry Genius XL 2in1 - 1.7kg</h3>
-<p><strong>Pros</strong>: the descendant of the 2006 ActiFry. The paddle stirs the food by itself, and an upper grill tray lets you cook on two levels. Automatic programmes make everyday dishes easier. <strong>Cons</strong>: not well suited to breaded or delicate foods. <strong>Best for</strong>: anyone who wants chips and sautéed vegetables without having to shake a basket.</p>
-
-<h3>Philips Airfryer Combi XXL Connected - 8.3L</h3>
-<p><strong>Pros</strong>: a large 8.3 L capacity, a cooking probe for meat and control through the NutriU app. <strong>Cons</strong>: bulky, and at the premium end of the range. <strong>Best for</strong>: anyone who wants a versatile appliance that sits somewhere between an air fryer and a mini oven.</p>
-
-<h3>Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L</h3>
-<p><strong>Pros</strong>: two stacked drawers, so you get a large capacity in a footprint close to that of a single-basket model. <strong>Cons</strong>: taller than average, so check the clearance under your wall cupboards. <strong>Best for</strong>: families who are short of worktop width.</p>
-
-<h3>Cosori Dual Blaze Smart Air Fryer - 6.4L</h3>
-<p><strong>Pros</strong>: heating elements at the top and bottom, so you don’t need to turn food as often, plus the VeSync app for recipes and monitoring. <strong>Cons</strong>: a single basket. <strong>Best for</strong>: anyone who wants even cooking and likes to control things from their phone.</p>
-
-<h2>Comparison table</h2>
-<table>
-<thead>
-<tr><th>Model</th><th>Format</th><th>Capacity</th><th>Connectivity</th><th>Best for</th></tr>
-</thead>
-<tbody>
-<tr><td>Ninja Foodi FlexDrawer</td><td>Flexible drawer, 1 or 2 zones</td><td>10.4 L</td><td>No</td><td>Large families</td></tr>
-<tr><td>Philips 3000 Series XL</td><td>Single basket</td><td>6.2 L</td><td>No</td><td>2 to 4 people</td></tr>
-<tr><td>Tefal ActiFry Genius XL 2in1</td><td>Paddle bowl + grill tray</td><td>1.7 kg</td><td>No</td><td>Chips without shaking</td></tr>
-<tr><td>Philips Combi XXL Connected</td><td>Large capacity with probe</td><td>8.3 L</td><td>Wi-Fi (NutriU)</td><td>Cooking like a mini oven</td></tr>
-<tr><td>Ninja Double Stack XL</td><td>Two stacked drawers</td><td>9.5 L</td><td>No</td><td>Small worktops</td></tr>
-<tr><td>Cosori Dual Blaze</td><td>Single basket, top and bottom heating</td><td>6.4 L</td><td>Wi-Fi (VeSync)</td><td>Even cooking</td></tr>
-</tbody>
-</table>
-
-<h2>Mistakes to avoid</h2>
-<ul>
-<li><strong>Thinking an air fryer can always replace an oven</strong>: for a large family dish or several trays at once, the oven is still the better tool. See our article on <a href="/en/blog/airfryer-vs-friteuse-traditionnelle">air fryers vs deep fat fryers</a> to compare what each does best.</li>
-<li><strong>Overfilling the basket</strong>: the air needs to circulate. An overloaded basket gives you soggy food.</li>
-<li><strong>Choosing dual zones by default</strong>: each zone is smaller than one large basket. If you mostly cook one dish at a time, it may not be the right choice.</li>
-<li><strong>Neglecting cleaning</strong>: a dirty basket smokes and doesn’t cook as well. Clean it after every use, and don’t use an abrasive scourer on the coating.</li>
-<li><strong>Putting the appliance against a wall or under a cupboard</strong>: the hot-air outlet must be kept clear, as the instructions say.</li>
-</ul>
-
-<h2>Our verdict</h2>
-<p>The history of the air fryer comes down to two dates: <strong>2006</strong>, when Tefal launched the ActiFry, and <strong>2010</strong>, when Philips unveiled the Airfryer designed by Fred van der Weij and made the drawer format the standard. Since then, air fryers have gained capacity, cooking zones and smart features. For a family that wants to make the most of all these advances, the <strong>Ninja Foodi FlexDrawer</strong> is the most versatile. For straightforward cooking for 2 to 4 people, the <strong>Philips Airfryer 3000 Series XL</strong> is still the closest descendant of the original. And for chips without shaking a basket, the <strong>ActiFry Genius XL 2in1</strong> keeps the 2006 idea alive.</p>`,
+    en: `<p>The phrase <strong>‘who invented the air fryer?’</strong> can mean the person behind the modern countertop design, the first product sold under the Philips Airfryer name, or earlier low-oil cooking appliances. Separating those questions gives a clearer answer than calling every hot-air oven the first air fryer.</p>
+<h2>Who was Fred van der Weij?</h2>
+<p>The BBC World Service’s <a href="https://www.bbc.co.uk/programmes/w3ct5ygz">Witness History account</a>, featuring his daughter Suus, credits Dutch engineer Fred van der Weij with developing the device in 2006. It describes an early prototype and subsequent development before a deal with Philips. This is testimony about the invention’s development; it is not a retail launch announcement.</p>
+<p>That distinction explains why 2006 and 2010 can both appear in a sensible account. A prototype may exist years before a manufacturer sells a finished appliance. We do not use a launch date to claim that hot-air cooking itself was invented that year.</p>
+<h2>Air fryer history: the dates supported by sources</h2>
+<table><thead><tr><th>Date</th><th>Milestone</th><th>What the evidence establishes</th></tr></thead><tbody><tr><td>2006</td><td>Van der Weij’s development work</td><td>The BBC’s family account dates the invention to this year.</td></tr><tr><td>2006</td><td>ActiFry launch</td><td>Groupe SEB’s own history records the launch of ActiFry, a separate product line.</td></tr><tr><td>2 September 2010</td><td>Philips Airfryer announcement in Berlin</td><td>A dated Philips press release describes Rapid Air and the new appliance.</td></tr><tr><td>October 2010</td><td>Availability in the Dutch announcement</td><td>The same release gives this sales date; it is not proof of simultaneous worldwide availability.</td></tr></tbody></table>
+<p>Sources: <a href="https://www.groupeseb.com/en/healthy-eating-sharing">Groupe SEB’s ActiFry history</a> and the <a href="https://www.newscenter.philips.com/pwc_nc/main/shared/assets/nl/Newscenter/2010/ifa2010/PR_AirFryer-NL.pdf">original Philips release dated 2 September 2010 (Dutch PDF)</a>. The launch document is especially useful because it was published at the time, rather than reconstructed years later.</p>
+<h2>Did Tefal or Philips make the first air fryer?</h2>
+<p>ActiFry predates the Philips Airfryer launch. That does not make the two appliances the same invention. ‘Air fryer’ is now used broadly for a category of hot-air cookers, while ‘Airfryer’ also appears as Philips’ product name. A claim about the earliest low-oil cooker is different from a claim about the origin of that product.</p>
+<p>For a careful answer, name the product and the event: ActiFry launched in 2006; Philips announced its Airfryer in 2010; the BBC credits van der Weij’s development to 2006. An earlier convection oven may be relevant background, but it does not by itself establish the origin of the later countertop design. We have not conducted a complete patent-priority investigation and do not assign an all-time first to every form of hot-air cooking.</p>
+<h2>What changed after the first countertop designs?</h2>
+<p>Today’s buying decisions involve several layouts: one basket, two separate drawers, stacked drawers, or a large drawer with a divider. These are practical differences in how you arrange food, not a timeline in which every newer design is automatically better.</p>
+<ul><li><strong>One continuous space:</strong> useful when the shape of one dish matters more than separate settings.</li><li><strong>Two independent zones:</strong> useful for a main and side that need different cooking settings.</li><li><strong>A removable divider:</strong> lets a compatible model switch between a large space and two zones, while retaining a shared drawer.</li></ul>
+<p>Our <a href="/en/blog/test-ninja-foodi-flexdrawer">FlexDrawer review explains the shared-drawer compromise</a>. For a brand comparison, <a href="/en/blog/ninja-vs-philips-quel-choisir">Ninja versus Philips separates exact models from brand-wide claims</a>.</p>
+<h2>Does the history help you choose an air fryer?</h2>
+<p>It helps explain the names, but it does not decide which appliance will fit your kitchen. Start with the meals you want to cook in one batch, the usable basket surface, space to open the drawer and the parts you will wash. The inventor’s identity cannot establish today’s best cooking result or longest service life.</p>
+<p>Use our <a href="/en/guides/airfryers">air fryer buying guide</a> to turn those needs into a shortlist. The product options below illustrate current formats; they are not historic appliances or a ranking of inventors.</p>
+<h2>Sources and editorial method</h2>
+<p>Reviewed on 5 December 2026 using the BBC account, Groupe SEB’s history and Philips’ contemporary announcement linked above. We distinguish a witness account from a manufacturer’s dated launch record. We have not handled the historic prototypes, tested the appliances or verified every competing patent claim. See <a href="/en/methodologie">Home Nura’s editorial method</a>.</p>`,
     de: `<p><strong>Der Airfryer, wie wir ihn heute kennen, wurde vom niederländischen Ingenieur Fred van der Weij entwickelt und im September 2010 von Philips auf der IFA in Berlin vorgestellt.</strong> Das erste Gerät, das mit heißer Luft frittiert, war er allerdings nicht: Schon 2006 brachte Tefal (Groupe SEB) in Frankreich den ActiFry auf den Markt, der Pommes dank eines Rührarms mit nur einem Löffel Öl zubereitete.</p>
 <p>Dieser Artikel zeichnet die wichtigsten Etappen nach, von den Umluftöfen der Nachkriegszeit bis zu den Modellen mit zwei Kammern und App von 2026, und zeigt, was diese Entwicklung heute konkret für Ihren Kauf bedeutet. Er stützt sich auf öffentliche Quellen, Herstellerangaben, unabhängige Testberichte und verifizierte Käuferbewertungen. Aktuelle Modelle vergleichen Sie in unserem <a href="/de/guides/airfryers">Airfryer-Ratgeber</a>.</p>
 

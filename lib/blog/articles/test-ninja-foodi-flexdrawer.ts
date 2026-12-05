@@ -27,7 +27,7 @@ export const article: BlogArticle = {
   ],
   title: {
     fr: 'Ninja Foodi FlexDrawer 10,4 L : avis complet 2026',
-    en: 'Ninja Foodi FlexDrawer 10.4L Review: 2026 Verdict',
+    en: "Ninja Foodi FlexDrawer review: one drawer, two zones and the trade-offs",
     de: 'Ninja Foodi FlexDrawer 10,4 L: Erfahrungen und Bewertung 2026',
     es: 'Ninja Foodi FlexDrawer 10,4 L: opinión y análisis 2026',
     it: 'Ninja Foodi FlexDrawer 10,4 L: recensione completa 2026',
@@ -39,7 +39,7 @@ export const article: BlogArticle = {
   },
   excerpt: {
     fr: 'Le Ninja Foodi FlexDrawer (AF500EU) réunit un grand tiroir de 10,4 L et deux zones de 5,2 L grâce à un séparateur amovible. Notre avis 2026, fondé sur la fiche technique, les avis indépendants et les retours d’acheteurs.',
-    en: 'The Ninja Foodi FlexDrawer (AF500EU) is one large 10.4-litre drawer that a removable divider turns into two 5.2-litre zones. Our 2026 review, based on the spec sheet, independent reviews and verified buyer feedback.',
+    en: "Is the 10.4 L Ninja FlexDrawer right for your kitchen? Drawer layout, cleaning, UK/EU references and limits explained from official documentation.",
     de: 'Der Ninja Foodi FlexDrawer (AF500EU) bietet eine große Schublade mit 10,4 L, die sich mit einer herausnehmbaren Trennwand in zwei Zonen mit je 5,2 L teilen lässt. Unsere Bewertung 2026 auf Basis von Datenblatt, unabhängigen Testberichten und Käufererfahrungen.',
     es: 'La Ninja Foodi FlexDrawer (AF500EU) reúne en un solo aparato un gran cajón de 10,4 L y dos zonas de 5,2 L gracias a un separador extraíble. Nuestra opinión de 2026, basada en la ficha técnica, análisis independientes y valoraciones de compradores.',
     it: 'La Ninja Foodi FlexDrawer (AF500EU) offre in un solo apparecchio un grande cassetto da 10,4 L oppure due zone da 5,2 L, grazie a un divisore rimovibile. La nostra recensione 2026, basata su scheda tecnica, valutazioni indipendenti e opinioni degli acquirenti.',
@@ -131,86 +131,29 @@ export const article: BlogArticle = {
 <p>Le Ninja Foodi FlexDrawer 10,4 L répond bien à un besoin précis : avoir dans un seul appareil un grand airfryer pour les grosses pièces et un modèle double zone pour les repas du quotidien. Les spécifications, les tests de la presse et les retours d’acheteurs convergent : capacité réelle, cuisson croustillante et fonction Sync pratique. En contrepartie, il demande de la place, son tiroir est encombrant à laver et il n’offre aucune connectivité.</p>
 <p>Pour une famille de cinq personnes et plus disposant d’un plan de travail généreux, c’est l’un des choix les plus cohérents de 2026. Si l’espace en largeur est compté, le Double Stack est l’alternative naturelle. Retrouvez tous nos conseils dans le <a href="/fr/guides/airfryers">guide des airfryers</a>.</p>`,
 
-    en: `<p><strong>The Ninja Foodi FlexDrawer 10.4L (model AF500EU) is one of the most versatile air fryers for a family of five or more: a single large 10.4-litre drawer that a removable divider splits into two independent 5.2-litre zones.</strong> Its real downsides are its size, a heavy drawer that is awkward to wash, and no app or Wi-Fi.</p>
-<p>Please note: Home Nura does not test appliances in a lab. This review is based on Ninja’s official spec sheet, reviews published by the specialist press and verified buyer feedback. For an overview of the market, see our <a href="/en/guides/airfryers">guide to the best air fryers of 2026</a>.</p>
-
-<h2>Ninja Foodi FlexDrawer specifications</h2>
-<table>
-<thead><tr><th>Feature</th><th>Manufacturer data</th></tr></thead>
-<tbody>
-<tr><td>Model</td><td>AF500EU</td></tr>
-<tr><td>Capacity</td><td>10.4 L in MegaZone mode, or 2 × 5.2 L zones with the divider</td></tr>
-<tr><td>Power</td><td>2,470 W</td></tr>
-<tr><td>Temperature</td><td>40°C to 240°C</td></tr>
-<tr><td>Functions</td><td>7: Max Crisp, Air Fry, Roast, Bake, Reheat, Dehydrate, Prove</td></tr>
-<tr><td>Dual-zone modes</td><td>Sync (both zones finish together) and Match (same settings on both sides)</td></tr>
-<tr><td>In the box</td><td>10.4 L non-stick drawer, divider, 2 non-stick crisper plates</td></tr>
-<tr><td>Weight</td><td>About 9.4 kg</td></tr>
-<tr><td>Connectivity</td><td>None (no app, no Wi-Fi)</td></tr>
-</tbody>
-</table>
-
-<h2>The FlexDrawer idea: one drawer, two ways to cook</h2>
-<p>Most dual-zone air fryers, such as the <a href="/en/blog/test-ninja-foodi-max-dual-zone">Ninja Foodi MAX Double Stack XL</a>, have two separate drawers. The FlexDrawer does the opposite: one wide drawer that you divide only when you need to.</p>
-<h3>MegaZone mode (10.4L)</h3>
-<p>Without the divider, you can use the whole drawer. This is what really sets it apart: Ninja says it can take a leg of lamb of around 2 kg plus vegetables, and cook meals for eight or more. Big items you would normally cook in the oven (a whole chicken, a joint, large batches of vegetables spread in a single layer) can go in without cutting everything up.</p>
-<h3>Dual Zone mode (2 × 5.2L)</h3>
-<p>With the divider in place, you get two independently controlled compartments, each with its own function, temperature and time. Sync staggers the start so both zones finish together, and Match copies one zone’s settings to the other. According to Ninja, each 5.2-litre zone holds up to 1.5 kg of chips.</p>
-<p>To decide whether this layout suits you better than a two-drawer or single-basket model, our article on <a href="/en/blog/airfryer-simple-vs-double-panier">single vs dual basket air fryers</a> sets out the pros and cons of each design.</p>
-
-<h2>What reviewers and buyers say</h2>
-<h3>Most often praised</h3>
-<ul>
-<li><strong>Genuine capacity</strong>: owners with large families mainly highlight being able to cook in one go what used to take two batches in a 5- or 6-litre model.</li>
-<li><strong>A flexible divider</strong>: you can switch between modes in seconds to suit the meal, without needing a second appliance.</li>
-<li><strong>Max Crisp mode</strong>: reviews in the British press praise how crisp it gets frozen chips and hash browns.</li>
-<li><strong>Sync</strong>: popular for getting a main and a side on the table hot at the same time.</li>
-<li><strong>Simple controls</strong>: clear buttons and a dial, with a separate display for zone 1, MegaZone and zone 2.</li>
-</ul>
-<h3>Most common complaints</h3>
-<ul>
-<li><strong>Size</strong>: it is noticeably wider than a standard air fryer. Measure your worktop and the space under your wall cupboards before buying.</li>
-<li><strong>A heavy, bulky drawer</strong>: the parts are listed as dishwasher safe, but several buyers point out that the large drawer takes up a lot of room in the dishwasher.</li>
-<li><strong>A divider that does not fully insulate</strong>: one UK review found that the empty zone heats up when only one side is in use, with no visible effect on the food.</li>
-<li><strong>One drawer for two zones</strong>: opening it to shake the chips on one side also disturbs the food on the other.</li>
-<li><strong>No app</strong>: if you want to control or monitor cooking from your phone, look at Philips or Cosori instead.</li>
-</ul>
-
-<h2>How it compares with other family air fryers</h2>
-<table>
-<thead><tr><th>Model</th><th>Capacity</th><th>Design</th><th>Connectivity</th><th>Best for</th></tr></thead>
-<tbody>
-<tr><td>Ninja Foodi FlexDrawer</td><td>10.4 L (2 × 5.2 L)</td><td>Single drawer with divider</td><td>No</td><td>Large families, big joints</td></tr>
-<tr><td>Ninja Foodi MAX Double Stack XL</td><td>9.5 L (2 × 4.75 L)</td><td>Two stacked drawers</td><td>No</td><td>Kitchens short on worktop width</td></tr>
-<tr><td>Philips Airfryer Combi XXL Connected</td><td>8.3 L</td><td>Single basket with probe</td><td>Wi-Fi, HomeID app</td><td>Cooking meat precisely</td></tr>
-<tr><td>Cosori Dual Blaze</td><td>6.4 L</td><td>Single basket, top and bottom heat</td><td>Wi-Fi, VeSync app</td><td>Households of 3–4</td></tr>
-</tbody>
-</table>
-<p><strong>FlexDrawer or Double Stack?</strong> The FlexDrawer wins whenever you need to cook something large in one piece, which the Double Stack’s two 4.75-litre drawers cannot do. The Double Stack is taller but narrower, so it is better for narrow worktops and “main plus side” meals for four to six.</p>
-<p><strong>FlexDrawer or Philips Combi XXL Connected?</strong> The Philips focuses on precision (temperature probe, app, lots of programmes) rather than dual zones. If you often cook meat and like to be guided, it has the edge; if you want to cook two dishes at once, the Ninja is more practical.</p>
-<p>For more large-capacity options, see our pick of the <a href="/en/blog/meilleur-airfryer-xxl-grande-famille">best XXL air fryers for large families</a>.</p>
-
-<h2>Who is it for?</h2>
-<ul>
-<li><strong>Households of five or more</strong> who use the air fryer as a second oven every day.</li>
-<li><strong>People who cook large pieces whole</strong>: chicken, joints, leg of lamb, trays of vegetables.</li>
-<li><strong>Cooks who alternate</strong> between big weekend batches and two different dishes on weeknights.</li>
-</ul>
-<p>It is less suited to couples, small kitchens and anyone who wants a smart appliance. In those cases, a 4- to 6-litre model will be easier to store and clean.</p>
-
-<h2>Mistakes to avoid and tips for use</h2>
-<ul>
-<li><strong>Underestimating the space</strong>: leave clearance around and above the air vents, as the manual recommends, and do not use it under a low wall cupboard.</li>
-<li><strong>Forgetting the divider</strong>: in Dual Zone mode, make sure it is properly in place before starting two different programmes.</li>
-<li><strong>Overloading the MegaZone</strong>: a big drawer is no excuse not to spread food out; piled up, it cooks unevenly.</li>
-<li><strong>Damaging the coating</strong>: use silicone or wooden utensils and avoid scouring pads.</li>
-<li><strong>Handling the hot drawer</strong>: it is wide and heavy when full; hold it by the handle and put it down on a heat-resistant surface.</li>
-<li><strong>Plugging it into an overloaded extension lead</strong>: at almost 2.5 kW, it is best plugged straight into a wall socket.</li>
-</ul>
-
-<h2>Verdict</h2>
-<p>The Ninja Foodi FlexDrawer 10.4L does one specific job well: it gives you, in a single appliance, a large air fryer for big joints and a dual-zone model for everyday meals. The specs, published reviews and buyer feedback all point the same way: genuine capacity, crisp results and a handy Sync function. On the downside, it takes up a lot of room, its drawer is awkward to wash and it has no app or Wi-Fi.</p>
-<p>For a family of five or more with plenty of worktop space, it is one of the most sensible choices of 2026. If you are short on width, the Double Stack is the obvious alternative. You will find all our advice in our <a href="/en/guides/airfryers">air fryer guide</a>.</p>`,
+    en: `<p><strong>The Ninja Foodi FlexDrawer is a flexible-layout appliance, not two removable drawers.</strong> Removing the divider creates a continuous cooking space; fitting it allows two zones. This review explains that design using official documentation. Home Nura has not cooked with the appliance, measured its consumption or conducted a verified-buyer survey.</p>
+<h2>Which FlexDrawer reference does this review cover?</h2>
+<p>The UK manufacturer page names <strong>AF500UK</strong>; the European reference already used in Homenura’s catalogue is <strong>AF500EU</strong>. Both are described as 10.4 L FlexDrawer models. Regional codes matter for the supplied plug, accessories and support. This article is not a claim that every listing or colour variant is identical.</p>
+<table><thead><tr><th>Item</th><th>What the documentation establishes</th></tr></thead><tbody><tr><td>Layout</td><td>One 10.4 L drawer with a removable divider; the EU FAQ describes two 5.2 L zones.</td></tr><tr><td>UK rated power</td><td>2,470 W; a power rating, not a measured energy cost per meal.</td></tr><tr><td>UK cooking functions</td><td>Max Crisp, Air Fry, Roast, Bake, Reheat, Dehydrate and Prove.</td></tr><tr><td>Coordinated finish</td><td>SYNC is intended to finish two differently set zones together.</td></tr><tr><td>Removable parts</td><td>Ninja lists the drawer, divider and crisper plates as non-stick and dishwasher-safe.</td></tr></tbody></table>
+<p>Sources: <a href="https://www.sharkninja.co.uk/ninja-foodi-flexdrawer-air-fryer-10.4l/AF500UK.html">Ninja AF500UK product documentation</a> and <a href="https://support.sharkninja.fr/fr/article/SC3A9rie-AF500EU-Friteuse-sans-huile-Ninja-Foodi-Flex-FAQ-fr">AF500EU manufacturer FAQ</a>. The UK guarantee is advertised with registration and UK/ROI conditions; confirm the terms applicable to your purchase.</p>
+<h2>MegaZone or two zones: when each makes sense</h2>
+<p><strong>MegaZone:</strong> remove the divider when the width of one item or dish needs continuous space. Check its actual shape against the usable drawer interior. A 10.4 L label does not guarantee that any roasting dish or joint will fit.</p>
+<p><strong>Two zones:</strong> use the divider when two foods need different settings. SYNC coordinates their finish; it does not make the two recipes cook in the same time or confirm that they are done. Choose the settings and check doneness according to the recipe and appliance instructions.</p>
+<p>The shared drawer is the deciding trade-off. Pulling it out gives access to both compartments together. If you often shake one food while leaving another undisturbed, compare a design with two separately removable drawers. See our <a href="/en/blog/ninja-vs-philips-quel-choisir">Ninja–Philips layout comparison</a> for alternatives without assuming either brand offers only one format.</p>
+<h2>Will it fit your worktop and sink?</h2>
+<p>Measure the intended location, the space in front for opening the drawer and a heat-resistant place to put it down. Check overhead and rear clearance in the instructions. Also check the sink or dishwasher space: fitting an appliance on the worktop does not prove that its largest removable part will be convenient to wash.</p>
+<p><strong>Dimensions need confirmation.</strong> The current UK product page and older published specifications give inconsistent size and weight values. We have not measured an AF500UK, so we do not turn those conflicting figures into a definitive footprint. Ask the manufacturer or seller for the appliance dimensions, excluding packaging, for the exact reference supplied.</p>
+<h2>Cleaning and replacement parts</h2>
+<p>After use, unplug the appliance and let it cool before removing and washing parts as directed. Dishwasher compatibility does not mean the large drawer fits every dishwasher. Use the cleaning method allowed by the manual and avoid abrasive tools on the coating.</p>
+<p>The official UK page lists replacement crisper plates and a middle divider for AF500UK. That provides a route to identify parts, not a promise of permanent stock. Before ordering, match the part reference and side to your exact appliance. Check the whole cost of ownership, including a replacement drawer if that is important to you.</p>
+<h2>Running costs and advertised savings</h2>
+<p>Do not read the wattage as the energy used for an entire dinner. Actual consumption depends on runtime, control cycling and whether you need more than one batch. A larger drawer can be convenient for a full meal, but its capacity alone does not prove it uses less electricity than an oven.</p>
+<p>Ninja qualifies its advertised energy and speed comparisons with particular foods and test conditions. We do not apply those percentages to every household or use them as our own measured result. If cost is the deciding factor, compare the complete meal in kWh using a suitable meter and the same quantities.</p>
+<h2>Who should shortlist it?</h2>
+<ul><li><strong>Consider it</strong> if you regularly switch between large single items and two foods on different settings.</li><li><strong>Compare separate baskets</strong> if independent drawer access matters more than a continuous space.</li><li><strong>Compare a smaller format</strong> if most meals use a small portion and the shared drawer would be awkward to store or wash.</li></ul>
+<p>The <a href="/en/guides/airfryers">air fryer buying dossier</a> helps check capacity, space, cleaning and app requirements before looking at offers. For background on how these layouts developed, read our <a href="/en/blog/histoire-evolution-airfryer">sourced history of the air fryer</a>.</p>
+<h2>Method, regional offers and limits</h2>
+<p>Documentation reviewed on 5 December 2026. Manufacturer claims are identified above; our conclusions concern the layout and practical checks. We have no comparative cooking, noise or durability measurements. Existing offer links may lead to European catalogue models: verify model code, plug, delivery and local guarantee on the destination. See <a href="/en/methodologie">our editorial method</a>.</p>`,
 
     de: `<p><strong>Der Ninja Foodi FlexDrawer 10,4 L (Modell AF500EU) gehört zu den vielseitigsten Airfryern für Familien ab fünf Personen: eine einzige große Schublade mit 10,4 Litern, die sich mit einer herausnehmbaren Trennwand in zwei unabhängige Zonen mit je 5,2 Litern teilen lässt.</strong> Seine echten Schwächen: der Platzbedarf, die schwere, sperrige Schublade beim Spülen und die fehlende Vernetzung.</p>
 <p>Wichtig vorab: Home Nura testet Geräte nicht selbst. Diese Bewertung stützt sich auf das offizielle Datenblatt von Ninja, auf veröffentlichte Testberichte der Fachpresse und auf verifizierte Käuferbewertungen. Einen Überblick über den Markt gibt unser <a href="/de/guides/airfryers">Ratgeber zu den besten Airfryern 2026</a>.</p>
