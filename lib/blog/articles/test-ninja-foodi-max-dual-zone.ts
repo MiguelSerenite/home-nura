@@ -30,7 +30,7 @@ export const article: BlogArticle = {
     en: 'Ninja Foodi MAX Double Stack XL 9.5L Review 2026',
     de: 'Ninja Foodi MAX Double Stack XL 9,5 L: Erfahrungen 2026',
     es: 'Ninja Foodi MAX Double Stack XL 9,5 L: opinión 2026',
-    it: 'Ninja Foodi MAX Double Stack XL 9,5 L: recensione 2026',
+    it: "Ninja Double Stack XL SL400EU: recensione e limiti",
     nl: 'Ninja Foodi MAX Double Stack XL 9,5 L: review 2026',
     pl: 'Ninja Foodi MAX Double Stack XL 9,5 l: opinie 2026',
     sv: 'Ninja Foodi MAX Double Stack XL 9.5L: recension 2026',
@@ -42,7 +42,7 @@ export const article: BlogArticle = {
     en: 'Our review of the Ninja Foodi MAX Double Stack XL (SL400EU): two stacked 4.75-litre drawers, Sync and Match, a narrow footprint. Pros, cons and who it suits, based on the manufacturer\'s specs and buyer feedback.',
     de: 'Unsere Einschätzung zum Ninja Foodi MAX Double Stack XL (SL400EU): zwei übereinander angeordnete Schubladen mit je 4,75 L, Sync und Match, schmale Stellfläche. Stärken, Grenzen und für wen er sich eignet, auf Basis von Herstellerangaben und Käuferbewertungen.',
     es: 'Nuestra opinión sobre la Ninja Foodi MAX Double Stack XL (SL400EU): dos cajones apilados de 4,75 L, funciones Sync y Match y un formato estrecho. Puntos fuertes, puntos débiles y para quién es, según las fichas del fabricante y las opiniones de compradores.',
-    it: 'La nostra recensione della Ninja Foodi MAX Double Stack XL (SL400EU): due cassetti impilati da 4,75 L, funzioni Sync e Match, ingombro ridotto in larghezza. Punti di forza, limiti e a chi conviene, in base alle schede del produttore e ai pareri degli acquirenti.',
+    it: "Due cassetti sovrapposti e quattro livelli, ma solo due zone di cottura. Come scegliere la SL400EU e distinguerla da AF400EU e FlexDrawer.",
     nl: 'Onze review van de Ninja Foodi MAX Double Stack XL (SL400EU): twee gestapelde laden van 4,75 L, Sync en Match en een smal formaat. Sterke punten, minpunten en voor wie hij geschikt is, op basis van de specificaties van de fabrikant en ervaringen van kopers.',
     pl: 'Nasza opinia o frytkownicy Ninja Foodi MAX Double Stack XL (SL400EU): dwie szuflady po 4,75 l ustawione jedna nad drugą, funkcje Sync i Match, wąska obudowa. Zalety, ograniczenia i dla kogo jest ten model – na podstawie danych producenta i opinii kupujących.',
     sv: 'Vår recension av Ninja Foodi MAX Double Stack XL (SL400EU): två staplade lådor på 4,75 liter, Sync och Match och ett smalt format. Styrkor, svagheter och vem den passar för, utifrån tillverkarens tekniska data och verifierade köparomdömen.',
@@ -410,95 +410,29 @@ export const article: BlogArticle = {
 <h2>Veredicto</h2>
 <p>La Ninja Foodi MAX Double Stack XL 9,5 L es una freidora de doble zona excelente para familias: dos compartimentos independientes, unas funciones Sync y Match bien pensadas y un ancho reducido que la distingue de casi todas sus rivales. Sus puntos débiles son evidentes y forman parte del planteamiento: altura, peso, cajones poco profundos para piezas grandes y falta de conectividad. Si eso no te importa, es nuestra elección de referencia entre las freidoras de aire de doble zona para familias.</p>`,
 
-    it: `<p><strong>La Ninja Foodi MAX Double Stack XL 9,5 L (modello SL400EU) è una delle friggitrici ad aria a doppia zona più sensate per una famiglia con poco spazio sul piano di lavoro: i due cassetti da 4,75 L sono impilati uno sopra l'altro, quindi occupa la stessa larghezza di una friggitrice a cestello singolo.</strong> In cambio è alta, i cassetti sono poco profondi per i pezzi grandi e non ha né app né Wi-Fi.</p>
-<p>Questa recensione si basa sulle specifiche di Ninja, sui test della stampa specializzata e sui pareri di acquirenti verificati. Non l'abbiamo usata nella nostra cucina: l'obiettivo è dirti con chiarezza cosa fa bene, cosa fa meno bene e a chi conviene. Per confrontarla con altri modelli, leggi la nostra <a href="/it/guides/airfryers">guida alle friggitrici ad aria</a>.</p>
-
-<h2>Scheda tecnica</h2>
-<table>
-<thead><tr><th>Caratteristica</th><th>Valore dichiarato da Ninja</th></tr></thead>
-<tbody>
-<tr><td>Capacità</td><td>9,5 L in totale (2 cassetti da 4,75 L)</td></tr>
-<tr><td>Potenza</td><td>2.470 W</td></tr>
-<tr><td>Funzioni</td><td>Air Fry, Max Crisp, Roast, Bake, Reheat, Dehydrate</td></tr>
-<tr><td>Temperatura</td><td>Da 40 °C (essiccazione) a 240 °C (Max Crisp), fino a 210 °C nelle altre modalità</td></tr>
-<tr><td>Dimensioni (A x L x P)</td><td>38,5 x 28 x 47 cm</td></tr>
-<tr><td>Peso</td><td>Circa 10,3 kg</td></tr>
-<tr><td>Accessori</td><td>2 piastre antiaderenti, 2 griglie multilivello</td></tr>
-<tr><td>Funzioni a doppia zona</td><td>Sync (le due cotture finiscono insieme) e Match (stesse impostazioni sui due cassetti)</td></tr>
-<tr><td>Connettività</td><td>Nessuna (né app né Wi-Fi)</td></tr>
-</tbody>
-</table>
-
-<h2>L'idea: due zone impilate invece che affiancate</h2>
-<p>La maggior parte delle friggitrici a doppio cestello affianca i due cassetti, e così l'apparecchio arriva a 40 cm di larghezza o più. La Double Stack XL fa il contrario: i cassetti sono sovrapposti e il pannello di controllo si trova sul lato destro. Con 28 cm di larghezza, occupa più o meno lo spazio di un modello a cestello singolo. Ninja la presenta come più stretta del 30% rispetto al suo modello classico a doppio cassetto di capacità simile.</p>
-<p>Ogni cassetto ha la propria resistenza e la propria ventola, quindi le due zone sono davvero indipendenti: puoi cuocere patatine a 200 °C sopra e un filetto di pesce a 180 °C sotto, con tempi diversi. Se la differenza tra cestello singolo e doppia zona non ti è chiara, il nostro articolo su <a href="/it/blog/airfryer-simple-vs-double-panier">friggitrice a cestello singolo o doppio</a> spiega entrambi gli approcci.</p>
-<p>Prima dell'acquisto controlla l'altezza. Con 38,5 cm passa sotto la maggior parte dei pensili, ma serve spazio sopra per l'uscita dell'aria calda. È anche profonda (47 cm) e pesa circa 10 kg: non è un apparecchio da riporre in un mobile dopo ogni pasto.</p>
-
-<h2>Sync, Match e griglie multilivello</h2>
-<p>Due funzioni rendono la doppia zona davvero utile ogni giorno:</p>
-<ul>
-<li><strong>Sync</strong>: imposti temperatura e tempo per ogni cassetto e la friggitrice ritarda l'avvio di quello con la cottura più breve, così entrambi finiscono insieme. È il modo più semplice per servire secondo e contorno caldi nello stesso momento.</li>
-<li><strong>Match</strong>: copia le impostazioni di un cassetto sull'altro. Comoda per raddoppiare la stessa preparazione, per esempio due porzioni di patatine o di fusi di pollo.</li>
-</ul>
-<p>Ninja fornisce anche due griglie in acciaio inox per cuocere su due livelli in ogni cassetto, cioè fino a quattro strati di cibo secondo il produttore. In pratica le griglie funzionano meglio con alimenti piatti (filetti, spiedini, verdure a fette); quello che va scosso cuoce meglio in un solo strato.</p>
-
-<h2>Risultati di cottura: cosa dicono i test pubblicati e gli acquirenti</h2>
-<p>I test dei siti specializzati e le recensioni verificate degli acquirenti concordano su diversi punti:</p>
-<ul>
-<li><strong>Patatine e surgelati</strong>: buona croccantezza e doratura uniforme, a patto di non riempire troppo i cassetti e di scuotere a metà cottura. La modalità Max Crisp (fino a 240 °C) è apprezzata soprattutto per i surgelati.</li>
-<li><strong>Verdure e pesce</strong>: la potenza di ogni zona permette di rosolare in fretta, con risultati descritti come omogenei.</li>
-<li><strong>Pollame e pezzi grandi</strong>: qui il formato mostra i suoi limiti. I cassetti sono più bassi di quelli di una grande friggitrice a cestello singolo: un pollo intero, a seconda delle dimensioni, entra a fatica e diversi proprietari consigliano di tagliarlo a pezzi.</li>
-<li><strong>Rapidità</strong>: Ninja dichiara cotture fino al 55% più rapide rispetto a un forno ventilato per alcuni alimenti (dato del produttore). Senza un lungo preriscaldamento, per piccole quantità consuma in genere meno di un grande forno; ne parliamo nel nostro articolo sul <a href="/it/blog/airfryer-economies-energie">risparmio energetico con la friggitrice ad aria</a>.</li>
-</ul>
-
-<h2>Uso quotidiano e pulizia</h2>
-<p>Gli utenti trovano il pannello di controllo verticale chiaro e semplice: scegli il cassetto 1 o 2, la funzione, poi temperatura e tempo. Non ci sono programmi automatici per alimento come su alcuni modelli smart, quindi bisogna conoscere (o cercare) i tempi di cottura.</p>
-<p>Secondo Ninja, cassetti e piastre antiaderenti vanno in lavastoviglie, anche se il produttore consiglia il lavaggio a mano per preservare il rivestimento. Evita spugne abrasive e utensili metallici all'interno dei cassetti.</p>
-<p>Le critiche più frequenti degli acquirenti riguardano l'ergonomia: il cassetto inferiore è vicino al piano di lavoro, bisogna chinarsi per controllarlo e manca un oblò. Non c'è nemmeno un avviso che ricordi di scuotere il cibo a metà cottura.</p>
-
-<h2>Punti di forza e limiti</h2>
-<h3>Punti di forza</h3>
-<ul>
-<li>Due zone davvero indipendenti nella larghezza di una friggitrice a cestello singolo</li>
-<li>Sync e Match, semplici ed efficaci per servire un pasto completo</li>
-<li>Capacità totale di 9,5 L, adatta a famiglie di quattro-sei persone</li>
-<li>Griglie incluse per cuocere su due livelli</li>
-<li>Sei funzioni, compresa l'essiccazione a bassa temperatura</li>
-</ul>
-<h3>Limiti</h3>
-<ul>
-<li>Alta, profonda e pesante</li>
-<li>Cassetti poco adatti ai polli interi di grandi dimensioni</li>
-<li>Niente oblò, niente app né Wi-Fi</li>
-<li>Cassetto inferiore meno comodo da controllare</li>
-</ul>
-
-<h2>Confronto con le alternative</h2>
-<table>
-<thead><tr><th>Modello</th><th>Formato</th><th>Capacità</th><th>Connettività</th><th>Ideale per</th></tr></thead>
-<tbody>
-<tr><td><strong>Ninja Foodi MAX Double Stack XL</strong></td><td>2 cassetti impilati</td><td>9,5 L (2 x 4,75 L)</td><td>No</td><td>Famiglie con poco spazio in larghezza</td></tr>
-<tr><td>Ninja Foodi FlexDrawer</td><td>1 grande cassetto con divisore rimovibile</td><td>10,4 L (o 2 zone)</td><td>No</td><td>Pollo intero e pezzi grandi</td></tr>
-<tr><td>Philips Airfryer Combi XXL Connected</td><td>1 cestello</td><td>8,3 L</td><td>Wi-Fi, app e sonda di temperatura</td><td>Carne cotta al punto giusto, chi ama gli apparecchi smart</td></tr>
-<tr><td>Cosori Dual Blaze</td><td>1 cestello, calore sopra e sotto</td><td>6,4 L</td><td>Wi-Fi e app</td><td>Coppie e piccole famiglie, senza dover girare il cibo</td></tr>
-</tbody>
-</table>
-<p>Rispetto alla <a href="/it/blog/test-ninja-foodi-flexdrawer">Ninja FlexDrawer</a>, la Double Stack è molto più stretta, ma la FlexDrawer permette di togliere il divisore e ottenere un unico grande scomparto, più adatto a un pollo intero. La Philips Combi XXL Connected non è a doppia zona: punta su un grande cestello, una sonda di temperatura e un'app. La Cosori Dual Blaze, più compatta, scalda dall'alto e dal basso, quindi il cibo va girato meno.</p>
-
-<h2>Errori da evitare</h2>
-<ul>
-<li><strong>Riempire i cassetti fino all'orlo</strong>: l'aria circola peggio e la croccantezza ne risente. Meglio due cassetti a metà che uno sovraccarico.</li>
-<li><strong>Addossarla al muro o metterla sotto un pensile basso</strong>: lascia spazio intorno e sopra per l'uscita dell'aria calda, come indicato nel manuale.</li>
-<li><strong>Dimenticare di scuotere</strong>: la friggitrice non te lo ricorda. Imposta un timer a metà cottura per patatine e pezzi piccoli.</li>
-<li><strong>Sottovalutare il peso</strong>: pesa circa 10 kg, quindi trovale un posto fisso su un piano stabile.</li>
-<li><strong>Usare una prolunga sottodimensionata</strong>: con quasi 2,5 kW, se possibile collegala direttamente a una presa a muro.</li>
-</ul>
-
-<h2>A chi è adatta?</h2>
-<p>La Double Stack XL fa al caso delle famiglie di quattro-sei persone che vogliono cuocere insieme secondo e contorno ma hanno poco spazio in larghezza sul piano di lavoro. Ha meno senso se cucini per una o due persone (basta un modello da 4 a 6 L), se arrostisci spesso polli interi o se vuoi controllare la friggitrice dallo smartphone. Se a tavola siete in tanti, la nostra selezione di <a href="/it/blog/meilleur-airfryer-xxl-grande-famille">friggitrici ad aria XXL per famiglie numerose</a> propone altre opzioni.</p>
-
-<h2>Verdetto</h2>
-<p>La Ninja Foodi MAX Double Stack XL 9,5 L è un'ottima scelta a doppia zona per le famiglie: due scomparti indipendenti, funzioni Sync e Match ben pensate e una larghezza ridotta che la distingue da quasi tutte le concorrenti. I suoi limiti sono chiari: altezza, peso, cassetti poco profondi per i pezzi grandi e niente Wi-Fi né app. Se per te non sono un problema, è la nostra scelta di riferimento tra le friggitrici ad aria a doppia zona per una famiglia.</p>`,
+    it: `<p>La <strong>Ninja Double Stack XL SL400EU</strong> dispone di due cassetti sovrapposti da 4,75 L, per 9,5 L totali. È diversa dalla Ninja Dual Zone AF400EU con cassetti affiancati e dalla FlexDrawer AF500EU con un cassetto divisibile. Questo articolo riguarda SL400EU: il nome storico dell'URL non identifica un altro modello. Torna alla <a href="/it/guides/airfryers">guida alla scelta della friggitrice ad aria</a> per confrontare i formati.</p>
+<h2>Quattro livelli non significano quattro zone</h2><p>Le due griglie Stacked Meal aggiungono un livello in ciascun cassetto. Puoi quindi distribuire gli alimenti su quattro livelli, ma restano <strong>due zone con impostazioni distinte</strong>. Gli alimenti nello stesso cassetto condividono la regolazione della zona: non puoi assegnare quattro temperature indipendenti.</p>
+<p>Prima di immaginare quattro portate simultanee, controlla ricette e istruzioni del modello. Alimenti con tempi molto diversi nello stesso cassetto possono richiedere interventi. Non abbiamo misurato l'uniformità di cottura su quattro livelli e non la deduciamo dal numero di griglie.</p>
+<h2>SL400EU, AF400EU e AF500EU: cosa cambia</h2><table><thead><tr><th>Riferimento</th><th>Struttura e capacità dichiarata</th><th>Vincolo da valutare</th></tr></thead><tbody>
+<tr><td>SL400EU Double Stack XL</td><td>2 cassetti verticali, 2 × 4,75 L</td><td>Accesso separato; controlla profondità e altezza.</td></tr>
+<tr><td>AF400EU Dual Zone MAX</td><td>2 cassetti affiancati, 9,5 L totali</td><td>Serve spazio in larghezza; non si uniscono.</td></tr>
+<tr><td>AF500EU FlexDrawer</td><td>1 cassetto, 10,4 L o 2 × 5,2 L</td><td>Il vano diventa continuo, ma l'accesso è condiviso.</td></tr></tbody></table>
+<p>Non confrontiamo questi litri come se indicassero la stessa superficie utile. Un piatto largo può richiedere il vano continuo della <a href="/it/blog/test-ninja-foodi-flexdrawer">Ninja FlexDrawer AF500EU: cassetto e divisore</a>; due preparazioni da estrarre separatamente favoriscono invece due cassetti. Per decidere il formato prima della marca, leggi <a href="/it/blog/airfryer-simple-vs-double-panier">uno o due cestelli: quale struttura scegliere</a>.</p>
+<h2>La prova del piano di lavoro prima di comprare</h2><ul>
+<li><strong>Tre misure, non solo larghezza.</strong> Chiedi dimensioni disimballate con larghezza, profondità e altezza esplicitate. Una struttura stretta non è automaticamente poco profonda.</li>
+<li><strong>Apertura.</strong> Verifica di poter estrarre entrambi i cassetti senza urtare un bordo, un oggetto o un'altra persona che usa il piano.</li>
+<li><strong>Ventilazione.</strong> Consulta il libretto SL400EU per collocazione e distanze; non dedurre l'uso sicuro sotto un pensile dalla sola altezza esterna.</li>
+<li><strong>Servizio e pulizia.</strong> Prevedi un appoggio per cassetto e griglia e verifica la loro gestione nel lavello.</li></ul>
+<p>La scheda italiana consultata usa le etichette L/P/A per le dimensioni. Prima di acquistare per uno spazio al centimetro, fai confermare l'orientamento delle misure: qui non trasformiamo automaticamente una misura di profondità in larghezza.</p>
+<h2>Dotazione e ricambi da verificare</h2><p>Ninja documenta due piastre e due griglie Stacked Meal. Nel catalogo collegato alla SL400EU figurano la piastra <strong>4798CY400EUK</strong> e la griglia <strong>4799CY400EUK</strong>. Controlla quantità inclusa, compatibilità e costo totale di consegna. L'esistenza di una pagina ricambio non garantisce stock futuro.</p>
+<p>Segui le istruzioni di pulizia e lascia raffreddare l'apparecchio prima di rimuovere i componenti. Due cassetti più le griglie significano più elementi da gestire quando sfrutti tutti i livelli: considera questa operazione nella scelta quotidiana.</p>
+<h2>Quale alternativa risponde al tuo bisogno?</h2><ul>
+<li><strong>Ninja Foodi FlexDrawer 10.4L Double Zone</strong>: per passare da due zone a un vano continuo; il compromesso è il grande cassetto condiviso.</li>
+<li><strong>Philips Airfryer Combi XXL Connected HD9880/90</strong>: un cestello da 8,3 L con termosonda e connettività dichiarate. Un'altra priorità rispetto a due cassetti separati.</li>
+<li><strong>Cosori Dual Blaze 6,4 L</strong>: cestello singolo con due resistenze e app VeSync; Dual Blaze non significa doppia zona.</li></ul>
+<p>Il <a href="/it/blog/ninja-vs-philips-quel-choisir">confronto Ninja e Philips per riferimento</a> distingue famiglie, codici e funzioni dell'app. Se cerchi soprattutto volume, consulta anche le <a href="/it/blog/meilleur-airfryer-xxl-grande-famille">alternative XXL</a>.</p>
+<p>Per confrontare il costo del pasto completo, approfondisci <a href="/it/blog/airfryer-economies-energie">consumi e risparmio energetico della friggitrice ad aria</a>: il numero di livelli non misura i kWh.</p>
+<h2>Verdetto e limiti del confronto</h2><p>La SL400EU è da considerare se vuoi accesso separato a due preparazioni e il formato verticale è adatto alla tua cucina. È meno convincente se ti occorre un unico vano largo o quattro regolazioni indipendenti. Non assegniamo un numero universale di persone servite, un primato di croccantezza o una classifica di affidabilità senza misure comparabili.</p><h2>Fonti e metodo</h2><p>Revisione documentale del 5 dicembre 2026: specifiche dei produttori e conseguenze pratiche della struttura. Non abbiamo misurato cottura, rumore, consumi o durata e non attribuiamo risultati a recensioni non identificate. <a href="/it/methodologie">Metodo editoriale</a>.</p><ul><li><a href="https://www.sharkninja.it/friggitrice-ad-aria-verticale-ninja-double-stack-xl-da-95-l/SL400EU.html">Ninja SL400EU: capacità, dotazione e ricambi</a></li><li><a href="https://support.sharkninja.it/it/article/SL400EU-Friggitrice-ad-aria-Ninja-DoubleStack-XL-Libretto-di-istruzioni">Libretto ufficiale SL400EU e SL400EUCP</a></li><li><a href="https://www.sharkninja.it/friggitrice-ad-aria-ninja-dual-zone-max-da-95-l-nero/AF400EU.html">Ninja AF400EU: cassetti affiancati</a></li><li><a href="https://www.sharkninja.it/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html">Ninja AF500EU: cassetto divisibile</a></li><li><a href="https://www.home-appliances.philips/it/it/p/HD9880_90">Philips HD9880/90</a></li><li><a href="https://cosori.it/products/cosori-dual-blaze-friggitrice-ad-aria-6-4-litri">Cosori Dual Blaze 6,4 L</a></li></ul>`,
 
     nl: `<p><strong>De Ninja Foodi MAX Double Stack XL 9,5 L (typenummer SL400EU) is een van de logischste dubbele airfryers voor een gezin met weinig ruimte op het aanrecht: de twee laden van 4,75 L zitten boven elkaar, waardoor hij niet breder is dan een airfryer met één mand.</strong> Daar staat tegenover dat hij hoog is, dat de laden ondiep zijn voor grote stukken en dat er geen app of wifi is.</p>
 <p>Deze review is gebaseerd op de specificaties van Ninja, op tests in de vakpers en op ervaringen van geverifieerde kopers. We hebben hem niet zelf in de keuken gebruikt. Het doel is je helder te vertellen wat hij goed doet, wat minder goed en voor wie hij geschikt is. Wil je hem naast andere modellen leggen, lees dan ook onze <a href="/nl/guides/airfryers">airfryergids</a>.</p>

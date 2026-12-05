@@ -1,3 +1,4 @@
+import { AIRFRYER_GUIDE_IT, AIRFRYER_HEAD_IT, AIRFRYER_PATHS_IT, AIRFRYER_SOURCES_IT, AIRFRYER_FAQS_IT } from '@/lib/editorial/airfryer-it'
 import { AIRFRYER_GUIDE_EN, AIRFRYER_HEAD_EN, AIRFRYER_PATHS_EN, AIRFRYER_SOURCES_EN, AIRFRYER_FAQS_EN } from '@/lib/editorial/airfryer-en'
 import { AIRFRYER_GUIDE_FR, AIRFRYER_PATHS_FR, AIRFRYER_SOURCES_FR, AIRFRYER_FAQS_FR } from '@/lib/editorial/airfryer-fr'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
@@ -208,80 +209,7 @@ const guideContent: Record<string, {
     verdict_title: 'Nuestro veredicto',
     verdict_text: 'Una freidora de aire es una compra inteligente para cualquier hogar que valore la salud, la comodidad y el ahorro de energía. Con una capacidad adaptada a cuántos sois en casa, una potencia suficiente (1.400 W como mínimo) y las funciones esenciales en lugar de extras que no vas a usar, la freidora de aire cambia por completo tu forma de cocinar a diario. Las patatas fritas caseras no tienen nada que envidiar a las de freidora de aceite, se hacen dos minutos antes y sin olor en toda la casa. Las verduras quedan riquísimas con aire caliente. Y los tiempos de preparación bajan muchísimo. En cinco años de uso, ahorrarás más de 100 € entre electricidad y aceite. Es verdad que no sustituye del todo al horno tradicional en algunas preparaciones (grandes cantidades, panes, repostería complicada), pero enseguida se convierte en el aparato principal para el 70-80 % de las comidas de cada día. Si vives en un piso con poco espacio, si en casa vigiláis el consumo o si simplemente te gusta la cocina buena, sencilla y rápida, la freidora de aire es una compra de la que no te arrepentirás.'
   },
-  it: {
-    intro_title: 'Come funziona la friggitrice ad aria',
-    intro_text: 'La friggitrice ad aria ha cambiato la cucina di casa negli ultimi anni. Usa la circolazione rapida di aria molto calda (fino a 200 °C) per cuocere gli alimenti in modo uniforme e renderli croccanti senza immergerli nell\'olio. Nel 2026 è diventata un elettrodomestico fisso in molte cucine europee, perché offre un\'alternativa sana, rapida e pratica ai metodi di cottura tradizionali. Contrariamente a quanto si pensa, la friggitrice ad aria non funziona per irraggiamento né con le microonde: è un piccolo forno ventilato ad alte prestazioni. L\'aria gira intorno al cibo a grande velocità e innesca la reazione di Maillard, che crea quella crosticina dorata e croccante che piace a tutti. In pratica significa patatine fatte in casa croccanti in meno di 15 minuti, un pollo arrosto dorato in 25 minuti e verdure grigliate ben caramellate, senza l\'odore di fritto che resta per ore in cucina e sui vestiti.',
-    how_to_choose_title: 'Come scegliere la friggitrice ad aria giusta',
-    how_to_choose_intro: 'Oggi sul mercato ci sono centinaia di friggitrici ad aria, con prezzi che vanno da 40 € a oltre 500 €. Il modello giusto dipende dalla tua situazione: quante persone siete in casa, il budget, lo spazio disponibile e il tipo di ricette che vuoi preparare. Ecco una guida completa per scegliere senza errori.',
-    capacity_title: 'Capacità: il criterio che decide',
-    capacity_text: 'La capacità è probabilmente il criterio più importante quando compri una friggitrice ad aria, perché determina che cosa potrai cucinare. Per una persona sola o una coppia basta ampiamente un modello da 2-3 litri (circa 1,2-1,8 kg di patatine). Questi modelli compatti occupano poco spazio sul piano di lavoro e consumano meno. Tefal e Moulinex offrono ottimi modelli in questa fascia, perfetti per le cucine piccole. Per una famiglia di tre o quattro persone scegli una capacità di 4-5 litri (2-3 kg): è il giusto equilibrio tra praticità e consumi. Potrai cuocere un pollo intero, preparare patatine per tutti e perfino più porzioni insieme. Se in casa siete in cinque o più, punta su un modello da 6-8 litri o su una friggitrice ad aria a doppio cestello. I modelli grandi di Philips e Cosori offrono questa capacità con dimensioni ancora ragionevoli. Le friggitrici ad aria oltre i 9 litri (le cosiddette «maxi») sono adatte soprattutto ai ristoranti o a chi cucina spesso per molte persone. Tieni presente che la capacità realmente utilizzabile è in genere l\'80-90% della capacità totale dichiarata, perché bisogna lasciare spazio alla circolazione dell\'aria.',
-    power_title: 'Potenza e sistema di riscaldamento',
-    power_text: 'La potenza, misurata in watt (W), influisce direttamente sulla velocità di cottura e sulla capacità di rosolare bene gli alimenti. La maggior parte delle friggitrici ad aria moderne assorbe tra 800 e 2.000 W. Un modello da 1.200-1.500 W è un buon compromesso per l\'uso domestico. I modelli di fascia alta, in particolare quelli professionali o semiprofessionali, possono arrivare a 2.200 W o più: cuociono molto più in fretta e in modo più uniforme. Cerca friggitrici ad aria con tecnologia Rapid Air o sistemi equivalenti, come la convezione a doppia zona. Alcuni modelli di fascia alta hanno due resistenze (sopra e sotto) o perfino quattro zone di riscaldamento, per una cottura più uniforme: un aspetto importante soprattutto con alimenti di dimensioni diverse. Se cucini spesso, una potenza di almeno 1.400 W garantisce tempi di cottura ragionevoli anche a cestello pieno.',
-    features_title: 'Funzioni e connettività',
-    features_text: 'Le friggitrici ad aria moderne vanno ben oltre i semplici comandi manuali. I modelli migliori hanno da 10 a 50 programmi preimpostati per diversi alimenti: patatine, alette di pollo, verdure grigliate, frittelle, essiccazione della frutta e molto altro. Questi programmi evitano gli errori di cottura, perché impostano da soli la temperatura e il tempo ideali. Nel 2026 Wi-Fi e app per smartphone sono sempre più diffusi. Con l\'app puoi avviare la cottura a distanza, seguirne l\'avanzamento e ricevere una notifica quando il pasto è pronto. È comodo soprattutto nelle famiglie in cui ognuno rientra a un orario diverso. Il Wi-Fi, però, fa salire il prezzo in media di 50-150 €. Se badi al sodo, un semplice pannello touch con display LED e timer programmabile è più che sufficiente. I modelli con funzione di mantenimento in caldo sono ottimi per servire a orari diversi. Verifica anche che ci siano il preriscaldamento rapido e la possibilità di salvare programmi personalizzati per le tue ricette preferite.',
-    materials_title: 'Materiali e qualità costruttiva',
-    materials_text: 'Una friggitrice ad aria è un acquisto che, con la giusta manutenzione, dovrebbe durare 5-8 anni. I materiali sono fondamentali. Il cestello deve avere un rivestimento antiaderente sicuro e resistente, idealmente senza PFOA e BPA, o almeno conforme alle norme di sicurezza europee (marcatura CE). I marchi migliori usano rivestimenti ceramici o a base d\'acqua, che durano di più e non si staccano. Il corpo esterno deve essere robusto: acciaio inox o plastica resistente alle alte temperature. L\'acciaio inox è più resistente, ma anche più pesante e di solito più caro. La plastica per alimenti resistente al calore (ABS) va bene se è spessa e viene da produttori affidabili. Le maniglie devono essere ergonomiche e termoisolate, per evitare scottature. Controlla che cestello e accessori possano andare in lavastoviglie: è un enorme risparmio di tempo. La durata della garanzia cambia molto da marca a marca: verificala prima dell\'acquisto.',
-    noise_title: 'Rumorosità',
-    noise_text: 'Un aspetto che spesso si scopre solo dopo l\'acquisto è il rumore. La friggitrice ad aria funziona con una ventola ad alta velocità, che inevitabilmente fa rumore. La maggior parte dei modelli produce tra 65 e 80 decibel (dB) durante la cottura. Per avere un\'idea, una conversazione normale è intorno ai 60 dB, il traffico stradale ai 70 dB e un aspirapolvere ai 75 dB. Una friggitrice ad aria da 65 dB è piuttosto silenziosa per questo tipo di apparecchio, mentre a 80 dB comincia a dare fastidio, soprattutto la mattina presto o la sera tardi. Alcuni modelli di fascia alta, con modalità «Eco» o «silenziosa», scendono a 62-65 dB rinunciando a un po\' di velocità di cottura. Se vivi in appartamento o il rumore ti dà fastidio, conviene controllare i decibel dichiarati prima di acquistare. Le famiglie con bambini piccoli o con animali sensibili ai rumori dovrebbero tenerne particolarmente conto.',
-    energy_title: 'Consumi e risparmio in bolletta',
-    energy_text: 'Prendiamo come esempio la Francia, dove nel 2026 l\'elettricità costa tra 0,18 e 0,25 € al kWh a seconda della zona e del contratto (per una stima tua, usa la tariffa della tua bolletta). Una friggitrice ad aria da 1.500 W usata per 30 minuti consuma 0,75 kWh, cioè circa 0,15 € di elettricità. Un forno tradizionale (2.500-3.500 W) usato 45 minuti per lo stesso pasto costa 0,20-0,26 €: la friggitrice ad aria è già più economica. In un anno, se la usi 5 volte a settimana (la media stimata per una famiglia), sono circa 195 utilizzi, cioè 146 kWh all\'anno, per circa 26 € di elettricità. Un forno tradizionale usato anche solo 3 volte a settimana costerebbe 50-60 € all\'anno per gli stessi risultati. In Francia il risparmio reale per una famiglia media è di 25-30 € all\'anno, a cui si aggiungono l\'olio risparmiato (che si elimina o si riduce drasticamente) e il tempo guadagnato. In cinque anni, la friggitrice ad aria si ripaga quasi interamente con questo risparmio.',
-    mistakes_title: 'Errori da evitare',
-    mistakes_intro: 'Molti si aspettano troppo dalla friggitrice ad aria, o la usano poco perché non la conoscono. Ecco gli errori più comuni di chi la usa per la prima volta e come evitarli.',
-    mistakes: [
-      {
-        title: 'Riempire il cestello fino all\'orlo',
-        desc: 'L\'errore numero uno è sovraccaricare il cestello. L\'aria deve poter circolare liberamente intorno a ogni pezzo. Se riempi il cestello al massimo, la cottura peggiora nettamente: i pezzi al centro e sul fondo restano mollicci, mentre quelli in superficie bruciano. Riempilo al massimo al 70-80%, o cuoci in due volte se serve. Per le patatine, scuoti il cestello a metà cottura, così cuociono in modo uniforme.'
-      },
-      {
-        title: 'Saltare il preriscaldamento',
-        desc: 'A differenza del forno tradizionale, la friggitrice ad aria si preriscalda in fretta: 3-5 minuti al massimo. Eppure molti saltano questo passaggio, e così la cottura si allunga e la consistenza riesce peggio. Il preriscaldamento crea un ambiente termico stabile, in cui la reazione di Maillard si avvia subito.'
-      },
-      {
-        title: 'Usare troppo poco o troppo olio',
-        desc: 'È un mito che la friggitrice ad aria funzioni del tutto senza olio. Aggiungerne un po\' (1-2 cucchiaini) migliora molto la cottura e rende il cibo più croccante. Con troppo poco olio il risultato è secco e pallido; con troppo, il grasso in eccesso si accumula sul fondo. L\'olio spray è l\'ideale per distribuirlo in modo uniforme.'
-      },
-      {
-        title: 'Ignorare le istruzioni del produttore',
-        desc: 'Ogni friggitrice ad aria ha caratteristiche leggermente diverse: tempi di cottura, temperature ideali e posizione del cestello cambiano da un modello all\'altro. Leggi il manuale, all\'inizio segui i programmi consigliati e poi adattali ai tuoi gusti. Molti produttori includono nel manuale tabelle di cottura dettagliate.'
-      },
-      {
-        title: 'Non pulirla regolarmente',
-        desc: 'I residui di olio e di cibo si accumulano in fretta. Una friggitrice ad aria non pulita fa fumo, prende cattivi odori e cuoce peggio. Puliscila dopo ogni uso: nella maggior parte dei modelli cestello e vaschetta vanno in lavastoviglie. Il corpo esterno si pulisce con un panno umido.'
-      },
-      {
-        title: 'Cuocere cibi molto bagnati senza prepararli',
-        desc: 'Acqua e olio non si mescolano. Se scongeli pesce o pollo, asciugalo bene prima di cuocerlo. L\'umidità in eccesso crea vapore invece del calore secco necessario alla cottura ad aria. Gli alimenti marinati vanno sgocciolati a lungo prima della cottura.'
-      }
-    ],
-    maintenance_title: 'Pulizia e manutenzione per farla durare',
-    maintenance_text: 'La durata di una friggitrice ad aria dipende dalla manutenzione. Dopo ogni uso lasciala raffreddare 10-15 minuti, poi estrai il cestello e la vaschetta dei residui. Sciacquali con acqua tiepida e sapone o mettili in lavastoviglie. Con il tempo il rivestimento antiaderente può rovinarsi, soprattutto se lo strofini con forza con prodotti abrasivi: usa una spugna morbida e detergenti delicati. Non immergere mai in acqua il corpo dell\'apparecchio. Se si accumulano residui, pulisci l\'interno con un panno umido e un po\' di aceto bianco. Ogni 3-4 mesi pulisci la resistenza superiore con un pennello morbido per togliere la polvere. Controlla che le griglie di ventilazione non siano ostruite. Riponi la friggitrice ad aria in un luogo asciutto, al riparo dalla polvere. Molti marchi vendono cestelli di ricambio a prezzi contenuti, da usare quando il vecchio si rovina. Una friggitrice ad aria ben tenuta dura tranquillamente 7-10 anni.',
-    recipes_title: 'Le ricette per cominciare',
-    recipes_intro: 'Ecco cinque ricette immancabili per sfruttare al meglio la tua friggitrice ad aria, perfette se la stai usando da poco.',
-    recipes: [
-      {
-        title: 'Patatine fatte in casa croccanti',
-        desc: 'Il grande classico. Taglia delle patate medie a bastoncini di 6-7 mm. Lasciali in ammollo in acqua fredda per 20 minuti per eliminare l\'amido, poi asciugali bene. Condiscili con 1 cucchiaino di olio di arachidi, sale e paprika. Cuoci a 200 °C per 18-22 minuti, a seconda dello spessore, e mescola a metà cottura. Risultato: patatine dorate, croccanti fuori e morbide dentro, senza l\'odore di fritto che resta in casa.'
-      },
-      {
-        title: 'Pollo arrosto dorato',
-        desc: 'Il pollo della domenica, rivisitato. Spennella un pollo intero (1,5-2 kg) con burro morbido mescolato a erbe aromatiche (timo, rosmarino, prezzemolo) e cuocilo a 180 °C per 45-50 minuti. La pelle diventa croccante e la carne resta morbida, senza la secchezza tipica del forno. A parte, in un vassoio separato, prepara degli ortaggi a radice (carote, rape).'
-      },
-      {
-        title: 'Verdure grigliate',
-        desc: 'Zucchine, melanzane, peperoni rossi e gialli: tagliali a cubetti regolari di 2 cm. Condiscili con un filo d\'olio d\'oliva, sale e pepe. Cuoci a 190 °C per 15-18 minuti. Risultato: verdure tenere dentro, con i bordi leggermente caramellati e un sapore più intenso grazie al calore secco. Un contorno perfetto per qualsiasi secondo.'
-      },
-      {
-        title: 'Crocchette di prosciutto e formaggio',
-        desc: 'Ingredienti: 200 g di besciamella, 100 g di formaggio grattugiato (Emmental), 50 g di prosciutto cotto tritato, noce moscata. Forma dei cilindretti, passali nell\'uovo sbattuto e poi nel pangrattato fine. Lasciali in frigorifero per 30 minuti. Cuoci a 190 °C per 12-14 minuti. Risultato: crocchette dorate e croccanti fuori, morbide e filanti dentro. Servile con salsa di pomodoro o maionese.'
-      },
-      {
-        title: 'Chips di verdure fatte in casa',
-        desc: 'Affetta sottilmente (2-3 mm) patate, barbabietole e carote con una mandolina. Lasciale in ammollo 10 minuti, poi asciugale bene. Condiscile con un po\' d\'olio e sale. Cuoci a 180 °C per 10-12 minuti, in due volte. Risultato: chips sottili come carta e croccanti, più sane e senza grassi saturi. Conservale in un barattolo per uno spuntino.'
-      }
-    ],
-    verdict_title: 'Il nostro verdetto',
-    verdict_text: 'La friggitrice ad aria è un acquisto intelligente per qualsiasi famiglia che tenga alla salute, alla praticità e al risparmio energetico. Con una capacità adatta al numero di persone in casa, una potenza sufficiente (almeno 1.400 W) e le funzioni che servono davvero, senza fronzoli, cambia il tuo modo di cucinare ogni giorno. Le patatine fatte in casa non hanno niente da invidiare a quelle fritte, sono pronte 2 minuti prima e non lasciano l\'odore di fritto in tutta la casa. Le verdure cotte ad aria calda diventano buonissime. I tempi di preparazione si riducono nettamente. In cinque anni, con le tariffe dell\'esempio francese, risparmierai più di 100 € tra elettricità e olio. Certo, la friggitrice ad aria non sostituisce del tutto il forno tradizionale per alcune preparazioni (grandi quantità, pane, dolci elaborati), ma diventa presto l\'elettrodomestico principale per il 70-80% dei pasti di tutti i giorni. Per chi vive in un appartamento piccolo, per le famiglie attente ai consumi e per chiunque ami una cucina buona, semplice e veloce, la friggitrice ad aria è un acquisto di cui non ti pentirai.'
-  },
+  it: AIRFRYER_GUIDE_IT,
   nl: {
     intro_title: 'Zo werkt een airfryer',
     intro_text: 'De airfryer, ook wel heteluchtfriteuse genoemd, heeft het koken thuis de afgelopen jaren flink veranderd. Hij laat zeer hete lucht (tot 200 °C) snel rondgaan, zodat het eten gelijkmatig gaar wordt en een knapperige buitenkant krijgt, zonder dat je het in olie hoeft onder te dompelen. In 2026 staat in veel Europese keukens een airfryer, als gezond, snel en handig alternatief voor traditionele bereidingen. Anders dan vaak wordt gedacht, werkt een airfryer niet met straling of microgolven zoals een magnetron: het is een kleine, krachtige heteluchtoven. De lucht stroomt met hoge snelheid rond het eten. Daardoor treedt de maillardreactie op, die zorgt voor de goudbruine, knapperige korst die zo geliefd is. Concreet betekent dat: zelfgemaakte, knapperige friet in minder dan 15 minuten, een goudbruine kip in 25 minuten en geroosterde groenten met mooi gekaramelliseerde randjes, zonder de frituurlucht die urenlang in je keuken en je kleren blijft hangen.',
@@ -662,7 +590,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params
   const safeLang = resolveLang(lang)
   const dict = await getDictionary(safeLang)
-  const head = safeLang === 'en' ? AIRFRYER_HEAD_EN : getCategoryHead(GUIDE_CATEGORY, safeLang)
+  const head = safeLang === 'it' ? AIRFRYER_HEAD_IT : safeLang === 'en' ? AIRFRYER_HEAD_EN : getCategoryHead(GUIDE_CATEGORY, safeLang)
   return buildPageMetadata({
     lang: safeLang,
     path: '/guides/airfryers',
@@ -716,8 +644,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
     `https://homenura.com/${lang}/guides/airfryers`
   )
 
-  const head = lang === 'en' ? AIRFRYER_HEAD_EN : getCategoryHead(GUIDE_CATEGORY, lang)
-  const faqs = lang === 'fr' ? AIRFRYER_FAQS_FR : lang === 'en' ? AIRFRYER_FAQS_EN : getCategorySpecificFaq(GUIDE_CATEGORY, lang) ?? dict.faq
+  const head = lang === 'it' ? AIRFRYER_HEAD_IT : lang === 'en' ? AIRFRYER_HEAD_EN : getCategoryHead(GUIDE_CATEGORY, lang)
+  const faqs = lang === 'it' ? AIRFRYER_FAQS_IT : lang === 'fr' ? AIRFRYER_FAQS_FR : lang === 'en' ? AIRFRYER_FAQS_EN : getCategorySpecificFaq(GUIDE_CATEGORY, lang) ?? dict.faq
   const modifiedIso = editorialModifiedIso('/guides/airfryers', lang, categoryModifiedIso(GUIDE_CATEGORY, SITE_LAST_UPDATED_ISO, lang))
   const lastUpdatedText = `${lastUpdatedLabel[lang] ?? lastUpdatedLabel.fr} ${formatLastUpdated(lang, modifiedIso)}`
 
@@ -777,7 +705,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
             {head?.h1 ?? dict.guide_title}
           </h1>
           <p className="text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
-            {dict.guide_subtitle}
+            {lang === 'it' ? AIRFRYER_HEAD_IT.description : dict.guide_subtitle}
           </p>
           <time
             dateTime={modifiedIso}
@@ -825,7 +753,23 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
         </section>
       )}
 
-      <ProductSceneBanner photo={products[0]?.visual.photo} priority={lang !== 'fr' && lang !== 'en'} />
+      {lang === 'it' && (
+        <section aria-labelledby="scegli-secondo-il-pasto" className="max-w-5xl mx-auto px-6 pb-12">
+          <h2 id="scegli-secondo-il-pasto" className="text-2xl md:text-3xl font-bold mb-4">Quale struttura risponde al tuo bisogno?</h2>
+          <p className="text-slate-700 leading-relaxed mb-6">Parti dal pasto e dalla cucina: accesso ai cassetti, spazio continuo e funzioni del riferimento esatto.</p>
+          <div className="grid gap-4 md:grid-cols-2">
+            {AIRFRYER_PATHS_IT.map((item) => (
+              <article key={item.href} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <h3 className="font-bold text-lg mb-2"><Link href={item.href} prefetch={false} className="text-brand-700 underline underline-offset-4">{item.title}</Link></h3>
+                <p className="text-slate-700 leading-relaxed">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="text-sm text-slate-600 mt-5">Confronto documentale, senza prove di cottura effettuate da Homenura. <Link href="/it/methodologie" prefetch={false} className="underline">Leggi il metodo editoriale</Link>.</p>
+        </section>
+      )}
+
+      <ProductSceneBanner photo={products[0]?.visual.photo} priority={lang !== 'fr' && lang !== 'en' && lang !== 'it'} />
 
       <BlackFridayHubLink lang={lang} categorySlug="airfryers" />
 
@@ -837,6 +781,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
             <p className="text-slate-700 leading-relaxed mt-4">Cette sélection repose sur les fiches techniques et les notices des fabricants. Les caractéristiques annoncées ne sont pas des mesures réalisées par Home Nura. Consultez notre <Link href="/fr/methodologie" className="underline underline-offset-4">méthodologie</Link> et les sources en fin de guide pour connaître les limites de cette comparaison.</p>
           ) : lang === 'en' ? (
             <p className="text-slate-700 leading-relaxed mt-4">We compare published specifications and practical design trade-offs. Manufacturer claims are not Home Nura measurements. We have not conducted cooking, noise or longevity tests for this guide. Read our <Link href="/en/methodologie" className="underline underline-offset-4">method</Link> and the dated sources below.</p>
+          ) : lang === 'it' ? (
+            <p className="text-slate-700 leading-relaxed mt-4">Confrontiamo specifiche pubblicate e conseguenze pratiche della struttura. Le dichiarazioni dei produttori non sono misure Homenura. Non abbiamo effettuato prove di cottura, rumore o durata per questa guida. Consulta il <Link href="/it/methodologie" prefetch={false} className="underline underline-offset-4">metodo</Link> e le fonti della revisione.</p>
           ) : <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
             <div className="text-center">
               <div className="text-3xl font-black text-brand-600 mb-2">12+</div>
@@ -1132,10 +1078,10 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
               desc: lang === 'fr' ? 'Notre top 9 avec comparatif et scores Nura.' : lang === 'de' ? 'Unsere Top 9 mit Vergleich und Nura Scores.' : lang === 'es' ? 'Nuestro top 9 con comparativa y puntuaciones Nura.' : lang === 'it' ? 'La nostra top 9 con confronto e punteggi Nura.' : lang === 'nl' ? 'Onze top 9 met vergelijking en Nura Scores.' : lang === 'pl' ? 'Nasze top 9 z porównaniem i ocenami Nura.' : lang === 'sv' ? 'Vår topp 9 med jämförelse och Nura Score-betyg.' : lang === 'us' ? 'Our top 9, compared, with Nura Scores.' : lang === 'ca' ? 'Our top 9 with comparison and Nura scores.' : 'Our top 9 with comparison and Nura scores.',
             },
             {
-              href: lang === 'fr' ? '/fr/blog/airfryer-economies-energie' : `/${lang}/cuisine-connectee/prises-connectees`,
+              href: lang === 'it' ? '/it/blog/ninja-vs-philips-quel-choisir' : lang === 'fr' ? '/fr/blog/airfryer-economies-energie' : `/${lang}/cuisine-connectee/prises-connectees`,
               num: '04',
-              title: lang === 'fr' ? 'Comprendre la consommation électrique' : lang === 'de' ? 'Heißluftfritteuse per Fernbedienung' : lang === 'es' ? 'Controla tu freidora a distancia' : lang === 'it' ? 'Controlla la friggitrice da remoto' : lang === 'nl' ? 'Airfryer op afstand bedienen' : lang === 'pl' ? 'Steruj frytkownicą zdalnie' : lang === 'sv' ? 'Styr airfryern på distans' : lang === 'us' ? 'Control Your Air Fryer Remotely' : lang === 'ca' ? 'Control your air fryer remotely' : 'Control your air fryer remotely',
-              desc: lang === 'fr' ? 'Calculer les kWh et comparer le coût d’un repas complet.' : lang === 'de' ? 'Smarte Steckdosen, die zu Ihrer Heißluftfritteuse passen.' : lang === 'es' ? 'Los enchufes inteligentes compatibles con tu freidora.' : lang === 'it' ? 'Le prese smart compatibili con la tua friggitrice.' : lang === 'nl' ? 'Slimme stekkers die werken met uw airfryer.' : lang === 'pl' ? 'Inteligentne wtyczki zgodne z Twoją frytkownicą.' : lang === 'sv' ? 'Smarta pluggar som fungerar med din airfryer.' : lang === 'us' ? 'The smart plugs that work with your air fryer.' : lang === 'ca' ? 'The smart plugs that work with your air fryer.' : 'The smart plugs that work with your air fryer.',
+              title: lang === 'fr' ? 'Comprendre la consommation électrique' : lang === 'de' ? 'Heißluftfritteuse per Fernbedienung' : lang === 'es' ? 'Controla tu freidora a distancia' : lang === 'it' ? 'Confronta le funzioni connesse' : lang === 'nl' ? 'Airfryer op afstand bedienen' : lang === 'pl' ? 'Steruj frytkownicą zdalnie' : lang === 'sv' ? 'Styr airfryern på distans' : lang === 'us' ? 'Control Your Air Fryer Remotely' : lang === 'ca' ? 'Control your air fryer remotely' : 'Control your air fryer remotely',
+              desc: lang === 'fr' ? 'Calculer les kWh et comparer le coût d’un repas complet.' : lang === 'de' ? 'Smarte Steckdosen, die zu Ihrer Heißluftfritteuse passen.' : lang === 'es' ? 'Los enchufes inteligentes compatibles con tu freidora.' : lang === 'it' ? 'Distingui app di ricette, controllo connesso e riferimento esatto.' : lang === 'nl' ? 'Slimme stekkers die werken met uw airfryer.' : lang === 'pl' ? 'Inteligentne wtyczki zgodne z Twoją frytkownicą.' : lang === 'sv' ? 'Smarta pluggar som fungerar med din airfryer.' : lang === 'us' ? 'The smart plugs that work with your air fryer.' : lang === 'ca' ? 'The smart plugs that work with your air fryer.' : 'The smart plugs that work with your air fryer.',
             },
           ].map((item) => (
             <Link
@@ -1177,6 +1123,18 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
             ))}
           </ul>
           <p className="mt-5 text-sm text-slate-600">Check the full regional reference when following an offer: our existing catalogue links can refer to European versions. Specifications do not prove comparative cooking performance or lifetime.</p>
+        </section>
+      )}
+
+      {lang === 'it' && (
+        <section aria-labelledby="fonti-revisione" className="max-w-3xl mx-auto px-6 py-12">
+          <h2 id="fonti-revisione" className="text-2xl font-bold mb-4">Fonti consultate il 5 dicembre 2026</h2>
+          <ul className="space-y-4 text-slate-700">
+            {AIRFRYER_SOURCES_IT.map((source) => (
+              <li key={source.url}><a href={source.url} className="font-semibold text-brand-700 underline">{source.title}</a><p>{source.note}</p></li>
+            ))}
+          </ul>
+          <p className="mt-5 text-sm text-slate-600">Le caratteristiche non dimostrano prestazioni comparative o durata. Verifica codice completo, dotazione e condizioni della singola offerta.</p>
         </section>
       )}
 

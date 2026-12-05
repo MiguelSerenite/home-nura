@@ -167,7 +167,7 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
         >
           {labels.button} →
         </a>
-        <PhotoCredits photos={[p.visual.photo]} lang={lang} className="mt-3 text-[11px] leading-snug text-slate-500" />
+        <PhotoCredits photos={[p.visual.photo]} lang={lang} className="mt-3 text-[11px] leading-snug text-slate-600" />
         <AmazonDisclosure lang={lang} note={labels.disclosure} className="mt-3 text-xs text-slate-600" />
       </div>
     )
@@ -221,7 +221,7 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
         >
           {labels.seeAll} →
         </Link>
-        <PhotoCredits photos={displayProducts.map((p) => p.visual.photo)} lang={lang} className="mt-2 text-[11px] leading-snug text-slate-500" />
+        <PhotoCredits photos={displayProducts.map((p) => p.visual.photo)} lang={lang} className="mt-2 text-[11px] leading-snug text-slate-600" />
         <AmazonDisclosure lang={lang} note={labels.disclosure} className="mt-2 text-xs text-slate-600" />
       </div>
     </div>

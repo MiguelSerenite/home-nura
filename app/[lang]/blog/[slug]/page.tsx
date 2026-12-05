@@ -1,3 +1,4 @@
+import { AIRFRYER_ARTICLE_FAQS_IT, AIRFRYER_ARTICLE_LEADS_IT } from '@/lib/editorial/airfryer-it'
 import { AIRFRYER_ARTICLE_FAQS_EN, AIRFRYER_ARTICLE_LEADS_EN } from '@/lib/editorial/airfryer-en'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { DOMOTIQUE_ARTICLE_FAQS_FR, DOMOTIQUE_ARTICLE_LEADS_FR } from '@/lib/editorial/domotique-fr'
@@ -106,8 +107,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   if (!article || !isValidLang(lang) || !article.content[lang]) notFound()
 
   const modifiedIso = editorialModifiedIso(`/blog/${slug}`, lang, article.dateModified)
-  const articleFaq = lang === 'fr' ? DOMOTIQUE_ARTICLE_FAQS_FR[slug] ?? AIRFRYER_ARTICLE_FAQS_FR[slug] ?? article.faq : lang === 'en' ? AIRFRYER_ARTICLE_FAQS_EN[slug] ?? article.faq : article.faq
-  const editorialLead = lang === 'fr' ? DOMOTIQUE_ARTICLE_LEADS_FR[slug] : lang === 'en' ? AIRFRYER_ARTICLE_LEADS_EN[slug] : undefined
+  const articleFaq = lang === 'it' ? AIRFRYER_ARTICLE_FAQS_IT[slug] ?? article.faq : lang === 'fr' ? DOMOTIQUE_ARTICLE_FAQS_FR[slug] ?? AIRFRYER_ARTICLE_FAQS_FR[slug] ?? article.faq : lang === 'en' ? AIRFRYER_ARTICLE_FAQS_EN[slug] ?? article.faq : article.faq
+  const editorialLead = lang === 'it' ? AIRFRYER_ARTICLE_LEADS_IT[slug] : lang === 'fr' ? DOMOTIQUE_ARTICLE_LEADS_FR[slug] : lang === 'en' ? AIRFRYER_ARTICLE_LEADS_EN[slug] : undefined
   const historyFirst = lang === 'en' && slug === 'histoire-evolution-airfryer'
   const dict = await getDictionary(lang)
   const related = getRelatedArticles(article)
@@ -261,7 +262,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
 
         {/* Hero Image */}
         {editorialLead && (
-          <section aria-label={lang === 'fr' ? 'En bref' : 'In brief'} className="mb-8 rounded-2xl border border-brand-100 bg-brand-50 p-6">
+          <section aria-label={lang === 'it' ? 'In breve' : lang === 'fr' ? 'En bref' : 'In brief'} className="mb-8 rounded-2xl border border-brand-100 bg-brand-50 p-6">
             <p className="text-lg leading-relaxed text-slate-800">{editorialLead}</p>
           </section>
         )}
