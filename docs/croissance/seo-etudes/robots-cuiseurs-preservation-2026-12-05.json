@@ -1,0 +1,604 @@
+{
+  "baseCommit": "4d1fad51ca8d31e2564d7bbe6a7281d4edb58bb0",
+  "selected": [
+    "lib/blog/articles/robot-cuiseur-connecte-comparatif.ts",
+    "data/market-pages/de/thermomix-oder-monsieur-cuisine.json"
+  ],
+  "otherTranslationsAndTitlesPreserved": true,
+  "allMerchantCatalogDataPreserved": true,
+  "unchangedFileCount": 148,
+  "unchangedFiles": [
+    {
+      "file": "data/market-pages/ca/best-furnace-humidifier.json",
+      "sha256": "add8a4fe93143d6516e5c02b51c03882a21f127245e6d2d4620c23f0471a66d4"
+    },
+    {
+      "file": "data/market-pages/de/dreame-oder-roborock.json",
+      "sha256": "38ef38e29ee957bde4dd6a3f402c5677ff588b957cdcf807c04e4f6fd1d43e1d"
+    },
+    {
+      "file": "data/market-pages/de/ninja-airfryer-welches-modell.json",
+      "sha256": "4155cd189ec9195fe38e4e6ced23be49267bf0e936d98d6325decc3b0c346de1"
+    },
+    {
+      "file": "data/market-pages/de/philips-3300-oder-5500.json",
+      "sha256": "38b47b5298b6712ec3d8f99196e1173947f2c8bc108c72dffc2f3849a165a847"
+    },
+    {
+      "file": "data/market-pages/de/saugroboter-mit-wischfunktion.json",
+      "sha256": "f88102778bce5d0556e428d0b6dbd1287a4d43c8bca0df443a0582b639ef8afb"
+    },
+    {
+      "file": "data/market-pages/en/best-electric-blanket.json",
+      "sha256": "83643d0b4e4091841c603a1e75e38f1c3622f76bd8a0c3358ca96c4a11a6bb68"
+    },
+    {
+      "file": "data/market-pages/en/best-electric-heaters-uk.json",
+      "sha256": "fd37e9bcf3c1db50999ffde6a8470ad191e9a2e36a98f264125d53f58c8b8ad4"
+    },
+    {
+      "file": "data/market-pages/en/best-heated-airer.json",
+      "sha256": "1b5e8b0f870c3db84a18228711dbcaf2b42f5ad022d10ce9400ae41d92778049"
+    },
+    {
+      "file": "data/market-pages/en/ninja-vs-tower-air-fryer.json",
+      "sha256": "4b87dd91b02cc7e67d3f21dca6150a3a94133aae8527cb836131ab26602da37a"
+    },
+    {
+      "file": "data/market-pages/en/shark-vs-dyson-cordless-vacuum.json",
+      "sha256": "1106911f238a0cb1f23c2fe4cf388782b550e3b4bdf71daf981216a34519e956"
+    },
+    {
+      "file": "data/market-pages/es/brasero-electrico.json",
+      "sha256": "ea5759c2657ff0fc7694a3267638412d262a3cfb96d5ef9b8fc2fea822956ff7"
+    },
+    {
+      "file": "data/market-pages/es/conga-o-roomba.json",
+      "sha256": "288d0ebb0cb5357f1cda79e93c6721a7dd51363b20eafe0f72f15354cc04eeeb"
+    },
+    {
+      "file": "data/market-pages/es/manta-electrica.json",
+      "sha256": "badca663dce995125b8f9eb5cb638625a69db3019ed6cd60686c931f16ee047f"
+    },
+    {
+      "file": "data/market-pages/es/radiador-electrico-bajo-consumo.json",
+      "sha256": "506842f1119eb4e823998ca6a1871a4d2ff06a143d0f828a8372ab67852d99a4"
+    },
+    {
+      "file": "data/market-pages/es/robot-aspirador-xiaomi-vs-cecotec.json",
+      "sha256": "e0593a0772dd93eb0d5d89d4fb9f8cb173a749580c307ae5dfabf780df92902d"
+    },
+    {
+      "file": "data/market-pages/es/thermomix-o-monsieur-cuisine.json",
+      "sha256": "76bd5ffe1798aef34b7f1bb34366d153a13b2126e159c88d4984680007769f7f"
+    },
+    {
+      "file": "data/market-pages/fr/aspirateur-laveur-dreame-ou-tineco.json",
+      "sha256": "07d5e88fd430dbaf7e0a6738370a0e9e835ef49a2ba19e9e6d843df622f02c72"
+    },
+    {
+      "file": "data/market-pages/fr/aspirateur-laveur.json",
+      "sha256": "224effa816477b82b400710f723afa16547d1e0605f726ddffb3e8bf90db79a0"
+    },
+    {
+      "file": "data/market-pages/fr/cookeo-ou-thermomix.json",
+      "sha256": "9e5f67b864eee786592875cd822f9fe5fe9f8cf5fb9f8aeef5cf1d2a2ccf9614"
+    },
+    {
+      "file": "data/market-pages/fr/couverture-chauffante.json",
+      "sha256": "08a53302c8340ca0033ed3aa6a5f01a9d66e3356362751bca39e3abd9d1b1033"
+    },
+    {
+      "file": "data/market-pages/fr/ninja-double-stack-ou-moulinex-dual-xxl.json",
+      "sha256": "e00a2e91bc36c723a1fdaa1fe253369cca853d976f95199aa13c28ddd71c94bb"
+    },
+    {
+      "file": "data/market-pages/fr/robot-aspirateur-laveur-dreame-vs-roborock.json",
+      "sha256": "532b866c18944629cbed77be5df73975908d46bcf7d462f52cc33c29e653c673"
+    },
+    {
+      "file": "data/market-pages/it/bimby-o-monsieur-cuisine.json",
+      "sha256": "4ea64c7aa660cbb6007eedccd39cc1f3d4cf5361674d012e359b95bf01b100b0"
+    },
+    {
+      "file": "data/market-pages/it/dreame-o-roborock.json",
+      "sha256": "72885d49218140f9465585d7ab10e7e0e218ec2ab134989536f6da3246673177"
+    },
+    {
+      "file": "data/market-pages/it/friggitrice-ad-aria-1-o-2-cestelli.json",
+      "sha256": "eddc2293b34727e9fecb637657dbbf989a5025154f01709673a3116abb5816e3"
+    },
+    {
+      "file": "data/market-pages/it/friggitrice-ad-aria-che-consuma-meno.json",
+      "sha256": "4c5f613e19e9746b579c581bb0da1949fb622fee625e32dbf806508bd02d3891"
+    },
+    {
+      "file": "data/market-pages/it/friggitrice-ad-aria-per-4-persone.json",
+      "sha256": "3967aca5a0980f807802eae7ffc4226bac00f03185068df3be5d94b34a91197e"
+    },
+    {
+      "file": "data/market-pages/it/migliore-friggitrice-ad-aria-ninja.json",
+      "sha256": "5dfc1ad68f3ca366a4c3fad13fce3e780d647cd673a69f01f5c1ca0bd98fcc4d"
+    },
+    {
+      "file": "data/market-pages/it/radiatore-a-olio-o-stufa-elettrica.json",
+      "sha256": "20d6d70a2492c42f55a6022ee0f0f191ffa069cc1b8e656c9ef2c96a1d8c09e5"
+    },
+    {
+      "file": "data/market-pages/it/scaldasonno-coperta-elettrica.json",
+      "sha256": "186d9709a7bafd449aaa35efd650c87ed10efba27dfca6e69c4ae96d2735c760"
+    },
+    {
+      "file": "data/market-pages/pl/thermomix-czy-alternatywa.json",
+      "sha256": "689914f32147411e6bd97d095c3921811494f58a60fab20c23d532daf80e8d6e"
+    },
+    {
+      "file": "data/market-pages/us/best-heated-blanket.json",
+      "sha256": "ca7ad1987077c6047a19709ada78f57f4a823e41d54f1b1dea42f63b30263b76"
+    },
+    {
+      "file": "data/market-pages/us/breville-barista-express-vs-bambino.json",
+      "sha256": "089c83cc3b6ec4e7091ea38a81b7a9ce11faa4ae687ceca515748f78fbf4249a"
+    },
+    {
+      "file": "data/market-pages/us/ecobee-vs-nest.json",
+      "sha256": "6d1f0f9194520e146d513f38db237fbee8c7b17282698ca3e9119adb618ba172"
+    },
+    {
+      "file": "data/market-pages/us/irobot-bankruptcy-roomba-owners.json",
+      "sha256": "49e234aa26d09298ed9e64887f767183ca5995040c7fedca57eddd380a160b01"
+    },
+    {
+      "file": "data/market-pages/us/levoit-core-300-vs-core-400s.json",
+      "sha256": "be1a4d9b2a0cb820436d81286e144fa3f14b6b2b976d23b09d3a3dfa8b633c9a"
+    },
+    {
+      "file": "data/market-pages/us/ninja-vs-cosori-air-fryer.json",
+      "sha256": "25161889a936e2a12a428e1e77f0a34116cce784c239ec937194c2cb57ce0c55"
+    },
+    {
+      "file": "data/market-pages/us/ring-subscription-plans.json",
+      "sha256": "bc8732cc21769744fb781766a966dc11fe92dab14e07ac042d67712a820dc121"
+    },
+    {
+      "file": "data/market-pages/us/ring-vs-blink.json",
+      "sha256": "c4201cf8f27f735a8a4f88289c3caa5e566d11df908e3a122a5ff6c9e3a803bd"
+    },
+    {
+      "file": "data/market-pages/us/roomba-vs-roborock.json",
+      "sha256": "70cd638172b31d756e0e55e3b45ec7d9e6dde9bbd4719e1ff1e520b7a05c937e"
+    },
+    {
+      "file": "data/market-pages/us/space-heater-recalls.json",
+      "sha256": "30f74ce54f26e612f781bcd0d91dbe8c85fc85df08aa4a3fb53d80af8cd16f0f"
+    },
+    {
+      "file": "data/market-pages/us/video-doorbell-without-subscription.json",
+      "sha256": "87f1dc14a745f9d8ee102b9ae8147e36d76d04d5ae48beffa077c91503609cc2"
+    },
+    {
+      "file": "lib/blog/articles/aire-acondicionado-portatil-no-enfria.ts",
+      "sha256": "9115269e5e4f6458d9d693883dc55f55529e1e062710d4625dc4a16a0784967b"
+    },
+    {
+      "file": "lib/blog/articles/aire-acondicionado-portatil-sin-tubo.ts",
+      "sha256": "aa6030dfaf6158ae6bc5306ec87883cf71191020197b5e3b6b1f3557b8ba1758"
+    },
+    {
+      "file": "lib/blog/articles/airfryer-economies-energie.ts",
+      "sha256": "2dfadaa0a36e0bb9df18c3f1b866415aba0d58bf645bfe07a8d90ac378081bc7"
+    },
+    {
+      "file": "lib/blog/articles/airfryer-simple-vs-double-panier.ts",
+      "sha256": "2afa45e13a642195146e51014b398bbacd2cdf821bd6cc825dd1da1fb532efd7"
+    },
+    {
+      "file": "lib/blog/articles/airfryer-vs-friteuse-traditionnelle.ts",
+      "sha256": "0fa5274d4576076ac439a151d423823f38641398ba6c38abd23393ec0c9aa8bf"
+    },
+    {
+      "file": "lib/blog/articles/alarme-exterieure-detecteur-jardin.ts",
+      "sha256": "40d1d2bf7d9b1eff0cc7354d3b68d5f02daebeae2622a686ab949d639ce0a473"
+    },
+    {
+      "file": "lib/blog/articles/alarme-maison-sans-abonnement.ts",
+      "sha256": "d49077acc1292a6ba0ed6f89393035e698dd702155edda87f0ae160b059999df"
+    },
+    {
+      "file": "lib/blog/articles/arrosage-connecte-intelligent.ts",
+      "sha256": "8729cbcedca9dcd6ad443d21dde708b2fc4023ccfbfa18014dc041021012be07"
+    },
+    {
+      "file": "lib/blog/articles/aspirateur-sans-fil-comparatif-2026.ts",
+      "sha256": "13aaf9b53b43f91470db421f443a684c88d467da1862ad790474022dbe3b7399"
+    },
+    {
+      "file": "lib/blog/articles/balance-cuisine-connectee-comparatif.ts",
+      "sha256": "3f0a8049ff0cdffbbb0b96f6cc9c24f6c99c38588015cfde50f8d8ccc7d7bb83"
+    },
+    {
+      "file": "lib/blog/articles/balkonkraftwerk-panneau-solaire-balcon.ts",
+      "sha256": "f009cce77023906198b6273870abdad400bbbe921c1ecb60f5e86415ec4d8f21"
+    },
+    {
+      "file": "lib/blog/articles/barbecue-connecte-thermometre-guide.ts",
+      "sha256": "59e1e89cea9c28aefddaeb2591677070d8f58bdcc336faec9aa9dab4c01916b9"
+    },
+    {
+      "file": "lib/blog/articles/batterie-domestique-stockage-solaire.ts",
+      "sha256": "56f34a7e49fdfd3891de985167386018f23f66a7b165469c611e9200e5fa2141"
+    },
+    {
+      "file": "lib/blog/articles/borne-recharge-voiture-electrique-maison.ts",
+      "sha256": "3935ee1f10de7f34a697cece5abc513b8d5fdb71c2d0484e619fb4bdc92bf15e"
+    },
+    {
+      "file": "lib/blog/articles/box-domotique-hub-comparatif.ts",
+      "sha256": "33d7f11d04b06a7e212ce7312e942efbd321702684e3858e8aa8e87c52d6dece"
+    },
+    {
+      "file": "lib/blog/articles/cafetiere-connectee-guide.ts",
+      "sha256": "d14a289c8e3a4c6582f12ee262ce033e41afb3fa50b28ecc73683450c05aa48c"
+    },
+    {
+      "file": "lib/blog/articles/camera-interieure-sans-abonnement.ts",
+      "sha256": "000db1319d00e61de4ca4d6e3cbffcf28918b1204ec4f5f3f16df7d0f9499959"
+    },
+    {
+      "file": "lib/blog/articles/capteur-sol-humidite-jardin.ts",
+      "sha256": "f93beac6f070721474e84e197191126417026e4943dabb5b538b1d6e6c458699"
+    },
+    {
+      "file": "lib/blog/articles/cave-vin-connectee-guide.ts",
+      "sha256": "6693634608809a118042c695c4f2a7864d301ae74d2ac3afc7388cb99fee12c6"
+    },
+    {
+      "file": "lib/blog/articles/centrale-vapeur-comparatif.ts",
+      "sha256": "c8b9d350ba6f312d9ebcc338b0408f9e7506372f70bb3eca7da8a11149de39cc"
+    },
+    {
+      "file": "lib/blog/articles/climatiseur-mobile-connecte-comparatif.ts",
+      "sha256": "cf5dec8543535a1d31f2fd44fe86788c80328ec511ed3c6a6ed5b6761d84823f"
+    },
+    {
+      "file": "lib/blog/articles/climatiseur-mobile-vs-ventilateur.ts",
+      "sha256": "f0824cd42cdbb065cf32422e8b9370fef1ded770f4b5279b9a45184444a6ff5b"
+    },
+    {
+      "file": "lib/blog/articles/coffre-fort-connecte-guide.ts",
+      "sha256": "316eec335b0e8a2073967a3f77964faa49b9ae55e6c1f9463714c4fbc3eb1657"
+    },
+    {
+      "file": "lib/blog/articles/comment-choisir-airfryer-famille.ts",
+      "sha256": "feb1adbe5f98efb891c7491d5a8caa56e40e51caef305781e537a63802b2034f"
+    },
+    {
+      "file": "lib/blog/articles/comparatif-airfryer-connecte-2026.ts",
+      "sha256": "730cdadb9e58ebae82a126ca70a66780369f5116d0cdbde7196d559e6c38dbc3"
+    },
+    {
+      "file": "lib/blog/articles/comparatif-camera-surveillance-exterieure.ts",
+      "sha256": "6173e4e384c7af0edac12a847cb8f6fc312ff60dae40f7c93c08d6bc6528c48f"
+    },
+    {
+      "file": "lib/blog/articles/comparatif-multicuiseur-connecte.ts",
+      "sha256": "7055d21952416e90e7ca6478ab6c13c2ac6454cf33c055703f4bba331155ec72"
+    },
+    {
+      "file": "lib/blog/articles/comparatif-purificateur-air-allergie.ts",
+      "sha256": "437d61b21e7368b7907f30fe380a1eb66a0767a4e3765cc2d2d291d1f4466c23"
+    },
+    {
+      "file": "lib/blog/articles/comparatif-robot-aspirateur-laveur.ts",
+      "sha256": "acbbe83becf14cad024f997655862c6cae3d0ecccb7a8a1d7ab20480aaa0c40e"
+    },
+    {
+      "file": "lib/blog/articles/comparatif-smart-plugs-mesure-energie.ts",
+      "sha256": "84aaf0d5f8a260e3cf2e95b06ebadf6662da4715a82c5013d2e2e8c68674abcc"
+    },
+    {
+      "file": "lib/blog/articles/compteur-energie-connecte-comparatif.ts",
+      "sha256": "b9d227dbf3cac2d7db6ee22f6a3ee6bb16f003ad7f4b90c06c8b4f82f7699b17"
+    },
+    {
+      "file": "lib/blog/articles/cookeo-vs-thermomix-vs-airfryer.ts",
+      "sha256": "3846d3a7438d3aea9486a47007770cd1697a7e7cdf34cb6ae5aa39f7aa57c155"
+    },
+    {
+      "file": "lib/blog/articles/cuisiner-healthy-airfryer.ts",
+      "sha256": "7cd8e40245a9f0a21093fc2bea52bf523aefb665c0eb60575718f6c4c711ef5a"
+    },
+    {
+      "file": "lib/blog/articles/deshumidificateur-connecte-guide.ts",
+      "sha256": "9da887633b71b8770241b71cf3fad8c65b4e69f0f2049994e50f479d1f18b5d4"
+    },
+    {
+      "file": "lib/blog/articles/detecteur-fumee-connecte-comparatif.ts",
+      "sha256": "0d2d99c2290bc5d250f4c715b78e1108d9ed2e5e3c2fb324058b90e6d67b8912"
+    },
+    {
+      "file": "lib/blog/articles/detecteur-mouvement-connecte-comparatif.ts",
+      "sha256": "32d92571f8c46df30794bf66414c74fce1eba673cf0dacd198c6d270a8199c62"
+    },
+    {
+      "file": "lib/blog/articles/detection-fuite-eau-connectee.ts",
+      "sha256": "8d3a4c3c7bea74a709c62050056844d6fb88350d7cde2fbb5812b8b8282f2cdf"
+    },
+    {
+      "file": "lib/blog/articles/diffuseur-huiles-essentielles-connecte.ts",
+      "sha256": "76c8634ae58d4a425b6757c9e453bca8845c31a1f9aca3b8b0ee7d234b7002c8"
+    },
+    {
+      "file": "lib/blog/articles/eclairage-connecte-comparatif.ts",
+      "sha256": "a295b24d9424f2d43fbbdb838b436878b536de362b322bcca606f0c864e94650"
+    },
+    {
+      "file": "lib/blog/articles/eclairage-exterieur-solaire-connecte.ts",
+      "sha256": "2150ad460aad7b7449f7fabaea32b191f628ebbfb840874b223d43ed6f568284"
+    },
+    {
+      "file": "lib/blog/articles/entretien-nettoyage-airfryer.ts",
+      "sha256": "3961ecbfcf430a85535185361553ccc1e637a9e3b252dc8e3ac4947c1d354e1e"
+    },
+    {
+      "file": "lib/blog/articles/erreurs-courantes-airfryer.ts",
+      "sha256": "7c4e4a917bf841857c35998161fbc4a6568bb89841a8eefeec148122277245e7"
+    },
+    {
+      "file": "lib/blog/articles/grill-pellet-plancha-connecte-comparatif.ts",
+      "sha256": "4de7e7498d60a4ef41cc4e51c8dfc236ceb5840a793303ced6540cb5f827bfaf"
+    },
+    {
+      "file": "lib/blog/articles/guide-cuisine-connectee-2026.ts",
+      "sha256": "38f88390a4e56aad0ee6dd14e3517b870a235e9ab819309c94d780a5e8bda6a4"
+    },
+    {
+      "file": "lib/blog/articles/guide-domotique-economie-energie-2026.ts",
+      "sha256": "e41f252d452d0b5c9d6fcaf94550b0e5ea19f22c270f01ab51e18e4b9bc35815"
+    },
+    {
+      "file": "lib/blog/articles/guide-jardin-connecte-2026.ts",
+      "sha256": "4e5da553003dd92f3f0d4dd34c1b4b3b614a42c21923e2a3aaf964c737aea623"
+    },
+    {
+      "file": "lib/blog/articles/guide-purificateur-air-2026.ts",
+      "sha256": "ce306658f3969de32dacf97c2723109a11242e96d18605ba292ea63ae2e8104b"
+    },
+    {
+      "file": "lib/blog/articles/guide-robot-aspirateur-2026.ts",
+      "sha256": "3eb1bed19cb08f9574e65ee17727a3642e3bff45abe27e9715fa5ef284bbba67"
+    },
+    {
+      "file": "lib/blog/articles/guide-securite-maison-connectee-2026.ts",
+      "sha256": "ed10c13d82a8922f18061bde66073f052191e1e42090c0dd6b16a96dd9315277"
+    },
+    {
+      "file": "lib/blog/articles/heissluftfritteuse-fuer-2-personen.ts",
+      "sha256": "c529108b807172664bdedc366677800de41b368f029ca203c43aaad7113548d2"
+    },
+    {
+      "file": "lib/blog/articles/heissluftfritteuse-riecht-nach-plastik.ts",
+      "sha256": "9405d07e79a7255c703d97a47d04ea0a482134a0eb5f71df25664db17e42eaec"
+    },
+    {
+      "file": "lib/blog/articles/heissluftfritteuse-stromverbrauch-kosten.ts",
+      "sha256": "475a44dc8762727539c3d03212cb0a382577803195cdf43ed014cc633850636a"
+    },
+    {
+      "file": "lib/blog/articles/histoire-evolution-airfryer.ts",
+      "sha256": "abbbb183a2ec94dcd4a90edd4b2db438ca3bc5c93cca70d9565c9908b90af26f"
+    },
+    {
+      "file": "lib/blog/articles/humidificateur-connecte-comparatif.ts",
+      "sha256": "18d919aa7fba0acc06c2ce83a48b51de80631af8a0f5f3f3165fad9ee9cc0110"
+    },
+    {
+      "file": "lib/blog/articles/interphone-video-connecte.ts",
+      "sha256": "945fc17dc5e2afbe431e37435c5e38b22bc1cdbb9e010b0630161cd77c2f2b5f"
+    },
+    {
+      "file": "lib/blog/articles/interrupteur-connecte-comparatif.ts",
+      "sha256": "047ca0d000cbca428f27fa34c39310161e694bc28ec69f7146a923bb6e1ab8a1"
+    },
+    {
+      "file": "lib/blog/articles/lave-linge-connecte-guide.ts",
+      "sha256": "bb21c6461879e022ba74d73bbb2813ff6881beabf772291e00b73ae8f7821d21"
+    },
+    {
+      "file": "lib/blog/articles/lave-vaisselle-connecte-guide.ts",
+      "sha256": "e866536d46600c3a5088cd3f7477bd4b6e783975a97368b535ca2292b2e24e93"
+    },
+    {
+      "file": "lib/blog/articles/maison-connectee-matter-thread-2026.ts",
+      "sha256": "3de7fd1d1dd2a56533a4e36b0765c0d69a16a2eb8bd15755d3d02efb9a90c1e0"
+    },
+    {
+      "file": "lib/blog/articles/meal-prep-airfryer-semaine.ts",
+      "sha256": "eb98003838b00a21008b4be5e08f530345e444a7771dfe586c51167efa8be8ef"
+    },
+    {
+      "file": "lib/blog/articles/meilleur-airfryer-petit-budget.ts",
+      "sha256": "077ae1df81d0b26d21b0180a5c5f6e3902e328b6c0e49a67f96191ffb6cc8751"
+    },
+    {
+      "file": "lib/blog/articles/meilleur-airfryer-xxl-grande-famille.ts",
+      "sha256": "05c606de78635a033f6c493381f63541690a599ff96aa30e1f09452d5dc1bec3"
+    },
+    {
+      "file": "lib/blog/articles/meilleur-aspirateur-laveur-2026.ts",
+      "sha256": "ec881e675a1debed9cdedd35010af985bf043dbfaed9649330b92a57be0a0a48"
+    },
+    {
+      "file": "lib/blog/articles/mejor-aire-acondicionado-bajo-consumo.ts",
+      "sha256": "d409c8f6a25bc319c7482775e5b2d9226b1e4de80506f80e78c6e1ff435293ff"
+    },
+    {
+      "file": "lib/blog/articles/motorisation-portail-garage-connecte.ts",
+      "sha256": "40efe9d29d5f7733ac648fc9f11913b0a39ea4966cf97d4a840602ddb4e24bbf"
+    },
+    {
+      "file": "lib/blog/articles/nettoyeur-vapeur-connecte.ts",
+      "sha256": "ede3be5a7f1c4c70155369a45bd86760c2ee44dffb3ce89c671994ed94fc5bf8"
+    },
+    {
+      "file": "lib/blog/articles/ninja-vs-philips-quel-choisir.ts",
+      "sha256": "2825b66b97800856140ff7ca4dcda0b782775ecb93c427701adcfc5237815b1a"
+    },
+    {
+      "file": "lib/blog/articles/piscine-connectee-guide.ts",
+      "sha256": "f1eac76b72acaf49eb6bda2194cd946e3663476c1ae5b368fb927addfa902381"
+    },
+    {
+      "file": "lib/blog/articles/qualite-air-interieur-capteurs.ts",
+      "sha256": "f6c5cb12d2262d17bdf1a003d956403ceaa63da122fd8a10068ce0a4c6f28f38"
+    },
+    {
+      "file": "lib/blog/articles/radiateur-electrique-connecte-guide.ts",
+      "sha256": "fd45fa516389488fd9e28e503e2b747ee0aded70b07d84cd155614c990c320e9"
+    },
+    {
+      "file": "lib/blog/articles/recettes-desserts-patisseries-airfryer.ts",
+      "sha256": "5482a894eb9b387ed2f68f32337253657acb7c22b3f9d387f6c51b2ca128db19"
+    },
+    {
+      "file": "lib/blog/articles/recettes-frites-parfaites-airfryer.ts",
+      "sha256": "af79432d0e6611852f9ad2fe28a0a592292c8efc512ca17bb7e26fa8a399c068"
+    },
+    {
+      "file": "lib/blog/articles/recettes-legumes-grilles-airfryer.ts",
+      "sha256": "f590d973b5f2c0b28419ed66d1c6fffe7636f4d50c6e650aefa4fb5a47bcacb5"
+    },
+    {
+      "file": "lib/blog/articles/recettes-poulet-croustillant-airfryer.ts",
+      "sha256": "55328f967c18eec4c0b6cbaefa6bf1e3ea5546a0579fa326e99d95bb6e889fbc"
+    },
+    {
+      "file": "lib/blog/articles/reveil-lumiere-simulateur-aube-comparatif.ts",
+      "sha256": "f3c80999f91510326303a53afb3614a536137b42269820e01058742ee290b495"
+    },
+    {
+      "file": "lib/blog/articles/rideau-motorise-connecte-guide.ts",
+      "sha256": "1b894d33e310233ea3636d26bef8f6a5fe77aff4d4367bb5e2cedd366cfbd0bb"
+    },
+    {
+      "file": "lib/blog/articles/robot-aspirador-piso-pequeno.ts",
+      "sha256": "133811bb449a5bbb127599c324ecfc2f6d3c51f10f173b5fdf5d2676f095ed0b"
+    },
+    {
+      "file": "lib/blog/articles/robot-aspirateur-poils-animaux.ts",
+      "sha256": "2ef88bd80e623690cdf3511f072c9734bb521da0983b470eead2d24513a8d3cf"
+    },
+    {
+      "file": "lib/blog/articles/robot-aspirateur-vs-balai.ts",
+      "sha256": "83658dd99c159cf4fe68fe267dc53c42fbd67aba672f0b6b15d80413f22ad09a"
+    },
+    {
+      "file": "lib/blog/articles/robot-lave-vitre-comparatif.ts",
+      "sha256": "c8a7a017b9bef0b348f87a3c17155e1b2dd2cd778aaa59392b7b6f612fc027f3"
+    },
+    {
+      "file": "lib/blog/articles/robot-piscine-comparatif.ts",
+      "sha256": "0a12780c46b92e143cd59d92c6c7455ef5d23f87289b1a0dcb76f8683252caee"
+    },
+    {
+      "file": "lib/blog/articles/saugroboter-tierhaare-test.ts",
+      "sha256": "8fb93534e4c4044bc0dd085637ec0a0b9666df439e6c565f022fe6ef05effa2d"
+    },
+    {
+      "file": "lib/blog/articles/serrure-connectee-guide.ts",
+      "sha256": "a9b7fef772b8c340ffbdc6ee4b0c0c38d18720f2d95cdb10b663172cca7d1b6e"
+    },
+    {
+      "file": "lib/blog/articles/sonnette-video-sans-abonnement.ts",
+      "sha256": "dd9ed17d7fbe44654416bc4392c123c7fe4ce309d81280a5e86ac661dd254c8e"
+    },
+    {
+      "file": "lib/blog/articles/station-electrique-portable-comparatif.ts",
+      "sha256": "d4bba5f5826aaab80b9114210b4028f0f290ed7c5a96cd594951eafb503c2264"
+    },
+    {
+      "file": "lib/blog/articles/station-meteo-connectee-comparatif.ts",
+      "sha256": "3a9cd6b126a9954aeb7f0189ab2a26c2edf4cc4ec6b3ac850081be3faaae983f"
+    },
+    {
+      "file": "lib/blog/articles/tendances-maison-connectee-2026.ts",
+      "sha256": "882c39b258274b2d4b500e01f0f9d6c04f05bb3d9431d5f4939f67402a70764d"
+    },
+    {
+      "file": "lib/blog/articles/test-cosori-dual-blaze.ts",
+      "sha256": "ad9ff703e8ea9959ca4c847d998e860f66ac2b4843e65034275748e0b41b2fda"
+    },
+    {
+      "file": "lib/blog/articles/test-moulinex-easy-fry-max.ts",
+      "sha256": "73f0b8fb83691447e68f340fe622973fe1be6341cde8441a4bb4ab8f36578678"
+    },
+    {
+      "file": "lib/blog/articles/test-ninja-foodi-flexdrawer.ts",
+      "sha256": "6a2415ea226a3e4187f73baffd142c3f8f9ea1bb4da1c5babb4d599bb231a552"
+    },
+    {
+      "file": "lib/blog/articles/test-ninja-foodi-max-dual-zone.ts",
+      "sha256": "391a86d76cae520e8cb0bc1f9e4e9b8ba47422e0b19f7bd00f70bd0e412774ef"
+    },
+    {
+      "file": "lib/blog/articles/test-philips-airfryer-3000-xl.ts",
+      "sha256": "fc351d5637709e9e8bdff66010ee3d7e87031727b39111083cb06d11545a82b5"
+    },
+    {
+      "file": "lib/blog/articles/test-philips-combi-xxl-connected.ts",
+      "sha256": "2751cba5c610719b2417a1a6f5d97d8d2cc0226d287d2bbfad9ed07cf727c94c"
+    },
+    {
+      "file": "lib/blog/articles/test-xiaomi-smart-air-fryer-pro.ts",
+      "sha256": "66af2db5cb9873b6d072839fa24a2e6f80d59a136e0f1596256182cec2eb7971"
+    },
+    {
+      "file": "lib/blog/articles/thermostat-connecte-pompe-chaleur.ts",
+      "sha256": "ec4e0880826b3e467aec67161c177b07505b8d62e3c7dc2f87b9ed67595f3f0d"
+    },
+    {
+      "file": "lib/blog/articles/tondeuse-robot-sans-fil-perimetrique.ts",
+      "sha256": "86b19f0dcb28a63d34bbbb0c22043b7e7269251d085ab91b88ce84b7e363ae91"
+    },
+    {
+      "file": "lib/blog/articles/top-10-accessoires-airfryer.ts",
+      "sha256": "a6e63dca9a8c0b183adf9eac8669f5d8b3bbff44c03d75ddeb5f8628c24d97fa"
+    },
+    {
+      "file": "lib/blog/articles/traceur-objets-connecte-comparatif.ts",
+      "sha256": "61ff62ea7ae664eb2b7995b14701ea5a3d972164e05039f11a18aa04dee018d8"
+    },
+    {
+      "file": "lib/blog/articles/ventilador-silencioso-dormitorio.ts",
+      "sha256": "a320ca3defa723270e4a0b5b911a7271020a2a819049d59fcc10b2229d289043"
+    },
+    {
+      "file": "lib/blog/articles/ventilateur-connecte-comparatif.ts",
+      "sha256": "4ef785a7579a5efd65459ae938bcd4579018c8289d76327ee7404b148f9ecd4e"
+    },
+    {
+      "file": "lib/blog/articles/volets-roulants-connectes-guide.ts",
+      "sha256": "f3e63d07d5ee25003c24b1464c2e3949249858f81b171352f825edf396100c58"
+    },
+    {
+      "file": "lib/blog/articles/waermepumpentrockner-vergleich.ts",
+      "sha256": "991c9d31b5e869af5172ebeda3f9f6c90ea0f3a1eeaa8aa88f1257aab73a7268"
+    },
+    {
+      "file": "lib/editorial/airfryer-en.ts",
+      "sha256": "8f48d6a804f1a9f7b9f2cb8152ac815597ed95fd93a6a5fe5d13bf35f9a46382"
+    },
+    {
+      "file": "lib/editorial/airfryer-fr.ts",
+      "sha256": "f58fdc5759870aaf0c6fd820f4c5cf95bff0fc49afebbfb6072c0862c1727200"
+    },
+    {
+      "file": "lib/editorial/airfryer-it.ts",
+      "sha256": "9a3fd8d8c0e57ae97c3e0a143de467407def8d4fa4b463ce970590bdc388383f"
+    },
+    {
+      "file": "lib/editorial/domotique-fr.ts",
+      "sha256": "2716a9a5e4cb90708a7416ffa4e76eccb40b2c0b61c3f85482acf47c90f4c8cb"
+    }
+  ]
+}
