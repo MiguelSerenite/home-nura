@@ -1,3 +1,5 @@
+import { editorialModifiedIso } from '@/lib/editorial-dates'
+import { AIRFRYER_ARTICLE_FAQS_FR } from '@/lib/editorial/airfryer-fr'
 import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/Navbar'
@@ -89,7 +91,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     imageAlt: heroAlt,
     type: 'article',
     publishedTime: article.datePublished,
-    modifiedTime: article.dateModified,
+    modifiedTime: editorialModifiedIso(`/blog/${slug}`, lang, article.dateModified),
     authors: [getAuthor(lang).name],
   })
 }
@@ -101,6 +103,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   // cross-locale duplicate indexed with a self-canonical.
   if (!article || !isValidLang(lang) || !article.content[lang]) notFound()
 
+  const modifiedIso = editorialModifiedIso(`/blog/${slug}`, lang, article.dateModified)
+  const articleFaq = lang === 'fr' ? AIRFRYER_ARTICLE_FAQS_FR[slug] ?? article.faq : article.faq
   const dict = await getDictionary(lang)
   const related = getRelatedArticles(article)
   const recommendations = getArticleRecommendations(article, lang)
@@ -162,7 +166,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     image: heroImage,
     imageAlt: heroImageAlt,
     datePublished: article.datePublished,
-    dateModified: article.dateModified,
+    dateModified: modifiedIso,
     // Not ReviewArticle: that type requires an itemReviewed we don't model.
     articleType: 'Article',
     articleSection: categoryLabel,
@@ -180,14 +184,11 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     ],
   }
 
-  // FAQ schema — only emitted when the article carries FAQ items.
-  // Google deprecated FAQ rich results for most sites (Aug 2023) but
-  // the structured data still boosts AI search visibility by ~3x
-  // (AI Overviews, Perplexity, ChatGPT citations).
-  const faqSchema = article.faq && article.faq.length > 0 ? {
+  // Describe the visible FAQ; structured data does not guarantee visibility.
+  const faqSchema = articleFaq && articleFaq.length > 0 ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: article.faq.map((faq: FAQItem) => ({
+    mainEntity: articleFaq.map((faq: FAQItem) => ({
       '@type': 'Question',
       name: faq.question[lang] || faq.question.fr,
       acceptedAnswer: {
@@ -213,7 +214,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const dateFormatted = new Date(article.datePublished).toLocaleDateString(
     BCP47_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }
   )
-  const modifiedFormatted = new Date(article.dateModified).toLocaleDateString(
+  const modifiedFormatted = new Date(modifiedIso).toLocaleDateString(
     BCP47_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }
   )
 
@@ -247,7 +248,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500 border-t border-b border-slate-100 py-4">
             <AuthorByline lang={lang} />
             <span>{lang === 'fr' ? 'Publié le' : lang === 'de' ? 'Veröffentlicht am' : lang === 'es' ? 'Publicado el' : lang === 'it' ? 'Pubblicato il' : lang === 'nl' ? 'Gepubliceerd op' : lang === 'pl' ? 'Opublikowano' : lang === 'sv' ? 'Publicerad' : lang === 'us' ? 'Published' : lang === 'ca' ? 'Published' : 'Published'} {dateFormatted}</span>
-            {article.dateModified !== article.datePublished && (
+            {modifiedIso !== article.datePublished && (
               <span>{lang === 'fr' ? 'Mis à jour le' : lang === 'de' ? 'Aktualisiert am' : lang === 'es' ? 'Actualizado el' : lang === 'it' ? 'Aggiornato il' : lang === 'nl' ? 'Bijgewerkt op' : lang === 'pl' ? 'Zaktualizowano' : lang === 'sv' ? 'Uppdaterad' : lang === 'us' ? 'Updated' : lang === 'ca' ? 'Updated' : 'Updated'} {modifiedFormatted}</span>
             )}
             <span>{article.readingTime} min {lang === 'fr' ? 'de lecture' : lang === 'de' ? 'Lesezeit' : lang === 'es' ? 'de lectura' : lang === 'it' ? 'di lettura' : lang === 'nl' ? 'leestijd' : lang === 'pl' ? 'czytania' : lang === 'sv' ? 'läsning' : lang === 'us' ? 'read' : lang === 'ca' ? 'read' : 'read'}</span>
@@ -285,11 +286,11 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         {contentAfterCta && <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentAfterCta }} />}
 
         {/* FAQ Section */}
-        {article.faq && article.faq.length > 0 && (
+        {articleFaq && articleFaq.length > 0 && (
           <section className="mt-12 mb-8">
             <h2 className="text-2xl font-bold text-slate-900 mb-6">{faqTitle[lang] || faqTitle.fr}</h2>
             <div className="space-y-4">
-              {article.faq.map((faq: FAQItem, idx: number) => (
+              {articleFaq.map((faq: FAQItem, idx: number) => (
                 <details key={idx} className="group bg-white border border-slate-200 rounded-xl shadow-sm" open={idx === 0}>
                   <summary className="flex items-center justify-between cursor-pointer p-5 text-left font-semibold text-slate-900 hover:text-brand-600 transition-colors">
                     <span>{faq.question[lang] || faq.question.fr}</span>

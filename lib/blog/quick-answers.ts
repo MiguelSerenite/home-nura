@@ -145,7 +145,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   },
   "comment-choisir-airfryer-famille": {
     "question": {
-      "fr": "Quel est le meilleur airfryer pour une famille en 2026 ?",
+      "fr": "Quels formats comparer pour les repas de votre famille ?",
       "en": "What is the best air fryer for a family in 2026?",
       "de": "Welcher Airfryer ist 2026 der beste für Familien?",
       "es": "¿Cuál es la mejor freidora de aire para una familia en 2026?",
@@ -160,7 +160,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L",
         "role": {
-          "fr": "Idéal pour 4 à 5 personnes",
+          "fr": "Deux préparations, format vertical",
           "en": "Best for 4 to 5 people",
           "de": "Ideal für 4 bis 5 Personen",
           "es": "Ideal para 4 o 5 personas",
@@ -172,7 +172,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best for 4 to 5 people"
         },
         "why": {
-          "fr": "Ses deux zones indépendantes de 4,75 litres et la fonction Sync, qui synchronise la fin des cuissons, en font le choix idéal des familles nombreuses.",
+          "fr": "Deux tiroirs de 4,75 L avec synchronisation : vérifiez la quantité de chaque recette et la place en profondeur.",
           "en": "With two independent 4.75-litre zones and a Sync function so both finish at the same time, it’s the ideal choice for large families.",
           "de": "Zwei unabhängige Kammern mit je 4,75 L und die Sync-Funktion, die beide Garvorgänge gleichzeitig fertig werden lässt: die ideale Wahl für größere Familien.",
           "es": "Sus dos zonas independientes de 4,75 litros y la función Sync, que hace que las dos cocciones terminen a la vez, la convierten en la opción ideal para familias numerosas.",
@@ -187,7 +187,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Ninja Foodi FlexDrawer 10.4L Double Zone",
         "role": {
-          "fr": "Idéal pour 5 à 6 personnes",
+          "fr": "Une grande zone modulable",
           "en": "Best for 5 to 6 people",
           "de": "Ideal für 5 bis 6 Personen",
           "es": "Ideal para 5 o 6 personas",
@@ -199,7 +199,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best for 5 to 6 people"
         },
         "why": {
-          "fr": "Son méga tiroir de 10,4 litres fonctionne en une ou deux zones et accueille un poulet entier ou une grande quantité de frites.",
+          "fr": "Une cuve de 10,4 L ou deux zones de 5,2 L : utile si vous alternez grandes pièces et préparations séparées.",
           "en": "Its 10.4-litre mega drawer works as one or two zones and holds a whole chicken or a big batch of chips.",
           "de": "Die große 10,4-L-Schublade lässt sich als eine oder zwei Zonen nutzen und fasst ein ganzes Hähnchen oder eine große Portion Pommes.",
           "es": "Su megacajón de 10,4 litros funciona como una o dos zonas, y en él cabe un pollo entero o una buena tanda de patatas fritas.",
@@ -214,7 +214,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Philips Airfryer Combi XXL Connecté - 8.3L",
         "role": {
-          "fr": "Haut de gamme pour 6 personnes et plus",
+          "fr": "Alternative à panier unique",
           "en": "Premium for 6 or more people",
           "de": "Premium für 6 Personen und mehr",
           "es": "Gama alta para 6 o más personas",
@@ -226,7 +226,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Premium for 6 or more people"
         },
         "why": {
-          "fr": "Le haut de gamme absolu avec 8,3 litres, fonctions four, gril et déshydrateur et connectivité, un investissement qui remplace plusieurs appareils.",
+          "fr": "À comparer si vous souhaitez une seule zone de cuisson ; vérifiez la référence exacte et les quantités indiquées dans sa notice.",
           "en": "The very top of the range: 8.3 litres, oven, grill and dehydrator functions plus app connectivity, an investment that replaces several appliances.",
           "de": "Das Spitzenmodell mit 8,3 L, Backofen-, Grill- und Dörrfunktion und App-Anbindung: eine Investition, die mehrere Geräte ersetzt.",
           "es": "Lo más alto de la gama: 8,3 litros, funciones de horno, grill y deshidratador, y conectividad; una inversión que sustituye a varios aparatos.",
@@ -240,6 +240,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       }
     ]
   },
+
   "centrale-vapeur-comparatif": {
     "question": {
       "fr": "Quelle est la meilleure centrale vapeur en 2026 ?",
@@ -3443,7 +3444,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   },
   "airfryer-economies-energie": {
     "question": {
-      "fr": "Quel airfryer choisir pour économiser de l’énergie en 2026 ?",
+      "fr": "Quels formats examiner avant de comparer la consommation ?",
       "en": "Which air fryer is best for saving energy in 2026?",
       "de": "Welchen Airfryer sollten Sie 2026 wählen, um Energie zu sparen?",
       "es": "¿Qué freidora de aire elegir para ahorrar energía en 2026?",
@@ -3458,7 +3459,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Philips Airfryer Série 3000 XL - 6.2L",
         "role": {
-          "fr": "Meilleur choix global",
+          "fr": "Un panier unique",
           "en": "Best overall",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
@@ -3470,7 +3471,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best overall"
         },
         "why": {
-          "fr": "6,2 L dans un seul panier : de quoi cuisiner pour 3 à 5 personnes en une fournée et laisser le four éteint.",
+          "fr": "À examiner si votre repas tient en une fournée ; nous ne disposons pas de mesures permettant de le classer par économie.",
           "en": "6.2 L in a single basket: enough to cook for 3 to 5 people in one batch and leave the oven off.",
           "de": "6,2 L in einem Korb: genug für 3 bis 5 Personen in einem Durchgang, der Backofen bleibt aus.",
           "es": "6,2 L en una sola cesta: suficiente para cocinar de una tanda para 3 a 5 personas, con el horno apagado.",
@@ -3485,7 +3486,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Moulinex Easy Fry Max 5L",
         "role": {
-          "fr": "Meilleur rapport qualité-prix",
+          "fr": "Une autre taille de panier",
           "en": "Best value",
           "de": "Bestes Preis-Leistungs-Verhältnis",
           "es": "Mejor relación calidad-precio",
@@ -3497,7 +3498,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best value"
         },
         "why": {
-          "fr": "5 L et 1 500 W : une puissance modérée et assez de place pour 3 à 4 personnes, sans fonctions superflues.",
+          "fr": "Vérifiez les quantités recommandées : une puissance nominale plus faible ne garantit pas une consommation plus basse.",
           "en": "5 L and 1,500 W: moderate power and enough room for 3 to 4 people, with no unnecessary extras.",
           "de": "5 L und 1.500 W: moderate Leistung und genug Platz für 3 bis 4 Personen, ohne überflüssige Extras.",
           "es": "5 L y 1.500 W: potencia moderada y espacio para 3 o 4 personas, sin funciones superfluas.",
@@ -3512,7 +3513,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L",
         "role": {
-          "fr": "Idéal pour remplacer le four en famille",
+          "fr": "Deux préparations simultanées",
           "en": "Best for families replacing the oven",
           "de": "Ideal als Backofen-Ersatz für Familien",
           "es": "Ideal para sustituir el horno en familia",
@@ -3524,7 +3525,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best for replacing the oven for families"
         },
         "why": {
-          "fr": "Deux tiroirs superposés de 4,75 L pour cuire plat et accompagnement en même temps, au lieu d’allumer le four.",
+          "fr": "Deux zones pour des réglages différents. Comparez les kWh du repas complet avant de conclure à une économie face au four.",
           "en": "Two stacked 4.75 L drawers let you cook a main and a side at the same time, instead of switching the oven on.",
           "de": "Zwei übereinanderliegende 4,75-L-Körbe garen Hauptgericht und Beilage gleichzeitig, statt den Backofen anzuwerfen.",
           "es": "Dos cestas apiladas de 4,75 L para cocinar plato y guarnición a la vez, en lugar de encender el horno.",
@@ -3538,9 +3539,10 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       }
     ]
   },
+
   "airfryer-simple-vs-double-panier": {
     "question": {
-      "fr": "Quel est le meilleur airfryer, simple ou double panier, en 2026 ?",
+      "fr": "Quel format correspond à votre façon de cuisiner ?",
       "en": "Single or dual basket: what is the best air fryer in 2026?",
       "de": "Airfryer mit Einzelkorb oder 2 Kammern: Welcher ist 2026 der beste?",
       "es": "¿Cuál es la mejor freidora de aire de una o dos cestas en 2026?",
@@ -3555,7 +3557,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L",
         "role": {
-          "fr": "Meilleur choix global",
+          "fr": "Deux tiroirs superposés",
           "en": "Best overall",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
@@ -3567,7 +3569,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best overall"
         },
         "why": {
-          "fr": "Deux tiroirs empilés de 4,75 L sur environ 28 cm de large : deux plats en même temps sans monopoliser le plan de travail.",
+          "fr": "Deux zones de 4,75 L et 28 cm de largeur annoncée : vérifiez aussi les 47 cm de profondeur et le dégagement de la notice.",
           "en": "Two stacked 4.75 L drawers in a unit only about 28 cm wide: two dishes at once without hogging the worktop.",
           "de": "Zwei gestapelte Schubladen mit je 4,75 L auf rund 28 cm Breite: zwei Gerichte gleichzeitig, ohne die Arbeitsfläche zu blockieren.",
           "es": "Dos cajones apilados de 4,75 L en unos 28 cm de ancho: dos platos a la vez sin acaparar la encimera.",
@@ -3582,7 +3584,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Ninja Foodi FlexDrawer 10.4L Double Zone",
         "role": {
-          "fr": "Idéal pour les grandes familles",
+          "fr": "Tiroir avec séparateur amovible",
           "en": "Best for large families",
           "de": "Ideal für große Familien",
           "es": "Ideal para familias numerosas",
@@ -3594,7 +3596,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best for large families"
         },
         "why": {
-          "fr": "Deux zones de 5,2 L ou, sans séparateur, une grande cuve de 10,4 L pour un poulet entier : le plus polyvalent pour cinq personnes et plus.",
+          "fr": "Deux zones de 5,2 L ou une cuve de 10,4 L : la grande zone continue le distingue de deux tiroirs séparés.",
           "en": "Two 5.2 L zones or, without the divider, one large 10.4 L drawer for a whole chicken: the most versatile option for five or more people.",
           "de": "Zwei Zonen mit 5,2 L oder ohne Trennwand ein 10,4-L-Garraum für ein ganzes Hähnchen: am vielseitigsten ab fünf Personen.",
           "es": "Dos zonas de 5,2 L o, sin separador, una cubeta de 10,4 L para un pollo entero: la más versátil para cinco personas o más.",
@@ -3609,7 +3611,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Philips Airfryer Série 3000 XL - 6.2L",
         "role": {
-          "fr": "Meilleur simple panier",
+          "fr": "Alternative à panier unique",
           "en": "Best single basket",
           "de": "Bester Einzelkorb",
           "es": "Mejor de una sola cesta",
@@ -3621,7 +3623,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best single basket"
         },
         "why": {
-          "fr": "Un panier de 6,2 L, sept programmes et une utilisation très simple : suffisant et plus compact pour une à trois personnes.",
+          "fr": "Une seule zone pour une préparation. Vérifiez la surface utile et la charge de la recette avant de décider selon les litres.",
           "en": "A 6.2 L basket, seven presets and very simple controls: plenty for one to three people, and more compact.",
           "de": "Ein 6,2-L-Korb, sieben Programme und sehr einfache Bedienung: ausreichend und kompakter für ein bis drei Personen.",
           "es": "Una cesta de 6,2 L, siete programas y un manejo muy sencillo: basta para hogares de una a tres personas y es más compacta.",
@@ -3635,6 +3637,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       }
     ]
   },
+
   "airfryer-vs-friteuse-traditionnelle": {
     "question": {
       "fr": "Quel est le meilleur airfryer pour remplacer une friteuse traditionnelle en 2026 ?",

@@ -12,7 +12,7 @@ export const article: BlogArticle = {
     {
       src: 'https://images.unsplash.com/photo-1695089028114-ce28248f0ab9?w=800&q=80&auto=format&fit=crop',
       alt: {
-        fr: 'Airfryer noir avec minuterie et thermostat, un appareil de cuisson plus économe en énergie que le four',
+        fr: 'Airfryer noir avec minuterie et thermostat sur un plan de travail',
         en: 'Black air fryer with timer and temperature dial, a cooking appliance that uses less energy than an oven',
         de: 'Schwarzer Airfryer mit Timer und Temperaturregler, der beim Garen weniger Strom braucht als ein Backofen',
         es: 'Freidora de aire negra con temporizador y termostato, un aparato que consume menos energía que el horno',
@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: `Air Fryer Energy Savings: How Much Do You Really Save?`,
   },
   excerpt: {
-    fr: `Un airfryer consomme souvent deux à trois fois moins d'électricité qu'un four pour un même plat. Calculs en kWh, hypothèses expliquées et modèles adaptés à chaque foyer.`,
+    fr: "Calculez le coût d’une cuisson en kWh : puissance, durée, tarif et nombre de fournées. Une méthode transparente, sans économie universelle promise.",
     en: `An air fryer often uses between a third and a half of the electricity an oven needs for the same dish. kWh calculations, assumptions explained and the right models for every household.`,
     de: `Eine Heißluftfritteuse braucht für dasselbe Gericht oft nur ein Drittel bis die Hälfte des Stroms eines Backofens. Rechnungen in kWh, offengelegte Annahmen und passende Modelle für jeden Haushalt.`,
     es: `Una freidora de aire suele gastar entre dos y tres veces menos electricidad que el horno para el mismo plato. Cálculos en kWh, con los supuestos explicados, y modelos adecuados para cada hogar.`,
@@ -50,131 +50,35 @@ export const article: BlogArticle = {
     ca: `An air fryer often uses two to three times less electricity than an oven for the same dish. Calculations in kWh, clear assumptions and models suited to each household.`,
   },
   content: {
-    fr: `<h2>La réponse courte</h2>
-<p>Oui, pour les petites et moyennes quantités, un airfryer consomme généralement deux à trois fois moins d'électricité qu'un four électrique, parce qu'il chauffe un volume beaucoup plus petit et n'a presque pas besoin de préchauffage. Concrètement, une séance de 20 minutes représente souvent 0,3 à 0,5 kWh, contre environ 1 kWh pour le même plat au four.</p>
-<p>Ce guide ne repose pas sur des mesures en laboratoire. Il s'appuie sur les puissances annoncées par les fabricants, sur la physique de base du chauffage et sur les retours d'utilisateurs vérifiés. Toutes les valeurs ci-dessous sont des estimations en kWh, avec leurs hypothèses, pour que vous puissiez les adapter à votre appareil et à votre contrat d'électricité.</p>
-
-<h2>Puissance (W) et énergie (kWh) : ne pas confondre</h2>
-<p>La puissance, en watts, indique ce que l'appareil tire du réseau quand sa résistance chauffe. L'énergie consommée, en kilowattheures, dépend du temps pendant lequel elle chauffe réellement. La formule tient en une ligne :</p>
-<p><strong>Énergie (kWh) = puissance (kW) × durée (h) × part du temps où la résistance chauffe</strong></p>
-<p>Un airfryer ne fonctionne pas à pleine puissance en continu. Une fois la température atteinte, le thermostat coupe la résistance puis la relance par cycles. La part de chauffe effective dépend de la température choisie, de la quantité d'aliments et de l'isolation de l'appareil. Dans ce guide, nous retenons une hypothèse prudente de 70 à 85 % du temps.</p>
-<p><strong>Exemple :</strong> un airfryer de 1 500 W utilisé 20 minutes consomme au maximum 1,5 × 1/3 = 0,5 kWh. Avec les cycles du thermostat, on arrive plutôt à 0,35 à 0,43 kWh. C'est ce chiffre, et non les watts inscrits sur la boîte, qui compte pour votre facture.</p>
-
-<h2>Airfryer, four, friteuse, micro-ondes : les ordres de grandeur</h2>
-<p>Le tableau suivant compare des séances typiques pour 2 à 4 portions (frites, légumes rôtis, filets de poulet). Ce sont des estimations calculées avec la formule ci-dessus, pas des relevés sur un appareil précis.</p>
-<table>
-<thead>
-<tr><th>Appareil</th><th>Puissance typique</th><th>Durée type</th><th>Énergie estimée par séance</th></tr>
-</thead>
-<tbody>
-<tr><td>Airfryer 4 à 6 L</td><td>1 500 à 2 000 W</td><td>15 à 22 min, préchauffage court ou nul</td><td>0,3 à 0,5 kWh</td></tr>
-<tr><td>Airfryer double tiroir (deux tiroirs utilisés)</td><td>2 400 à 2 500 W</td><td>18 à 25 min</td><td>0,5 à 0,8 kWh</td></tr>
-<tr><td>Four électrique à chaleur tournante</td><td>2 500 à 3 500 W</td><td>10 min de préchauffage + 20 à 25 min</td><td>0,9 à 1,3 kWh</td></tr>
-<tr><td>Friteuse à huile (2 à 3 L d'huile)</td><td>1 800 à 2 200 W</td><td>10 min de chauffe de l'huile + 8 à 12 min</td><td>0,4 à 0,6 kWh</td></tr>
-<tr><td>Micro-ondes (réchauffage)</td><td>1 000 à 1 300 W absorbés</td><td>3 à 6 min</td><td>0,05 à 0,13 kWh</td></tr>
-</tbody>
-</table>
-<p>Pour votre propre four, regardez son étiquette énergie européenne : elle indique une consommation par cycle en kWh, en mode conventionnel et en chaleur tournante, obtenue selon une procédure normalisée. Pour un four récent bien classé, cette valeur tourne souvent autour de 0,7 à 1 kWh par cycle normalisé. C'est une bonne base de comparaison avec votre airfryer.</p>
-<p><strong>À retenir :</strong> pour un plat qui tient dans le panier, l'airfryer consomme environ deux à trois fois moins que le four. Face à la friteuse à huile, l'écart en kWh est plus faible : l'avantage de l'airfryer tient surtout à l'huile économisée, à l'absence d'odeurs de friture et à la sécurité. Le micro-ondes reste le plus sobre, mais il réchauffe sans dorer ni rendre croustillant.</p>
-
-<h2>Pourquoi l'airfryer consomme moins</h2>
-<h3>1. Un volume beaucoup plus petit à chauffer</h3>
-<p>Une cavité de four fait en général 60 à 70 litres. Un airfryer, même grand format, offre 4 à 10 litres. Moins d'air et moins de parois à porter à 200 °C, c'est moins d'énergie perdue avant même que la cuisson commence.</p>
-<h3>2. Un préchauffage court, voire inutile</h3>
-<p>Un four met souvent une dizaine de minutes à atteindre 200 °C, et pendant ce temps il consomme sans cuire. Un airfryer monte en température en quelques minutes, et pour beaucoup de produits surgelés les fabricants indiquent qu'on peut s'en passer.</p>
-<h3>3. Une chaleur concentrée autour des aliments</h3>
-<p>Le ventilateur projette l'air chaud directement sur les aliments, à quelques centimètres de la résistance. Les temps de cuisson sont souvent un peu plus courts qu'au four, ce qui réduit encore le temps de chauffe.</p>
-
-<h2>Calcul des économies annuelles, en kWh</h2>
-<p>Hypothèse de calcul : vous remplacez une séance de four (environ 1,1 kWh) par une séance d'airfryer (environ 0,4 kWh). L'économie est donc d'environ 0,7 kWh par repas.</p>
-<table>
-<thead>
-<tr><th>Fréquence d'utilisation à la place du four</th><th>Séances par an</th><th>kWh économisés par an (estimation)</th></tr>
-</thead>
-<tbody>
-<tr><td>1 fois par semaine</td><td>52</td><td>environ 36 kWh</td></tr>
-<tr><td>3 fois par semaine</td><td>156</td><td>environ 109 kWh</td></tr>
-<tr><td>5 fois par semaine</td><td>260</td><td>environ 182 kWh</td></tr>
-<tr><td>Tous les jours</td><td>365</td><td>environ 256 kWh</td></tr>
-</tbody>
-</table>
-<p><strong>Convertir en euros :</strong> multipliez les kWh économisés par le prix du kWh indiqué sur votre facture. Exemple, avec un tarif d'exemple de 0,25 €/kWh, à remplacer par le vôtre : 182 kWh × 0,25 = environ 45 € par an pour cinq séances par semaine. Si votre tarif est plus élevé ou si vous avez des heures pleines et creuses, le résultat change en proportion.</p>
-<p>Face à une friteuse à huile, l'économie se limite à environ 0,1 à 0,2 kWh par séance, soit 5 à 10 kWh par an pour une utilisation hebdomadaire. L'intérêt est ailleurs : moins d'huile achetée, filtrée et jetée. Pour aller plus loin, consultez notre <a href="/fr/blog/airfryer-vs-friteuse-traditionnelle">comparatif airfryer vs friteuse traditionnelle</a>.</p>
-<p><strong>Le cas où l'airfryer ne fait rien gagner :</strong> si vous cuisinez pour six personnes et devez enchaîner trois fournées, trois séances de 0,4 kWh font 1,2 kWh, soit autant qu'un four rempli en une seule fois. L'airfryer est économe quand le plat tient dans le panier, pas quand il faut le multiplier. Notre <a href="/fr/guides/airfryer-vs-four">comparatif airfryer vs four</a> détaille les situations où le four reste pertinent.</p>
-
-<h2>Les critères qui comptent pour consommer moins</h2>
-<ul>
-<li><strong>Une capacité adaptée au foyer :</strong> c'est le critère principal. Un grand modèle à moitié vide chauffe de l'air pour rien, un modèle trop petit oblige à faire plusieurs fournées. Comptez environ 3 à 4 L pour 1 à 2 personnes, 5 à 6 L pour 3 à 4 personnes, davantage au-delà.</li>
-<li><strong>La puissance n'est pas un défaut :</strong> un modèle plus puissant chauffe plus vite et cycle davantage. À volume égal, l'écart de consommation réelle entre 1 500 et 2 000 W est bien plus faible que l'écart de puissance affichée.</li>
-<li><strong>Une fenêtre de contrôle :</strong> elle évite d'ouvrir le tiroir pour vérifier la cuisson, et donc de perdre la chaleur accumulée.</li>
-<li><strong>Le double tiroir, seulement si vous l'utilisez :</strong> il permet de cuire plat et accompagnement en même temps au lieu d'enchaîner deux séances. Pour un seul aliment, utilisez un seul tiroir.</li>
-<li><strong>La veille :</strong> un appareil qui consomme 1 W en continu utilise 8,76 kWh par an (1 W × 8 760 h). Les modèles connectés peuvent garder le Wi-Fi actif : débranchez-les ou utilisez une multiprise à interrupteur si vous ne vous servez pas de l'application à distance.</li>
-<li><strong>Vérifier par vous-même :</strong> une prise connectée avec mesure d'énergie affiche la consommation réelle de votre appareil, séance par séance. Voir notre <a href="/fr/blog/comparatif-smart-plugs-mesure-energie">comparatif des prises connectées avec mesure d'énergie</a>.</li>
-</ul>
-
-<h2>Les modèles à considérer selon votre foyer</h2>
-<p>Ces modèles sont sélectionnés à partir des fiches techniques des fabricants, des avis indépendants et des retours d'acheteurs vérifiés. La puissance indiquée est celle annoncée par le fabricant.</p>
-<h3>Philips Airfryer Série 3000 XL (6,2 L) : le bon compromis pour 3 à 5 personnes</h3>
-<p><strong>Points forts :</strong> 6,2 L et 1,2 kg d'aliments dans un seul panier, 2 000 W, nombreux programmes et fonction maintien au chaud. Le panier unique permet de cuire pour une famille de taille moyenne en une seule fournée, ce qui est la clé des économies.</p>
-<p><strong>Limites :</strong> pas de fenêtre de contrôle, et un seul compartiment pour plat et accompagnement.</p>
-<p><strong>Pour qui :</strong> les foyers de 3 à 5 personnes qui veulent remplacer le four au quotidien.</p>
-<h3>Moulinex Easy Fry Max 5L : le choix sobre et accessible</h3>
-<p><strong>Points forts :</strong> 5 L, 1 500 W, écran tactile et dix programmes automatiques. Une puissance modérée et une capacité suffisante pour 3 à 4 personnes.</p>
-<p><strong>Limites :</strong> finitions plus simples, pas de connectivité, panier unique.</p>
-<p><strong>Pour qui :</strong> ceux qui veulent un airfryer d'entrée de gamme, simple et économe pour les repas du quotidien.</p>
-<h3>Xiaomi Smart Air Fryer Pro 4L : compact, avec fenêtre</h3>
-<p><strong>Points forts :</strong> 4 L, 1 600 W, fenêtre de contrôle, réglage de 40 à 200 °C et pilotage par l'application Mi Home. La fenêtre limite les ouvertures du tiroir.</p>
-<p><strong>Limites :</strong> capacité réduite pour une famille, fonctions connectées qui supposent de laisser l'appareil branché.</p>
-<p><strong>Pour qui :</strong> couples et petits foyers qui aiment suivre la cuisson et utiliser une application.</p>
-<h3>Cosori Lite 3.8L : le petit format pour 1 à 3 personnes</h3>
-<p><strong>Points forts :</strong> 3,8 L, 1 500 W, encombrement réduit et panier compatible lave-vaisselle. Un petit volume se chauffe vite.</p>
-<p><strong>Limites :</strong> trop petit dès que l'on cuisine pour quatre, fonctions basiques.</p>
-<p><strong>Pour qui :</strong> personnes seules, étudiants, couples, ou en complément d'un four.</p>
-<h3>Cosori Dual Blaze 6,4 L : deux résistances, pas besoin de secouer</h3>
-<p><strong>Points forts :</strong> 6,4 L, 1 700 W, résistances en haut et en bas qui limitent le besoin de retourner les aliments, application et commande vocale.</p>
-<p><strong>Limites :</strong> appareil assez lourd et encombrant, connectivité utile seulement si vous vous en servez.</p>
-<p><strong>Pour qui :</strong> les foyers de 3 à 5 personnes qui veulent une cuisson homogène sans ouvrir le tiroir en cours de route.</p>
-<h3>Ninja Foodi MAX Double Stack XL (9,5 L) : remplacer le four pour un repas complet</h3>
-<p><strong>Points forts :</strong> deux tiroirs superposés de 4,75 L, 2 470 W, synchronisation des deux zones pour servir plat et accompagnement en même temps. L'encombrement au sol reste celui d'un seul tiroir.</p>
-<p><strong>Limites :</strong> puissance la plus élevée de cette sélection, appareil haut. Pour une petite quantité, n'utilisez qu'un tiroir.</p>
-<p><strong>Pour qui :</strong> les familles qui allumaient le four presque tous les soirs pour un repas complet.</p>
-
-<h2>Tableau comparatif</h2>
-<p>La dernière colonne donne un plafond théorique pour 20 minutes à pleine puissance (puissance × 1/3 h). La consommation réelle est plus basse grâce au thermostat, et un modèle plus grand peut être plus économe par portion s'il évite une deuxième fournée.</p>
-<table>
-<thead>
-<tr><th>Modèle</th><th>Puissance annoncée</th><th>Capacité</th><th>Plafond théorique en 20 min</th><th>Idéal pour</th></tr>
-</thead>
-<tbody>
-<tr><td>Philips Airfryer Série 3000 XL</td><td>2 000 W</td><td>6,2 L</td><td>0,67 kWh</td><td>3 à 5 personnes</td></tr>
-<tr><td>Moulinex Easy Fry Max 5L</td><td>1 500 W</td><td>5 L</td><td>0,50 kWh</td><td>3 à 4 personnes, budget serré</td></tr>
-<tr><td>Xiaomi Smart Air Fryer Pro 4L</td><td>1 600 W</td><td>4 L</td><td>0,53 kWh</td><td>2 à 3 personnes, application</td></tr>
-<tr><td>Cosori Lite 3.8L</td><td>1 500 W</td><td>3,8 L</td><td>0,50 kWh</td><td>1 à 3 personnes</td></tr>
-<tr><td>Cosori Dual Blaze 6,4 L</td><td>1 700 W</td><td>6,4 L</td><td>0,57 kWh</td><td>3 à 5 personnes, cuisson homogène</td></tr>
-<tr><td>Ninja Foodi MAX Double Stack XL</td><td>2 470 W</td><td>9,5 L (2 × 4,75 L)</td><td>0,82 kWh (deux tiroirs)</td><td>familles, repas complet</td></tr>
-</tbody>
-</table>
-<p>Pour d'autres modèles, consultez notre <a href="/fr/guides/airfryers">guide complet des airfryers</a>.</p>
-
-<h2>Les erreurs qui font grimper la consommation</h2>
-<ul>
-<li><strong>Préchauffer systématiquement :</strong> utile pour certaines pâtes ou viandes, inutile pour la plupart des surgelés. Suivez les indications de la notice.</li>
-<li><strong>Ouvrir le tiroir trop souvent :</strong> secouer une fois à mi-cuisson suffit en général.</li>
-<li><strong>Surcharger le panier :</strong> l'air circule mal, la cuisson s'allonge et devient inégale. Mieux vaut une couche aérée.</li>
-<li><strong>Faire en trois fournées ce qui tiendrait au four en une :</strong> pour les grandes tablées, le four reste parfois le plus raisonnable.</li>
-<li><strong>Laisser un modèle connecté branché en permanence</strong> sans utiliser ses fonctions à distance.</li>
-<li><strong>Négliger l'entretien :</strong> la graisse accumulée peut fumer et rendre la cuisson moins régulière. Notre <a href="/fr/blog/entretien-nettoyage-airfryer">guide d'entretien</a> explique comment faire.</li>
-</ul>
-
-<h2>Sécurité et bon usage</h2>
-<ul>
-<li>Posez l'appareil sur un plan stable et résistant à la chaleur, jamais sur une plaque de cuisson, et laissez de l'espace autour des sorties d'air comme l'indique la notice.</li>
-<li>Branchez-le de préférence directement sur une prise murale. Si vous utilisez une rallonge ou une multiprise, elle doit supporter la puissance de l'appareil.</li>
-<li>Ne recouvrez pas entièrement le fond du panier de papier aluminium ou de papier cuisson : l'air doit pouvoir circuler.</li>
-</ul>
-
-<h2>Verdict</h2>
-<p>Un airfryer fait réellement baisser la consommation d'électricité lorsqu'il remplace le four pour des plats qui tiennent dans son panier : comptez environ 0,7 kWh économisé par repas, soit de l'ordre de 100 à 250 kWh par an pour un usage régulier. Le bon réflexe est de choisir la capacité adaptée à votre foyer. Le <strong>Philips Airfryer Série 3000 XL</strong> est notre choix pour 3 à 5 personnes, le <strong>Moulinex Easy Fry Max 5L</strong> est l'option sobre et accessible, et le <strong>Ninja Foodi MAX Double Stack XL</strong> convient aux familles qui veulent laisser le four éteint pour un repas complet. Pour les petits budgets, voyez aussi notre sélection des <a href="/fr/blog/meilleur-airfryer-petit-budget">meilleurs airfryers petit budget</a>.</p>`,
+    fr: `<p><strong>La consommation d’un airfryer se mesure en kWh pour une cuisson complète. Les watts inscrits sur l’appareil ne suffisent pas à connaître son coût.</strong> À titre de calcul, 1 500 W fonctionnant sans interruption pendant 20 minutes représentent 0,50 kWh. Avec un tarif choisi pour l’exemple de 0,25 €/kWh, le coût serait de 0,125 €. Ce n’est ni un relevé de compteur ni un tarif universel.</p>
+<p>Avant de choisir un appareil pour économiser de l’électricité, vérifiez s’il prépare votre repas en une ou plusieurs fournées. Notre <a href="/fr/guides/airfryers">dossier airfryers</a> relie cette question à la capacité et au format.</p>
+<h2>Comment calculer la consommation et le coût</h2>
+<p>Le calcul à puissance constante est : <strong>puissance en watts ÷ 1 000 × durée en minutes ÷ 60 = énergie en kWh</strong>. Multipliez ensuite par le prix du kWh de votre contrat pour obtenir un coût indicatif. Si le prix varie selon l’heure, utilisez celui de la période de cuisson.</p>
+<table><thead><tr><th>Hypothèse de fonctionnement continu</th><th>Énergie calculée</th><th>Coût à 0,25 €/kWh, tarif d’exemple</th></tr></thead><tbody>
+<tr><td>1 500 W pendant 20 minutes</td><td>0,50 kWh</td><td>0,125 €</td></tr>
+<tr><td>1 600 W pendant 20 minutes</td><td>0,533 kWh environ</td><td>0,133 € environ</td></tr>
+<tr><td>2 470 W pendant 20 minutes</td><td>0,823 kWh environ</td><td>0,206 € environ</td></tr>
+</tbody></table>
+<p>Les deuxième et troisième puissances correspondent notamment aux valeurs nominales annoncées pour le <strong>Xiaomi Smart Air Fryer Pro 4 L</strong> MAF05 et le <strong>Ninja Foodi MAX Double Stack XL</strong> SL400EU. Le tableau n’est pas un classement de leur consommation : les quantités, réglages et résultats de cuisson ne sont pas comparés.</p>
+<h2>Pourquoi le calcul n’est pas une mesure réelle</h2>
+<p>La chauffe peut se couper puis reprendre pour maintenir la température. Le mode, la charge, la température de départ des aliments et la durée influencent le résultat. Pour un modèle à deux zones, la puissance totale annoncée ne permet pas de déduire exactement la consommation d’un seul tiroir.</p>
+<p>Ne présentez pas un calcul watts × minutes comme un essai du produit. Une publicité annonçant un pourcentage d’économie doit aussi être lue avec son protocole. Sur la fiche SL400EU, Ninja précise par exemple les aliments et les fours utilisés pour ses comparaisons. Nous ne généralisons pas ce résultat à tous les repas.</p>
+<h2>Comparer l’airfryer et le four sur le même repas</h2>
+<p>La bonne unité de comparaison est le repas terminé : même quantité, même état initial, résultat de cuisson comparable. Comptez le préchauffage lorsqu’il est nécessaire et additionnez les fournées. Une petite cuisson rapide ne prouve pas une économie si elle doit être répétée pour servir toute la table.</p>
+<p>Le <a href="/fr/guides/airfryer-vs-four">guide airfryer ou four</a> détaille les usages à examiner. Pour une famille, commencez aussi par <a href="/fr/blog/comment-choisir-airfryer-famille">vérifier la capacité réellement utile</a>. Acheter un second appareil uniquement pour une économie hypothétique mérite un calcul sur vos usages, avec son prix d’achat.</p>
+<h2>Mesurer chez soi sans confondre les appareils</h2>
+<ol><li>Choisissez une recette et une quantité reproductibles. Notez le modèle, le programme et la température.</li>
+<li>Suivez les consignes de branchement du fabricant. Si vous utilisez un dispositif de mesure, il doit être adapté à la puissance de l’appareil et autorisé par ses instructions ; n’ajoutez pas un accessoire inadapté au circuit.</li>
+<li>Relevez l’énergie du cycle complet, y compris le préchauffage et chaque fournée, en séparant les autres consommations.</li>
+<li>Répétez dans des conditions similaires et conservez les valeurs et les conditions, au lieu de choisir seulement le résultat le plus favorable.</li></ol>
+<p>La mesure domestique reste liée à votre recette et à votre appareil. Elle ne constitue pas un test de tous les modèles d’une marque.</p>
+<h2>Estimer un usage annuel</h2>
+<p>Prenons un autre exemple purement hypothétique : un repas mesuré à 0,40 kWh, répété quatre fois par semaine pendant 52 semaines. Cela donne 208 repas et 83,2 kWh, soit 20,80 € au tarif d’exemple de 0,25 €/kWh. Pour calculer une économie, il faut retrancher ce coût de celui d’une préparation équivalente avec votre appareil habituel, mesurée avec la même méthode.</p>
+<h2>Les gestes utiles avant de remplacer son appareil</h2>
+<p>Adaptez la charge à la notice, évitez les cycles inutiles et ne préchauffez que lorsque le modèle ou la recette le demande. Choisissez un format qui limite les fournées sans acheter une capacité inutilisée. Le <a href="/fr/blog/airfryer-simple-vs-double-panier">choix entre un et deux paniers</a> explique ce compromis.</p>
+<p>Le <strong>Philips Airfryer Série 3000 XL</strong>, le <strong>Moulinex Easy Fry Max 5L</strong>, le <strong>Cosori Lite</strong> et le <strong>Cosori Dual Blaze Smart Air Fryer - 6.4L</strong> sont des alternatives du catalogue à examiner selon vos quantités. Nous ne disposons pas de mesures comparables permettant d’affirmer que l’un consomme moins que les autres.</p>
+<h2>Notre conclusion</h2>
+<p>Choisissez d’abord selon vos repas, puis calculez le coût à partir de mesures et de votre tarif. Ni une faible puissance nominale, ni une promesse en pourcentage ne suffisent à désigner l’airfryer le plus économique.</p><h2>Sources et méthode de cette révision</h2><p>Révision documentaire du 5 décembre 2026. Les caractéristiques sont celles annoncées par les fabricants pour les références indiquées. Nous n’avons réalisé ni essai de cuisson, ni mesure acoustique, ni test de longévité pour cet article. Les liens marchands restent distincts des sources techniques.</p><ul><li><a href="https://www.mi.com/global/product/xiaomi-smart-air-fryer-pro-4l/specs/">Xiaomi — Smart Air Fryer Pro 4 L MAF05 : caractéristiques</a> : Volume, puissance nominale et dimensions du modèle.</li><li><a href="https://www.sharkninja.fr/air-fryer-ninja-doublestack-xl-verticale--9.5l-6-en-1-gris/SL400EU.html">Ninja — DoubleStack XL SL400EU</a> : Deux tiroirs, encombrement et fonctionnement SYNC ; les gains annoncés restent ceux du fabricant.</li><li><a href="https://support.sharkninja.fr/fr/article/SC3A9rie-AF500EU-Friteuse-sans-huile-Ninja-Foodi-Flex-FAQ-fr">Ninja — FAQ de la série AF500EU</a> : Tiroir de 10,4 L, deux zones de 5,2 L et puissance nominale.</li><li><a href="https://www.mi.com/global/support/faq/details/KA-12824/">Xiaomi — entretien du Smart Air Fryer Pro 4 L</a> : Consignes de nettoyage ; la notice livrée avec votre version reste la référence.</li></ul>`,
 
     en: `<h2>The short answer</h2>
 <p>Yes. For small and medium quantities, an air fryer generally uses between a third and a half of the electricity an electric oven needs, because it heats a much smaller space and needs little or no preheating. In practice, a 20-minute session often comes to 0.3 to 0.5 kWh, compared with about 1 kWh for the same dish in the oven.</p>

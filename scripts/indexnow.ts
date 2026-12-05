@@ -7,26 +7,27 @@
  *
  * --changed-since maps changed files to URLs: a blog article file submits
  * that article in every locale; any other app/components/lib change
- * submits the whole sitemap (conservative). The key file must already be
+ * does not infer all URLs: pass an explicit reviewed URL list (or --all intentionally). The key file must already be
  * live on production, so run this after a production deploy.
  */
 import { execFileSync } from 'node:child_process'
 import sitemap from '../app/sitemap'
-import { LANGUAGES } from '../lib/i18n'
+import reviews from '../data/editorial-reviews.json'
+import { selectChangedUrls } from '../lib/indexnow-changes'
 import { BASE_URL } from '../lib/seo'
 import { INDEXNOW_ENDPOINT, buildIndexNowBatches, urlsFromSitemap } from '../lib/indexnow'
 
-const ARTICLE_FILE = /^lib\/blog\/articles\/([a-z0-9-]+)\.ts$/
-const SITE_CODE = /^(app|components|lib|dictionaries)\//
-
 function changedUrls(ref: string): string[] {
-  const files = execFileSync('git', ['diff', '--name-only', `${ref}..HEAD`], { encoding: 'utf8' })
-    .split('\n')
-    .filter(Boolean)
-  const articleSlugs = files.map((f) => f.match(ARTICLE_FILE)?.[1]).filter((s): s is string => !!s)
-  const otherCode = files.filter((f) => SITE_CODE.test(f) && !ARTICLE_FILE.test(f))
-  if (otherCode.length > 0) return urlsFromSitemap(sitemap())
-  return articleSlugs.flatMap((slug) => LANGUAGES.map((lang) => `${BASE_URL}/${lang}/blog/${slug}`))
+  const files = execFileSync('git', ['diff', '--name-only', `${ref}..HEAD`], { encoding: 'utf8' }).split('\n').filter(Boolean)
+  let previousReviews: Record<string, string> = {}
+  const existed = execFileSync('git', ['ls-tree', '--name-only', ref, 'data/editorial-reviews.json'], { encoding: 'utf8' }).trim()
+  if (existed) previousReviews = JSON.parse(execFileSync('git', ['show', `${ref}:data/editorial-reviews.json`], { encoding: 'utf8' }))
+  const urls = selectChangedUrls(files, previousReviews, reviews)
+  if (files.some((file) => /^(app|components|lib|dictionaries)\//.test(file))) {
+    console.log('IndexNow: notifying dated editorial reviews and article changes only. Shared template changes require an explicit URL list; unchanged sitemap URLs are not resubmitted.')
+  }
+  const indexable = new Set(sitemap().map((entry) => entry.url))
+  return urls.filter((url) => indexable.has(url))
 }
 
 function parseArgs(argv: string[]) {

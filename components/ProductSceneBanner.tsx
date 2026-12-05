@@ -6,7 +6,7 @@ import ProductScenePhoto, { scenePhotoOf } from './ProductScenePhoto'
  * vergleich.org opens its comparisons. The brand's own photo, captioned
  * and credited; nothing when the product has no in-use or in-room photo.
  */
-export default function ProductSceneBanner({ photo }: { photo?: ProductPhoto }) {
+export default function ProductSceneBanner({ photo, priority = true }: { photo?: ProductPhoto; priority?: boolean }) {
   const scene = scenePhotoOf(photo?.gallery)
   if (!scene) return null
   return (
@@ -16,7 +16,7 @@ export default function ProductSceneBanner({ photo }: { photo?: ProductPhoto }) 
           photo={scene}
           sizes="(min-width: 1024px) 976px, 100vw"
           className="h-full w-full object-cover"
-          priority
+          priority={priority}
         />
       </div>
       <figcaption className="mt-2 flex flex-wrap justify-between gap-x-4 text-xs text-slate-500">

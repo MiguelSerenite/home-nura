@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: 'Single vs Dual Basket Air Fryer: Which Is Better in 2026?',
   },
   excerpt: {
-    fr: 'Simple ou double panier ? Les vraies différences (capacité, encombrement, puissance, usage), les modèles Ninja, Philips, Cosori et Moulinex à connaître et le bon choix selon la taille de votre foyer.',
+    fr: "Un ou deux paniers selon vos recettes ? Comparez surface utile, zones indépendantes et encombrement, avec les formats DoubleStack XL et FlexDrawer.",
     en: 'Single or dual basket? The real differences (capacity, footprint, power, everyday use), the Ninja, Philips, Cosori and Moulinex models worth knowing about, and which to choose for the size of your household.',
     de: 'Airfryer mit Einzelkorb oder Doppelkorb? Die tatsächlichen Unterschiede (Volumen, Platzbedarf, Leistung, Alltag), die wichtigsten Modelle von Ninja, Philips, Cosori und Moulinex und die passende Wahl für Ihre Haushaltsgröße.',
     es: '¿Una cesta o doble cesta? Las diferencias que importan (capacidad, espacio, potencia y uso), los modelos de Ninja, Philips, Cosori y Moulinex que conviene conocer y cuál elegir según cuántos sois en casa.',
@@ -50,87 +50,34 @@ export const article: BlogArticle = {
     ca: 'Single or dual basket? The real differences (capacity, footprint, wattage, everyday use), the Ninja, Philips, Cosori and Moulinex models worth a look and the right pick for your household size.',
   },
   content: {
-    fr: `<p><strong>Choisissez un airfryer double panier si vous cuisinez régulièrement pour trois personnes ou plus et voulez préparer un plat et son accompagnement en même temps ; prenez un simple panier si vous êtes un ou deux, ou si votre plan de travail est petit.</strong> En 2026, le Ninja Foodi MAX Double Stack XL est le double panier le plus facile à caser, le Ninja Foodi FlexDrawer convient aux grandes familles, et le Philips Airfryer Série 3000 XL reste une valeur sûre en simple panier.</p>
-<p>Ce comparatif s’appuie sur les fiches techniques des fabricants, des avis indépendants et les retours d’acheteurs vérifiés. Il ne retient que des modèles vendus en Europe en 2026. Vous trouverez toute la sélection sur notre page <a href="/fr/guides/airfryers">airfryers</a>.</p>
-
+    fr: `<p><strong>Choisissez deux zones si vous préparez souvent un plat et un accompagnement avec des réglages différents ; choisissez un panier unique si vous privilégiez une surface continue et une seule préparation.</strong> Le double panier n’est pas automatiquement préférable pour une famille. La forme des tiroirs, vos recettes et la place dans la cuisine comptent autant que le nombre de litres.</p>
+<p>Ce comparatif documentaire prolonge notre <a href="/fr/guides/airfryers">guide des airfryers</a>. Nous distinguons les caractéristiques annoncées par les fabricants des conclusions pratiques que nous en tirons, sans revendiquer d’essais de cuisson.</p>
 <h2>Simple ou double panier : la vraie différence</h2>
-<p>Un airfryer simple panier possède une seule cuve, une seule résistance et un seul réglage de temps et de température. Un double panier réunit en pratique deux airfryers dans un même boîtier : deux tiroirs, deux résistances, et des réglages indépendants pour chaque zone. Vous pouvez ainsi rôtir des cuisses de poulet à 200 °C d’un côté et des légumes à 180 °C de l’autre.</p>
-<p>Chez Ninja, deux fonctions rendent ce format vraiment pratique. <strong>Smart Finish</strong> décale le départ de la zone la plus courte pour que les deux plats soient prêts au même moment. <strong>Match Cook</strong> copie les réglages d’une zone sur l’autre quand vous préparez une grande quantité du même aliment.</p>
-<p>Attention à un piège de vocabulaire : un modèle « Dual » n’a pas forcément deux paniers. Le Cosori Dual Blaze, par exemple, est un simple panier équipé de deux résistances (en haut et en bas). Il cuit plus uniformément, mais un seul plat à la fois.</p>
-
-<h2>Les critères pour bien choisir</h2>
-<ul>
-<li><strong>La taille du foyer.</strong> Pour une ou deux personnes, une cuve de 4 à 5 litres suffit. De trois à cinq personnes, un simple panier de 6 litres et plus fonctionne pour un plat unique, mais le double panier devient plus confortable pour un repas complet. Au-delà, visez 9 à 10 litres au total.</li>
-<li><strong>L’encombrement.</strong> Les doubles paniers côte à côte sont larges : environ 45 cm pour le FlexDrawer. Les modèles empilés, comme le Double Stack XL, sont plus étroits (environ 28 cm) mais plus hauts. Mesurez la place sous vos meubles hauts et laissez de l’espace pour la vapeur qui s’échappe à l’arrière.</li>
-<li><strong>La puissance.</strong> Les doubles paniers Ninja affichent 2 470 W, contre 1 500 à 2 000 W environ pour les simples paniers présentés ici. Cela reste compatible avec une prise standard, à condition de ne pas brancher l’appareil sur une multiprise déjà chargée.</li>
-<li><strong>La forme de la cuve.</strong> Deux zones de 4,75 litres ne permettent pas de cuire un gros poulet entier. Si c’est important pour vous, cherchez un modèle à séparateur amovible (FlexDrawer) ou un grand simple panier.</li>
-<li><strong>L’entretien.</strong> Deux paniers, c’est deux cuves et deux grilles à laver. La plupart sont compatibles lave-vaisselle selon les fabricants, mais un lavage à la main préserve plus longtemps le revêtement antiadhésif.</li>
-<li><strong>Les fonctions utiles.</strong> Synchronisation des zones, programmes automatiques, déshydratation, hublot ou application : ne payez que pour ce que vous utiliserez vraiment.</li>
-</ul>
-
-<h2>Les modèles à connaître en 2026</h2>
-
-<h3>1. Ninja Foodi MAX Double Stack XL (9,5 L) : le double panier le plus compact</h3>
-<p>Ce Ninja superpose deux tiroirs de 4,75 litres au lieu de les placer côte à côte. Résultat : environ 28 cm de large seulement, soit l’emprise d’un simple panier pour une capacité totale de 9,5 litres. Il propose six fonctions (Air Fry, Max Crisp, rôtir, cuire au four, déshydrater, réchauffer), une puissance de 2 470 W et des grilles étagées qui permettent de cuire sur quatre niveaux. Smart Finish et Match Cook sont de la partie.</p>
-<p><strong>Points forts :</strong> faible largeur, deux zones indépendantes, synchronisation des fins de cuisson.<br><strong>Limites :</strong> appareil haut (environ 38,5 cm) et lourd ; chaque tiroir reste trop petit pour un poulet entier.<br><strong>Pour qui :</strong> les familles de trois à cinq personnes qui manquent de largeur sur le plan de travail.</p>
-
-<h3>2. Ninja Foodi FlexDrawer (10,4 L) : le plus polyvalent pour les grandes familles</h3>
-<p>Le FlexDrawer (AF500EU) propose un grand tiroir de 10,4 litres avec un séparateur amovible. Avec le séparateur, vous obtenez deux zones indépendantes de 5,2 litres. Sans lui, la « MegaZone » accueille un poulet entier, un rôti ou une grande plaque de frites. Il affiche 2 470 W, Smart Finish et Match Cook. Pour aller plus loin, consultez notre <a href="/fr/blog/test-ninja-foodi-flexdrawer">avis complet sur le Ninja Foodi FlexDrawer</a>.</p>
-<p><strong>Points forts :</strong> le seul format qui combine deux zones et une grande cuve unique, une capacité généreuse.<br><strong>Limites :</strong> environ 45 cm de large et plus de 9 kg ; trop grand pour un couple.<br><strong>Pour qui :</strong> les foyers de cinq personnes et plus, ou ceux qui cuisinent souvent de grosses pièces.</p>
-
-<h3>3. Ninja Foodi MAX Dual Zone (AF400EU) : le double panier côte à côte classique</h3>
-<p>C’est le modèle qui a popularisé le format : deux paniers de 4,75 litres côte à côte, 9,5 litres au total, 2 470 W, six fonctions, Smart Finish et Match Cook. Il est plus large que le Double Stack XL mais moins haut, ce qui convient mieux sous des meubles hauts bas. Notre <a href="/fr/blog/test-ninja-foodi-max-dual-zone">avis sur le Ninja Foodi MAX Dual Zone</a> détaille ses forces et ses limites.</p>
-<p><strong>Points forts :</strong> paniers faciles d’accès, format éprouvé.<br><strong>Limites :</strong> encombrant en largeur ; pas de grande zone unique.<br><strong>Pour qui :</strong> les familles qui ont de la longueur de plan de travail disponible.</p>
-
-<h3>4. Philips Airfryer Série 3000 XL (6,2 L) : la valeur sûre en simple panier</h3>
-<p>Ce Philips (HD9270) offre une cuve de 6,2 litres pour environ 1,2 kg d’aliments, une puissance de 2 000 W, la technologie Rapid Air et un écran tactile avec sept programmes. L’application NutriU propose des recettes. C’est un simple panier généreux, capable de nourrir trois ou quatre personnes quand on cuit un seul plat.</p>
-<p><strong>Points forts :</strong> marque reconnue, cuisson homogène selon de nombreux avis, utilisation très simple.<br><strong>Limites :</strong> un seul plat à la fois ; pas de deuxième zone pour l’accompagnement.<br><strong>Pour qui :</strong> les personnes seules, les couples et les petites familles.</p>
-
-<h3>5. Cosori Dual Blaze (6,4 L) : un simple panier à deux résistances</h3>
-<p>Malgré son nom, le Dual Blaze n’a qu’un seul panier de 6,4 litres. Sa particularité : une résistance en haut et une en bas, qui permettent de cuire sans avoir à secouer le panier ni à préchauffer. Il propose douze fonctions, une plage de 80 à 205 °C et une connexion à l’application VeSync, compatible Alexa et Google Assistant.</p>
-<p><strong>Points forts :</strong> cuisson uniforme sans retourner les aliments, connecté.<br><strong>Limites :</strong> un seul plat à la fois, malgré le mot « Dual ».<br><strong>Pour qui :</strong> les couples et petites familles qui veulent un appareil connecté.</p>
-
-<h3>6. Moulinex Easy Fry Max (5 L) : l’entrée de gamme simple et efficace</h3>
-<p>L’Easy Fry Max offre 5 litres, 1 500 W, dix programmes automatiques et une plage de 70 à 200 °C. C’est un appareil sans fioritures, facile à prendre en main, qui suffit pour une ou deux personnes.</p>
-<p><strong>Points forts :</strong> compact, simple, puissance modérée.<br><strong>Limites :</strong> capacité juste au-delà de deux personnes ; une seule zone.<br><strong>Pour qui :</strong> une première découverte de la cuisson à l’air chaud, ou une petite cuisine.</p>
-
-<h2>Tableau comparatif</h2>
-<table>
-<thead><tr><th>Modèle</th><th>Type</th><th>Capacité</th><th>Puissance</th><th>Idéal pour</th></tr></thead>
-<tbody>
-<tr><td>Ninja Foodi MAX Double Stack XL</td><td>Double panier empilé</td><td>9,5 L (2 × 4,75 L)</td><td>2 470 W</td><td>Familles, plan de travail étroit</td></tr>
-<tr><td>Ninja Foodi FlexDrawer</td><td>Double zone avec séparateur amovible</td><td>10,4 L (2 × 5,2 L)</td><td>2 470 W</td><td>Grandes familles, poulet entier</td></tr>
-<tr><td>Ninja Foodi MAX Dual Zone AF400</td><td>Double panier côte à côte</td><td>9,5 L (2 × 4,75 L)</td><td>2 470 W</td><td>Familles avec de la place</td></tr>
-<tr><td>Philips Airfryer Série 3000 XL</td><td>Simple panier</td><td>6,2 L</td><td>2 000 W</td><td>1 à 4 personnes</td></tr>
-<tr><td>Cosori Dual Blaze</td><td>Simple panier, 2 résistances</td><td>6,4 L</td><td>Environ 1,7 kW</td><td>Couples, usage connecté</td></tr>
-<tr><td>Moulinex Easy Fry Max</td><td>Simple panier</td><td>5 L</td><td>1 500 W</td><td>1 à 2 personnes, petit espace</td></tr>
-</tbody>
-</table>
-
-<h2>Qui devrait choisir quoi ?</h2>
-<ul>
-<li><strong>Personne seule ou couple :</strong> un simple panier de 4 à 6 litres. Le Moulinex Easy Fry Max ou le Philips Série 3000 XL suffisent largement.</li>
-<li><strong>Famille de trois ou quatre personnes :</strong> un double panier vous fera gagner un cycle de cuisson pour chaque repas complet. Le Double Stack XL est le plus simple à caser.</li>
-<li><strong>Famille de cinq personnes et plus :</strong> le FlexDrawer, pour ses deux zones de 5,2 litres et sa grande cuve unique.</li>
-<li><strong>Petite cuisine :</strong> un simple panier compact, ou un double panier empilé si vous avez de la hauteur.</li>
-<li><strong>Vous aimez les appareils connectés :</strong> le Cosori Dual Blaze, en gardant en tête qu’il ne cuit qu’un plat à la fois.</li>
-</ul>
-<p>Pour affiner selon votre foyer, lisez aussi notre guide pour <a href="/fr/blog/comment-choisir-airfryer-famille">choisir un airfryer pour toute la famille</a>.</p>
-
-<h2>Les erreurs à éviter</h2>
-<ul>
-<li><strong>Additionner les litres :</strong> 2 × 4,75 litres ne valent pas une cuve de 9,5 litres. Chaque zone a la taille d’un petit airfryer.</li>
-<li><strong>Surcharger les paniers :</strong> l’air doit circuler. Une couche trop épaisse donne des frites molles, quel que soit le modèle.</li>
-<li><strong>Confondre « Dual » et double panier :</strong> vérifiez toujours le nombre de tiroirs.</li>
-<li><strong>Oublier la hauteur :</strong> un modèle empilé peut ne pas passer sous des meubles hauts, et la vapeur abîme les façades à la longue.</li>
-<li><strong>Acheter trop grand :</strong> un double panier pour deux personnes, c’est plus de place occupée et plus de nettoyage pour un bénéfice faible.</li>
-</ul>
-
-<h2>Utilisation et sécurité</h2>
-<p>Branchez l’appareil directement sur une prise murale, surtout pour un modèle de 2 470 W, et évitez de le faire fonctionner en même temps qu’une bouilloire ou un four sur la même multiprise. Laissez une dizaine de centimètres libres autour et à l’arrière pour l’évacuation de l’air chaud. Ne posez rien sur le dessus pendant la cuisson et utilisez des ustensiles en silicone ou en bois pour préserver le revêtement. Pour les recettes et l’entretien au quotidien, notre <a href="/fr/guides/airfryer-vs-four">guide airfryer ou four</a> donne d’autres repères.</p>
-
+<p>Un panier unique offre un espace continu. Deux zones indépendantes permettent des durées et températures distinctes. Un troisième format combine une grande cuve et un séparateur amovible : il passe d’une grande préparation à deux zones.</p>
+<p>Attention aux noms commerciaux. Le <strong>Cosori Dual Blaze Smart Air Fryer - 6.4L</strong> possède un panier unique, visible sur la <a href="https://cosori.com/products/dual-blaze-air-fryer">fiche officielle de ce format</a> (version américaine ; vérifiez la référence et la tension européennes avant achat) : le mot « Dual » ne suffit pas à identifier deux tiroirs. Vérifiez le plan de l’appareil et la description de la référence exacte. De même, une application de recettes ne signifie pas automatiquement que l’appareil dispose d’une commande à distance.</p>
+<h2>Les critères pour décider</h2>
+<table><thead><tr><th>Votre besoin</th><th>Format à examiner</th><th>Compromis</th></tr></thead><tbody>
+<tr><td>Une seule préparation, petites quantités</td><td>Panier unique</td><td>Plat et accompagnement peuvent demander deux cycles</td></tr>
+<tr><td>Deux préparations à températures différentes</td><td>Deux zones indépendantes</td><td>Chaque zone a sa capacité propre</td></tr>
+<tr><td>Une grande pièce et des usages variés</td><td>Tiroir avec séparateur amovible</td><td>Grand tiroir à manipuler et à nettoyer</td></tr>
+<tr><td>Peu de largeur disponible</td><td>Tiroirs superposés</td><td>Vérifier profondeur et hauteur, pas seulement largeur</td></tr>
+</tbody></table>
+<p>Deux tiroirs ne sont pas toujours utilisés ensemble. Certains modèles, dont le SL400EU selon sa fiche, permettent de n’en utiliser qu’un. Cela ne donne pas pour autant une mesure de la consommation de cette zone : notre <a href="/fr/blog/airfryer-economies-energie">guide énergie</a> explique la différence entre puissance annoncée et consommation du repas.</p>
+<h2>DoubleStack XL ou FlexDrawer : deux formats différents</h2>
+<p>Le <strong>Ninja Foodi MAX Double Stack XL</strong> SL400EU propose deux tiroirs superposés de 4,75 L, soit 9,5 L au total. Ninja annonce 28 cm de largeur, 47 cm de profondeur et 38,5 cm de hauteur. Ce format peut convenir quand la largeur manque, mais vérifiez l’ouverture des tiroirs et le dégagement requis par la notice.</p>
+<p>Le <strong>Ninja Foodi FlexDrawer</strong> AF500EU dispose d’un tiroir de 10,4 L que l’on peut diviser en deux zones de 5,2 L. L’intérêt est la zone continue lorsqu’on retire le séparateur. Pour une grande pièce, vérifiez toujours les dimensions et la charge recommandée ; la capacité totale ne garantit pas que n’importe quel plat entrera. Consultez notre <a href="/fr/blog/test-ninja-foodi-flexdrawer">avis documentaire sur le FlexDrawer</a> pour poursuivre.</p>
+<p>Les dimensions de l’AF500EU diffèrent entre certaines pages officielles consultées. Nous ne retenons donc pas un encombrement chiffré unique ici : vérifiez la fiche dimensionnelle de la version commandée et, en cas de doute, demandez confirmation au fabricant.</p>
+<h2>Synchroniser ne signifie pas copier les réglages</h2>
+<p>Sur le DoubleStack XL, Ninja décrit le mode SYNC comme une coordination de fin de cuisson entre les deux tiroirs. La copie des réglages répond à un autre usage : appliquer la même préparation aux deux zones. Vérifiez le vocabulaire et les limites dans la notice, car les noms des fonctions varient selon le marché et le modèle.</p>
+<p>Une synchronisation ne remplace pas le choix d’une durée adaptée à chaque aliment. Ne supposez pas que toutes les combinaisons de modes ou toutes les charges sont équivalentes.</p>
+<h2>Les alternatives à regarder</h2>
+<p>Le <strong>Ninja Foodi MAX Dual Zone</strong> propose une disposition côte à côte : notre <a href="/fr/blog/test-ninja-foodi-max-dual-zone">fiche du Foodi MAX Dual Zone</a> aide à examiner ce format. Pour un panier unique, le <strong>Philips Airfryer Série 3000 XL</strong>, le <strong>Cosori Dual Blaze Smart Air Fryer - 6.4L</strong> ou le <strong>Moulinex Easy Fry Max 5L</strong> sont des pistes du catalogue. Comparez leurs références et leurs notices avant de conclure à partir du nom de la gamme.</p>
+<p>Si votre question porte d’abord sur les quantités, notre guide <a href="/fr/blog/comment-choisir-airfryer-famille">choisir un airfryer pour sa famille</a> distingue accompagnement, repas complet et grande pièce.</p>
+<h2>Nettoyage, rangement et pièces de rechange</h2>
+<p>Deux tiroirs représentent plusieurs éléments à laver ; un tiroir modulable peut être plus difficile à placer dans un petit évier. Vérifiez les consignes de lave-vaisselle, l’accès aux plaques et le catalogue de pièces. Une bonne décision tient aussi compte de votre routine de nettoyage.</p>
+<p>Les grilles et paniers doivent correspondre à la référence exacte. Débranchez et laissez refroidir l’appareil avant l’entretien ; ne transposez pas une méthode de nettoyage d’une marque à une autre sans vérifier sa notice.</p>
 <h2>Notre verdict</h2>
-<p>Le double panier n’est pas « meilleur » dans l’absolu : il répond à un besoin précis, celui de cuire deux préparations différentes en même temps pour plusieurs personnes. Pour une famille, le <strong>Ninja Foodi MAX Double Stack XL</strong> est le choix le plus équilibré grâce à son faible encombrement en largeur. Pour les grandes tablées, le <strong>Ninja Foodi FlexDrawer</strong> apporte en plus une grande zone unique. Pour un ou deux convives, un bon simple panier comme le <strong>Philips Airfryer Série 3000 XL</strong> reste plus pratique, plus compact et plus facile à entretenir.</p>`,
+<p>Pour deux préparations quotidiennes et peu de largeur, examinez le DoubleStack XL. Pour alterner deux zones et une grande cuve, regardez le FlexDrawer. Pour une seule préparation, un panier unique peut rester le choix le plus simple. Si vos recettes nécessitent de grands plats ou plusieurs fournées, comparez aussi <a href="/fr/guides/airfryer-vs-four">l’usage de l’airfryer et du four</a>. Nous ne désignons pas de gagnant universel sans connaître vos besoins.</p><h2>Sources et méthode de cette révision</h2><p>Révision documentaire du 5 décembre 2026. Les caractéristiques sont celles annoncées par les fabricants pour les références indiquées. Nous n’avons réalisé ni essai de cuisson, ni mesure acoustique, ni test de longévité pour cet article. Les liens marchands restent distincts des sources techniques.</p><ul><li><a href="https://www.mi.com/global/product/xiaomi-smart-air-fryer-pro-4l/specs/">Xiaomi — Smart Air Fryer Pro 4 L MAF05 : caractéristiques</a> : Volume, puissance nominale et dimensions du modèle.</li><li><a href="https://www.sharkninja.fr/air-fryer-ninja-doublestack-xl-verticale--9.5l-6-en-1-gris/SL400EU.html">Ninja — DoubleStack XL SL400EU</a> : Deux tiroirs, encombrement et fonctionnement SYNC ; les gains annoncés restent ceux du fabricant.</li><li><a href="https://support.sharkninja.fr/fr/article/SC3A9rie-AF500EU-Friteuse-sans-huile-Ninja-Foodi-Flex-FAQ-fr">Ninja — FAQ de la série AF500EU</a> : Tiroir de 10,4 L, deux zones de 5,2 L et puissance nominale.</li><li><a href="https://www.mi.com/global/support/faq/details/KA-12824/">Xiaomi — entretien du Smart Air Fryer Pro 4 L</a> : Consignes de nettoyage ; la notice livrée avec votre version reste la référence.</li></ul>`,
 
     en: `<p><strong>Choose a dual basket air fryer if you regularly cook for three or more people and want a main and a side ready at the same time; choose a single basket if you cook for one or two, or if your worktop is small.</strong> In 2026, the Ninja Foodi MAX Double Stack XL is the easiest dual basket model to fit in, the Ninja Foodi FlexDrawer suits large families, and the Philips Airfryer 3000 Series XL is still the safe bet if you want a single basket.</p>
 <p>This comparison is based on manufacturer specifications, independent reviews and verified buyer feedback. It only includes models sold in Europe in 2026. You’ll find all our picks on our <a href="/en/guides/airfryers">air fryers</a> page.</p>

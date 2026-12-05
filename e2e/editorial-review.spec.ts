@@ -1,0 +1,39 @@
+import { test, expect } from '@playwright/test'
+
+// Keep synthetic visits out of the analytics endpoint's per-IP rate budget.
+// Endpoint behavior is covered by its dedicated unit tests.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    const send = navigator.sendBeacon?.bind(navigator)
+    if (send) navigator.sendBeacon = (url, data) => (String(url).includes('/api/vitals') ? true : send(url, data))
+  })
+  await page.route('**/api/vitals', (route) => route.fulfill({ status: 204 }))
+})
+
+const paths = [
+  '/fr/guides/airfryers',
+  '/fr/blog/comment-choisir-airfryer-famille',
+  '/fr/blog/airfryer-economies-energie',
+  '/fr/blog/airfryer-simple-vs-double-panier',
+]
+for (const path of paths) {
+  test(`documented review remains readable on a phone: ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const response = await page.goto(path)
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('h1')).toHaveCount(1)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://homenura.com${path}`)
+    await expect(page.locator('main')).toContainText('5 décembre 2026')
+    const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((value) => JSON.parse(value))
+    const faq = schemas.find((value) => value['@type'] === 'FAQPage')
+    expect(faq).toBeDefined()
+    for (const item of faq.mainEntity) {
+      await expect(page.locator('main')).toContainText(item.name)
+      await expect(page.locator('main')).toContainText(item.acceptedAnswer.text)
+    }
+    const links = await page.locator('a[href*="amazon.fr/dp/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
+    expect(links.length).toBeGreaterThan(0)
+    expect(links.every((link) => new URL(link).searchParams.get('tag') === 'homenuraen05-21')).toBe(true)
+  })
+}

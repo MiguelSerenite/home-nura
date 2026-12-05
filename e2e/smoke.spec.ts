@@ -1,4 +1,14 @@
 import { test, expect, type Page } from '@playwright/test'
+
+// Keep synthetic visits out of the analytics endpoint's per-IP rate budget.
+// Endpoint behavior is covered by its dedicated unit tests.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    const send = navigator.sendBeacon?.bind(navigator)
+    if (send) navigator.sendBeacon = (url, data) => (String(url).includes('/api/vitals') ? true : send(url, data))
+  })
+  await page.route('**/api/vitals', (route) => route.fulfill({ status: 204 }))
+})
 import { AMAZON_ASSOCIATE_DISCLOSURE } from '../lib/affiliate-disclosure'
 import { LANGUAGES } from '../lib/i18n'
 
