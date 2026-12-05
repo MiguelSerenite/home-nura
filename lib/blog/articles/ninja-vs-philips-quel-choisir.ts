@@ -63,7 +63,7 @@ export const article: BlogArticle = {
 <tr><td>Ninja Foodi FlexDrawer AF500EU</td><td>10,4 L, unico cassetto o 2 zone da 5,2 L</td><td>Alterni una preparazione larga e due regolazioni.</td></tr>
 <tr><td>Ninja Foodi MAX Dual Zone AF400EU</td><td>9,5 L, due cassetti affiancati</td><td>Vuoi estrarre separatamente le preparazioni.</td></tr>
 <tr><td>Ninja Foodi MAX Double Stack XL SL400EU</td><td>9,5 L, due cassetti verticali</td><td>Valuti un diverso uso della larghezza del piano.</td></tr>
-<tr><td>Philips Airfryer Serie 3000 XL HD9270/90</td><td>6,2 L, un cestello</td><td>Una preparazione; la scheda lo indica non connesso.</td></tr>
+<tr><td><a href="https://www.home-appliances.philips/it/it/p/HD9270_90">Philips HD9270/90 (Serie 3000 XL)</a></td><td>6,2 L, un cestello</td><td>Una preparazione; la scheda lo indica non connesso.</td></tr>
 <tr><td>Philips NA352/00</td><td>9 L, doppio cestello</td><td>Vuoi confrontare una soluzione Philips a due zone.</td></tr>
 <tr><td>Philips Airfryer Combi XXL Connected HD9880/90</td><td>8,3 L, un cestello</td><td>Ti interessano termosonda e connettività dichiarate.</td></tr></tbody></table>
 <p>I dati della tabella provengono dalle schede ufficiali elencate sotto. Non sono risultati di cottura misurati da Homenura. Le capacità totali non sono superfici utilizzabili equivalenti e non danno un numero certo di porzioni.</p>
