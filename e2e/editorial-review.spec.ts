@@ -11,6 +11,8 @@ test.beforeEach(async ({ page }) => {
 })
 
 const paths = [
+  '/de/vs/thermomix-oder-monsieur-cuisine',
+  '/fr/blog/robot-cuiseur-connecte-comparatif',
   '/it/guides/airfryers',
   '/it/blog/test-ninja-foodi-flexdrawer',
   '/it/blog/ninja-vs-philips-quel-choisir',
@@ -37,7 +39,7 @@ for (const path of paths) {
     await expect(page.locator('h1')).toHaveCount(1)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://homenura.com${path}`)
-    await expect(page.locator('main')).toContainText(path.startsWith('/it/') ? '5 dicembre 2026' : path.startsWith('/en/') ? '5 December 2026' : '5 décembre 2026')
+    await expect(page.locator('main')).toContainText(path.startsWith('/de/') ? '5. Dezember 2026' : path.startsWith('/it/') ? '5 dicembre 2026' : path.startsWith('/en/') ? '5 December 2026' : '5 décembre 2026')
     if (path.startsWith('/en/blog/')) {
       await expect(page.getByRole('region', { name: 'In brief' })).toBeVisible()
     }
@@ -51,6 +53,6 @@ for (const path of paths) {
     }
     const links = await page.locator(path.startsWith('/it/') ? 'a[href*="amazon.it/"]' : 'a[href*="amazon.fr/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
     expect(links.length).toBeGreaterThan(0)
-    expect(links.every((link) => new URL(link).searchParams.get('tag') === (path.startsWith('/it/') ? 'homaviseit-21' : path.startsWith('/en/') ? 'homaviseuk-21' : 'homenuraen05-21'))).toBe(true)
+    expect(links.every((link) => new URL(link).searchParams.get('tag') === (path.startsWith('/de/') ? 'homavisede-21' : path.startsWith('/it/') ? 'homaviseit-21' : path.startsWith('/en/') ? 'homaviseuk-21' : 'homenuraen05-21'))).toBe(true)
   })
 }
