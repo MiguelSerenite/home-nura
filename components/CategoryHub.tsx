@@ -336,7 +336,7 @@ export default async function CategoryHub({
             <div className="grid gap-4 sm:grid-cols-2">
               {review.paths.map((item) => (
                 <div key={item.href} className="rounded-2xl border border-slate-200 bg-white p-5">
-                  <h3 className="font-semibold text-brand-700"><Link href={item.href} className="underline underline-offset-4">{item.title}</Link></h3>
+                  <h3 className="font-semibold text-brand-700"><Link href={item.href} prefetch={false} className="underline underline-offset-4">{item.title}</Link></h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-700">{item.text}</p>
                 </div>
               ))}

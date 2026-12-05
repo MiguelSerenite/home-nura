@@ -31,12 +31,12 @@ Après correction, le contrôle axe sur les cinq pages à 390 pixels ne remonte 
 
 ## Mesures mobiles avant / après
 
-Lighthouse 12.6.1 sur la compilation locale, Moto G Power émulé, écran 412 × 823, ralentissement CPU ×4, réseau simulé 150 ms / 1 638,4 kbit/s. Une mesure par page et par état ; les fluctuations du laboratoire ne sont pas une mesure du trafic réel. Aucune donnée CrUX exploitable n’est disponible pour ce lot, et l’INP terrain n’est pas mesuré. Aucune image ni aucun script client n’est ajouté pour le contenu éditorial.
+Lighthouse 12.6.1 sur la compilation locale, Moto G Power émulé, écran 412 × 823, ralentissement CPU ×4, réseau simulé 150 ms / 1 638,4 kbit/s. Une mesure par page et par état ; les fluctuations du laboratoire ne sont pas une mesure du trafic réel. Aucune donnée CrUX exploitable n’est disponible pour ce lot, et l’INP terrain n’est pas mesuré. Aucune image ni aucun script client n’est ajouté pour le contenu éditorial. Le préchargement automatique des huit nouveaux liens de parcours est désactivé : la mesure intermédiaire avait révélé des requêtes anticipées vers les guides, sans nécessité pour lire le dossier.
 
 | Page | Performance avant → après | LCP avant → après | CLS avant → après | TBT avant → après | Transfert avant → après | Scripts avant → après |
 | --- | --- | --- | --- | --- | --- | --- |
 | Accueil FR | 91 → 91 | 3.51 → 3.51 s | 0.000 → 0.000 | 2 → 2 ms | 725 → 725 Kio | 203 → 203 Kio |
-| Dossier hubs | 93 → 94 | 3.22 → 3.14 s | 0.000 → 0.000 | 3 → 3 ms | 415 → 463 Kio | 202 → 208 Kio |
+| Dossier hubs | 93 → 94 | 3.22 → 3.14 s | 0.000 → 0.000 | 3 → 2 ms | 415 → 415 Kio | 202 → 202 Kio |
 | Guide box domotique | 95 → 95 | 2.91 → 2.91 s | 0.000 → 0.000 | 4 → 2 ms | 425 → 420 Kio | 204 → 204 Kio |
 | Liste du blog FR | 93 → 93 | 3.29 → 3.29 s | 0.000 → 0.000 | 4 → 4 ms | 481 → 481 Kio | 204 → 204 Kio |
 
