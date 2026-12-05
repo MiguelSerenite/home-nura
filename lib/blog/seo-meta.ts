@@ -39,7 +39,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Portable Air Conditioner Without a Hose? 2026 Guide", description: "Portable air conditioner without a hose? The truth about evaporative coolers vs real air conditioning, energy use, typical models and a comparison table." },
   },
   "comment-choisir-airfryer-famille": {
-    fr: { title: "Comment choisir un airfryer pour sa famille : guide 2026", description: "Choisissez l'airfryer idéal selon la taille de votre famille, votre budget et vos besoins : capacités, fonctionnalités et meilleurs modèles de 2026." },
+    fr: { title: "Comment choisir un airfryer pour sa famille : guide 2026", description: "Quel airfryer pour vos repas familiaux ? Comparez surface des paniers, zones de cuisson, encombrement et entretien avant de choisir une référence." },
     en: { title: "How to Choose an Air Fryer for Your Family (2026 Guide)", description: "How to choose the right air fryer for your family size, budget and needs, with a comparison of capacities, features and the best models for 2026." },
     de: { title: "Airfryer für die Familie wählen: Ratgeber 2026", description: "Welche Heißluftfritteuse passt zu Ihrer Familie? Fassungsvermögen nach Personenzahl, Budget, Funktionen und die besten Airfryer-Modelle 2026 im Vergleich." },
     es: { title: "Cómo elegir freidora de aire para tu familia: guía 2026", description: "Elige la freidora de aire ideal según cuántos sois en casa, tu presupuesto y lo que necesitas: capacidades, funciones y los mejores modelos de 2026." },
@@ -627,7 +627,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Smart Smoke Detectors & Alarms 2026: 6 Compared", description: "Netatmo is our best smart smoke alarm for 2026: EN 14604, no hub, 10-year battery. X-Sense is the value pick for several rooms; add the Netatmo CO alarm." },
   },
   "airfryer-economies-energie": {
-    fr: { title: "Airfryer et économies d'énergie : le calcul en kWh 2026", description: "Un airfryer consomme souvent 2 à 3 fois moins qu'un four : calculs en kWh, hypothèses expliquées, économies annuelles et modèles adaptés à chaque foyer." },
+    fr: { title: "Airfryer et économies d'énergie : le calcul en kWh 2026", description: "Calculez le coût d’une cuisson en kWh : puissance, durée, tarif et nombre de fournées. Une méthode transparente, sans économie universelle promise." },
     en: { title: "Air Fryer Energy Savings 2026: The Maths in kWh", description: "An air fryer often uses a half to a third of the electricity an oven does: kWh calculations, clear assumptions, yearly savings and models for every home." },
     de: { title: "Airfryer und Energiesparen 2026: die Rechnung in kWh", description: "Eine Heißluftfritteuse braucht oft nur ein Drittel bis halb so viel Strom wie ein Backofen: kWh-Rechnung, Annahmen, Ersparnis pro Jahr, passende Modelle." },
     es: { title: "Freidora de aire y ahorro energético 2026: cálculo en kWh", description: "Una freidora de aire suele gastar de 2 a 3 veces menos que el horno: cálculos en kWh, supuestos explicados, ahorro anual y modelos para cada hogar." },
@@ -639,7 +639,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Air Fryer Energy Savings 2026: The Math in kWh", description: "An air fryer often uses 2 to 3 times less electricity than an oven. Calculations in kWh, clear assumptions, yearly savings and models for every household." },
   },
   "airfryer-simple-vs-double-panier": {
-    fr: { title: "Airfryer simple ou double panier : que choisir en 2026 ?", description: "Simple ou double panier ? Capacité, encombrement, puissance et usage comparés, avec les modèles Ninja, Philips, Cosori et Moulinex à connaître en 2026." },
+    fr: { title: "Airfryer simple ou double panier : que choisir en 2026 ?", description: "Un ou deux paniers selon vos recettes ? Comparez surface utile, zones indépendantes et encombrement, avec les formats DoubleStack XL et FlexDrawer." },
     en: { title: "Single vs Dual Basket Air Fryer: Which Is Better? (2026)", description: "Single or dual basket air fryer? Capacity, footprint, power and everyday use compared, plus the Ninja, Philips, Cosori and Moulinex models to know in 2026." },
     de: { title: "Airfryer mit 2 Kammern oder Einzelkorb: Was passt 2026?", description: "Heißluftfritteuse mit Einzelkorb oder Doppelkammer? Volumen, Platz, Leistung und Alltag im Vergleich, mit Modellen von Ninja, Philips, Cosori und Moulinex." },
     es: { title: "Freidora de aire de una o dos cestas: cuál elegir en 2026", description: "¿Una o dos cestas? Comparamos capacidad, espacio, potencia y uso diario, con los modelos de Ninja, Philips, Cosori y Moulinex que conviene conocer en 2026." },

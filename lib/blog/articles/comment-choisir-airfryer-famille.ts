@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: 'How to Choose an Air Fryer for Your Family: Complete Guide 2026',
   },
   excerpt: {
-    fr: 'Découvrez comment choisir l\'airfryer idéal selon la taille de votre famille, votre budget et vos besoins. Comparatif des capacités, fonctionnalités et meilleurs modèles 2026.',
+    fr: "Quel airfryer pour vos repas familiaux ? Comparez surface des paniers, zones de cuisson, encombrement et entretien avant de choisir une référence.",
     en: 'How to choose the right air fryer for your family size, budget and needs, with capacities, features and the best 2026 models compared.',
     de: 'Welcher Airfryer passt zu Ihrer Familie? So wählen Sie die richtige Heißluftfritteuse nach Familiengröße, Budget und Bedarf: Fassungsvermögen, Funktionen und die besten Modelle 2026 im Vergleich.',
     es: 'Te explicamos cómo elegir la freidora de aire ideal según cuántos sois en casa, tu presupuesto y lo que cocinas. Comparamos capacidades, funciones y los mejores modelos de 2026.',
@@ -50,171 +50,31 @@ export const article: BlogArticle = {
     ca: 'How to choose the right air fryer for your family: size, budget and needs, with capacities, features and the best models for 2026 compared.',
   },
   content: {
-    fr: `<h2>Pourquoi le choix d'un airfryer familial ne s'improvise pas</h2>
-<p>Acheter un airfryer pour une famille de 4 personnes et pour un couple, ce n'est pas du tout la même chose. La capacité du panier, la puissance, les fonctionnalités et le budget varient considérablement selon vos besoins réels. L'offre est très large en 2026, et il est facile de se tromper si l'on ne sait pas exactement quoi regarder.</p>
-<p>Ce guide vous accompagne pas à pas dans votre choix, avec des recommandations concrètes basées sur la taille de votre foyer, vos habitudes culinaires et votre budget. Nos recommandations s'appuient sur les fiches techniques des fabricants, des évaluations indépendantes et les avis d'acheteurs vérifiés.</p>
-
+    fr: `<p><strong>Pour une famille, choisissez d’abord selon le repas à préparer : un grand panier pour une seule préparation, deux zones si le plat et l’accompagnement demandent des réglages différents.</strong> Le nombre de personnes annoncé sur la boîte ne garantit pas qu’un repas complet tiendra en une seule fois. Avant de commander, comparez la surface des paniers, la place sur le plan de travail et les pièces à nettoyer.</p>
+<p>Ce guide complète notre <a href="/fr/guides/airfryers">dossier pour choisir un airfryer</a>. Il explique la décision ; les fiches liées permettent ensuite de comparer les références.</p>
 <h2>Étape 1 : Déterminer la capacité idéale selon votre famille</h2>
-<p>La capacité est le critère numéro un. Un panier trop petit vous obligera à cuisiner en plusieurs fournées, ce qui annule l'avantage de rapidité de l'airfryer. À l'inverse, un modèle trop grand consommera plus d'énergie et prendra plus de place sur votre plan de travail.</p>
-
-<h3>Tableau des capacités recommandées</h3>
-<table>
-<thead>
-<tr><th>Taille du foyer</th><th>Capacité recommandée</th><th>Exemple de portion</th><th>Modèles recommandés</th></tr>
-</thead>
-<tbody>
-<tr><td>1-2 personnes</td><td>2 à 4 litres</td><td>400g de frites, 2 cuisses de poulet</td><td>Xiaomi Smart Air Fryer Pro 4L</td></tr>
-<tr><td>3-4 personnes</td><td>4,5 à 6 litres</td><td>800g de frites, 4 pilons de poulet</td><td>Philips Airfryer 3000 XL, Cosori Dual Blaze</td></tr>
-<tr><td>5-6 personnes</td><td>6 à 8 litres</td><td>1,2 kg de frites, poulet entier moyen</td><td>Ninja Foodi MAX Dual Zone</td></tr>
-<tr><td>6+ personnes</td><td>8 litres et plus</td><td>1,5 kg de frites, grand poulet rôti</td><td>Ninja Foodi FlexDrawer, Philips Combi XXL</td></tr>
-</tbody>
-</table>
-
-<p><strong>Règle pratique :</strong> comptez environ 1,5 litre de capacité par personne pour des frites, et 2 litres par personne si vous cuisinez régulièrement des pièces de viande entières.</p>
-
-<h3>Simple panier ou double panier ?</h3>
-<p>Pour les familles de 4 personnes et plus, un <a href="/fr/blog/airfryer-simple-vs-double-panier">airfryer double panier</a> offre un avantage considérable : vous pouvez cuisiner simultanément le plat principal et l'accompagnement. Par exemple, des nuggets dans un compartiment et des légumes grillés dans l'autre, avec des températures et des durées différentes.</p>
-<p>Le Ninja Foodi MAX Dual Zone (voir notre <a href="/fr/blog/test-ninja-foodi-max-dual-zone">avis détaillé</a>) et sa variante à tiroirs superposés, le Ninja Foodi MAX Double Stack XL, sont des références de cette catégorie avec deux zones de 4,75 litres chacune.</p>
-
-<h2>Étape 2 : La puissance, un critère souvent sous-estimé</h2>
-<p>La puissance en watts détermine la vitesse de chauffe et l'efficacité de cuisson. Un modèle sous-puissant mettra plus de temps à atteindre la température et donnera des résultats moins croustillants.</p>
-
-<h3>Puissance recommandée par capacité</h3>
-<table>
-<thead>
-<tr><th>Capacité</th><th>Puissance minimale</th><th>Puissance idéale</th></tr>
-</thead>
-<tbody>
-<tr><td>2-3 litres</td><td>1 000 W</td><td>1 200-1 400 W</td></tr>
-<tr><td>4-5 litres</td><td>1 400 W</td><td>1 600-1 800 W</td></tr>
-<tr><td>6-8 litres</td><td>1 700 W</td><td>1 800-2 200 W</td></tr>
-<tr><td>8+ litres</td><td>2 000 W</td><td>2 200-2 500 W</td></tr>
-</tbody>
-</table>
-
-<p><strong>Attention :</strong> une puissance élevée ne signifie pas une consommation d'énergie excessive. Un airfryer de 2 200 W qui cuit vos aliments en 15 minutes consommera moins qu'un modèle de 1 400 W qui met 25 minutes pour le même résultat. Pour approfondir ce sujet, consultez notre guide sur les <a href="/fr/blog/airfryer-economies-energie">économies d'énergie avec un airfryer</a>.</p>
-
+<p>Décrivez trois repas que vous cuisinez souvent. Quatre portions de légumes, quatre portions de frites et quatre assiettes avec viande et accompagnement ne représentent pas la même charge. Vérifiez les quantités recommandées dans la notice pour ces recettes, plutôt que d’appliquer un nombre de litres par personne.</p>
+<table><thead><tr><th>Votre usage</th><th>Format à examiner</th><th>Limite à vérifier</th></tr></thead><tbody>
+<tr><td>Un accompagnement pour quatre</td><td>Un panier unique avec une surface adaptée</td><td>La charge de la recette, pas seulement le volume</td></tr>
+<tr><td>Plat et accompagnement à deux températures</td><td>Deux zones indépendantes</td><td>La capacité de chaque zone et la synchronisation</td></tr>
+<tr><td>Une grande pièce à rôtir</td><td>Une cuve continue ou un séparateur amovible</td><td>Les dimensions de la pièce et le dégagement requis</td></tr>
+<tr><td>Petites portions en semaine, repas familial le week-end</td><td>Un appareil utilisable avec une seule zone</td><td>L’encombrement et le nettoyage restent ceux du grand modèle</td></tr>
+</tbody></table>
+<p>Sur le <strong>Ninja Foodi MAX Double Stack XL</strong> SL400EU, les deux tiroirs de 4,75 L totalisent 9,5 L ; ils ne forment pas une cuve unique. Le <strong>Ninja Foodi FlexDrawer</strong> AF500EU offre une autre organisation : 10,4 L avec séparateur retiré ou deux zones de 5,2 L. Ces capacités viennent des fabricants. Pour comprendre les conséquences au quotidien, lisez le <a href="/fr/blog/airfryer-simple-vs-double-panier">comparatif simple ou double panier</a>.</p>
+<h2>Étape 2 : La puissance, un critère à interpréter</h2>
+<p>Les watts ne permettent pas de prédire seuls la vitesse ou la qualité de cuisson. Ils ne donnent pas non plus les kWh consommés par votre repas. Un appareil peut chauffer par intermittence, et une petite cuve peut demander plusieurs fournées. Évitez donc de décider uniquement sur une puissance « minimale » par litre.</p>
+<p>Notre <a href="/fr/blog/airfryer-economies-energie">guide de consommation électrique</a> distingue calcul à pleine puissance, mesure réelle et coût au tarif de votre contrat. Pour une grande quantité, comparez aussi le <a href="/fr/guides/airfryer-vs-four">choix entre airfryer et four</a>, en comptant toutes les fournées.</p>
 <h2>Étape 3 : Les fonctionnalités qui comptent vraiment</h2>
-<p>Face à la multiplication des fonctions marketing, il est essentiel de distinguer les fonctionnalités vraiment utiles des gadgets superflus.</p>
-
-<h3>Fonctionnalités essentielles (à exiger)</h3>
-<ul>
-<li><strong>Minuterie avec arrêt automatique :</strong> indispensable pour la sécurité et la praticité. Tous les modèles dignes de ce nom l'incluent en 2026.</li>
-<li><strong>Thermostat réglable :</strong> de 80°C à 200°C minimum. Certains modèles montent à 230°C, ce qui permet de saisir la viande.</li>
-<li><strong>Panier antiadhésif amovible :</strong> facilite considérablement le nettoyage. Vérifiez qu'il passe au lave-vaisselle.</li>
-<li><strong>Rappel de secouage :</strong> une alerte sonore à mi-cuisson pour retourner les aliments. Simple mais très pratique pour des frites uniformément dorées.</li>
-</ul>
-
-<h3>Fonctionnalités très utiles (recommandées)</h3>
-<ul>
-<li><strong>Programmes de cuisson prédéfinis :</strong> 8 à 12 programmes couvrant frites, poulet, poisson, légumes, etc. Un vrai gain de temps pour les débutants.</li>
-<li><strong>Double zone de cuisson :</strong> pour les familles de 4+ personnes, c'est presque indispensable. Consultez notre <a href="/fr/blog/airfryer-simple-vs-double-panier">comparatif simple vs double panier</a>.</li>
-<li><strong>Fonction de maintien au chaud :</strong> pratique quand tout le monde ne mange pas en même temps.</li>
-<li><strong>Fenêtre de visualisation :</strong> permet de surveiller la cuisson sans ouvrir le tiroir et perdre de la chaleur.</li>
-</ul>
-
-<h3>Fonctionnalités facultatives (bonus)</h3>
-<ul>
-<li><strong>Connectivité Wi-Fi / application :</strong> utile pour accéder à des recettes guidées, mais pas indispensable.</li>
-<li><strong>Fonction déshydrateur :</strong> intéressante si vous faites des fruits séchés ou du jerky, mais rarement utilisée au quotidien.</li>
-<li><strong>Fonction rôtissoire :</strong> permet de rôtir un poulet entier en rotation. Réservée à certains fours multifonctions haut de gamme.</li>
-</ul>
-
-<h2>Étape 4 : Définir votre budget</h2>
-<p>Les airfryers se répartissent en trois grandes gammes. Plutôt que de viser un montant précis, identifiez la gamme qui correspond à votre usage.</p>
-<table>
-<thead>
-<tr><th>Gamme</th><th>Ce que vous obtenez</th><th>Pour qui ?</th></tr>
-</thead>
-<tbody>
-<tr><td>Entrée de gamme</td><td>Modèle compact de 2 à 4 L, fonctions de base</td><td>Étudiant, couple sans enfant, utilisation occasionnelle</td></tr>
-<tr><td>Milieu de gamme</td><td>Modèle de 5 à 7 L ou double panier, programmes prédéfinis, marques reconnues</td><td>Famille de 3 à 5 personnes, utilisation régulière</td></tr>
-<tr><td>Haut de gamme</td><td>Grand modèle XXL ou double zone, connecté, multifonction</td><td>Grande famille, utilisation quotidienne, passionnés de cuisine</td></tr>
-</tbody>
-</table>
-
-<p><strong>Notre conseil :</strong> pour une famille de 4 personnes avec un usage régulier, le milieu de gamme offre en général le meilleur équilibre entre capacité, finitions et durabilité. Si votre budget est serré, consultez notre sélection des <a href="/fr/blog/meilleur-airfryer-petit-budget">meilleurs airfryers à petit budget</a>.</p>
-
-<h2>Étape 5 : L'encombrement et le design</h2>
-<p>Un airfryer familial occupe de la place. Avant d'acheter, mesurez l'espace disponible sur votre plan de travail et vérifiez que le modèle choisi s'y intègre.</p>
-
-<h3>Dimensions moyennes par catégorie</h3>
-<ul>
-<li><strong>Modèles compacts (2-4L) :</strong> environ 30 x 25 x 30 cm. Se rangent facilement dans un placard.</li>
-<li><strong>Modèles standard (4-6L) :</strong> environ 35 x 30 x 35 cm. Restent généralement sur le plan de travail.</li>
-<li><strong>Modèles XL/XXL (6-8L) :</strong> environ 40 x 35 x 35 cm. Nécessitent un espace dédié permanent.</li>
-<li><strong>Modèles double panier (7-10L) :</strong> environ 45 x 35 x 35 cm. Les plus encombrants, mais aussi les plus polyvalents.</li>
-</ul>
-
-<p><strong>Astuce :</strong> pensez aussi à l'espace de dégagement nécessaire à l'arrière (au moins 10 cm) pour la ventilation. Les airfryers évacuent de l'air chaud par l'arrière et ne doivent pas être collés au mur.</p>
-
-<h2>Étape 6 : La facilité de nettoyage</h2>
-<p>Avec une utilisation quotidienne en famille, le nettoyage devient un critère décisif. Un airfryer difficile à nettoyer finira au fond d'un placard.</p>
-<ul>
-<li><strong>Panier amovible compatible lave-vaisselle :</strong> vérifiez ce point en priorité. La plupart des modèles récents le proposent.</li>
-<li><strong>Revêtement antiadhésif de qualité :</strong> ménagez-le avec des ustensiles en silicone ou en bois et évitez les éponges abrasives pour prolonger sa durée de vie.</li>
-<li><strong>Accessibilité de l'élément chauffant :</strong> certains modèles permettent d'accéder facilement à la résistance pour la nettoyer.</li>
-<li><strong>Tiroir à miettes :</strong> un détail qui facilite énormément l'entretien quotidien.</li>
-</ul>
-<p>Pour un guide complet sur l'entretien, consultez notre article <a href="/fr/blog/entretien-nettoyage-airfryer">dédié au nettoyage de votre airfryer</a>.</p>
-
-<h2>Étape 7 : Sécurité et enfants</h2>
-<p>Si vous avez de jeunes enfants, certaines fonctionnalités de sécurité méritent une attention particulière.</p>
-<ul>
-<li><strong>Paroi extérieure froide :</strong> les meilleurs modèles restent tièdes à l'extérieur même en fonctionnement. Vérifiez les avis utilisateurs sur ce point.</li>
-<li><strong>Verrouillage enfant :</strong> empêche les petites mains d'ouvrir le tiroir en cours de cuisson. Disponible sur certains modèles : vérifiez la fiche technique.</li>
-<li><strong>Pieds antidérapants :</strong> évitent que l'appareil ne glisse sur le plan de travail.</li>
-<li><strong>Arrêt automatique à l'ouverture :</strong> la cuisson s'arrête immédiatement si le tiroir est retiré.</li>
-</ul>
-
-<h2>Nos 5 recommandations par taille de famille</h2>
-
-<h3>Pour 1-2 personnes : Xiaomi Smart Air Fryer Pro 4L</h3>
-<p>Compact, connecté et d'entrée de gamme. Ses 1 600 W et ses 4 litres suffisent pour un couple, et l'application Mi Home donne accès à plus d'une centaine de recettes guidées. Lisez notre <a href="/fr/blog/test-xiaomi-smart-air-fryer-pro">avis complet sur le Xiaomi Smart Air Fryer Pro</a>.</p>
-
-<h3>Pour 3-4 personnes : Philips Airfryer Série 3000 XL</h3>
-<p>La valeur sûre avec ses 6,2 litres, ses 2 000 W et la technologie RapidAir. Un excellent rapport qualité-prix en milieu de gamme. Consultez notre <a href="/fr/blog/test-philips-airfryer-3000-xl">avis détaillé sur le Philips 3000 XL</a>.</p>
-
-<h3>Pour 4-5 personnes : Ninja Foodi MAX Double Stack XL</h3>
-<p>Ses deux tiroirs superposés de 4,75 litres chacun (9,5 litres au total) se pilotent indépendamment, et la fonction Sync fait terminer les deux cuissons en même temps. Son format vertical prend moins de place qu'un double panier côte à côte. Si vous préférez les tiroirs côte à côte, lisez notre <a href="/fr/blog/test-ninja-foodi-max-dual-zone">avis sur le Ninja Foodi MAX Dual Zone</a>.</p>
-
-<h3>Pour 5-6 personnes : Ninja Foodi FlexDrawer</h3>
-<p>Son méga tiroir de 10,4 litres peut fonctionner en une ou deux zones grâce à un séparateur amovible. Parfait pour accueillir un poulet entier ou une grande quantité de frites.</p>
-
-<h3>Pour 6+ personnes : Philips Airfryer Combi XXL Connecté</h3>
-<p>Le haut de gamme avec ses 8,3 litres, ses nombreuses fonctions (cuisson à l'air, four, gril, déshydratation…), sa sonde de température et sa connectivité. Un investissement qui peut remplacer plusieurs appareils.</p>
-
-<h2>6 erreurs fréquentes lors du choix d'un airfryer familial</h2>
-<ul>
-<li><strong>Choisir trop petit par souci d'économie</strong> : un 4L pour 4 personnes obligera à cuire en 2-3 fournées, ce qui prend plus de temps qu'un four traditionnel. Passez directement au 6-7L.</li>
-<li><strong>Négliger la puissance</strong> : en dessous de 1 500 W, la montée en température est lente et le croustillant limité. Visez 1 800-2 000 W pour les familles de 4+.</li>
-<li><strong>Ignorer l'empreinte au sol</strong> : les grands modèles comme le Ninja FlexDrawer 10,4L occupent une bonne partie du plan de travail. Vérifiez les dimensions sur la fiche technique et mesurez avant d'acheter.</li>
-<li><strong>Oublier les accessoires</strong> : grille supplémentaire, insert diviseur, papier sulfurisé adapté : prévoyez-les dans votre budget. Voir notre <a href="/fr/blog/top-10-accessoires-airfryer">top 10 accessoires airfryer</a>.</li>
-<li><strong>Acheter uniquement sur la capacité annoncée</strong> : la capacité utile est inférieure au volume annoncé, car les aliments doivent rester en couche peu épaisse pour croustiller. Regardez aussi la quantité maximale d'aliments indiquée par le fabricant.</li>
-<li><strong>Ignorer le SAV et la durabilité</strong> : préférez les marques avec réseau de réparation et disponibilité des pièces. Moulinex, par exemple, annonce ses produits réparables 15 ans.</li>
-</ul>
-
-<h2>Tableau de décision rapide : quel airfryer pour votre famille ?</h2>
-<table>
-<thead><tr><th>Taille famille</th><th>Capacité recommandée</th><th>Puissance min.</th><th>Modèle conseillé</th><th>Gamme</th></tr></thead>
-<tbody>
-<tr><td>1-2 personnes</td><td>3-4L</td><td>1 400 W</td><td>Xiaomi Smart Pro 4L</td><td>Entrée de gamme</td></tr>
-<tr><td>2-3 personnes</td><td>5-6L</td><td>1 500 W</td><td>Moulinex Easy Fry Max 5L / Philips Airfryer 3000 XL</td><td>Entrée à milieu de gamme</td></tr>
-<tr><td>3-4 personnes</td><td>6-7L</td><td>1 700 W</td><td>Cosori Dual Blaze 6,4L</td><td>Milieu de gamme</td></tr>
-<tr><td>4-5 personnes</td><td>8-10L</td><td>1 900 W</td><td>Ninja Double Stack 9,5L</td><td>Milieu à haut de gamme</td></tr>
-<tr><td>5-6 personnes</td><td>10L+</td><td>2 000 W</td><td>Ninja FlexDrawer 10,4L</td><td>Haut de gamme</td></tr>
-<tr><td>6+ personnes</td><td>8,3L + four</td><td>2 200 W</td><td>Philips Airfryer Combi XXL Connected</td><td>Haut de gamme</td></tr>
-</tbody>
-</table>
-
-<h2>Conclusion : la méthode en 3 questions</h2>
-<p>Pour résumer, posez-vous ces trois questions avant d'acheter :</p>
-<ul>
-<li><strong>Combien de personnes mangent régulièrement à la maison ?</strong> Cela détermine la capacité minimale.</li>
-<li><strong>À quelle fréquence utiliserez-vous l'airfryer ?</strong> Une utilisation quotidienne justifie un modèle plus haut de gamme.</li>
-<li><strong>Quel est votre budget réaliste ?</strong> N'oubliez pas d'inclure le coût des <a href="/fr/blog/top-10-accessoires-airfryer">accessoires essentiels</a>.</li>
-</ul>
-<p>Pour approfondir, consultez notre <a href="/fr/guides/airfryers">guide complet des airfryers</a> ainsi que notre <a href="/fr/guides/airfryer-vs-four">comparatif airfryer vs four traditionnel</a> pour comprendre les avantages de chaque appareil.</p>`,
+<p>Pour deux préparations, cherchez des réglages indépendants et une synchronisation de fin. Ne confondez pas cette fonction avec la copie des réglages d’une zone vers l’autre. Pour un plat unique, un grand fond de panier peut être plus utile qu’une longue liste de programmes.</p>
+<p>Une fenêtre aide à observer sans ouvrir ; une application peut proposer des recettes. Cela ne prouve pas qu’elle commande l’appareil à distance. Vérifiez la référence complète et la notice. Les programmes sont des points de départ : ils ne dispensent pas d’adapter la charge et de contrôler la cuisson.</p>
+<h2>Étape 4 : Vérifier la place avant le budget</h2>
+<p>Mesurez largeur, profondeur et hauteur, puis ajoutez l’espace d’ouverture du tiroir et le dégagement prévu par la notice. Le DoubleStack XL SL400EU annonce 28 cm de largeur, mais 47 cm de profondeur et 38,5 cm de hauteur. « Étroit » ne signifie donc pas compact dans toutes les directions.</p>
+<p>Posez aussi le gabarit d’un tiroir dans l’évier ou le lave-vaisselle : un appareil facile à installer peut être peu pratique à laver. Ne rangez pas l’appareil chaud dans un placard fermé.</p>
+<h2>Étape 5 : Entretien et coût de possession</h2>
+<p>Avant d’acheter, recherchez le panier et la plaque de remplacement sur le site du fabricant avec la référence exacte. Comparez leur coût, leur disponibilité et les consignes de nettoyage. Un accessoire qui ressemble au vôtre n’est pas nécessairement compatible.</p>
+<p>Le <strong>Xiaomi Smart Air Fryer Pro 4 L</strong> est un exemple de petit panier unique à comparer si les quantités vous conviennent. Le <strong>Philips Airfryer Série 3000 XL</strong>, le <strong>Philips Airfryer Combi XXL Connecté</strong> et le <strong>Cosori Dual Blaze Smart Air Fryer - 6.4L</strong> figurent également dans notre sélection : consultez leurs fiches pour vérifier la version vendue. Nous ne transformons pas une capacité annoncée en nombre garanti de repas.</p>
+<h2>Notre verdict pour une famille</h2>
+<p>Si vous préparez surtout un accompagnement, privilégiez la surface utile et la simplicité. Si vous voulez deux préparations prêtes ensemble, comparez les deux zones. Si vous cuisinez de grandes pièces, examinez la cuve continue du FlexDrawer. Le <a href="/fr/blog/test-ninja-foodi-flexdrawer">dossier FlexDrawer</a> et l’<a href="/fr/blog/test-ninja-foodi-max-dual-zone">avis sur le Foodi MAX Dual Zone</a> permettent de poursuivre sur ces formats. Aucun de ces choix n’est automatiquement le meilleur pour toutes les familles.</p><h2>Sources et méthode de cette révision</h2><p>Révision documentaire du 5 décembre 2026. Les caractéristiques sont celles annoncées par les fabricants pour les références indiquées. Nous n’avons réalisé ni essai de cuisson, ni mesure acoustique, ni test de longévité pour cet article. Les liens marchands restent distincts des sources techniques.</p><ul><li><a href="https://www.mi.com/global/product/xiaomi-smart-air-fryer-pro-4l/specs/">Xiaomi — Smart Air Fryer Pro 4 L MAF05 : caractéristiques</a> : Volume, puissance nominale et dimensions du modèle.</li><li><a href="https://www.sharkninja.fr/air-fryer-ninja-doublestack-xl-verticale--9.5l-6-en-1-gris/SL400EU.html">Ninja — DoubleStack XL SL400EU</a> : Deux tiroirs, encombrement et fonctionnement SYNC ; les gains annoncés restent ceux du fabricant.</li><li><a href="https://support.sharkninja.fr/fr/article/SC3A9rie-AF500EU-Friteuse-sans-huile-Ninja-Foodi-Flex-FAQ-fr">Ninja — FAQ de la série AF500EU</a> : Tiroir de 10,4 L, deux zones de 5,2 L et puissance nominale.</li><li><a href="https://www.mi.com/global/support/faq/details/KA-12824/">Xiaomi — entretien du Smart Air Fryer Pro 4 L</a> : Consignes de nettoyage ; la notice livrée avec votre version reste la référence.</li></ul>`,
 
     en: `<h2>Why a family air fryer needs some thought</h2>
 <p>Buying an air fryer for a family of four is a very different job from buying one for a couple. Basket capacity, power, features and budget all depend on what you actually need. There is a huge choice in 2026, and it's easy to get it wrong if you don't know exactly what to look for.</p>

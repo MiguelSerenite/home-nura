@@ -1,3 +1,5 @@
+import { editorialModifiedIso } from '@/lib/editorial-dates'
+import { AIRFRYER_ARTICLE_FAQS_FR } from '@/lib/editorial/airfryer-fr'
 import { getAllArticles } from '@/lib/blog'
 import { BLOG_SEO_META } from '@/lib/blog/seo-meta'
 import { getIndexableSilos } from '@/lib/catalog'
@@ -105,12 +107,12 @@ export function buildLlmsFullTxt(): string {
     const meta = BLOG_SEO_META[article.slug]
     const title = meta?.fr?.title ?? article.title.fr
     const qa = getQuickAnswer(article, 'fr')
-    const faq = article.faq ?? []
+    const faq = AIRFRYER_ARTICLE_FAQS_FR[article.slug] ?? article.faq ?? []
     return [
       `## ${title}`,
       '',
       `Source: ${BASE_URL}/fr/blog/${article.slug}`,
-      `Published: ${article.datePublished.slice(0, 10)} · Updated: ${article.dateModified.slice(0, 10)}`,
+      `Published: ${article.datePublished.slice(0, 10)} · Updated: ${editorialModifiedIso(`/blog/${article.slug}`, 'fr', article.dateModified).slice(0, 10)}`,
       '',
       htmlToText(article.excerpt.fr ?? ''),
       ...(qa ? ['', `### ${qa.question}`, ...qa.picks.map((p) => `- ${p.role} : ${p.model} — ${p.why}`)] : []),

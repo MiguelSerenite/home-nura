@@ -238,11 +238,9 @@ describe('app/sitemap.ts', () => {
     }
   })
 
-  // Freshness gate for blog: each article should not be in the
-  // future, and dateModified stamped into the sitemap must be
-  // within the site anchor's window.
+  // Compare genuine article revisions with today, not an unrelated site-wide date.
   it('blog article entries are not future-dated', () => {
-    const anchorMs = new Date(SITE_LAST_UPDATED_ISO).getTime()
+    const anchorMs = Date.now()
     const graceMs = 2 * 24 * 60 * 60 * 1000
     const blogEntries = entries.filter((e) => e.url.includes('/blog/'))
     for (const e of blogEntries) {

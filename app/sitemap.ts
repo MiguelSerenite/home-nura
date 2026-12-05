@@ -1,3 +1,4 @@
+import { editorialModifiedIso } from '@/lib/editorial-dates'
 import type { MetadataRoute } from 'next'
 import { getAllArticles } from '@/lib/blog'
 import { SMART_KITCHEN_CATEGORIES } from '@/lib/smart-kitchen-products'
@@ -140,7 +141,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return {
         url: `${BASE_URL}/${lang}${path}`,
         ...meta,
-        ...(lastModifiedFor ? { lastModified: new Date(lastModifiedFor(lang)) } : {}),
+        ...(meta.lastModified ? { lastModified: new Date(editorialModifiedIso(path, lang, lastModifiedFor ? lastModifiedFor(lang) : new Date(meta.lastModified).toISOString().slice(0, 10))) } : {}),
         alternates: { languages },
         ...(pageImages.length > 0 ? { images: pageImages } : {}),
       }

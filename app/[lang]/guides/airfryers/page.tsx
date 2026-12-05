@@ -1,3 +1,5 @@
+import { AIRFRYER_GUIDE_FR, AIRFRYER_PATHS_FR, AIRFRYER_SOURCES_FR, AIRFRYER_FAQS_FR } from '@/lib/editorial/airfryer-fr'
+import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { getDictionary } from '../../dictionaries'
 import Navbar from '@/components/Navbar'
 import FaqSection from '@/components/FaqSection'
@@ -55,80 +57,7 @@ const guideContent: Record<string, {
   verdict_title: string
   verdict_text: string
 }> = {
-  fr: {
-    intro_title: 'Comprendre la Friteuse sans Huile',
-    intro_text: 'La friteuse à air chaud, aussi appelée friteuse sans huile ou airfryer, a révolutionné la cuisine domestique ces dernières années. Cette technologie utilise la circulation rapide d\'air chaud à très haute température (jusqu\'à 200°C) pour cuire les aliments de manière uniforme, créant une texture croustillante sans trempage dans l\'huile. En 2026, les airfryers sont devenus essentiels dans les cuisines européennes, offrant une alternative saine, rapide et pratique aux méthodes de cuisson traditionnelles. Contrairement aux idées reçues, une airfryer ne fonctionne pas par radiation ou micro-ondes : c\'est un petit four de convection haute performance. L\'air circule autour des aliments à une vitesse extrêmement rapide, créant une réaction de Maillard qui produit cette croûte dorée et croustillante tant appréciée. Pour les familles françaises, cela signifie des frites maison croustillantes en moins de 15 minutes, un poulet rôti doré en 25 minutes, et des légumes grillés parfaitement caramélisés sans l\'odeur persistante de friture traditionnelle qui envahit la cuisine et les vêtements pendant des heures.',
-    how_to_choose_title: 'Comment Choisir votre Friteuse à Air Chaud',
-    how_to_choose_intro: 'Le marché des airfryers offre aujourd\'hui des centaines d\'options à des prix variant de 40€ à plus de 500€. Choisir le bon modèle dépend entièrement de votre situation personnelle : taille du ménage, budget, espace disponible et types de recettes que vous souhaitez préparer. Voici un guide complet pour naviguer cette décision importante.',
-    capacity_title: 'La Capacité : Le Facteur Déterminant',
-    capacity_text: 'La capacité est sans doute le critère le plus important lors de l\'achat d\'une airfryer, car elle détermine directement ce que vous pourrez préparer. Pour une personne seule ou un couple, une airfryer de 2 à 3 litres (environ 1.2 à 1.8 kg de frites) est largement suffisante. Ces modèles compacts, souvent appelés airfryers individuelles, occupent peu d\'espace sur le plan de travail et consomment moins d\'électricité. Tefal et Moulinex proposent d\'excellents modèles dans cette catégorie, parfaits pour les petits espaces parisiens ou lyonnais. Pour une famille de trois à quatre personnes, optez pour une capacité de 4 à 5 litres (2 à 3 kg). Ces airfryers offrent un excellent rapport entre commodité et consommation énergétique. Vous pourrez cuire un poulet entier, préparer des frites pour toute la famille, et même faire plusieurs portions simultanément. Pour une famille nombreuse de cinq personnes ou plus, investissez dans une airfryer de 6 à 8 litres ou optez pour un modèle double chambre. Les grands modèles Philips et Cosori offrent cette capacité tout en gardant des dimensions raisonnables. Les airfryers de plus de 9 litres (catégorie "maxi") conviennent surtout aux restaurants ou aux ménages préparant régulièrement des repas pour beaucoup de monde. Il est crucial de noter que la capacité réelle utilisable est généralement 80-90% de la capacité totale annoncée, car vous devez laisser de l\'espace pour la circulation d\'air.',
-    power_title: 'La Puissance et la Technologie de Chauffage',
-    power_text: 'La puissance mesurée en watts (W) influence directement la vitesse de cuisson et la capacité à saisir correctement les aliments. La plupart des airfryers modernes consomment entre 800W et 2000W. Un modèle de 1200-1500W constitue un bon compromis pour une utilisation domestique standard. Les modèles haut de gamme, notamment les airfryers professionnels ou semi-professionnels, peuvent atteindre 2200W ou plus, permettant une cuisson significativement plus rapide et une meilleure uniformité. Recherchez des airfryers dotées de la technologie Rapid Air ou d\'équivalents comme la technologie de convection doubles zones. Tefal et Moulinex utilisent leur propre système de circulation d\'air optimisée, tandis que Philips promet sa technologie QuickCook pour une chauffage ultra-rapide. Certains modèles haut de gamme proposent des éléments chauffants doubles (haut et bas) ou même quatre zones de chauffage, assurant une cuisson plus uniforme, surtout important pour les aliments de taille variable. Pour les familles françaises cuisinant régulièrement, une puissance minimale de 1400W garantit des temps de cuisson raisonnables même avec une charge complète.',
-    features_title: 'Les Fonctionnalités et Connectivité',
-    features_text: 'Les airfryers modernes offrent bien au-delà de simples commandes manuelles. Les meilleurs modèles intègrent 10 à 50 programmes pré-programmés pour différents aliments : frites, ailes de poulet, légumes grillés, beignets, déshydratation de fruits, et bien d\'autres. Ces programmes éliminent les erreurs de cuisson en définissant automatiquement la température et le temps optimaux. La connectivité WiFi et les applications mobiles deviennent de plus en plus courantes en 2026. Avec une app dédiée, vous pouvez démarrer la cuisson à distance, surveiller la progression et recevoir des notifications quand le repas est prêt. C\'est particulièrement utile pour les ménages occupés où les membres rentrent à différents moments. Cependant, la connectivité augmente le prix de 50€ à 150€ en moyenne. Pour les utilisateurs pragmatiques, un simple panneau tactile avec écran LED et un minuteur programmable suffisent amplement. Les modèles avec fonction de maintien au chaud sont excellents pour servir à différentes heures. Vérifiez aussi la présence de programmes de préchauffe rapide et d\'une fonction de sauvegarde de programmes personnalisés pour vos recettes favorites.',
-    materials_title: 'Les Matériaux et Qualité de Fabrication',
-    materials_text: 'Un airfryer est un investissement qui devrait durer 5 à 8 ans avec un entretien approprié. Les matériaux utilisés sont primordiaux. Le panier de cuisson interne doit être revêtu d\'un enduit antiadhésif sûr et durable, idéalement sans PTFE ou BPA, ou au minimum avec les certifications de sécurité européennes (CE). Les meilleures marques utilisent des revêtements céramiques ou des enductions à base d\'eau qui durent plus longtemps sans se décoller. Le corps externe doit être robuste : acier inoxydable ou plastique résistant à haute température. L\'acier inoxydable est plus durable mais plus lourd et généralement plus cher. Le plastique de qualité alimentaire résistant à la chaleur (ABS) est acceptable s\'il est bien épais et provient de fabricants réputés. Les poignées doivent être ergonomiques et isolées thermiquement pour éviter les brûlures. Vérifiez que le panier et les accessoires sont compatibles lave-vaisselle : c\'est un gain de temps énorme. Les marques allemandes comme Siemens et Bosch offrent des garanties de 3 à 5 ans typiquement, tandis que les marques françaises Tefal et Moulinex proposent souvent 2 à 3 ans, reflétant différentes stratégies de durabilité.',
-    noise_title: 'Le Niveau Sonore',
-    noise_text: 'Un facteur souvent oublié jusqu\'à l\'achat : le bruit. Les airfryers fonctionnent avec un ventilateur haute vitesse qui produit inévitablement du bruit. La plupart des modèles génèrent entre 65 et 80 décibels (dB) pendant la cuisson. Pour référence, une conversation normale est autour de 60dB, une circulation routière à 70dB, et un aspirateur à 75dB. Un airfryer à 65dB est relativement silencieux pour ce type d\'appareil, tandis que 80dB commence à être gênant, surtout le matin ou tard le soir. Certains modèles haut de gamme, notamment les versions "EcoMode" ou "silence" de Philips et Moulinex, réduisent le bruit à 62-65dB en sacrifiant légèrement la vitesse de cuisson. Si vous vivez en appartement ou si le bruit vous gêne, cela vaut la peine de vérifier les niveaux sonores spécifiques avant d\'acheter. Les ménages avec enfants petits ou animaux sensibles au bruit devraient particulièrement prendre en compte ce facteur.',
-    energy_title: 'La Consommation Énergétique et Économies',
-    energy_text: 'En 2026, avec les prix de l\'électricité en France variant entre 0.18€ et 0.25€ par kWh selon les régions et contrats, la consommation énergétique d\'une airfryer devient un calcul important. Une airfryer de 1500W utilisée 30 minutes consomme 0.75 kWh, coûtant environ 0.15€ en électricité. Comparé à un four traditionnel (2500-3500W) utilisé 45 minutes pour le même repas, coûtant 0.20-0.26€, l\'airfryer est déjà plus économe. Sur une année, si vous utilisez votre airfryer 5 fois par semaine (estimation moyenne pour une famille), cela représente environ 195 utilisations annuelles, soit 146.25 kWh par an, coûtant environ 26€ en électricité. Un four traditionnel utilisé même 3 fois par semaine coûterait 50-60€ annuellement en électricité pour les mêmes résultats. L\'économie réelle pour une famille française moyenne est de 25-30€ par an, plus les économies sur l\'huile de cuisson (suppression ou réduction drastique) et le temps économisé. Sur 5 ans de propriété, une airfryer se paie presque entièrement sur ces économies d\'énergie.',
-    mistakes_title: 'Les Erreurs Courantes à Éviter',
-    mistakes_intro: 'Nombreux sont ceux qui achètent une airfryer avec des attentes irréalistes ou qui la sous-utilisent faute de connaître les bonnes pratiques. Voici les erreurs les plus couantes commises par les nouveaux utilisateurs et comment les éviter.',
-    mistakes: [
-      {
-        title: 'Remplir le panier à ras bord',
-        desc: 'L\'erreur numéro un : surcharger le panier. La circulation d\'air doit pouvoir circuler librement autour de chaque aliment. Remplir le panier au maximum réduit la qualité de cuisson. Les aliments du milieu et du bas resteront mous tandis que ceux du haut brûleront. Remplissez à environ 70-80% maximum, ou préparez deux fournées si nécessaire. Pour les frites, mélangez-les à mi-cuisson pour une cuisson plus uniforme.'
-      },
-      {
-        title: 'Oublier de préchauffer',
-        desc: 'Contrairement aux fours traditionnels, le préchauffage d\'une airfryer est rapide : 3-5 minutes maximum. Cependant, de nombreux utilisateurs sautent cette étape, entraînant des temps de cuisson plus longs et une texture moins optimale. Le préchauffage crée un environnement thermique stable où la réaction de Maillard peut se produire immédiatement.'
-      },
-      {
-        title: 'Utiliser trop peu ou trop d\'huile',
-        desc: 'C\'est un mythe : l\'airfryer n\'est pas complètement sans huile. L\'ajout d\'une petite quantité d\'huile (1-2 cuillères à café) améliore considérablement la cuisson et rend les aliments plus croustillants. Pas assez d\'huile : texture sèche et pâle. Trop d\'huile : excès de graisse qui s\'accumule au fond. Le spray d\'huile en aérosol est idéal pour une distribution uniforme.'
-      },
-      {
-        title: 'Ignorer les instructions du fabricant',
-        desc: 'Chaque airfryer a des caractéristiques légèrement différentes. Les temps de cuisson, les températures optimales, et le placement du panier varient. Consultez le manuel, suivez les programmes suggérés initialement, puis adaptez selon votre goût personnel. Tefal et Moulinex fournissent des guides détaillés en français avec des tableaux de cuisson.'
-      },
-      {
-        title: 'Ne pas nettoyer régulièrement',
-        desc: 'Les résidus d\'huile et de nourriture s\'accumulent rapidement. Un airfryer non nettoyé produit de la fumée, développe des odeurs, et ses performances diminuent. Nettoyez après chaque utilisation : le panier et le bac de récupération vont au lave-vaisselle dans la plupart des modèles. Le corps externe se nettoie avec un chiffon humide.'
-      },
-      {
-        title: 'Cuire des aliments très mouillés sans préparation',
-        desc: 'L\'eau et l\'huile ne se mélangent pas. Si vous décongelez du poisson ou du poulet, séchez-les bien avant de cuire. L\'excès d\'humidité crée de la vapeur plutôt que la chaleur sèche nécessaire pour la cuisson à l\'air. Les aliments marinés doivent égoutter longtemps avant cuisson.'
-      }
-    ],
-    maintenance_title: 'Entretien et Nettoyage pour une Durée de Vie Maximale',
-    maintenance_text: 'L\'entretien régulier d\'une airfryer détermine sa longévité. Après chaque utilisation, laissez refroidir 10-15 minutes, puis retirez le panier et le bac à résidus. Rincez-les à l\'eau tiède savonneuse ou placez-les au lave-vaisselle. Le revêtement antiadhésif peut s\'user avec le temps, surtout s\'il est frotté vigoureusement avec des produits abrasifs. Utilisez une éponge douce et des produits doux. L\'intérieur du corps principal ne doit jamais être immergé. Essuyez l\'intérieur avec un chiffon humide et un peu de vinaigre blanc si des résidus s\'accumulent. Tous les 3-4 mois, nettoyez l\'élément chauffant supérieur avec une brosse douce pour éliminer la poussière. Vérifiez que les grilles de ventilation ne sont pas obstruées. Stockez votre airfryer dans un endroit sec et protégé de la poussière. Les marques Tefal et Moulinex offrent des kits de nettoyage spécialisés et des paniers de remplacement abordables quand l\'ancien s\'use. Une airfryer bien entretenue dure facilement 7-10 ans.',
-    recipes_title: 'Recettes Populaires pour Débuter',
-    recipes_intro: 'Voici cinq recettes incontournables pour exploiter pleinement votre airfryer, parfaites pour les familles françaises qui découvrent cet appareil.',
-    recipes: [
-      {
-        title: 'Frites Maison Croustillantes',
-        desc: 'Le classique incontournable. Coupez des pommes de terre de taille médium en bâtonnets de 6-7mm. Immergez 20 minutes dans l\'eau froide pour enlever l\'amidon, puis séchez bien. Mélangez avec 1 cuillère à café d\'huile d\'arachide, sel et paprika. Cuire à 200°C pendant 18-22 minutes en fonction de la taille. Mélangez à mi-cuisson. Résultat : frites dorées croustillantes dehors, moelleuses dedans, sans odeur de friture persistante.'
-      },
-      {
-        title: 'Poulet Rôti Doré',
-        desc: 'Essentiellement le dimanche français réinventé. Un poulet entier (1.5-2kg) cuit à 180°C pendant 45-50 minutes. Badigeonnez préalablement de beurre mou mélangé à herbes de Provence (thym, romarin, persil). Intérieur croustillant à l\'extérieur, moelleux à l\'intérieur, sans sécheresse typique du four. Préparez des légumes de racine (carottes, navets) dans un plateau séparé.'
-      },
-      {
-        title: 'Légumes Grillés',
-        desc: 'Courgettes, aubergines, poivrons rouges et jaunes : coupez en cubes réguliers de 2cm. Arrosez légèrement d\'huile d\'olive, sel, poivre. Cuire à 190°C pendant 15-18 minutes. Résultat spectaculaire : légumes tendres à l\'intérieur, bords légèrement caramélisés, intensité de saveur amplifiée par la chaleur sèche intense. Parfait comme accompagnement pour tout plat principal.'
-      },
-      {
-        title: 'Croquettes de Fromage et Jambon',
-        desc: 'Préparation : 200g béchamel, 100g fromage râpé (Emmental), 50g jambon haché, muscade. Formez des cylindres, trempez dans œuf battu, puis panure (chapelure fine). Refroidissez 30 minutes. Cuire à 190°C pendant 12-14 minutes. Résultat doré croustillant à l\'extérieur, riche et fondant à l\'intérieur. Dégustez avec une sauce tomate ou mayonnaise.'
-      },
-      {
-        title: 'Chips de Légumes Maison',
-        desc: 'Tranchez finement (2-3mm) des pommes de terre, betteraves, carottes avec une mandoline. Immergez 10 minutes, séchez bien. Arrosez d\'un mélange d\'huile et de sel. Cuire à 180°C pendant 10-12 minutes en deux fournées. Résultat : chips croustillantes comme du papier, saines et sans huile saturée. Stockez dans un bocal pour grignoter.'
-      }
-    ],
-    verdict_title: 'Notre Verdict Final',
-    verdict_text: 'Une airfryer est un investissement intelligent pour toute famille française moderne qui valorise la santé, la commodité et l\'efficacité énergétique. Avec une capacité adaptée à votre taille de ménage, une puissance suffisante (1400W minimum), et des fonctionnalités essentielles plutôt que superflues, une airfryer transforme complètement votre approche de la cuisine quotidienne. Les frites maison rivalisent avec les vraies frites frittes mais en 2 minutes plus rapides et sans l\'odeur envahissante. Les légumes deviennent délicieux quand cuits à l\'air chaud. Les temps de préparation diminuent dramatiquement. Sur cinq ans d\'utilisation, vous économiserez plus de 100€ en électricité et huile de cuisson. Certes, une airfryer ne remplace pas complètement un four traditionnel pour certaines préparations (grandes quantités, pains, pâtisseries complexes), mais elle devient rapidement l\'appareil de cuisson principal pour 70-80% des repas quotidiens. Pour les ménages parisiens avec espace limité, les familles provincialisées soucieuses d\'énergie, et quiconque apprécie la bonne cuisine simple et rapide, une airfryer est un achat que vous ne regretterez pas.'
-  },
+  fr: AIRFRYER_GUIDE_FR,
   en: {
     intro_title: 'How an air fryer works',
     intro_text: 'The air fryer has transformed home cooking in recent years. It circulates very hot air (up to 200°C) at speed to cook food evenly, giving a crisp finish without deep-frying it in oil. By 2026, air fryers have become a fixture in European kitchens, offering a healthy, quick and convenient alternative to conventional cooking. Contrary to popular belief, an air fryer doesn\'t use radiation or microwaves: it\'s essentially a small, powerful fan oven. Air moves around the food at very high speed, triggering the Maillard reaction that produces the golden, crunchy crust everyone loves. In practice, that means crisp homemade chips in under 15 minutes, a golden roast chicken in 25 minutes and nicely caramelised roasted vegetables, without the frying smell that clings to your kitchen and clothes for hours.',
@@ -812,7 +741,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: `${head?.title ?? dict.guide_title} | Home Nura`,
     description: head?.description ?? dict.guide_subtitle,
     type: 'article',
-    modifiedTime: `${categoryModifiedIso(GUIDE_CATEGORY, SITE_LAST_UPDATED_ISO, safeLang)}T00:00:00Z`,
+    modifiedTime: `${editorialModifiedIso('/guides/airfryers', safeLang, categoryModifiedIso(GUIDE_CATEGORY, SITE_LAST_UPDATED_ISO, safeLang))}T00:00:00Z`,
   })
 }
 
@@ -860,8 +789,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
   )
 
   const head = getCategoryHead(GUIDE_CATEGORY, lang)
-  const faqs = getCategorySpecificFaq(GUIDE_CATEGORY, lang) ?? dict.faq
-  const modifiedIso = categoryModifiedIso(GUIDE_CATEGORY, SITE_LAST_UPDATED_ISO, lang)
+  const faqs = lang === 'fr' ? AIRFRYER_FAQS_FR : getCategorySpecificFaq(GUIDE_CATEGORY, lang) ?? dict.faq
+  const modifiedIso = editorialModifiedIso('/guides/airfryers', lang, categoryModifiedIso(GUIDE_CATEGORY, SITE_LAST_UPDATED_ISO, lang))
   const lastUpdatedText = `${lastUpdatedLabel[lang] ?? lastUpdatedLabel.fr} ${formatLastUpdated(lang, modifiedIso)}`
 
   // Comparison table product mapping
@@ -936,7 +865,23 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
         </div>
       </section>
 
-      <ProductSceneBanner photo={products[0]?.visual.photo} />
+      {lang === 'fr' && (
+        <section aria-labelledby="choisir-selon-votre-repas" className="max-w-5xl mx-auto px-6 pb-12">
+          <h2 id="choisir-selon-votre-repas" className="text-2xl md:text-3xl font-bold mb-4">Quel airfryer pour votre quotidien ?</h2>
+          <p className="text-slate-700 leading-relaxed mb-6">Un panier unique pour une préparation, deux zones pour des réglages différents, une cuve modulable pour les grandes pièces : commencez par vos repas et la place disponible. Les liens ci-dessous détaillent chaque choix.</p>
+          <div className="grid gap-4 md:grid-cols-2">
+            {AIRFRYER_PATHS_FR.map((item) => (
+              <article key={item.href} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <h3 className="font-bold text-lg mb-2"><Link href={item.href} className="text-brand-700 underline underline-offset-4">{item.title}</Link></h3>
+                <p className="text-slate-700 leading-relaxed">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="text-sm text-slate-600 mt-5">Sélection documentaire : caractéristiques annoncées par les fabricants, sans essai de cuisson réalisé par Homenura. <Link href="/fr/methodologie" className="underline">Lire notre méthode</Link>.</p>
+        </section>
+      )}
+
+      <ProductSceneBanner photo={products[0]?.visual.photo} priority={lang !== 'fr'} />
 
       <BlackFridayHubLink lang={lang} categorySlug="airfryers" />
 
@@ -944,7 +889,9 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
       <section className="max-w-3xl mx-auto px-6 py-12">
         <div className="bg-gradient-to-br from-brand-50 to-accent-50 rounded-3xl p-8 md:p-12 border border-brand-100">
           <h2 className="text-2xl font-bold mb-4 text-brand-900">{dict.why_trust}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          {lang === 'fr' ? (
+            <p className="text-slate-700 leading-relaxed mt-4">Cette sélection repose sur les fiches techniques et les notices des fabricants. Les caractéristiques annoncées ne sont pas des mesures réalisées par Home Nura. Consultez notre <Link href="/fr/methodologie" className="underline underline-offset-4">méthodologie</Link> et les sources en fin de guide pour connaître les limites de cette comparaison.</p>
+          ) : <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
             <div className="text-center">
               <div className="text-3xl font-black text-brand-600 mb-2">12+</div>
               <p className="text-sm text-slate-600 font-medium">{dict.stat_models_tested}</p>
@@ -957,7 +904,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
               <div className="text-3xl font-black text-brand-600 mb-2">10</div>
               <p className="text-sm text-slate-600 font-medium">{dict.stat_european_markets}</p>
             </div>
-          </div>
+          </div>}
         </div>
       </section>
 
@@ -1239,10 +1186,10 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
               desc: lang === 'fr' ? 'Notre top 9 avec comparatif et scores Nura.' : lang === 'de' ? 'Unsere Top 9 mit Vergleich und Nura Scores.' : lang === 'es' ? 'Nuestro top 9 con comparativa y puntuaciones Nura.' : lang === 'it' ? 'La nostra top 9 con confronto e punteggi Nura.' : lang === 'nl' ? 'Onze top 9 met vergelijking en Nura Scores.' : lang === 'pl' ? 'Nasze top 9 z porównaniem i ocenami Nura.' : lang === 'sv' ? 'Vår topp 9 med jämförelse och Nura Score-betyg.' : lang === 'us' ? 'Our top 9, compared, with Nura Scores.' : lang === 'ca' ? 'Our top 9 with comparison and Nura scores.' : 'Our top 9 with comparison and Nura scores.',
             },
             {
-              href: `/${lang}/cuisine-connectee/prises-connectees`,
+              href: lang === 'fr' ? '/fr/blog/airfryer-economies-energie' : `/${lang}/cuisine-connectee/prises-connectees`,
               num: '04',
-              title: lang === 'fr' ? 'Piloter son airfryer à distance' : lang === 'de' ? 'Heißluftfritteuse per Fernbedienung' : lang === 'es' ? 'Controla tu freidora a distancia' : lang === 'it' ? 'Controlla la friggitrice da remoto' : lang === 'nl' ? 'Airfryer op afstand bedienen' : lang === 'pl' ? 'Steruj frytkownicą zdalnie' : lang === 'sv' ? 'Styr airfryern på distans' : lang === 'us' ? 'Control Your Air Fryer Remotely' : lang === 'ca' ? 'Control your air fryer remotely' : 'Control your air fryer remotely',
-              desc: lang === 'fr' ? 'Les prises connectées compatibles avec votre airfryer.' : lang === 'de' ? 'Smarte Steckdosen, die zu Ihrer Heißluftfritteuse passen.' : lang === 'es' ? 'Los enchufes inteligentes compatibles con tu freidora.' : lang === 'it' ? 'Le prese smart compatibili con la tua friggitrice.' : lang === 'nl' ? 'Slimme stekkers die werken met uw airfryer.' : lang === 'pl' ? 'Inteligentne wtyczki zgodne z Twoją frytkownicą.' : lang === 'sv' ? 'Smarta pluggar som fungerar med din airfryer.' : lang === 'us' ? 'The smart plugs that work with your air fryer.' : lang === 'ca' ? 'The smart plugs that work with your air fryer.' : 'The smart plugs that work with your air fryer.',
+              title: lang === 'fr' ? 'Comprendre la consommation électrique' : lang === 'de' ? 'Heißluftfritteuse per Fernbedienung' : lang === 'es' ? 'Controla tu freidora a distancia' : lang === 'it' ? 'Controlla la friggitrice da remoto' : lang === 'nl' ? 'Airfryer op afstand bedienen' : lang === 'pl' ? 'Steruj frytkownicą zdalnie' : lang === 'sv' ? 'Styr airfryern på distans' : lang === 'us' ? 'Control Your Air Fryer Remotely' : lang === 'ca' ? 'Control your air fryer remotely' : 'Control your air fryer remotely',
+              desc: lang === 'fr' ? 'Calculer les kWh et comparer le coût d’un repas complet.' : lang === 'de' ? 'Smarte Steckdosen, die zu Ihrer Heißluftfritteuse passen.' : lang === 'es' ? 'Los enchufes inteligentes compatibles con tu freidora.' : lang === 'it' ? 'Le prese smart compatibili con la tua friggitrice.' : lang === 'nl' ? 'Slimme stekkers die werken met uw airfryer.' : lang === 'pl' ? 'Inteligentne wtyczki zgodne z Twoją frytkownicą.' : lang === 'sv' ? 'Smarta pluggar som fungerar med din airfryer.' : lang === 'us' ? 'The smart plugs that work with your air fryer.' : lang === 'ca' ? 'The smart plugs that work with your air fryer.' : 'The smart plugs that work with your air fryer.',
             },
           ].map((item) => (
             <Link
@@ -1262,6 +1209,18 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
           ))}
         </div>
       </section>
+
+      {lang === 'fr' && (
+        <section aria-labelledby="sources-revision" className="max-w-3xl mx-auto px-6 py-12">
+          <h2 id="sources-revision" className="text-2xl font-bold mb-4">Sources de la révision du 5 décembre 2026</h2>
+          <ul className="space-y-4 text-slate-700">
+            {AIRFRYER_SOURCES_FR.map((source) => (
+              <li key={source.url}><a href={source.url} className="font-semibold text-brand-700 underline">{source.title}</a><p>{source.note}</p></li>
+            ))}
+          </ul>
+          <p className="mt-5 text-sm text-slate-600">Les calculs d’énergie sont des exemples explicités, pas des mesures des appareils. Nous ne publions pas de classement de bruit ou de longévité sans essais comparables.</p>
+        </section>
+      )}
 
       {/* FAQ Section with Schema */}
       <FaqSection faqs={[...faqs]} title={dict.faq_title} />
