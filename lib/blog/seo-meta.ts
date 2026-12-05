@@ -892,7 +892,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "histoire-evolution-airfryer": {
     fr: { title: "Qui a inventé l’airfryer ? Histoire de 2006 à 2026", description: "Qui a inventé l’airfryer, Tefal ou Philips ? ActiFry en 2006, Airfryer Philips de Fred van der Weij en 2010, double zone en 2020 : toute la chronologie." },
-    en: { title: "Who Invented the Air Fryer? History & Timeline 2006–2026", description: "Who invented the air fryer, Tefal or Philips? ActiFry in 2006, Fred van der Weij’s Philips Airfryer in 2010, dual zones in 2020: the full timeline to 2026." },
+    en: { title: "Who Invented the Air Fryer? History & Key Dates", description: "Fred van der Weij, ActiFry in 2006 and Philips in 2010: separate invention from launch with a sourced timeline and the original Philips announcement." },
     de: { title: "Wer hat den Airfryer erfunden? Geschichte 2006–2026", description: "Wer hat die Heißluftfritteuse erfunden, Tefal oder Philips? ActiFry 2006, Philips Airfryer von Fred van der Weij 2010, Dual Zone 2020: alle Meilensteine." },
     es: { title: "¿Quién inventó la freidora de aire? Historia 2006-2026", description: "¿Quién inventó la freidora de aire, Tefal o Philips? ActiFry en 2006, la Airfryer de Fred van der Weij para Philips en 2010 y la doble zona en 2020." },
     it: { title: "Chi ha inventato la friggitrice ad aria? Storia 2006-2026", description: "Chi ha inventato la friggitrice ad aria, Tefal o Philips? ActiFry 2006, Airfryer Philips di Fred van der Weij 2010, doppia zona 2020: tutta la cronologia." },
@@ -916,7 +916,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "ninja-vs-philips-quel-choisir": {
     fr: { title: "Ninja vs Philips : quel airfryer choisir en 2026 ?", description: "Ninja ou Philips ? Double tiroir ou panier unique, capacité, connectivité : comparatif 2026 des FlexDrawer, Double Stack XL, Philips 3000 XL et Combi XXL." },
-    en: { title: "Ninja vs Philips Air Fryer (2026): Which Is Better?", description: "Ninja or Philips air fryer? 6 models compared. Verdict: Ninja FlexDrawer for families cooking two dishes, Philips 3000 XL for value, Combi XXL for app use." },
+    en: { title: "Ninja vs Philips Air Fryer: Models & Key Differences", description: "Compare Ninja and Philips by basket layout, usable capacity, app functions and cleaning. Exact references, UK/EU differences and documented limits." },
     de: { title: "Ninja vs. Philips: Welcher Airfryer passt 2026 zu Ihnen?", description: "Ninja oder Philips? Doppelkammer oder Einzelkorb, Fassungsvermögen und App: FlexDrawer, Double Stack XL, Philips 3000 XL und Combi XXL im Vergleich." },
     es: { title: "Ninja vs Philips: ¿qué freidora de aire elegir en 2026?", description: "¿Ninja o Philips? Doble cajón o cesta única, capacidad y app: comparativa 2026 de FlexDrawer, Double Stack XL, Philips 3000 XL y Combi XXL para acertar." },
     it: { title: "Ninja vs Philips: quale friggitrice ad aria nel 2026?", description: "Ninja o Philips? Cassetto doppio o cestello unico, capacità e app: il confronto 2026 tra FlexDrawer, Double Stack XL, Philips 3000 XL e Combi XXL." },
@@ -988,7 +988,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "test-ninja-foodi-flexdrawer": {
     fr: { title: "Ninja Foodi FlexDrawer 10,4 L : avis complet 2026", description: "Avis 2026 sur le Ninja Foodi FlexDrawer AF500EU : tiroir 10,4 L ou deux zones de 5,2 L, points forts, limites et alternatives pour les grandes familles." },
-    en: { title: "Ninja Foodi FlexDrawer 10.4L Review: 2026 Verdict", description: "Our 2026 review of the Ninja Foodi FlexDrawer AF500EU: one 10.4 L drawer or two 5.2 L zones, with pros, cons and alternatives for big families." },
+    en: { title: "Ninja FlexDrawer Review: AF500UK/EU Pros & Limits", description: "Is the 10.4 L Ninja FlexDrawer right for your kitchen? Drawer layout, cleaning, UK/EU references and limits explained from official documentation." },
     de: { title: "Ninja Foodi FlexDrawer 10,4 L: Erfahrungen 2026", description: "Ninja Foodi FlexDrawer AF500EU im Überblick 2026: 10,4-L-Schublade oder zwei 5,2-L-Zonen, Stärken, Schwächen und Alternativen für große Familien." },
     es: { title: "Ninja Foodi FlexDrawer 10,4 L: opinión completa 2026", description: "Opinión 2026 sobre la Ninja Foodi FlexDrawer AF500EU: cajón de 10,4 L o dos zonas de 5,2 L, pros, contras y alternativas para familias grandes." },
     it: { title: "Ninja Foodi FlexDrawer 10,4 L: recensione 2026", description: "Recensione 2026 della Ninja Foodi FlexDrawer AF500EU: cassetto da 10,4 L o due zone da 5,2 L, pregi, limiti e alternative per famiglie numerose." },

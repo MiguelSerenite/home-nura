@@ -1,3 +1,4 @@
+import { AIRFRYER_GUIDE_EN, AIRFRYER_HEAD_EN, AIRFRYER_PATHS_EN, AIRFRYER_SOURCES_EN, AIRFRYER_FAQS_EN } from '@/lib/editorial/airfryer-en'
 import { AIRFRYER_GUIDE_FR, AIRFRYER_PATHS_FR, AIRFRYER_SOURCES_FR, AIRFRYER_FAQS_FR } from '@/lib/editorial/airfryer-fr'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { getDictionary } from '../../dictionaries'
@@ -58,80 +59,7 @@ const guideContent: Record<string, {
   verdict_text: string
 }> = {
   fr: AIRFRYER_GUIDE_FR,
-  en: {
-    intro_title: 'How an air fryer works',
-    intro_text: 'The air fryer has transformed home cooking in recent years. It circulates very hot air (up to 200°C) at speed to cook food evenly, giving a crisp finish without deep-frying it in oil. By 2026, air fryers have become a fixture in European kitchens, offering a healthy, quick and convenient alternative to conventional cooking. Contrary to popular belief, an air fryer doesn\'t use radiation or microwaves: it\'s essentially a small, powerful fan oven. Air moves around the food at very high speed, triggering the Maillard reaction that produces the golden, crunchy crust everyone loves. In practice, that means crisp homemade chips in under 15 minutes, a golden roast chicken in 25 minutes and nicely caramelised roasted vegetables, without the frying smell that clings to your kitchen and clothes for hours.',
-    how_to_choose_title: 'How to choose the right air fryer',
-    how_to_choose_intro: 'There are hundreds of air fryers on the market, from budget models to premium ones. The right choice depends entirely on your situation: household size, budget, worktop space and the kind of food you want to cook. Here\'s how to decide.',
-    capacity_title: 'Capacity: the deciding factor',
-    capacity_text: 'Capacity is probably the most important thing to consider when buying an air fryer, because it determines what you can cook. For one person or a couple, a 2- to 3-litre air fryer (about 1.2 to 1.8 kg of chips) is plenty. These compact models, sometimes called single-portion air fryers, take up little worktop space and use less electricity. Tefal and Moulinex make excellent compact models, ideal for small city flats. For a family of three or four, go for 4 to 5 litres (2 to 3 kg). These offer a good balance between convenience and energy use: you can cook a whole chicken, make chips for the whole family and even cook several portions at once. For a family of five or more, choose a 6- to 8-litre air fryer or a dual-basket model. Large Philips and Cosori models offer this capacity while keeping a reasonable footprint. Air fryers over 9 litres (the “maxi” category) are mainly for restaurants or households that regularly cook for a crowd. Bear in mind that the usable capacity is usually 80 to 90% of the quoted total, because you need to leave room for the air to circulate.',
-    power_title: 'Power and heating technology',
-    power_text: 'Power, measured in watts (W), directly affects how fast an air fryer cooks and how well it browns food. Most modern air fryers draw between 800 and 2,000 W. A 1,200 to 1,500 W model is a good compromise for everyday home use. High-end models, especially professional or semi-professional air fryers, can reach 2,200 W or more, cooking noticeably faster and more evenly. Look for Rapid Air technology or an equivalent, such as dual-zone convection. Tefal and Moulinex use their own air-circulation systems, while Philips promotes QuickCook for very fast heating. Some high-end models have two heating elements (top and bottom) or even four heating zones for more even cooking, which matters most when the pieces of food vary in size. If you cook often, aim for at least 1,400 W so cooking times stay reasonable even with a full basket.',
-    features_title: 'Features and smart connectivity',
-    features_text: 'Modern air fryers go far beyond simple manual controls. The best models have 10 to 50 preset programmes for different foods: chips, chicken wings, roasted vegetables, fritters, dried fruit and more. These take the guesswork out of cooking by setting the right temperature and time automatically. Wi-Fi and dedicated apps are increasingly common in 2026. With the app, you can start cooking remotely, keep an eye on progress and get a notification when your meal is ready, which is handy in busy households where people get home at different times. Connectivity does add noticeably to the price, though. If you just want the basics, a simple touch panel with an LED display and a programmable timer is all you need. A keep-warm function is useful when people eat at different times. It\'s also worth checking for a rapid preheat programme and the option to save your own settings for favourite recipes.',
-    materials_title: 'Materials and build quality',
-    materials_text: 'With proper care, an air fryer should last 5 to 8 years, so materials matter. The basket needs a safe, durable non-stick coating, ideally PTFE-free and BPA-free, or at the very least one that meets European safety requirements (CE marking). The best brands use ceramic or water-based coatings that last longer and don\'t peel. The outer casing should be sturdy: stainless steel or heat-resistant plastic. Stainless steel lasts longer but is heavier and usually more expensive. Heat-resistant food-grade plastic (ABS) is fine if it\'s thick enough and comes from a reputable manufacturer. Handles should be easy to grip and heat-insulated to prevent burns. Check that the basket and accessories are dishwasher-safe: it saves a huge amount of time. German brands such as Siemens and Bosch typically offer 3- to 5-year warranties, while the French brands Tefal and Moulinex often offer 2 to 3 years, reflecting different approaches to durability.',
-    noise_title: 'Noise level',
-    noise_text: 'Noise is often overlooked until after you\'ve bought one. Air fryers use a high-speed fan, so some noise is unavoidable. Most models produce 65 to 80 dB while cooking. For reference, normal conversation is around 60 dB, road traffic 70 dB and a vacuum cleaner 75 dB. At 65 dB, an air fryer is fairly quiet for this type of appliance, whereas 80 dB starts to get annoying, especially early in the morning or late in the evening. Some high-end models, such as the “EcoMode” or “silent” versions from Philips and Moulinex, bring noise down to 62 to 65 dB at the cost of slightly slower cooking. If you live in a flat or are sensitive to noise, check the quoted noise level before you buy. This matters especially in homes with young children or pets that are sensitive to noise.',
-    energy_title: 'Energy use and savings',
-    energy_text: 'Energy use is worth working out. A 1,500 W air fryer used for 30 minutes uses 0.75 kWh. A conventional oven (2,500 to 3,500 W) running for 45 minutes to cook the same meal uses considerably more, so the air fryer already comes out ahead. If you use your air fryer five times a week (a typical estimate for a family), that adds up to about 146 kWh a year. Multiply by your unit rate to see what that costs you. Even if you used it only three times a week, a conventional oven would still cost more to run over a year. On top of that, you save on cooking oil, since you need little or none, and on time. Over five years, the energy savings alone almost pay for the air fryer.',
-    mistakes_title: 'Common Mistakes to Avoid',
-    mistakes_intro: 'Plenty of people buy an air fryer with unrealistic expectations, or don\'t get the most out of it because they don\'t know the basics. Here are the most common mistakes new owners make, and how to avoid them.',
-    mistakes: [
-      {
-        title: 'Overfilling the basket',
-        desc: 'Mistake number one: overcrowding the basket. Air needs to circulate freely around every piece of food. Filling the basket to the top spoils the results: food in the middle and at the bottom stays soggy while the top burns. Fill it to 70–80% at most, or cook in two batches. For chips, shake the basket halfway through for more even cooking.'
-      },
-      {
-        title: 'Skipping the preheat',
-        desc: 'Unlike an oven, an air fryer preheats quickly: 3 to 5 minutes at most. Even so, many people skip this step, which means longer cooking times and a less crisp result. Preheating creates a stable heat, so the Maillard reaction can start straight away.'
-      },
-      {
-        title: 'Using too little or too much oil',
-        desc: 'It\'s a myth that air fryers need no oil at all. A small amount (1 to 2 teaspoons) makes a big difference and gives crisper results. Too little and food comes out dry and pale; too much and excess fat collects in the bottom. An oil spray is ideal for an even coating.'
-      },
-      {
-        title: 'Ignoring the manufacturer\'s instructions',
-        desc: 'Every air fryer is slightly different: cooking times, ideal temperatures and basket position vary from one model to another. Read the manual, start with the suggested programmes, then adjust to your taste. Tefal and Moulinex supply detailed guides with cooking charts.'
-      },
-      {
-        title: 'Not cleaning it regularly',
-        desc: 'Oil and food residue build up quickly. An air fryer that isn\'t cleaned starts to smoke, develops smells and performs less well. Clean it after every use: on most models, the basket and drip tray go in the dishwasher. Wipe the outside with a damp cloth.'
-      },
-      {
-        title: 'Cooking wet food without drying it first',
-        desc: 'Water and oil don\'t mix. If you\'re defrosting fish or chicken, pat it dry before cooking. Excess moisture creates steam instead of the dry heat that air frying needs. Let marinated food drain well before cooking.'
-      }
-    ],
-    maintenance_title: 'Care and cleaning to make it last',
-    maintenance_text: 'Regular care is what makes an air fryer last. After each use, let it cool for 10 to 15 minutes, then take out the basket and drip tray. Wash them in warm soapy water or put them in the dishwasher. The non-stick coating can wear over time, especially if you scrub hard with abrasive products, so use a soft sponge and a mild detergent. Never immerse the main unit in water. If residue builds up inside, wipe it with a damp cloth and a little white vinegar. Every 3 to 4 months, gently brush the top heating element with a soft brush to remove dust, and check that the air vents aren\'t blocked. Store your air fryer somewhere dry and dust-free. Tefal and Moulinex offer dedicated cleaning kits and affordable replacement baskets for when the old one wears out. Looked after well, an air fryer can easily last 7 to 10 years.',
-    recipes_title: 'Popular recipes to get you started',
-    recipes_intro: 'Here are five essential recipes to get the most out of your air fryer, ideal if you\'re new to it.',
-    recipes: [
-      {
-        title: 'Crispy homemade chips',
-        desc: 'The must-have classic. Cut medium potatoes into 6–7 mm batons. Soak them in cold water for 20 minutes to remove the starch, then dry them thoroughly. Toss with 1 teaspoon of groundnut oil, salt and paprika. Cook at 200°C for 18–22 minutes, depending on thickness, shaking the basket halfway through. The result: golden chips that are crisp outside and fluffy inside, with no lingering smell of frying.'
-      },
-      {
-        title: 'Golden roast chicken',
-        desc: 'A Sunday classic, reinvented. Cook a whole chicken (1.5–2 kg) at 180°C for 45–50 minutes. First, brush it with softened butter mixed with herbes de Provence (thyme, rosemary, parsley). The result: crisp golden skin and moist meat, without the dryness you often get in the oven. Cook root vegetables (carrots, turnips) on a separate tray.'
-      },
-      {
-        title: 'Roasted vegetables',
-        desc: 'Courgettes, aubergines, red and yellow peppers: cut them into even 2 cm cubes. Drizzle lightly with olive oil and season with salt and pepper. Cook at 190°C for 15–18 minutes. The result is impressive: tender inside, lightly caramelised at the edges, with the flavour intensified by the dry heat. A perfect side for any main course.'
-      },
-      {
-        title: 'Cheese and ham croquettes',
-        desc: 'To make them: 200 g béchamel sauce, 100 g grated Emmental, 50 g finely chopped ham and nutmeg. Shape into cylinders, dip in beaten egg, then coat in fine breadcrumbs. Chill for 30 minutes. Cook at 190°C for 12–14 minutes. The result: golden and crisp outside, rich and melting inside. Serve with tomato sauce or mayonnaise.'
-      },
-      {
-        title: 'Homemade vegetable crisps',
-        desc: 'Use a mandoline to slice potatoes, beetroot and carrots thinly (2–3 mm). Soak for 10 minutes, then dry thoroughly. Toss with a little oil and salt. Cook at 180°C for 10–12 minutes, in two batches. The result: wafer-thin, crunchy crisps, healthy and without saturated fat. Store them in a jar for snacking.'
-      }
-    ],
-    verdict_title: 'Our verdict',
-    verdict_text: 'An air fryer is a smart buy for any household that values health, convenience and energy efficiency. Choose a capacity that suits your household, enough power (1,400 W minimum) and the features you\'ll actually use rather than extras, and an air fryer will change the way you cook every day. Homemade chips rival deep-fried ones, cook two minutes faster and don\'t leave a lingering smell. Vegetables taste delicious cooked in hot air. Preparation times drop dramatically. Over five years, the savings on electricity and cooking oil add up. An air fryer won\'t completely replace an oven for some things (large quantities, bread, more complex pastries), but it quickly becomes the appliance you use for 70 to 80% of everyday meals. If you live in a small flat, want to save energy or simply enjoy good food made quickly, an air fryer is a purchase you won\'t regret.'
-  },
+  en: AIRFRYER_GUIDE_EN,
   de: {
     intro_title: 'Airfryer kurz erklärt: So funktioniert die Heißluftfritteuse',
     intro_text: 'Die Heißluftfritteuse, auch Airfryer genannt, hat das Kochen zu Hause in den letzten Jahren stark verändert. Sie gart Lebensmittel mit schnell zirkulierender, sehr heißer Luft (bis 200 °C) gleichmäßig und macht sie knusprig, ohne sie in Öl zu tauchen. 2026 ist der Airfryer aus vielen europäischen Küchen nicht mehr wegzudenken, als gesunde, schnelle und praktische Alternative zu herkömmlichen Garmethoden. Anders als oft angenommen arbeitet ein Airfryer weder mit Strahlung noch mit Mikrowellen: Er ist ein kleiner, leistungsstarker Umluftofen. Die Luft strömt sehr schnell um die Lebensmittel und löst die Maillard-Reaktion aus, die für die beliebte goldbraune, knusprige Kruste sorgt. Für Sie heißt das: knusprige selbst gemachte Pommes in weniger als 15 Minuten, ein goldbraunes Brathähnchen in 25 Minuten und perfekt karamellisiertes Grillgemüse, ohne den Frittiergeruch, der sonst stundenlang in Küche und Kleidung hängt.',
@@ -734,7 +662,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params
   const safeLang = resolveLang(lang)
   const dict = await getDictionary(safeLang)
-  const head = getCategoryHead(GUIDE_CATEGORY, safeLang)
+  const head = safeLang === 'en' ? AIRFRYER_HEAD_EN : getCategoryHead(GUIDE_CATEGORY, safeLang)
   return buildPageMetadata({
     lang: safeLang,
     path: '/guides/airfryers',
@@ -788,8 +716,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
     `https://homenura.com/${lang}/guides/airfryers`
   )
 
-  const head = getCategoryHead(GUIDE_CATEGORY, lang)
-  const faqs = lang === 'fr' ? AIRFRYER_FAQS_FR : getCategorySpecificFaq(GUIDE_CATEGORY, lang) ?? dict.faq
+  const head = lang === 'en' ? AIRFRYER_HEAD_EN : getCategoryHead(GUIDE_CATEGORY, lang)
+  const faqs = lang === 'fr' ? AIRFRYER_FAQS_FR : lang === 'en' ? AIRFRYER_FAQS_EN : getCategorySpecificFaq(GUIDE_CATEGORY, lang) ?? dict.faq
   const modifiedIso = editorialModifiedIso('/guides/airfryers', lang, categoryModifiedIso(GUIDE_CATEGORY, SITE_LAST_UPDATED_ISO, lang))
   const lastUpdatedText = `${lastUpdatedLabel[lang] ?? lastUpdatedLabel.fr} ${formatLastUpdated(lang, modifiedIso)}`
 
@@ -881,7 +809,23 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
         </section>
       )}
 
-      <ProductSceneBanner photo={products[0]?.visual.photo} priority={lang !== 'fr'} />
+      {lang === 'en' && (
+        <section aria-labelledby="choose-by-meal" className="max-w-5xl mx-auto px-6 pb-12">
+          <h2 id="choose-by-meal" className="text-2xl md:text-3xl font-bold mb-4">Which air fryer fits your meals?</h2>
+          <p className="text-slate-700 leading-relaxed mb-6">One basket for a single preparation, separate zones for different settings, or a divider for a larger space: start with your meals and available room.</p>
+          <div className="grid gap-4 md:grid-cols-3">
+            {AIRFRYER_PATHS_EN.map((item) => (
+              <article key={item.href} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <h3 className="font-bold text-lg mb-2"><Link href={item.href} className="text-brand-700 underline underline-offset-4">{item.title}</Link></h3>
+                <p className="text-slate-700 leading-relaxed">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="text-sm text-slate-600 mt-5">A documentary comparison of manufacturer information. <Link href="/en/methodologie" className="underline">Read our editorial method</Link>.</p>
+        </section>
+      )}
+
+      <ProductSceneBanner photo={products[0]?.visual.photo} priority={lang !== 'fr' && lang !== 'en'} />
 
       <BlackFridayHubLink lang={lang} categorySlug="airfryers" />
 
@@ -891,6 +835,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
           <h2 className="text-2xl font-bold mb-4 text-brand-900">{dict.why_trust}</h2>
           {lang === 'fr' ? (
             <p className="text-slate-700 leading-relaxed mt-4">Cette sélection repose sur les fiches techniques et les notices des fabricants. Les caractéristiques annoncées ne sont pas des mesures réalisées par Home Nura. Consultez notre <Link href="/fr/methodologie" className="underline underline-offset-4">méthodologie</Link> et les sources en fin de guide pour connaître les limites de cette comparaison.</p>
+          ) : lang === 'en' ? (
+            <p className="text-slate-700 leading-relaxed mt-4">We compare published specifications and practical design trade-offs. Manufacturer claims are not Home Nura measurements. We have not conducted cooking, noise or longevity tests for this guide. Read our <Link href="/en/methodologie" className="underline underline-offset-4">method</Link> and the dated sources below.</p>
           ) : <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
             <div className="text-center">
               <div className="text-3xl font-black text-brand-600 mb-2">12+</div>
@@ -1219,6 +1165,18 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
             ))}
           </ul>
           <p className="mt-5 text-sm text-slate-600">Les calculs d’énergie sont des exemples explicités, pas des mesures des appareils. Nous ne publions pas de classement de bruit ou de longévité sans essais comparables.</p>
+        </section>
+      )}
+
+      {lang === 'en' && (
+        <section aria-labelledby="english-review-sources" className="max-w-3xl mx-auto px-6 py-12">
+          <h2 id="english-review-sources" className="text-2xl font-bold mb-4">Sources checked on 5 December 2026</h2>
+          <ul className="space-y-4 text-slate-700">
+            {AIRFRYER_SOURCES_EN.map((source) => (
+              <li key={source.url}><a href={source.url} className="font-semibold text-brand-700 underline">{source.title}</a><p>{source.note}</p></li>
+            ))}
+          </ul>
+          <p className="mt-5 text-sm text-slate-600">Check the full regional reference when following an offer: our existing catalogue links can refer to European versions. Specifications do not prove comparative cooking performance or lifetime.</p>
         </section>
       )}
 

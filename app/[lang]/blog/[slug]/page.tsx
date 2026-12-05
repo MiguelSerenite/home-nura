@@ -1,3 +1,4 @@
+import { AIRFRYER_ARTICLE_FAQS_EN, AIRFRYER_ARTICLE_LEADS_EN } from '@/lib/editorial/airfryer-en'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { AIRFRYER_ARTICLE_FAQS_FR } from '@/lib/editorial/airfryer-fr'
 import Link from 'next/link'
@@ -104,7 +105,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   if (!article || !isValidLang(lang) || !article.content[lang]) notFound()
 
   const modifiedIso = editorialModifiedIso(`/blog/${slug}`, lang, article.dateModified)
-  const articleFaq = lang === 'fr' ? AIRFRYER_ARTICLE_FAQS_FR[slug] ?? article.faq : article.faq
+  const articleFaq = lang === 'fr' ? AIRFRYER_ARTICLE_FAQS_FR[slug] ?? article.faq : lang === 'en' ? AIRFRYER_ARTICLE_FAQS_EN[slug] ?? article.faq : article.faq
+  const editorialLead = lang === 'en' ? AIRFRYER_ARTICLE_LEADS_EN[slug] : undefined
+  const historyFirst = lang === 'en' && slug === 'histoire-evolution-airfryer'
   const dict = await getDictionary(lang)
   const related = getRelatedArticles(article)
   const recommendations = getArticleRecommendations(article, lang)
@@ -256,6 +259,12 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         </header>
 
         {/* Hero Image */}
+        {editorialLead && (
+          <section aria-label="In brief" className="mb-8 rounded-2xl border border-brand-100 bg-brand-50 p-6">
+            <p className="text-lg leading-relaxed text-slate-800">{editorialLead}</p>
+          </section>
+        )}
+
         {article.images[0] && (
           <div className="relative w-full aspect-video rounded-2xl overflow-hidden mb-10 bg-slate-100">
             <Image
@@ -269,7 +278,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           </div>
         )}
 
-        {quickAnswer && (
+        {quickAnswer && !historyFirst && (
           <>
             <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(quickAnswerSchema) }} />
             <QuickAnswer question={quickAnswer.question} picks={quickAnswer.picks} lang={lang} placement="quick_answer" />
@@ -284,6 +293,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           <ArticleProductCTA products={topProducts.slice(0, 1)} lang={lang} variant="inline" seeAllHref={seeAllHref} />
         )}
         {contentAfterCta && <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentAfterCta }} />}
+
+        {quickAnswer && historyFirst && (
+          <>
+            <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(quickAnswerSchema) }} />
+            <QuickAnswer question={quickAnswer.question} picks={quickAnswer.picks} lang={lang} placement="quick_answer" />
+          </>
+        )}
 
         {/* FAQ Section */}
         {articleFaq && articleFaq.length > 0 && (

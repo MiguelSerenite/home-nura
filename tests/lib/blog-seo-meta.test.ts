@@ -53,7 +53,7 @@ describe('BLOG_SEO_META', () => {
   })
 
   it('leads the English Ninja vs Philips title with the exact query', () => {
-    expect(BLOG_SEO_META['ninja-vs-philips-quel-choisir'].en?.title).toMatch(/^Ninja vs Philips Air Fryer \(2026\)/)
+    expect(BLOG_SEO_META['ninja-vs-philips-quel-choisir'].en?.title).toMatch(/^Ninja vs Philips Air Fryer\b/)
   })
 })
 

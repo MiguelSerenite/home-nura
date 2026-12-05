@@ -15,6 +15,10 @@ const paths = [
   '/fr/blog/comment-choisir-airfryer-famille',
   '/fr/blog/airfryer-economies-energie',
   '/fr/blog/airfryer-simple-vs-double-panier',
+  '/en/guides/airfryers',
+  '/en/blog/histoire-evolution-airfryer',
+  '/en/blog/ninja-vs-philips-quel-choisir',
+  '/en/blog/test-ninja-foodi-flexdrawer',
 ]
 for (const path of paths) {
   test(`documented review remains readable on a phone: ${path}`, async ({ page }) => {
@@ -24,7 +28,10 @@ for (const path of paths) {
     await expect(page.locator('h1')).toHaveCount(1)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://homenura.com${path}`)
-    await expect(page.locator('main')).toContainText('5 décembre 2026')
+    await expect(page.locator('main')).toContainText(path.startsWith('/en/') ? '5 December 2026' : '5 décembre 2026')
+    if (path.startsWith('/en/blog/')) {
+      await expect(page.getByRole('region', { name: 'In brief' })).toBeVisible()
+    }
     const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((value) => JSON.parse(value))
     const faq = schemas.find((value) => value['@type'] === 'FAQPage')
     expect(faq).toBeDefined()
@@ -34,6 +41,6 @@ for (const path of paths) {
     }
     const links = await page.locator('a[href*="amazon.fr/dp/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
     expect(links.length).toBeGreaterThan(0)
-    expect(links.every((link) => new URL(link).searchParams.get('tag') === 'homenuraen05-21')).toBe(true)
+    expect(links.every((link) => new URL(link).searchParams.get('tag') === (path.startsWith('/en/') ? 'homaviseuk-21' : 'homenuraen05-21'))).toBe(true)
   })
 }

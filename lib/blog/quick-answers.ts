@@ -5651,7 +5651,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   "histoire-evolution-airfryer": {
     "question": {
       "fr": "Quel airfryer choisir en 2026, après 15 ans d’évolution ?",
-      "en": "Which air fryer should you choose in 2026, after 15 years of development?",
+      "en": "Which current air fryer layouts can you compare?",
       "de": "15 Jahre Airfryer-Entwicklung: Welches Modell lohnt sich 2026?",
       "es": "¿Qué freidora de aire elegir en 2026, tras 15 años de evolución?",
       "it": "Quale friggitrice ad aria scegliere nel 2026, dopo 15 anni di evoluzione?",
@@ -5666,7 +5666,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Ninja Foodi FlexDrawer 10.4L Double Zone",
         "role": {
           "fr": "Meilleur choix global",
-          "en": "Best overall",
+          "en": "For a flexible drawer",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
           "it": "La nostra scelta",
@@ -5678,7 +5678,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "L’aboutissement de la double zone lancée par Ninja en 2020 : deux zones indépendantes ou un grand tiroir de 10,4 L pour un poulet entier.",
-          "en": "The culmination of the dual-zone design Ninja launched in 2020: two independent zones or one large 10.4 L drawer for a whole chicken.",
+          "en": "A continuous cooking space or divided zones; check the shared-drawer trade-off before buying.",
           "de": "Die Weiterentwicklung der Dual-Zone-Idee, die Ninja 2020 eingeführt hat: zwei unabhängige Zonen oder eine große 10,4-L-Schublade für ein ganzes Hähnchen.",
           "es": "La culminación de la doble zona que Ninja lanzó en 2020: dos zonas independientes o un gran cajón de 10,4 L para un pollo entero.",
           "it": "Il punto d’arrivo della doppia zona lanciata da Ninja nel 2020: due zone indipendenti o un grande cassetto da 10,4 L per un pollo intero.",
@@ -5693,7 +5693,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Philips Airfryer Série 3000 XL - 6.2L",
         "role": {
           "fr": "Meilleur rapport qualité-prix",
-          "en": "Best value",
+          "en": "For a single basket",
           "de": "Bestes Preis-Leistungs-Verhältnis",
           "es": "Mejor relación calidad-precio",
           "it": "Miglior rapporto qualità-prezzo",
@@ -5705,7 +5705,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "L’héritier direct du premier Airfryer de 2010 : un panier unique de 6,2 L, la technologie Rapid Air et une utilisation très simple pour 2 à 4 personnes.",
-          "en": "The direct descendant of the original 2010 Airfryer: a single 6.2 L basket, Rapid Air technology and very simple controls, for 2 to 4 people.",
+          "en": "A single-basket option to compare against your usual meal and available space; the brand’s history is not a cooking test.",
           "de": "Der direkte Erbe des ersten Airfryers von 2010: ein 6,2-L-Einzelkorb, Rapid-Air-Technologie und sehr einfache Bedienung für 2 bis 4 Personen.",
           "es": "La heredera directa de la primera Airfryer de 2010: una cesta única de 6,2 L, tecnología Rapid Air y un uso muy sencillo para 2 a 4 personas.",
           "it": "L’erede diretta della prima Airfryer del 2010: un cestello unico da 6,2 L, tecnologia Rapid Air e un uso semplicissimo per 2-4 persone.",
@@ -5720,7 +5720,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Tefal ActiFry Genius XL 2in1 - 1.7kg",
         "role": {
           "fr": "Idéal pour les frites sans secouer",
-          "en": "Best for chips without shaking",
+          "en": "For a stirring-paddle format",
           "de": "Ideal für Pommes ohne Schütteln",
           "es": "Ideal para patatas fritas sin tener que agitar",
           "it": "Ideale per le patatine, senza scuotere",
@@ -5732,7 +5732,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "La descendante de l’ActiFry de 2006 : la pale remue les aliments seule et la grille supérieure permet de cuire sur deux niveaux.",
-          "en": "The descendant of the 2006 ActiFry: the paddle stirs the food for you and the upper rack lets you cook on two levels.",
+          "en": "An ActiFry-family option illustrating a different format. Check the exact model and accessories on the listing.",
           "de": "Der Nachfolger des ActiFry von 2006: Der Rührarm wendet das Gargut von selbst, und mit dem oberen Grilleinsatz garen Sie auf zwei Ebenen.",
           "es": "La descendiente de la ActiFry de 2006: la pala remueve sola los alimentos y la rejilla superior permite cocinar en dos niveles.",
           "it": "La discendente dell’ActiFry del 2006: la pala mescola da sola gli alimenti e la griglia superiore permette di cuocere su due livelli.",
@@ -5818,7 +5818,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   "ninja-vs-philips-quel-choisir": {
     "question": {
       "fr": "Ninja ou Philips : quel airfryer choisir en 2026 ?",
-      "en": "Ninja or Philips: which air fryer should you choose in 2026?",
+      "en": "Which Ninja or Philips format fits your meals?",
       "de": "Ninja oder Philips: Welcher Airfryer passt 2026 zu Ihnen?",
       "es": "Ninja o Philips: ¿qué freidora de aire elegir en 2026?",
       "it": "Ninja o Philips: quale friggitrice ad aria scegliere nel 2026?",
@@ -5833,7 +5833,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Ninja Foodi FlexDrawer 10.4L Double Zone",
         "role": {
           "fr": "Meilleur choix global",
-          "en": "Best overall",
+          "en": "For one space or two zones",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
           "it": "La nostra scelta",
@@ -5845,7 +5845,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Ses 10,4 L se partagent en deux zones synchronisées ou en un seul grand tiroir MegaZone, idéal pour les familles de 4 personnes et plus.",
-          "en": "Its 10.4 L capacity splits into two synced zones or one large MegaZone drawer, ideal for families of four or more.",
+          "en": "The removable divider changes the layout; both compartments still share one drawer.",
           "de": "Die 10,4 L lassen sich in zwei synchronisierte Zonen oder eine große MegaZone-Schublade aufteilen, ideal für Familien ab vier Personen.",
           "es": "Sus 10,4 L se dividen en dos zonas sincronizadas o en un gran cajón MegaZone, ideal para familias de cuatro o más personas.",
           "it": "I suoi 10,4 L si dividono in due zone sincronizzate o in un unico grande cassetto MegaZone, ideale per famiglie da quattro persone in su.",
@@ -5860,7 +5860,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Philips Airfryer Série 3000 XL - 6.2L",
         "role": {
           "fr": "Meilleur rapport qualité-prix",
-          "en": "Best value",
+          "en": "For one preparation",
           "de": "Bestes Preis-Leistungs-Verhältnis",
           "es": "Mejor relación calidad-precio",
           "it": "Miglior rapporto qualità-prezzo",
@@ -5872,7 +5872,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Panier unique de 6,2 L, technologie Rapid Air et 14 modes de cuisson : simple et compact, il suffit aux foyers de 1 à 4 personnes.",
-          "en": "A single 6.2 L basket, Rapid Air technology and 14 cooking modes: simple, compact and big enough for one to four people.",
+          "en": "A single-basket format to assess by usable area, cleaning and the exact regional reference.",
           "de": "Einzelkorb mit 6,2 L, Rapid-Air-Technologie und 14 Garmodi: einfach und kompakt, ideal für Haushalte mit ein bis vier Personen.",
           "es": "Cesta única de 6,2 L, tecnología Rapid Air y 14 modos de cocción: sencilla y compacta, basta para hogares de una a cuatro personas.",
           "it": "Cestello unico da 6,2 L, tecnologia Rapid Air e 14 modalità di cottura: semplice e compatta, basta per 1-4 persone.",
@@ -5887,7 +5887,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Philips Airfryer Combi XXL Connecté - 8.3L",
         "role": {
           "fr": "Le plus connecté",
-          "en": "Best smart model",
+          "en": "For connected features",
           "de": "Am besten vernetzt",
           "es": "La más conectada",
           "it": "La più smart",
@@ -5899,7 +5899,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "8,3 L, 22 fonctions, thermomètre à aliments intégré et pilotage Wi-Fi via l’application HomeID, pour ceux qui cuisinent un grand plat à la fois.",
-          "en": "8.3 L, 22 functions, a built-in temperature probe and Wi-Fi control via the HomeID app, for anyone who cooks one large dish at a time.",
+          "en": "A separate connected model to investigate when app functions matter; do not transfer its features to all Philips air fryers.",
           "de": "8,3 L, 22 Funktionen, integriertes Speisethermometer und WLAN-Steuerung per HomeID-App, für alle, die ein großes Gericht auf einmal zubereiten.",
           "es": "8,3 L, 22 funciones, termómetro de alimentos integrado y control por wifi con la app HomeID, para quien cocina un plato grande cada vez.",
           "it": "8,3 L, 22 funzioni, termometro per alimenti integrato e controllo Wi-Fi tramite l’app HomeID, per chi cucina un grande piatto alla volta.",
@@ -6400,7 +6400,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   "test-ninja-foodi-flexdrawer": {
     "question": {
       "fr": "Quel est le meilleur airfryer pour une grande famille en 2026 ?",
-      "en": "What is the best air fryer for a large family in 2026?",
+      "en": "Which layout should you compare with the FlexDrawer?",
       "de": "Welcher Airfryer ist 2026 der beste für große Familien?",
       "es": "¿Cuál es la mejor freidora de aire para una familia numerosa en 2026?",
       "it": "Qual è la migliore friggitrice ad aria per una famiglia numerosa nel 2026?",
@@ -6415,7 +6415,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Ninja Foodi FlexDrawer 10.4L Double Zone",
         "role": {
           "fr": "Meilleur choix pour les grandes familles",
-          "en": "Best for large families",
+          "en": "For a flexible shared drawer",
           "de": "Beste Wahl für große Familien",
           "es": "Mejor opción para familias numerosas",
           "it": "La migliore per le famiglie numerose",
@@ -6427,7 +6427,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Un tiroir de 10,4 L pour les grosses pièces, ou deux zones de 5,2 L réglables séparément grâce au séparateur, idéal à partir de cinq personnes.",
-          "en": "A single 10.4 L drawer for large cuts, or two separately controlled 5.2 L zones with the divider: ideal for five people or more.",
+          "en": "Consider this format when you alternate between one large space and two zones; check opening and washing space.",
           "de": "Eine 10,4-L-Schublade für große Stücke oder mit Trenner zwei getrennt steuerbare 5,2-L-Zonen, ideal ab fünf Personen.",
           "es": "Un cajón de 10,4 L para piezas grandes o, con el separador, dos zonas de 5,2 L independientes; ideal desde cinco personas.",
           "it": "Un cassetto da 10,4 L per i pezzi grandi o, con il divisore, due zone da 5,2 L indipendenti; ideale da cinque persone in su.",
@@ -6442,7 +6442,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L",
         "role": {
           "fr": "Idéal pour les petites cuisines",
-          "en": "Best for smaller kitchens",
+          "en": "For separate stacked drawers",
           "de": "Ideal für kleinere Küchen",
           "es": "Ideal para cocinas pequeñas",
           "it": "Ideale per cucine piccole",
@@ -6454,7 +6454,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Ses deux tiroirs superposés de 4,75 L occupent peu de largeur et conviennent aux foyers de quatre à six personnes qui cuisinent deux plats à la fois.",
-          "en": "Its two stacked 4.75 L drawers take up little worktop width and suit households of four to six who cook two dishes at once.",
+          "en": "Compare this layout when width is limited, while checking height, depth and the exact reference.",
           "de": "Zwei übereinanderliegende 4,75-L-Schubladen brauchen wenig Breite und passen zu Haushalten mit vier bis sechs Personen, die zwei Gerichte gleichzeitig zubereiten.",
           "es": "Sus dos cajones apilados de 4,75 L ocupan poco ancho y encajan en hogares de cuatro a seis personas que cocinan dos platos a la vez.",
           "it": "I due cassetti sovrapposti da 4,75 L occupano poca larghezza e vanno bene per famiglie da quattro a sei persone che cucinano due piatti insieme.",
@@ -6469,7 +6469,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Philips Airfryer Combi XXL Connecté - 8.3L",
         "role": {
           "fr": "Meilleur choix connecté",
-          "en": "Best smart pick",
+          "en": "For a connected single basket",
           "de": "Beste Wahl mit App",
           "es": "Mejor opción conectada",
           "it": "La scelta migliore con app",
@@ -6481,7 +6481,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Panier unique de 8,3 L avec sonde de température et application HomeID, pour cuire viandes et grandes portions avec précision.",
-          "en": "A single 8.3 L basket with a temperature probe and the HomeID app, for cooking meat and large portions precisely.",
+          "en": "Compare the specific connected reference if app functions matter more to you than a divided cooking space.",
           "de": "Ein 8,3-L-Korb mit Temperaturfühler und HomeID-App, um Fleisch und große Portionen präzise zu garen.",
           "es": "Cesta única de 8,3 L con sonda de temperatura y app HomeID, para cocinar carnes y raciones grandes con precisión.",
           "it": "Cestello unico da 8,3 L con sonda di temperatura e app HomeID, per cuocere con precisione carne e grandi porzioni.",
