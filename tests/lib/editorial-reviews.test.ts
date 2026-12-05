@@ -1,3 +1,4 @@
+import cookingDuel from '@/data/market-pages/de/thermomix-oder-monsieur-cuisine.json'
 import { describe, expect, it } from 'vitest'
 import sitemap from '@/app/sitemap'
 import reviews from '@/data/editorial-reviews.json'
@@ -13,8 +14,11 @@ describe('locale-specific editorial reviews', () => {
       const entry = entries.find((item) => item.url === `${BASE_URL}${path}`)
       expect(entry, path).toBeDefined()
       expect(new Date(entry!.lastModified!).toISOString().slice(0, 10)).toBe(date)
-      const other = entries.find((item) => item.url === `${BASE_URL}${path.replace(/^\/[a-z]{2}\//, '/de/')}`)
-      expect(new Date(other!.lastModified!).toISOString().slice(0, 10)).not.toBe(date)
+      if (!path.startsWith('/de/vs/')) {
+        const other = entries.find((item) => item.url === `${BASE_URL}${path.replace(/^\/[a-z]{2}\//, '/de/')}`)
+        expect(other).toBeDefined()
+        expect(new Date(other!.lastModified!).toISOString().slice(0, 10)).not.toBe(date)
+      }
     }
     expect(editorialModifiedIso('/guides/airfryers', 'de', '2026-11-01')).toBe('2026-11-01')
     expect(editorialModifiedIso('/guides/airfryers', 'fr', '2027-01-01')).toBe('2027-01-01')
@@ -40,6 +44,13 @@ describe('locale-specific editorial reviews', () => {
     const selected = ["/it/guides/airfryers","/it/blog/test-ninja-foodi-flexdrawer","/it/blog/ninja-vs-philips-quel-choisir","/it/blog/test-ninja-foodi-max-dual-zone"]
     const before = Object.fromEntries(Object.entries(reviews).filter(([path]) => !selected.includes(path)))
     expect(selectChangedUrls(['data/editorial-reviews.json', 'app/[lang]/guides/airfryers/page.tsx', 'lib/blog/articles/test-ninja-foodi-flexdrawer.ts'], before, reviews).sort()).toEqual(selected.map((path) => BASE_URL + path).sort())
+  })
+  it('submits only the two cooking guides and keeps the original German publication date', () => {
+    const selected = ["/fr/blog/robot-cuiseur-connecte-comparatif","/de/vs/thermomix-oder-monsieur-cuisine"]
+    const before = Object.fromEntries(Object.entries(reviews).filter(([path]) => !selected.includes(path)))
+    expect(selectChangedUrls(['data/editorial-reviews.json', 'data/market-pages/de/thermomix-oder-monsieur-cuisine.json', 'lib/blog/articles/robot-cuiseur-connecte-comparatif.ts'], before, reviews).sort()).toEqual(selected.map((path) => BASE_URL + path).sort())
+    expect(cookingDuel.published).toBe('2026-11-01')
+    expect(cookingDuel.updated).toBe('2026-12-05')
   })
   it('still notifies translations of an article changed without a locale review', () => {
     const urls = selectChangedUrls(['lib/blog/articles/example.ts'], {}, {})

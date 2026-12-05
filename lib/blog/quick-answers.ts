@@ -5929,7 +5929,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Moulinex i-Companion Touch XL",
         "role": {
-          "fr": "Meilleur choix global",
+          "fr": "Pour une cuisine guidée avec outils dédiés",
           "en": "Best overall",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
@@ -5941,7 +5941,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best overall"
         },
         "why": {
-          "fr": "Écran tactile, Wi-Fi, balance intégrée et bol de 4,5 L : l’alternative au Thermomix la plus complète, avec une application sans abonnement obligatoire.",
+          "fr": "Écran tactile et Wi-Fi ; vérifiez la référence et le pack : la notice du HF938E00 décrit un accessoire balance connectée, pas une balance intégrée à toute la gamme.",
           "en": "Touchscreen, Wi-Fi, built-in scales and a 4.5 L bowl: the most complete Thermomix alternative, with a recipe app that needs no subscription.",
           "de": "Touchscreen, WLAN, integrierte Waage und 4,5-L-Topf: die am besten ausgestattete Thermomix-Alternative, mit Rezept-App ohne Abopflicht.",
           "es": "Pantalla táctil, wifi, báscula integrada y vaso de 4,5 L: la alternativa más completa a la Thermomix, con app de recetas sin suscripción obligatoria.",
@@ -5956,7 +5956,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Cecotec Mambo Touch",
         "role": {
-          "fr": "Meilleur rapport qualité-prix",
+          "fr": "Pour découvrir les recettes guidées",
           "en": "Best value",
           "de": "Bestes Preis-Leistungs-Verhältnis",
           "es": "Mejor relación calidad-precio",
@@ -5968,7 +5968,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best value"
         },
         "why": {
-          "fr": "Wi-Fi, écran tactile 5 pouces, balance et bol de 3,3 L en entrée de gamme ; limité à 120 °C, il convient surtout aux soupes, sauces et vapeur.",
+          "fr": "Écran tactile et balance intégrée. Cecotec distingue 3,3 L au total et 2,3 L utiles : vérifiez la quantité de vos recettes et les accessoires du pack.",
           "en": "Wi-Fi, a 5-inch touchscreen, scales and a 3.3 L bowl at an entry-level price; it tops out at 120°C, so it’s best for soups, sauces and steaming.",
           "de": "WLAN, 5-Zoll-Touchscreen, Waage und 3,3-L-Topf im Einstiegssegment; mit maximal 120 °C ideal für Suppen, Saucen und Dampfgaren.",
           "es": "Wifi, pantalla táctil de 5 pulgadas, báscula y vaso de 3,3 L a precio de gama de entrada; limitado a 120 °C, sirve sobre todo para sopas, salsas y cocción al vapor.",
@@ -5983,7 +5983,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Kenwood Cooking Chef XL KCL95.424SI",
         "role": {
-          "fr": "Idéal pâtisserie et grandes quantités",
+          "fr": "Pour la pâtisserie chauffée",
           "en": "Best for baking and big batches",
           "de": "Ideal zum Backen und für große Mengen",
           "es": "Ideal para repostería y grandes cantidades",
@@ -5995,7 +5995,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best for baking and big batches"
         },
         "why": {
-          "fr": "Bol de 6,7 L chauffé par induction de 20 à 180 °C et application Kenwood World : le choix des pâtissiers et des grandes familles.",
+          "fr": "Bol de 6,7 L au total, induction de 20 à 180 °C et outils distincts pour mixer ou découper. Les quantités autorisées dépendent de la préparation.",
           "en": "A 6.7 L bowl heated by induction from 20 to 180°C, plus the Kenwood World app: the pick for keen bakers and large families.",
           "de": "6,7-L-Schüssel mit Induktion von 20 bis 180 °C und Kenwood-World-App: die Wahl für Backfans und große Familien.",
           "es": "Bol de 6,7 L calentado por inducción de 20 a 180 °C y app Kenwood World: la opción para reposteros y familias numerosas.",

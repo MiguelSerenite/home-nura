@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "site": "https://homenura.com",
+  "preparedAt": "2026-12-05",
+  "scheduledReview": {
+    "date": "2027-01-02",
+    "time": "10:00",
+    "timezone": "Europe/Madrid",
+    "automationId": "89759f6d-b868-4662-be36-5333c62e8825",
+    "targetChat": "01a246e6-649c-7110-9374-5019e7743cbf",
+    "occurrences": 1
+  },
+  "comparison": {
+    "before": [
+      "2026-11-07",
+      "2026-12-04"
+    ],
+    "after": [
+      "2026-12-05",
+      "2027-01-01"
+    ],
+    "daysPerWindow": 28,
+    "lagRule": "Shift both windows equally; never replace unavailable days with zero.",
+    "baselineLimit": "Initial Bing export was selected through 4 December but daily rows ended 2 December. Re-export both complete windows."
+  },
+  "availableMetrics": [
+    "Bing Web page impressions",
+    "Bing Web page clicks",
+    "Bing Web page CTR",
+    "Bing Web page average position",
+    "separate query report when available"
+  ],
+  "missingOrConditional": [
+    "Google Search Console comparable 28-day exports",
+    "joined query/page/country/device dimensions",
+    "merchant clicks and attributed sales",
+    "field performance data"
+  ],
+  "privacy": "Raw account exports are stored outside Git. URL locale is not a country filter.",
+  "cohorts": [
+    {
+      "id": "airfryers-fr",
+      "reviewDate": "2026-12-05",
+      "publicationDate": "2026-12-05",
+      "productionCommit": "78f965c1e5a737ea8ca4532864c41d6ed94a7698",
+      "pullRequest": "https://github.com/MiguelSerenite/home-nura/pull/93",
+      "privateEvidenceDirectory": "~/Documents/Homenura/seo-2026-12-05",
+      "urls": [
+        "/fr/guides/airfryers",
+        "/fr/blog/comment-choisir-airfryer-famille",
+        "/fr/blog/airfryer-economies-energie",
+        "/fr/blog/airfryer-simple-vs-double-panier"
+      ]
+    },
+    {
+      "id": "airfryers-en",
+      "reviewDate": "2026-12-05",
+      "publicationDate": "2026-12-05",
+      "productionCommit": "bd85f3bc3c7dba001548c91100e4dd0bebf5fa2e",
+      "pullRequest": "https://github.com/MiguelSerenite/home-nura/pull/94",
+      "privateEvidenceDirectory": "~/Documents/Homenura/seo-en-2026-12-05",
+      "urls": [
+        "/en/guides/airfryers",
+        "/en/blog/histoire-evolution-airfryer",
+        "/en/blog/ninja-vs-philips-quel-choisir",
+        "/en/blog/test-ninja-foodi-flexdrawer"
+      ]
+    },
+    {
+      "id": "domotique-fr",
+      "reviewDate": "2026-12-05",
+      "publicationDate": "2026-12-05",
+      "productionCommit": "8aa44b44448085c01332bafc50be11ecceac5c5c",
+      "pullRequest": "https://github.com/MiguelSerenite/home-nura/pull/95",
+      "privateEvidenceDirectory": "~/Documents/Homenura/seo-domotique-2026-12-05",
+      "urls": [
+        "/fr/energie-domotique/hubs-domotique",
+        "/fr/energie-domotique/interrupteurs",
+        "/fr/blog/box-domotique-hub-comparatif",
+        "/fr/blog/interrupteur-connecte-comparatif",
+        "/fr/blog/maison-connectee-matter-thread-2026"
+      ]
+    },
+    {
+      "id": "airfryers-it",
+      "reviewDate": "2026-12-05",
+      "publicationDate": "2026-12-05",
+      "productionCommit": "4d1fad51ca8d31e2564d7bbe6a7281d4edb58bb0",
+      "pullRequest": "https://github.com/MiguelSerenite/home-nura/pull/96",
+      "privateEvidenceDirectory": "~/Documents/Homenura/seo-it-2026-12-05",
+      "urls": [
+        "/it/guides/airfryers",
+        "/it/blog/test-ninja-foodi-flexdrawer",
+        "/it/blog/ninja-vs-philips-quel-choisir",
+        "/it/blog/test-ninja-foodi-max-dual-zone"
+      ]
+    },
+    {
+      "id": "robots-cuiseurs-fr-de",
+      "reviewDate": "2026-12-05",
+      "editorialSourceCommit": "1acda97766801f6d14719cf4575c3a7861d1d04a",
+      "releaseBranch": "codex/homenura-bing-cooking-2026-12-05",
+      "publicationEvidence": "Resolve the merged pull request for this branch and confirm its production deployment; exact release identifiers are archived in the private evidence directory and the scheduled review prompt. Do not equate the editorial source commit or review date with a deployment.",
+      "privateEvidenceDirectory": "~/Documents/Homenura/seo-cooking-2026-12-05",
+      "urls": [
+        "/fr/blog/robot-cuiseur-connecte-comparatif",
+        "/de/vs/thermomix-oder-monsieur-cuisine"
+      ]
+    }
+  ]
+}
