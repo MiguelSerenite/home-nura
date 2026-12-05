@@ -19,6 +19,11 @@ const paths = [
   '/en/blog/histoire-evolution-airfryer',
   '/en/blog/ninja-vs-philips-quel-choisir',
   '/en/blog/test-ninja-foodi-flexdrawer',
+  '/fr/energie-domotique/hubs-domotique',
+  '/fr/energie-domotique/interrupteurs',
+  '/fr/blog/box-domotique-hub-comparatif',
+  '/fr/blog/interrupteur-connecte-comparatif',
+  '/fr/blog/maison-connectee-matter-thread-2026',
 ]
 for (const path of paths) {
   test(`documented review remains readable on a phone: ${path}`, async ({ page }) => {
@@ -39,7 +44,7 @@ for (const path of paths) {
       await expect(page.locator('main')).toContainText(item.name)
       await expect(page.locator('main')).toContainText(item.acceptedAnswer.text)
     }
-    const links = await page.locator('a[href*="amazon.fr/dp/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
+    const links = await page.locator('a[href*="amazon.fr/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
     expect(links.length).toBeGreaterThan(0)
     expect(links.every((link) => new URL(link).searchParams.get('tag') === (path.startsWith('/en/') ? 'homaviseuk-21' : 'homenuraen05-21'))).toBe(true)
   })

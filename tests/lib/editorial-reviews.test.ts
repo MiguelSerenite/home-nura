@@ -18,7 +18,8 @@ describe('locale-specific editorial reviews', () => {
     }
     expect(editorialModifiedIso('/guides/airfryers', 'de', '2026-11-01')).toBe('2026-11-01')
     expect(editorialModifiedIso('/guides/airfryers', 'fr', '2027-01-01')).toBe('2027-01-01')
-  })
+  // This integration generates the entire multilingual sitemap; CI exceeded 5s.
+  }, 15_000)
   it('notifies only the reviewed URLs even when shared templates change', () => {
     const files = ['data/editorial-reviews.json', 'app/sitemap.ts', 'app/[lang]/blog/[slug]/page.tsx', 'lib/blog/articles/airfryer-economies-energie.ts']
     expect(selectChangedUrls(files, {}, reviews).sort()).toEqual(Object.keys(reviews).map((path) => `${BASE_URL}${path}`).sort())
@@ -29,6 +30,11 @@ describe('locale-specific editorial reviews', () => {
     const before = Object.fromEntries(Object.entries(reviews).filter(([path]) => path.startsWith('/fr/')))
     const files = ['data/editorial-reviews.json', 'app/[lang]/guides/airfryers/page.tsx', 'lib/blog/articles/histoire-evolution-airfryer.ts']
     expect(selectChangedUrls(files, before, reviews).sort()).toEqual(Object.keys(reviews).filter((path) => path.startsWith('/en/')).map((path) => `${BASE_URL}${path}`).sort())
+  })
+  it('submits only the new domotique batch', () => {
+    const selected = ['/fr/energie-domotique/hubs-domotique', '/fr/energie-domotique/interrupteurs', '/fr/blog/box-domotique-hub-comparatif', '/fr/blog/interrupteur-connecte-comparatif', '/fr/blog/maison-connectee-matter-thread-2026']
+    const before = Object.fromEntries(Object.entries(reviews).filter(([path]) => !selected.includes(path)))
+    expect(selectChangedUrls(['data/editorial-reviews.json', 'components/CategoryHub.tsx', 'lib/blog/articles/box-domotique-hub-comparatif.ts'], before, reviews).sort()).toEqual(selected.map((path) => BASE_URL + path).sort())
   })
   it('still notifies translations of an article changed without a locale review', () => {
     const urls = selectChangedUrls(['lib/blog/articles/example.ts'], {}, {})

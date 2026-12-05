@@ -40,6 +40,8 @@ import {
 } from '@/lib/seo'
 import { categoryModifiedIso } from '@/lib/catalog/category-faqs'
 import QuickAnswer from '@/components/QuickAnswer'
+import { DOMOTIQUE_HUBS_FR } from '@/lib/editorial/domotique-fr'
+import { editorialModifiedIso } from '@/lib/editorial-dates'
 import ProductSceneBanner from '@/components/ProductSceneBanner'
 import IndependentSources from '@/components/IndependentSources'
 import { getCategoryGuides } from '@/lib/catalog/category-guides'
@@ -208,11 +210,12 @@ export default async function CategoryHub({
     notFound()
   }
 
-  const hero = getCategoryHero(safeLang, category)
-  const faqEntries = getCategoryFaq(safeLang, category)
+  const review = safeLang === 'fr' ? DOMOTIQUE_HUBS_FR[category.slug] : undefined
+  const hero = { ...getCategoryHero(safeLang, category), ...(review ? { title: review.title, subtitle: review.subtitle, intro: review.intro } : {}) }
+  const faqEntries = review?.faqs ?? getCategoryFaq(safeLang, category)
   // The FAQ keeps its own review date; the page's date (header, Article
   // dateModified) also counts the answer-first changelog.
-  const faqModifiedIso = categoryModifiedIso(category.slug, SITE_LAST_UPDATED_ISO, safeLang)
+  const faqModifiedIso = editorialModifiedIso(categoryPath(category), safeLang, categoryModifiedIso(category.slug, SITE_LAST_UPDATED_ISO, safeLang))
   const updatedText = `${lastUpdatedLabel[safeLang]} ${formatLastUpdated(safeLang, faqModifiedIso)}`
   const answerFirst = getAnswerFirstHub(category.slug, safeLang)
   const modifiedIso = answerFirst?.modifiedIso ?? faqModifiedIso
@@ -327,6 +330,20 @@ export default async function CategoryHub({
           </>
         )}
 
+        {review && (
+          <section aria-labelledby="choose-by-need" className="max-w-3xl mx-auto px-4 md:px-6 mb-10">
+            <h2 id="choose-by-need" className="text-2xl font-bold text-slate-900 mb-5">Choisir selon votre besoin</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {review.paths.map((item) => (
+                <div key={item.href} className="rounded-2xl border border-slate-200 bg-white p-5">
+                  <h3 className="font-semibold text-brand-700"><Link href={item.href} className="underline underline-offset-4">{item.title}</Link></h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         <ProductSceneBanner photo={picks[0]?.photo} />
 
         {answerFirst ? (
@@ -417,7 +434,17 @@ export default async function CategoryHub({
           </section>
         )}
 
-        {/* FAQ — derived from catalog, emits FAQPage JSON-LD via FaqSection */}
+        {review && (
+          <section aria-labelledby="documentary-sources" className="max-w-3xl mx-auto px-4 md:px-6 pb-10">
+            <h2 id="documentary-sources" className="text-2xl font-bold text-slate-900 mb-4">Sources et méthode</h2>
+            <p className="text-slate-700 leading-relaxed">Révision documentaire du 5 décembre 2026. Les conseils reposent sur les fonctions annoncées dans les sources officielles ci-dessous et dans les guides reliés. Vérifiez la référence exacte et les accessoires inclus dans l’offre ; aucun essai de laboratoire ni prix actuel n’est revendiqué.</p>
+            <ul className="mt-4 space-y-2">
+              {review.sources.map((source) => <li key={source.url}><a href={source.url} className="text-brand-700 underline underline-offset-4">{source.title}</a></li>)}
+            </ul>
+          </section>
+        )}
+
+        {/* FAQ — derived from catalog or the locale review, with matching JSON-LD */}
         <div id="faq" className="scroll-mt-24">
           <FaqSection
             faqs={faqEntries}

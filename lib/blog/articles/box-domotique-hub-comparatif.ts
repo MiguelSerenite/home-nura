@@ -26,7 +26,7 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Box Domotique 2026 : Comparatif des Meilleurs Hubs (Matter, Zigbee, Z-Wave)',
+    fr: "Quelle box domotique choisir selon vos équipements ?",
     en: 'Best Smart Home Hub 2026: Matter, Zigbee and Z-Wave Hubs Compared',
     de: 'Beste Smart-Home-Zentrale 2026: Matter-, Zigbee- und Z-Wave-Hubs im Vergleich',
     es: 'Mejor hub domótico 2026: comparativa de centrales Matter, Zigbee y Z-Wave',
@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: 'Best Smart Home Hub 2026: Matter, Zigbee and Z-Wave Hubs Compared',
   },
   excerpt: {
-    fr: "Homey Pro, Home Assistant Green, Aqara Hub M3, IKEA Dirigera, Hue Bridge Pro ou Jeedom Atlas : quelle box domotique choisir en 2026 ? Radios Zigbee, Z-Wave, Thread et Matter, fonctionnement local ou cloud, facilité d'usage et puissance des automatisations comparés.",
+    fr: "Homey Pro, Home Assistant Green, Aqara M3 ou DIRIGERA : choisissez selon vos appareils, les radios nécessaires et les fonctions réellement disponibles en local.",
     en: 'Homey Pro, Home Assistant Green, Aqara Hub M3, IKEA Dirigera, Hue Bridge Pro or Jeedom Atlas: which smart home hub should you choose in 2026? Zigbee, Z-Wave, Thread and Matter radios, local vs cloud control, ease of use and automation features compared.',
     de: 'Homey Pro, Home Assistant Green, Aqara Hub M3, IKEA Dirigera, Hue Bridge Pro oder Jeedom Atlas: Welche Smart-Home-Zentrale lohnt sich 2026? Zigbee-, Z-Wave-, Thread- und Matter-Funk, lokale oder Cloud-Steuerung, Bedienkomfort und Automationen im Vergleich.',
     es: 'Homey Pro, Home Assistant Green, Aqara Hub M3, IKEA Dirigera, Hue Bridge Pro o Jeedom Atlas: ¿qué hub domótico elegir en 2026? Comparamos radios Zigbee, Z-Wave, Thread y Matter, funcionamiento local o en la nube, facilidad de uso y potencia de las automatizaciones.',
@@ -50,102 +50,31 @@ export const article: BlogArticle = {
     ca: 'Homey Pro, Home Assistant Green, Aqara Hub M3, IKEA Dirigera, Hue Bridge Pro or Jeedom Atlas: which smart home hub should you choose in 2026? Zigbee, Z-Wave, Thread and Matter radios, local vs cloud control, ease of use and automation power compared.',
   },
   content: {
-    fr: `<p>La meilleure box domotique en 2026 est, pour la plupart des foyers, la <strong>Homey Pro (Early 2023)</strong> : elle réunit Zigbee, Z-Wave, Thread, Matter, infrarouge et 433 MHz dans un seul boîtier, fonctionne en local et reste accessible aux non-spécialistes. Si vous cherchez la puissance maximale et un logiciel libre, le <strong>Home Assistant Green</strong> s'impose ; pour un budget plus serré et un écosystème déjà Aqara, l'<strong>Aqara Hub M3</strong> est le choix le plus rationnel.</p>
-<p>Ce comparatif s'appuie sur les fiches techniques des fabricants, les analyses de la presse spécialisée et les retours d'acheteurs vérifiés. Il passe en revue six box réellement disponibles en Europe, explique les différences entre protocoles radio et vous aide à éviter les erreurs les plus coûteuses. Pour les bases du standard Matter et du réseau Thread, consultez aussi notre guide <a href="/fr/blog/maison-connectee-matter-thread-2026">Maison connectée : Matter et Thread en 2026</a>.</p>
-
-<h2>À quoi sert une box domotique en 2026 ?</h2>
-<p>Une box domotique (ou « hub ») est le cerveau de la maison connectée. Elle parle aux capteurs, ampoules, prises, thermostats et volets, puis exécute vos scénarios : éteindre tout en partant, lancer le chauffage selon la météo, couper une prise en cas de fuite d'eau. Sans hub, chaque marque impose son application et ses limites ; avec un hub, tout se pilote depuis un seul endroit.</p>
-<p>L'arrivée de <strong>Matter</strong> a changé la donne : ce standard commun permet à des appareils de marques différentes de fonctionner ensemble. Mais Matter ne remplace pas le hub. Il faut toujours un « contrôleur » qui orchestre les automatisations, et souvent un <strong>routeur de bordure Thread</strong> pour les appareils Matter sans fil sur batterie. Les box présentées ici remplissent ces rôles à des degrés très différents.</p>
-
-<h2>Les critères pour bien choisir sa box domotique</h2>
-<h3>Les radios intégrées</h3>
-<p>C'est le critère numéro un, car il détermine les appareils compatibles :</p>
-<ul>
-<li><strong>Zigbee</strong> : le protocole le plus répandu pour les capteurs, ampoules et prises économiques (Aqara, IKEA, Philips Hue, Sonoff…).</li>
-<li><strong>Z-Wave</strong> : très présent sur les modules encastrés, serrures et micromodules pour volets ; fréquence dédiée en Europe, donc peu d'interférences avec le Wi-Fi.</li>
-<li><strong>Thread</strong> : le réseau maillé basse consommation sur lequel repose une grande partie des nouveaux appareils Matter.</li>
-<li><strong>Matter</strong> : la couche d'interopérabilité ; une box peut être « contrôleur Matter » (elle pilote des appareils Matter) et/ou « pont Matter » (elle expose ses propres appareils à d'autres plateformes).</li>
-<li><strong>Infrarouge et 433 MHz</strong> : utiles pour piloter climatiseurs, téléviseurs ou anciens volets et prises radio.</li>
-</ul>
-<h3>Local ou cloud</h3>
-<p>Une box qui exécute ses automatisations <strong>en local</strong> continue de fonctionner quand Internet tombe, réagit plus vite et limite les données envoyées sur des serveurs distants. Les solutions dépendantes du cloud sont plus simples à mettre en route, mais deviennent inutilisables en cas de panne de connexion ou d'arrêt du service.</p>
-<h3>Facilité d'usage contre puissance</h3>
-<p>Plus une box est ouverte, plus elle demande de temps d'apprentissage. Demandez-vous honnêtement si vous voulez une application clé en main ou si vous êtes prêt à configurer des intégrations, des tableaux de bord et des scripts.</p>
-<h3>Automatisations</h3>
-<p>Vérifiez la logique proposée : simples règles « si… alors… », conditions multiples, variables, plages horaires, présence des occupants. C'est là que se fait la différence au quotidien, notamment pour les économies d'énergie détaillées dans notre <a href="/fr/blog/guide-domotique-economie-energie-2026">guide domotique et économies d'énergie</a>.</p>
-<h3>Écosystème et pérennité</h3>
-<p>Une box dépend des mises à jour de son éditeur. Privilégiez les acteurs qui publient régulièrement des correctifs et documentent clairement leurs protocoles.</p>
-
-<h2>Les 6 meilleures box domotiques en 2026</h2>
-
-<h3>1. Homey Pro (Early 2023) — le meilleur choix global</h3>
-<p>La <strong>Homey Pro (Early 2023)</strong> d'Athom est la box la plus polyvalente du marché grand public. Elle intègre d'origine le Wi-Fi double bande, le Bluetooth Low Energy, <strong>Zigbee 3.0, Z-Wave, Thread, Matter, l'infrarouge et le 433 MHz</strong>. La radio Thread a été activée par une mise à jour gratuite, ce qui permet d'ajouter directement des appareils Matter sur Thread sans routeur supplémentaire.</p>
-<p><strong>Points forts :</strong> compatibilité quasi universelle, traitement local des automatisations, application soignée, système de « Flows » visuels facile à prendre en main et catalogue d'applications de marques très fourni. Le design discret s'intègre dans un salon.</p>
-<p><strong>Limites :</strong> positionnement premium, et certaines fonctions avancées demandent un temps d'adaptation. L'écosystème d'applications, bien qu'étendu, reste moins vaste que celui de Home Assistant.</p>
-<p><strong>Pour qui :</strong> les foyers qui veulent tout centraliser — y compris du Z-Wave et de l'infrarouge — sans devenir administrateurs système.</p>
-
-<h3>2. Home Assistant Green — le plus puissant et le plus ouvert</h3>
-<p>Le <strong>Home Assistant Green</strong> est un boîtier prêt à l'emploi qui fait tourner Home Assistant, la plateforme domotique libre la plus utilisée au monde, avec plus de 2 000 intégrations. Il se branche en Ethernet et ne possède <strong>aucune radio domotique intégrée</strong> : il faut ajouter le <strong>Home Assistant Connect ZBT-2</strong> (Zigbee et Thread) et/ou le <strong>Connect ZWA-2</strong> (Z-Wave) via USB.</p>
-<p><strong>Points forts :</strong> fonctionnement 100 % local, automatisations et scripts sans limite, tableaux de bord personnalisables, suivi énergétique très complet, communauté immense. L'abonnement Home Assistant Cloud est facultatif (accès à distance simplifié, assistants vocaux).</p>
-<p><strong>Limites :</strong> courbe d'apprentissage réelle ; les adaptateurs radio s'ajoutent au budget ; la configuration avancée passe parfois par des fichiers YAML.</p>
-<p><strong>Pour qui :</strong> les passionnés et les bricoleurs qui veulent tout contrôler et intégrer des équipements très variés (onduleur solaire, compteur Linky via module, borne de recharge…).</p>
-
-<h3>3. Aqara Hub M3 — le meilleur rapport qualité-prix</h3>
-<p>L'<strong>Aqara Hub M3</strong> est un hub multiprotocole : <strong>Zigbee, Thread (routeur de bordure), contrôleur Matter</strong>, Wi-Fi double bande, Bluetooth et un émetteur <strong>infrarouge à 360°</strong>. Il accepte le <strong>PoE</strong> (alimentation par câble Ethernet) et intègre un haut-parleur pour les alertes. Il sert aussi de pont Matter pour les accessoires Zigbee Aqara, qui deviennent visibles dans Apple Maison, Google Home, Alexa ou SmartThings.</p>
-<p><strong>Points forts :</strong> automatisations exécutées localement, très bon rapport polyvalence/tarif, pilotage des climatiseurs infrarouges via Matter, installation simple.</p>
-<p><strong>Limites :</strong> pas de Z-Wave ; l'application Aqara Home est surtout pensée pour l'écosystème de la marque.</p>
-<p><strong>Pour qui :</strong> ceux qui partent de zéro avec des capteurs Aqara ou qui veulent un pont Matter fiable vers Apple, Google ou Amazon.</p>
-
-<h3>4. IKEA Dirigera — l'entrée de gamme la plus simple</h3>
-<p>Le <strong>hub IKEA Dirigera</strong> gère les produits Zigbee d'IKEA et sert de pont Matter. Depuis la mise à jour de novembre 2025, il fonctionne aussi comme <strong>contrôleur Matter et routeur de bordure Thread</strong>, ce qui le prépare à la nouvelle gamme Matter-over-Thread de l'enseigne.</p>
-<p><strong>Points forts :</strong> application IKEA Home smart très simple, installation en quelques minutes, tarif d'entrée de gamme.</p>
-<p><strong>Limites :</strong> automatisations basiques, pas de Z-Wave ni d'infrarouge, compatibilité centrée sur IKEA.</p>
-<p><strong>Pour qui :</strong> les débutants équipés en ampoules, stores et télécommandes IKEA.</p>
-
-<h3>5. Philips Hue Bridge Pro — la référence pour l'éclairage</h3>
-<p>Le <strong>Philips Hue Bridge Pro</strong> n'est pas une box généraliste mais le pont d'éclairage le plus abouti. Il pilote en <strong>Zigbee jusqu'à 150 lumières et 50 accessoires</strong>, se connecte en Ethernet ou en Wi-Fi et expose ses éclairages aux plateformes Matter. La fonction <strong>MotionAware</strong> transforme des lampes Hue compatibles en détecteurs de mouvement en analysant les variations du signal radio.</p>
-<p><strong>Points forts :</strong> fiabilité, capacité élevée, scènes lumineuses très riches, compatibilité Apple Maison, Alexa, Google Home et SmartThings.</p>
-<p><strong>Limites :</strong> limité à l'univers de l'éclairage Hue et de ses accessoires ; ne remplace pas un hub généraliste.</p>
-<p><strong>Pour qui :</strong> les maisons avec beaucoup de points lumineux Hue. Pour aller plus loin, voyez notre <a href="/fr/blog/eclairage-connecte-comparatif">comparatif de l'éclairage connecté</a>.</p>
-
-<h3>6. Jeedom Atlas — la box libre française</h3>
-<p>La <strong>Jeedom Atlas</strong> embarque le logiciel libre Jeedom, conçu en France. On choisit à l'achat sa radio intégrée : <strong>Zigbee, Z-Wave ou EnOcean</strong>. Elle dispose d'Ethernet Gigabit, du Wi-Fi double bande, du Bluetooth 5.0, de 4 Go de mémoire vive, de 32 Go de stockage eMMC et de ports USB pour ajouter d'autres clés radio.</p>
-<p><strong>Points forts :</strong> fonctionnement local sans cloud obligatoire, nombreux plugins (dont certains payants), bonne prise en charge des équipements courants en France, pack de services inclus au départ.</p>
-<p><strong>Limites :</strong> une seule radio domotique d'origine, interface moins moderne, configuration plus technique que Homey.</p>
-<p><strong>Pour qui :</strong> les utilisateurs francophones qui veulent une solution ouverte et un support en français, notamment en EnOcean ou Z-Wave.</p>
-
-<h2>Tableau comparatif des box domotiques</h2>
-<table>
-<thead>
-<tr><th>Modèle</th><th>Radios intégrées</th><th>Matter / Thread</th><th>Fonctionnement</th><th>Idéal pour</th></tr>
-</thead>
-<tbody>
-<tr><td>Homey Pro (Early 2023)</td><td>Zigbee, Z-Wave, IR, 433 MHz, BLE, Wi-Fi</td><td>Contrôleur Matter, Thread intégré</td><td>Local</td><td>Tout centraliser simplement</td></tr>
-<tr><td>Home Assistant Green</td><td>Aucune (adaptateurs ZBT-2 / ZWA-2 en option)</td><td>Oui avec ZBT-2</td><td>Local, logiciel libre</td><td>Passionnés, puissance maximale</td></tr>
-<tr><td>Aqara Hub M3</td><td>Zigbee, IR, BLE, Wi-Fi, PoE</td><td>Contrôleur Matter, routeur Thread</td><td>Local</td><td>Écosystème Aqara, pont Matter</td></tr>
-<tr><td>IKEA Dirigera</td><td>Zigbee</td><td>Contrôleur Matter, routeur Thread</td><td>Local + application</td><td>Débutants IKEA</td></tr>
-<tr><td>Philips Hue Bridge Pro</td><td>Zigbee</td><td>Pont Matter</td><td>Local</td><td>Grandes installations Hue</td></tr>
-<tr><td>Jeedom Atlas</td><td>Zigbee, Z-Wave ou EnOcean (au choix)</td><td>Selon plugins</td><td>Local, logiciel libre</td><td>Domotique ouverte en français</td></tr>
-</tbody>
-</table>
-
-<h2>Et l'Apple TV ou le HomePod comme hub ?</h2>
-<p>Si votre foyer vit dans l'écosystème Apple, l'<strong>Apple TV 4K</strong> (version Wi-Fi + Ethernet) et le <strong>HomePod mini</strong> servent de concentrateur Maison : ils sont routeurs de bordure Thread et contrôleurs Matter, et exécutent les automatisations de l'app Maison. C'est une solution élégante pour des appareils Matter et HomeKit, mais elle ne gère ni le Zigbee ni le Z-Wave en direct et offre des automatisations moins fines qu'une vraie box domotique. Une combinaison fréquente consiste à garder l'Apple TV pour Thread et la voix, et à confier la logique avancée à Homey ou Home Assistant.</p>
-
-<h2>Les erreurs à éviter</h2>
-<ul>
-<li><strong>Acheter un hub sans vérifier ses appareils existants :</strong> listez vos capteurs et modules (Zigbee, Z-Wave, Wi-Fi, 433 MHz) avant de choisir. Un parc Z-Wave exclut d'office Aqara, IKEA et Hue.</li>
-<li><strong>Multiplier les réseaux Thread séparés :</strong> plusieurs routeurs de bordure de marques différentes peuvent créer des réseaux distincts. Vérifiez que vos contrôleurs partagent bien les identifiants Thread.</li>
-<li><strong>Croire que Matter couvre tout :</strong> toutes les catégories d'appareils ne sont pas encore prises en charge par toutes les plateformes, et certaines fonctions restent propres à l'application du fabricant.</li>
-<li><strong>Placer la box dans un placard métallique :</strong> les radios 2,4 GHz et Z-Wave ont besoin d'un emplacement central et dégagé, loin du routeur Wi-Fi si possible.</li>
-<li><strong>Négliger les sauvegardes :</strong> sur Home Assistant ou Jeedom, programmez des sauvegardes régulières hors de la box.</li>
-</ul>
-
-<h2>Installation et bonnes pratiques</h2>
-<p>Branchez de préférence la box en Ethernet pour une connexion stable. Ajoutez d'abord les appareils alimentés sur secteur (prises, modules encastrés) : ils servent de relais au réseau maillé Zigbee, Z-Wave ou Thread et améliorent la portée des capteurs sur pile. Pour les modules à encastrer dans un tableau ou derrière un interrupteur, faites appel à un électricien qualifié et coupez toujours le courant au disjoncteur. Activez la double authentification sur les comptes associés et appliquez les mises à jour du firmware dès leur disponibilité.</p>
-
-<h2>Verdict : quelle box domotique choisir ?</h2>
-<p>La <strong>Homey Pro (Early 2023)</strong> est la meilleure box pour la majorité des foyers grâce à ses nombreuses radios et à son exécution locale. Le <strong>Home Assistant Green</strong> est imbattable en puissance pour qui accepte d'apprendre. L'<strong>Aqara Hub M3</strong> offre le meilleur équilibre entre fonctions et budget, tandis que l'<strong>IKEA Dirigera</strong> suffit pour débuter. Le <strong>Philips Hue Bridge Pro</strong> reste incontournable pour un grand parc d'éclairage Hue, et la <strong>Jeedom Atlas</strong> séduira les amateurs de logiciel libre francophone. Retrouvez toutes les références dans notre rubrique <a href="/fr/energie-domotique/hubs-domotique">hubs domotiques</a>.</p>`,
+    fr: `<h2>Partir des appareils, puis choisir la box</h2>
+<p>Listez les références exactes de vos lampes, prises, volets et capteurs, puis les actions attendues : allumer, faire varier, relever une consommation ou lancer une scène. Pour chaque appareil, consultez la liste de compatibilité de la plateforme. Une prise reconnue pour marche/arrêt peut ne pas remonter toutes ses mesures. C’est cette liste de fonctions, et non le nombre de logos sur la boîte, qui départage les solutions.</p>
+<p>Retrouvez les parcours du <a href="/fr/energie-domotique/hubs-domotique">dossier hubs et box domotiques</a>. Pour comprendre le matériel nécessaire à un accessoire Matter, consultez notre <a href="/fr/blog/maison-connectee-matter-thread-2026">explication des rôles Matter et Thread</a>.</p>
+<h2>Les six solutions : usage pertinent et point à vérifier</h2>
+<h3>Homey Pro (Early 2023) : plusieurs radios, sans compatibilité universelle</h3>
+<p>Ce modèle convient à un projet mélangeant plusieurs protocoles, à condition de vérifier les appareils dans les applications Homey. Le <a href="https://support.homey.app/hc/en-us/articles/27220202512412-Homey-Pro-Early-2019-and-Homey-Pro-2023-2026-compared">tableau officiel des générations Homey Pro</a> distingue Early 2023 et 2026 : les deux annoncent notamment Zigbee, Z-Wave, Thread, Matter, infrarouge et 433 MHz, mais leur mémoire diffère. L’adaptateur Ethernet est un accessoire. Une offre Early 2023 ne doit donc pas être présentée comme la version 2026.</p>
+<h3>Home Assistant Green : adapter le système à son installation</h3>
+<p>Green est intéressant si vous souhaitez choisir vos intégrations et gérer la configuration. Il se connecte au réseau par Ethernet : <a href="https://support.nabucasa.com/hc/en-us/articles/25143653817501-Does-Home-Assistant-Green-have-Zigbee-Thread-Wi-Fi-or-Bluetooth">Nabu Casa précise l’absence de radios Zigbee, Thread, Wi-Fi et Bluetooth intégrées</a>. Ajoutez uniquement les interfaces dont vos appareils ont besoin. Le <a href="https://support.nabucasa.com/hc/en-us/articles/31313065259421-About-Home-Assistant-Connect-ZBT-2">Connect ZBT-2 fonctionne en Zigbee ou en Thread</a>, pas dans les deux modes simultanément. Un seul adaptateur ne couvre donc pas automatiquement les deux réseaux.</p>
+<h3>Aqara Hub M3 : pour les accessoires Aqara et les fonctions Matter compatibles</h3>
+<p>Le <a href="https://eu.aqara.com/products/aqara-smart-hub-m3">M3 annoncé par Aqara</a> associe contrôleur Matter, routeur de bordure Thread et pont pour des accessoires Aqara Zigbee. Ses connexions comprennent Wi-Fi et Ethernet avec PoE. Vérifiez la prise en charge du modèle et de ses fonctions : l’intégration d’un appareil dans Aqara Home et son exposition à une autre plateforme par Matter sont deux choses distinctes. Les automatisations locales annoncées ne rendent pas tous les services distants indépendants d’Internet.</p>
+<h3>IKEA DIRIGERA : organiser un équipement IKEA et Matter</h3>
+<p>La <a href="https://www.ikea.com/gb/en/customer-service/product-support/smart-home-dirigera-hub/">documentation actuelle de DIRIGERA</a> indique les rôles Matter et Thread ainsi que la prise en charge Zigbee. Le hub se relie au routeur par câble Ethernet. C’est une piste si votre installation est centrée sur IKEA ; comparez les accessoires et commandes effectivement proposés dans IKEA Home smart avant de remplacer un système déjà fonctionnel. La compatibilité Matter ne signifie pas que tout accessoire Zigbee tiers peut être ajouté.</p>
+<h3>Philips Hue Bridge Pro : conserver les fonctions propres à Hue</h3>
+<p>Pour un éclairage Hue, un pont dédié reste utile pour les fonctions de cet écosystème. <a href="https://www.philips-hue.com/fr-fr/explore-hue/works-with/matter">Philips Hue décrit l’exposition de son pont via Matter</a>, avec des limites : le Tap Dial Switch n’est pas pris en charge dans cette intégration Matter. N’achetez donc pas le pont en supposant qu’il transmettra chaque bouton et chaque scène à une autre application. Comparez aussi les fonctions de votre pont Hue actuel avant une migration.</p>
+<h3>Jeedom Atlas : vérifier la variante et les interfaces</h3>
+<p>La <a href="https://doc.jeedom.com/compatibility/fr_FR/">liste officielle de compatibilité Jeedom</a> distingue des versions et configurations Atlas. Le nom Atlas seul ne prouve pas qu’une radio précise est incluse. Notez la référence, les interfaces fournies, les modules à ajouter et les éventuels services ou plugins nécessaires. Cette solution mérite d’être étudiée si les équipements que vous souhaitez réunir disposent des intégrations adaptées.</p>
+<h2>Home Assistant Green ou Homey Pro ?</h2>
+<p>Pour comparer les coûts, établissez deux paniers correspondant aux mêmes appareils : box, adaptateurs radio, connexion Ethernet éventuelle, sauvegarde et services utilisés. Homey Pro rassemble plusieurs radios ; Green permet de choisir les interfaces et intégrations. Le temps de configuration, la maintenance et la restauration d’une sauvegarde comptent aussi. Nous n’avons pas chronométré l’installation de ces systèmes et ne donnons pas de durée universelle.</p>
+<h2>Aqara M3 ou DIRIGERA ?</h2>
+<p>Commencez par votre parc existant et votre application principale. Vérifiez trois opérations concrètes avec chaque solution : ajouter votre capteur, déclencher votre éclairage et partager l’appareil avec une autre plateforme. Le M3 présente des connexions et fonctions propres à Aqara ; DIRIGERA s’inscrit dans IKEA Home smart. Le choix dépend davantage de ces usages que du seul rôle de routeur Thread, disponible sur les deux selon leurs documentations.</p>
+<h2>Local, 868 MHz et coût de possession : les pièges à éviter</h2>
+<p>Une fréquence ne définit pas un protocole : une recherche « box 868 MHz » ne suffit pas à établir une compatibilité Z-Wave ou EnOcean. Vérifiez protocole, variante régionale et référence. Pour le fonctionnement hors Internet, distinguez commande locale, automatisations, notifications, accès distant et voix. La <a href="https://csa-iot.org/all-solutions/matter/matter-faq/">FAQ de Matter</a> décrit une connectivité locale ; un service cloud ajouté peut toujours dépendre d’Internet.</p>
+<p>Prévoyez enfin les sauvegardes, les mises à jour et le remplacement du hub. Avant de multiplier les scénarios, choisissez un premier usage vérifiable : notre <a href="/fr/blog/guide-domotique-economie-energie-2026">guide de domotique et d’énergie</a> aide à définir ce besoin. Pour l’éclairage, comparez les <a href="/fr/blog/eclairage-connecte-comparatif">ampoules et systèmes connectés</a> et les <a href="/fr/blog/interrupteur-connecte-comparatif">interrupteurs compatibles avec votre installation électrique</a>.</p>
+<h2>Méthode et limites de cette sélection</h2>
+<p>Révision documentaire du 5 décembre 2026 à partir des sources officielles reliées à chaque modèle. Nous comparons les fonctions annoncées, sans essai de portée radio, de fiabilité ou de fonctionnement hors ligne de chaque combinaison. Les liens marchands peuvent viser une famille de produits : contrôlez la génération, les accessoires inclus et la référence avant de commander. Aucun prix actuel ni durée de disponibilité des pièces n’est garanti ici.</p>`,
 
     en: `<p>For most households, the best smart home hub in 2026 is the <strong>Homey Pro (Early 2023)</strong>: it combines Zigbee, Z-Wave, Thread, Matter, infrared and 433 MHz in one box, runs locally and stays approachable for non-experts. If you want maximum power and open-source software, the <strong>Home Assistant Green</strong> is the one to beat; if you are on a tighter budget and already use Aqara devices, the <strong>Aqara Hub M3</strong> is the most sensible choice.</p>
 <p>This comparison is based on manufacturer specifications, independent reviews from the specialist press and verified buyer feedback. It covers six hubs actually on sale in Europe, explains how the radio protocols differ and helps you avoid the costliest mistakes. For the basics of Matter and Thread, see our guide <a href="/en/blog/maison-connectee-matter-thread-2026">Smart home: Matter and Thread in 2026</a>.</p>

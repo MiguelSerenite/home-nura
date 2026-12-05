@@ -26,7 +26,7 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Matter et Thread : la maison connectée expliquée simplement en 2026',
+    fr: "Matter et Thread : comprendre les rôles avant d’acheter",
     en: 'Matter and Thread, Simply Explained: Smart Home Guide 2026',
     de: 'Matter und Thread einfach erklärt: der Smart-Home-Standard 2026',
     es: 'Matter y Thread en 2026: el hogar inteligente explicado sin tecnicismos',
@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: 'Matter and Thread Explained: The Smart Home Standard in 2026',
   },
   excerpt: {
-    fr: 'Matter fait parler vos appareils connectés entre eux, Thread les relie en réseau maillé basse consommation. Versions, border routers Thread par écosystème, mise à jour IKEA DIRIGERA et hubs à choisir en 2026.',
+    fr: "Contrôleur Matter, routeur de bordure Thread, pont Zigbee : identifiez le matériel nécessaire et les fonctions partagées avant de choisir votre équipement.",
     en: 'Matter lets smart devices from different brands talk to each other, and Thread links them in a low-power mesh network. We cover versions, Thread border routers for each ecosystem, the IKEA DIRIGERA update and which hub to choose in 2026.',
     de: 'Matter lässt Smart-Home-Geräte verschiedener Marken miteinander kommunizieren, Thread verbindet sie in einem stromsparenden Mesh-Netz. Versionen, Thread-Border-Router je Ökosystem, das IKEA-DIRIGERA-Update und die passenden Hubs 2026.',
     es: 'Matter hace que dispositivos de distintas marcas se entiendan entre sí, y Thread los une en una red mallada de bajo consumo. Versiones, routers de borde Thread según el ecosistema, la actualización del IKEA DIRIGERA y qué hub elegir en 2026.',
@@ -50,119 +50,40 @@ export const article: BlogArticle = {
     ca: 'Matter lets smart devices from different brands talk to each other, and Thread links them in a low-power mesh. Versions, Thread border routers by ecosystem, the IKEA DIRIGERA update and which hub to pick in 2026.',
   },
   content: {
-    fr: `<p><strong>Matter est un langage commun qui permet à un appareil connecté de fonctionner avec Apple Maison, Google Home, Alexa et SmartThings à la fois, et Thread est le réseau sans fil basse consommation sur lequel une grande partie de ces appareils communique.</strong> Pour en profiter en 2026, il vous faut un contrôleur Matter et, pour les appareils Thread, un « border router » Thread : souvent une enceinte, un écran ou un hub que vous possédez déjà.</p>
-<p>Ce guide explique ce que font vraiment ces deux standards, où en sont leurs versions, quels appareils servent de border router dans chaque écosystème et quel hub choisir. Il s’appuie sur les spécifications publiées par la Connectivity Standards Alliance (CSA) et le Thread Group, la documentation des fabricants, des avis indépendants et les retours d’acheteurs vérifiés. Pour comparer les box et hubs disponibles, consultez aussi notre page <a href="/fr/energie-domotique/hubs-domotique">hubs domotique</a>.</p>
-
-<h2>Matter, c’est quoi exactement ?</h2>
-<p>Matter est un standard d’application ouvert, piloté par la Connectivity Standards Alliance, qui regroupe notamment Apple, Google, Amazon, Samsung, IKEA, Signify (Philips Hue) et Eve. Il définit la façon dont un appareil décrit ce qu’il sait faire (une lampe, une prise, un thermostat…) et dont un contrôleur lui envoie des ordres. Trois principes le distinguent des anciens écosystèmes fermés :</p>
-<ul>
-<li><strong>Le contrôle local :</strong> les commandes circulent sur votre réseau domestique. Allumer une lampe Matter depuis l’application ne dépend pas d’un serveur distant, ce qui rend le système plus réactif et utilisable en cas de coupure internet (l’accès à distance et certains assistants vocaux restent, eux, dépendants du cloud).</li>
-<li><strong>Le multi-admin :</strong> un même appareil peut être ajouté à plusieurs écosystèmes en même temps, par exemple Apple Maison pour vous et Google Home pour un autre membre du foyer.</li>
-<li><strong>La sécurité intégrée :</strong> chaque appareil certifié possède une identité vérifiable et les échanges sont chiffrés.</li>
-</ul>
-
-<h3>Les versions de Matter en bref</h3>
-<p>Matter 1.0 est sorti fin 2022 avec l’éclairage, les prises, les serrures, les capteurs et les thermostats. Les versions suivantes ont élargi le périmètre : aspirateurs robots et gros électroménager (1.2), suivi de la consommation d’énergie et appareils de cuisson (1.3), pompes à chaleur, batteries domestiques et chauffe-eau (1.4). <strong>Matter 1.5</strong>, publié en novembre 2025, a ajouté les caméras ainsi que les portails, portes de garage et volets. <strong>Matter 1.6</strong>, publié en juin 2026, apporte l’appairage par NFC, le « Joint Fabric » qui facilite le partage d’un même réseau entre plusieurs plateformes, et des suggestions pour thermostats.</p>
-<p>Attention : qu’une catégorie existe dans la spécification ne signifie pas que votre application la prend déjà en charge. Chaque écosystème déploie les nouveaux types d’appareils à son rythme, et les fonctions avancées (cartographie d’un aspirateur, historique vidéo, réglages fins) restent souvent dans l’application du fabricant.</p>
-
-<h2>Thread, le réseau qui transporte Matter</h2>
-<p>Matter peut fonctionner sur Wi-Fi, sur Ethernet ou sur Thread. Thread est un réseau radio basse consommation basé sur IPv6, conçu pour les petits appareils : capteurs, ampoules, prises, vannes thermostatiques, serrures.</p>
-<ul>
-<li><strong>Un réseau maillé :</strong> les appareils branchés sur secteur (prises, ampoules) relaient les messages des autres. Plus il y en a, plus la couverture s’étend.</li>
-<li><strong>Une faible consommation :</strong> les capteurs sur pile peuvent rester longtemps en veille, d’où leur intérêt pour les détecteurs d’ouverture ou de température.</li>
-<li><strong>Le border router :</strong> c’est le pont entre le réseau Thread et votre réseau Wi-Fi/Ethernet. Sans lui, un appareil Matter-over-Thread ne peut pas être ajouté. Avoir plusieurs border routers renforce la fiabilité.</li>
-</ul>
-<p>La version <strong>Thread 1.4</strong> règle un vrai problème : auparavant, un border router Apple et un border router Google pouvaient créer deux réseaux Thread séparés dans la même maison. Thread 1.4 standardise le partage des identifiants réseau entre marques. Depuis le 1er janvier 2026, c’est la seule version sous laquelle un nouveau border router peut être certifié, mais les appareils déjà installés reçoivent la mise à jour à des rythmes différents selon les marques.</p>
-
-<h2>Quels appareils servent de border router Thread ?</h2>
-<table>
-<thead>
-<tr><th>Écosystème</th><th>Border routers Thread (et contrôleurs Matter)</th></tr>
-</thead>
-<tbody>
-<tr><td>Apple Maison</td><td>HomePod mini, HomePod (2e génération), Apple TV 4K (2e génération et 3e génération Wi-Fi + Ethernet ; la version 3e génération Wi-Fi seule n’a pas Thread)</td></tr>
-<tr><td>Google Home</td><td>Nest Hub (2e génération), Nest Hub Max, Nest Wifi Pro, Google TV Streamer</td></tr>
-<tr><td>Amazon Alexa</td><td>Echo (4e génération), Echo Dot Max, Echo Studio (2025), Echo Show 8 (3e génération) et Echo Show 11, Echo Hub, ainsi que plusieurs routeurs eero</td></tr>
-<tr><td>IKEA</td><td>Hub DIRIGERA, depuis la mise à jour logicielle de juillet 2025</td></tr>
-<tr><td>Aqara</td><td>Hub M3</td></tr>
-</tbody>
-</table>
-<p>Les modèles plus anciens ou d’entrée de gamme (Echo Dot classique, Nest Mini, Nest Hub de 1re génération) peuvent piloter des appareils Matter en Wi-Fi mais ne servent pas de border router Thread. Vérifiez la fiche de votre appareil avant d’acheter des produits Thread.</p>
-
-<h2>Le cas IKEA DIRIGERA : ce qui a changé</h2>
-<p>Le hub DIRIGERA d’IKEA a d’abord été un hub Zigbee capable d’exposer les produits IKEA aux autres écosystèmes via un pont Matter. En juillet 2025, la mise à jour 2.805.6 l’a transformé en <strong>contrôleur Matter</strong> (il peut ajouter et automatiser des appareils Matter d’autres marques dans l’application IKEA Home smart) et a activé sa radio <strong>Thread</strong> pour en faire un border router. La fonction contrôleur a démarré en version bêta et doit être activée dans les réglages de l’application.</p>
-<p>Depuis début 2026, IKEA vend aussi une nouvelle gamme d’une vingtaine de produits Matter-over-Thread natifs : ampoules KAJPLATS, télécommandes BILRESA, détecteur de mouvement MYGGSPRAY, capteur de température et d’humidité TIMMERFLOTTE, entre autres. Ces produits peuvent rejoindre Apple Maison, Google Home, Alexa ou SmartThings directement via un border router Thread, sans passer par DIRIGERA. Les anciennes ampoules TRADFRI restent en Zigbee : elles ont besoin de DIRIGERA pour apparaître dans Matter.</p>
-
-<h2>Les critères pour choisir son hub Matter et Thread</h2>
-<ul>
-<li><strong>Votre écosystème principal :</strong> l’assistant vocal et l’application que vous utilisez au quotidien comptent plus que la fiche technique.</li>
-<li><strong>Border router Thread intégré :</strong> indispensable si vous visez des capteurs et ampoules Thread.</li>
-<li><strong>Zigbee en plus :</strong> utile si vous possédez déjà des produits Zigbee (Aqara, IKEA TRADFRI, Hue) ; certains hubs les exposent en Matter grâce à une fonction de pont.</li>
-<li><strong>Version Thread 1.4 :</strong> elle simplifie la cohabitation de plusieurs marques de border routers.</li>
-<li><strong>Automatisations locales :</strong> vérifiez qu’elles s’exécutent sur le hub et pas uniquement dans le cloud.</li>
-</ul>
-
-<h2>Les hubs et appareils Matter à retenir en 2026</h2>
-
-<h3>1. Aqara Hub M3 — le meilleur choix global</h3>
-<p>Le Hub M3 réunit contrôleur Matter, border router Thread, hub Zigbee, émetteur infrarouge et connexion Ethernet avec alimentation PoE possible. Il expose les capteurs Zigbee d’Aqara en Matter et exécute les automatisations en local.</p>
-<p><strong>Points forts :</strong> le plus polyvalent de cette sélection, compatible avec tous les grands écosystèmes, connexion filaire stable. <strong>Limites :</strong> la configuration fine passe par l’application Aqara, plus technique. <strong>Pour qui :</strong> ceux qui mélangent plusieurs marques ou ont déjà des capteurs Zigbee.</p>
-
-<h3>2. IKEA DIRIGERA — le meilleur rapport qualité-prix</h3>
-<p>Hub Zigbee, pont Matter, et désormais contrôleur Matter et border router Thread grâce à sa mise à jour. C’est la porte d’entrée naturelle pour l’éclairage IKEA, ancien comme nouveau.</p>
-<p><strong>Points forts :</strong> positionnement accessible, gère les produits TRADFRI existants et la nouvelle gamme Thread. <strong>Limites :</strong> les types d’appareils pris en charge restent limités et les automatisations sont moins riches que chez Aqara. <strong>Pour qui :</strong> les foyers qui équipent leur éclairage chez IKEA.</p>
-
-<h3>3. Apple HomePod mini — pour les utilisateurs d’iPhone</h3>
-<p>Le HomePod mini sert à la fois d’enceinte Siri, de concentrateur Apple Maison et de border router Thread. Il est l’une des façons les plus simples de démarrer avec Matter dans l’univers Apple.</p>
-<p><strong>Points forts :</strong> configuration très simple depuis l’iPhone, automatisations locales. <strong>Limites :</strong> pas de Zigbee, et l’application Maison exige un appareil Apple. <strong>Pour qui :</strong> les foyers déjà équipés en iPhone.</p>
-
-<h3>4. Amazon Echo Dot Max — pour les utilisateurs d’Alexa</h3>
-<p>Sorti fin 2025, l’Echo Dot Max intègre un hub domotique Matter, Thread et Zigbee dans un format compact, avec un son plus ample que l’Echo Dot classique.</p>
-<p><strong>Points forts :</strong> Thread et Zigbee sans hub supplémentaire, large catalogue d’appareils compatibles Alexa. <strong>Limites :</strong> les fonctions de la nouvelle Alexa+ ne sont pas disponibles partout en Europe. <strong>Pour qui :</strong> ceux qui pilotent déjà leur maison à la voix avec Alexa.</p>
-
-<h3>5. Google Nest Hub (2e génération) — pour l’écosystème Google</h3>
-<p>Écran connecté avec Google Assistant, il sert de contrôleur Matter et de border router Thread pour Google Home.</p>
-<p><strong>Points forts :</strong> écran pratique pour visualiser les appareils, intégration Android. <strong>Limites :</strong> pas de Zigbee, et le matériel n’est plus tout récent. <strong>Pour qui :</strong> les foyers Android qui veulent un écran de contrôle dans la cuisine ou le salon.</p>
-
-<h3>6. Eve Energy (Matter) — l’appareil Thread de référence</h3>
-<p>Ce n’est pas un hub mais une prise connectée Matter-over-Thread avec mesure de consommation, qui fonctionne avec n’importe quel border router Thread et contrôleur Matter. Elle relaie aussi le réseau Thread des autres appareils.</p>
-<p><strong>Points forts :</strong> sans cloud ni compte obligatoire, compatible avec les quatre grands écosystèmes. <strong>Limites :</strong> format plus encombrant qu’une mini-prise Wi-Fi. <strong>Pour qui :</strong> un premier appareil Thread pour vérifier que tout fonctionne. Voir aussi notre <a href="/fr/blog/box-domotique-hub-comparatif">comparatif des box domotiques</a>.</p>
-
-<h2>Tableau comparatif</h2>
-<table>
-<thead>
-<tr><th>Modèle</th><th>Rôle</th><th>Protocoles</th><th>Idéal pour</th></tr>
-</thead>
-<tbody>
-<tr><td>Aqara Hub M3</td><td>Contrôleur Matter, border router Thread, pont</td><td>Thread, Zigbee, Wi-Fi, Ethernet/PoE, IR</td><td>Installations multimarques</td></tr>
-<tr><td>IKEA DIRIGERA</td><td>Contrôleur Matter, border router Thread, pont</td><td>Thread, Zigbee, Wi-Fi, Ethernet</td><td>Éclairage IKEA</td></tr>
-<tr><td>Apple HomePod mini</td><td>Concentrateur Apple Maison, border router Thread</td><td>Thread, Wi-Fi</td><td>Foyers iPhone</td></tr>
-<tr><td>Amazon Echo Dot Max</td><td>Contrôleur Matter, border router Thread</td><td>Thread, Zigbee, Wi-Fi</td><td>Utilisateurs d’Alexa</td></tr>
-<tr><td>Google Nest Hub (2e gén.)</td><td>Contrôleur Matter, border router Thread</td><td>Thread, Wi-Fi</td><td>Foyers Android</td></tr>
-<tr><td>Eve Energy (Matter)</td><td>Prise avec mesure, routeur Thread</td><td>Thread</td><td>Premier appareil Thread</td></tr>
-</tbody>
-</table>
-
-<h2>Les erreurs à éviter</h2>
-<ul>
-<li><strong>Croire que « compatible Matter » veut dire « toutes les fonctions » :</strong> l’essentiel passe par Matter, mais les réglages avancés restent parfois dans l’application du fabricant.</li>
-<li><strong>Acheter des appareils Thread sans border router :</strong> vérifiez d’abord que votre enceinte, votre écran ou votre box en contient un.</li>
-<li><strong>Confondre Zigbee et Thread :</strong> une ampoule Hue ou TRADFRI classique est en Zigbee et passe par un pont pour rejoindre Matter.</li>
-<li><strong>Jeter le code d’appairage :</strong> gardez le QR code ou le code à 11 chiffres de chaque appareil ; il sert en cas de réinitialisation.</li>
-<li><strong>Miser tout de suite sur les caméras Matter :</strong> la prise en charge existe depuis Matter 1.5, mais les modèles et les applications compatibles restent encore peu nombreux.</li>
-</ul>
-
-<h2>Installation : les bons réflexes</h2>
-<ol>
-<li>Mettez à jour votre hub ou votre enceinte avant d’ajouter le premier appareil.</li>
-<li>Placez le border router au centre du logement, et ajoutez des appareils Thread sur secteur pour étendre le maillage.</li>
-<li>Ajoutez chaque appareil dans votre écosystème principal, puis partagez-le avec les autres via l’option « appairer un autre service » ou un code d’appairage temporaire.</li>
-<li>Gardez votre smartphone avec Bluetooth activé pendant l’appairage : il sert souvent à la première mise en relation.</li>
-</ol>
-<p>Pour aller plus loin sur l’éclairage, lisez notre <a href="/fr/blog/eclairage-connecte-comparatif">comparatif de l’éclairage connecté</a>.</p>
-
-<h2>Notre verdict</h2>
-<p>En 2026, Matter et Thread tiennent leur promesse principale : choisir ses appareils sans se soucier de l’écosystème. Si vous partez de zéro avec plusieurs marques, l’<strong>Aqara Hub M3</strong> est le hub le plus complet. Pour un budget serré et de l’éclairage IKEA, le <strong>DIRIGERA</strong> mis à jour fait l’essentiel. Et si vous êtes déjà chez Apple, Amazon ou Google, votre <strong>HomePod mini</strong>, votre <strong>Echo Dot Max</strong> ou votre <strong>Nest Hub</strong> suffit souvent à démarrer : ajoutez une prise comme l’<strong>Eve Energy</strong> pour construire le réseau Thread.</p>`,
+    fr: `<h2>Matter et Thread ne font pas le même travail</h2>
+<p>La <a href="https://csa-iot.org/all-solutions/matter/matter-faq/">FAQ officielle de Matter</a> décrit une couche d’interopérabilité pouvant utiliser Ethernet, Wi-Fi ou Thread. Bluetooth Low Energy intervient notamment dans la mise en service. Thread est un réseau maillé IP destiné aux équipements compatibles. Un appareil peut donc être Matter sans utiliser Thread ; le logo Thread seul ne garantit pas qu’il soit Matter. Vérifiez les deux mentions et la génération exacte du produit.</p>
+<h2>Quatre rôles à distinguer</h2>
+<table><thead><tr><th>Rôle</th><th>Utilité</th><th>Ce qu’il ne garantit pas</th></tr></thead><tbody>
+<tr><td>Contrôleur Matter</td><td>Ajoute et commande des appareils dans une plateforme compatible.</td><td>Il n’intègre pas forcément une radio Thread.</td></tr>
+<tr><td>Routeur de bordure Thread</td><td>Relie un réseau Thread au réseau IP de la maison.</td><td>Il ne traduit pas un accessoire Zigbee en Matter.</td></tr>
+<tr><td>Pont Matter</td><td>Expose des appareils pris en charge d’un autre système, par exemple Zigbee.</td><td>Il ne partage pas automatiquement toutes leurs fonctions.</td></tr>
+<tr><td>Routeur dans le réseau Thread</td><td>Peut relayer les échanges au sein du maillage.</td><td>Il ne remplace pas nécessairement un routeur de bordure.</td></tr>
+</tbody></table>
+<p>Un même produit peut remplir plusieurs rôles, mais ils doivent être documentés. Pour choisir une centrale, partez du <a href="/fr/energie-domotique/hubs-domotique">dossier hubs domotiques</a> puis du <a href="/fr/blog/box-domotique-hub-comparatif">comparatif des box selon les appareils existants</a>.</p>
+<h2>Que faut-il pour votre prochain appareil ?</h2>
+<ul><li><strong>Matter sur Wi-Fi :</strong> vérifiez la plateforme Matter, le réseau demandé par le fabricant et les fonctions prises en charge. Un routeur de bordure Thread n’est pas requis pour ce seul appareil.</li><li><strong>Matter sur Thread :</strong> pour une installation domestique reliée au réseau IP, vérifiez un contrôleur compatible et un routeur de bordure Thread. Ils peuvent être dans le même hub.</li><li><strong>Zigbee :</strong> conservez ou choisissez un coordinateur compatible. Pour le partager en Matter, il faut un pont qui prenne en charge cet accessoire et les fonctions souhaitées.</li></ul>
+<p>Il existe des cas particuliers : <a href="https://support.apple.com/fr-fr/102135">Apple documente la commande locale de certains accessoires Thread depuis des iPhone compatibles sous iOS 18 ou ultérieur</a>. Ce fonctionnement local ne transforme pas le téléphone en concentrateur permanent pour tous les scénarios de la maison. Vérifiez séparément automatisations et accès à distance.</p>
+<h2>Six équipements : quel rôle remplissent-ils ?</h2>
+<h3>Aqara Hub M3</h3>
+<p>Le <a href="https://eu.aqara.com/products/aqara-smart-hub-m3">M3</a> réunit contrôleur Matter, routeur de bordure Thread et pont pour des accessoires Aqara Zigbee compatibles. Ce regroupement peut éviter des boîtiers supplémentaires, sans rendre universelle la prise en charge des produits tiers. Vérifiez notamment les fonctions exposées à une autre application.</p>
+<h3>IKEA DIRIGERA</h3>
+<p>La <a href="https://www.ikea.com/gb/en/customer-service/product-support/smart-home-dirigera-hub/">documentation DIRIGERA</a> décrit les rôles Matter, Thread et la compatibilité Zigbee du système. La liaison avec le routeur se fait en Ethernet. Avant une migration, contrôlez les accessoires existants, les scènes à recréer et les fonctionnalités disponibles dans l’application choisie.</p>
+<h3>Apple HomePod mini</h3>
+<p>Le <a href="https://support.apple.com/fr-fr/102135">HomePod mini</a> peut assurer le rôle de concentrateur de l’écosystème Apple avec Thread. Le rôle réseau ne dispense pas de vérifier la prise en charge du type d’appareil et de ses fonctions dans Maison. Un nom commercial voisin ne suffit pas à déterminer les radios d’un autre produit Apple.</p>
+<h3>Amazon Echo Dot Max</h3>
+<p>La <a href="https://developer.amazon.com/docs/alexaplus/smarthome/thread-support">liste officielle des routeurs de bordure Thread d’Amazon</a> inclut Echo Dot Max, version 2025. Vérifiez cette génération exacte : les familles Echo et Echo Dot rassemblent des appareils différents. Le rôle Thread n’implique pas que tous les types d’appareils et toutes les commandes soient disponibles dans Alexa.</p>
+<h3>Google Nest Hub (2e génération)</h3>
+<p>La <a href="https://developers.home.google.com/matter/get-started">documentation Google Home pour Matter</a> distingue les hubs et la prise en charge de Thread, notamment avec Nest Hub de deuxième génération. Contrôlez aussi la catégorie d’appareil prise en charge. La présence d’un écran ou d’un assistant vocal ne constitue pas, à elle seule, une preuve de compatibilité Thread.</p>
+<h3>Eve Energy (Matter)</h3>
+<p><a href="https://www.evehome.com/index.php/fr/thread">Eve explique le rôle des appareils secteur dans le maillage Thread</a>. Une Eve Energy compatible Thread peut relayer les échanges ; elle ne remplace pas le routeur de bordure nécessaire à l’intégration domestique. Vérifiez la version Matter de la prise, le format régional et l’affichage des mesures dans votre application. Ne confondez pas extension du maillage et création d’une passerelle vers le réseau IP.</p>
+<h2>Fonctions partagées et limites : vérifier une action concrète</h2>
+<p>Le logo Matter facilite une compatibilité commune, sans promettre la totalité des fonctions de l’application du fabricant. Les scènes, boutons, mesures détaillées ou réglages avancés peuvent être exposés différemment. Exemple documenté : <a href="https://www.philips-hue.com/fr-fr/explore-hue/works-with/matter">Philips Hue exclut le Tap Dial Switch de son intégration Matter</a>. Dressez une liste d’actions attendues et vérifiez chacune avant de remplacer un pont.</p>
+<p>Pour un mécanisme mural, le <a href="/fr/blog/interrupteur-connecte-comparatif">guide des interrupteurs connectés</a> détaille aussi les différences de câblage et de mode du H2 EU. Pour des lampes, consultez le <a href="/fr/blog/eclairage-connecte-comparatif">comparatif de l’éclairage connecté</a>.</p>
+<h2>Maillage, plusieurs plateformes et fonctionnement local</h2>
+<p>Deux routeurs de bordure ne doivent pas être supposés appartenir au même réseau Thread simplement parce qu’ils sont dans la même maison. Vérifiez les modalités de partage du réseau entre vos plateformes. Ajouter une prise sur secteur ne garantit pas non plus une portée mesurée : emplacement, environnement et réseau existant comptent.</p>
+<p>Matter permet des échanges locaux. Il faut cependant distinguer la commande à domicile des services distants, notifications et assistants vocaux qui peuvent dépendre d’Internet. Le partage d’un appareil entre plateformes ne copie pas nécessairement toutes les scènes et tous les réglages. Avant d’étendre l’installation, validez un appareil et une automatisation représentatifs de votre usage.</p>
+<h2>Méthode et limites de cette mise à jour</h2>
+<p>Révision documentaire du 5 décembre 2026 à partir des documentations officielles citées. Nous n’avons pas mesuré la portée, la latence ni la reprise après panne de ces configurations. Une nouvelle version de la spécification Matter ne prouve pas que le firmware de chaque produit l’implémente : vérifiez la référence, les mises à jour proposées et la prise en charge effective par votre plateforme.</p>`,
 
     en: `<p><strong>Matter is a common language that lets a smart device work with Apple Home, Google Home, Alexa and SmartThings at the same time, and Thread is the low-power wireless network that many of those devices use to communicate.</strong> To use them in 2026 you need a Matter controller and, for Thread devices, a Thread border router: often a speaker, display or hub you already own.</p>
 <p>This guide explains what the two standards actually do, which versions are current, which devices act as border routers in each ecosystem and which hub to choose. It draws on specifications published by the Connectivity Standards Alliance (CSA) and the Thread Group, manufacturer documentation, independent reviews and verified buyer feedback. To compare available hubs, see our <a href="/en/energie-domotique/hubs-domotique">smart home hubs</a> page.</p>
