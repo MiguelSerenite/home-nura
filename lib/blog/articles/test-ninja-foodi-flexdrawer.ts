@@ -30,7 +30,7 @@ export const article: BlogArticle = {
     en: "Ninja Foodi FlexDrawer review: one drawer, two zones and the trade-offs",
     de: 'Ninja Foodi FlexDrawer 10,4 L: Erfahrungen und Bewertung 2026',
     es: 'Ninja Foodi FlexDrawer 10,4 L: opinión y análisis 2026',
-    it: 'Ninja Foodi FlexDrawer 10,4 L: recensione completa 2026',
+    it: "Ninja Foodi FlexDrawer AF500EU: recensione e limiti pratici",
     nl: 'Ninja Foodi FlexDrawer 10,4 L: review 2026',
     pl: 'Ninja Foodi FlexDrawer 10,4 l: opinie i analiza 2026',
     sv: 'Ninja Foodi FlexDrawer 10.4L: recension och omdöme 2026',
@@ -42,7 +42,7 @@ export const article: BlogArticle = {
     en: "Is the 10.4 L Ninja FlexDrawer right for your kitchen? Drawer layout, cleaning, UK/EU references and limits explained from official documentation.",
     de: 'Der Ninja Foodi FlexDrawer (AF500EU) bietet eine große Schublade mit 10,4 L, die sich mit einer herausnehmbaren Trennwand in zwei Zonen mit je 5,2 L teilen lässt. Unsere Bewertung 2026 auf Basis von Datenblatt, unabhängigen Testberichten und Käufererfahrungen.',
     es: 'La Ninja Foodi FlexDrawer (AF500EU) reúne en un solo aparato un gran cajón de 10,4 L y dos zonas de 5,2 L gracias a un separador extraíble. Nuestra opinión de 2026, basada en la ficha técnica, análisis independientes y valoraciones de compradores.',
-    it: 'La Ninja Foodi FlexDrawer (AF500EU) offre in un solo apparecchio un grande cassetto da 10,4 L oppure due zone da 5,2 L, grazie a un divisore rimovibile. La nostra recensione 2026, basata su scheda tecnica, valutazioni indipendenti e opinioni degli acquirenti.',
+    it: "Un cassetto da 10,4 L o due zone da 5,2 L: cosa cambia per accesso, lavaggio, ricambi e scelta rispetto alla Double Stack.",
     nl: 'De Ninja Foodi FlexDrawer (AF500EU) is één grote lade van 10,4 liter die je met een uitneembaar tussenschot in twee zones van 5,2 liter verdeelt. Onze review voor 2026, op basis van de specificaties, onafhankelijke reviews en ervaringen van kopers.',
     pl: 'Ninja Foodi FlexDrawer (AF500EU) ma dużą szufladę 10,4 l, którą wyjmowana przegroda dzieli na dwie strefy po 5,2 l. Nasza opinia na 2026 rok, oparta na specyfikacji, niezależnych recenzjach i opiniach kupujących.',
     sv: 'Ninja Foodi FlexDrawer (AF500EU) kombinerar en stor låda på 10,4 liter med två zoner på 5,2 liter tack vare en löstagbar skiljevägg. Vår recension 2026 bygger på produktbladet, oberoende recensioner och verifierade köparomdömen.',
@@ -317,86 +317,31 @@ export const article: BlogArticle = {
 <p>La Ninja Foodi FlexDrawer 10,4 L responde bien a una necesidad concreta: tener en un solo aparato una freidora grande para piezas enteras y una de doble zona para el día a día. La ficha técnica, las pruebas de la prensa y las opiniones de los compradores coinciden: capacidad real, resultados crujientes y una función Sync muy práctica. A cambio, necesita sitio, su cajón es aparatoso de lavar y no tiene ningún tipo de conectividad.</p>
 <p>Para una familia de cinco personas o más con una encimera amplia, es una de las opciones más coherentes de 2026. Si vas justo de espacio a lo ancho, la Double Stack es la alternativa natural. Tienes todos nuestros consejos en la <a href="/es/guides/airfryers">guía de freidoras de aire</a>.</p>`,
 
-    it: `<p><strong>La Ninja Foodi FlexDrawer 10,4 L (modello AF500EU) è una delle friggitrici ad aria più versatili per famiglie da cinque persone in su: un unico grande cassetto da 10,4 litri che, grazie a un divisore rimovibile, si separa in due zone indipendenti da 5,2 litri.</strong> I veri punti deboli sono l’ingombro, il cassetto pesante e voluminoso da lavare e la mancanza di Wi-Fi e app.</p>
-<p>Una precisazione importante: Home Nura non prova gli apparecchi in laboratorio. Questa recensione si basa sulla scheda tecnica ufficiale di Ninja, sulle prove pubblicate dalla stampa specializzata e sulle opinioni di acquirenti verificati. Per una panoramica del mercato, consulta la nostra <a href="/it/guides/airfryers">guida alle migliori friggitrici ad aria 2026</a>.</p>
-
-<h2>Scheda tecnica della Ninja Foodi FlexDrawer</h2>
-<table>
-<thead><tr><th>Caratteristica</th><th>Dato del produttore</th></tr></thead>
-<tbody>
-<tr><td>Modello</td><td>AF500EU</td></tr>
-<tr><td>Capacità</td><td>10,4 L in MegaZone, oppure 2 zone da 5,2 L con il divisore</td></tr>
-<tr><td>Potenza</td><td>2.470 W</td></tr>
-<tr><td>Temperatura</td><td>Da 40 °C a 240 °C</td></tr>
-<tr><td>Funzioni</td><td>7: Max Crisp, Air Fry, Arrostire, Cuocere al forno, Riscaldare, Essiccare, Lievitare</td></tr>
-<tr><td>Modalità a due zone</td><td>Sync (le due zone finiscono insieme) e Match (stesse impostazioni su entrambi i lati)</td></tr>
-<tr><td>In dotazione</td><td>Cassetto antiaderente da 10,4 L, divisore, 2 piastre antiaderenti</td></tr>
-<tr><td>Peso</td><td>Circa 9,4 kg</td></tr>
-<tr><td>Connettività</td><td>Nessuna (niente app né Wi-Fi)</td></tr>
-</tbody>
-</table>
-
-<h2>Il concetto FlexDrawer: un cassetto, due modi di cucinare</h2>
-<p>La maggior parte delle friggitrici a doppia zona, come la <a href="/it/blog/test-ninja-foodi-max-dual-zone">Ninja Foodi MAX Double Stack XL</a>, usa due cassetti separati. La FlexDrawer fa il contrario: un unico cassetto largo, da dividere solo quando serve.</p>
-<h3>Modalità MegaZone (10,4 L)</h3>
-<p>Senza divisore è disponibile tutto il volume. È ciò che distingue davvero questo apparecchio: secondo Ninja ci sta un cosciotto d’agnello di circa 2 kg con le verdure e si possono preparare pasti per otto persone o più. I pezzi grandi che di solito finiscono in forno (un pollo intero, un arrosto, teglie di verdure in un solo strato) si cuociono senza doverli tagliare.</p>
-<h3>Modalità Dual Zone (2 x 5,2 L)</h3>
-<p>Con il divisore inserito si ottengono due scomparti controllati separatamente, ognuno con funzione, temperatura e tempo propri. Sync ritarda la partenza perché le due zone finiscano insieme, mentre Match copia le impostazioni da una zona all’altra. Secondo Ninja, ogni zona da 5,2 L accoglie fino a 1,5 kg di patatine.</p>
-<p>Per capire se questo formato fa per te più di un modello a due cassetti o a cestello singolo, il nostro articolo su <a href="/it/blog/airfryer-simple-vs-double-panier">friggitrici a uno o due cestelli</a> spiega i vantaggi di ciascuna soluzione.</p>
-
-<h2>Cosa dicono stampa e acquirenti</h2>
-<h3>I pregi più citati</h3>
-<ul>
-<li><strong>La capacità reale</strong>: chi ha una famiglia numerosa apprezza soprattutto la possibilità di cuocere in una volta sola quello che con un modello da 5 o 6 L richiedeva due infornate.</li>
-<li><strong>La flessibilità del divisore</strong>: si cambia modalità in pochi secondi a seconda del pasto, senza un secondo apparecchio.</li>
-<li><strong>La modalità Max Crisp</strong>: le prove della stampa britannica lodano la croccantezza di patatine surgelate e rösti.</li>
-<li><strong>La funzione Sync</strong>: molto apprezzata per portare in tavola piatto principale e contorno caldi nello stesso momento.</li>
-<li><strong>Comandi semplici</strong>: tasti e manopola chiari, con indicatori separati per zona 1, MegaZone e zona 2.</li>
-</ul>
-<h3>I limiti ricorrenti</h3>
-<ul>
-<li><strong>L’ingombro</strong>: è sensibilmente più larga di una friggitrice ad aria tradizionale. Misura il piano di lavoro e lo spazio sotto i pensili prima dell’acquisto.</li>
-<li><strong>Un cassetto pesante e voluminoso</strong>: le parti sono indicate come lavabili in lavastoviglie, ma diversi acquirenti notano che il grande cassetto occupa molto spazio in lavastoviglie.</li>
-<li><strong>Un divisore che non isola del tutto</strong>: un test pubblicato nel Regno Unito ha rilevato che la zona vuota si scalda quando funziona un solo lato, senza effetti visibili sul risultato.</li>
-<li><strong>Un solo cassetto per due zone</strong>: se lo apri per scuotere le patatine da un lato, scopri anche l’altra preparazione.</li>
-<li><strong>Nessuna app</strong>: chi vuole controllare o seguire la cottura dallo smartphone farà meglio a orientarsi su Philips o Cosori.</li>
-</ul>
-
-<h2>Confronto con altre friggitrici per famiglie</h2>
-<table>
-<thead><tr><th>Modello</th><th>Capacità</th><th>Struttura</th><th>Connettività</th><th>Ideale per</th></tr></thead>
-<tbody>
-<tr><td>Ninja Foodi FlexDrawer</td><td>10,4 L (2 x 5,2 L)</td><td>Cassetto unico con divisore</td><td>No</td><td>Famiglie numerose, pezzi grandi</td></tr>
-<tr><td>Ninja Foodi MAX Double Stack XL</td><td>9,5 L (2 x 4,75 L)</td><td>Due cassetti sovrapposti</td><td>No</td><td>Cucine con poco spazio in larghezza</td></tr>
-<tr><td>Philips Airfryer Combi XXL Connected</td><td>8,3 L</td><td>Cestello unico con sonda</td><td>Wi-Fi, app HomeID</td><td>Cottura precisa della carne</td></tr>
-<tr><td>Cosori Dual Blaze</td><td>6,4 L</td><td>Cestello unico, calore sopra e sotto</td><td>Wi-Fi, app VeSync</td><td>Famiglie di 3-4 persone</td></tr>
-</tbody>
-</table>
-<p><strong>FlexDrawer o Double Stack?</strong> La FlexDrawer vince quando bisogna cuocere pezzi interi di grandi dimensioni, cosa che i due cassetti da 4,75 L della Double Stack non permettono. La Double Stack è più alta ma più stretta, quindi si adatta meglio a piani di lavoro ridotti e a pasti con piatto e contorno per quattro-sei persone.</p>
-<p><strong>FlexDrawer o Philips Combi XXL Connected?</strong> Philips punta sulla precisione (sonda di temperatura, app, molti programmi) più che sulla doppia zona. Se cucini spesso carne e ti piace farti guidare, conviene la Philips; se vuoi due piatti in parallelo, la Ninja è più pratica.</p>
-<p>Per altre opzioni di grande capacità, guarda la nostra selezione delle <a href="/it/blog/meilleur-airfryer-xxl-grande-famille">migliori friggitrici XXL per famiglie numerose</a>.</p>
-
-<h2>Per chi è adatta?</h2>
-<ul>
-<li><strong>Famiglie da cinque persone in su</strong> che usano la friggitrice ogni giorno come secondo forno.</li>
-<li><strong>Chi cuoce pezzi interi</strong>: pollame, arrosti, agnello, teglie di verdure.</li>
-<li><strong>Chi alterna</strong> grandi quantità nel fine settimana e due piatti diversi durante la settimana.</li>
-</ul>
-<p>È meno adatta alle coppie, alle cucine piccole e a chi vuole un apparecchio con app. In questi casi, un modello da 4 a 6 L sarà più facile da riporre e pulire.</p>
-
-<h2>Errori da evitare e consigli d’uso</h2>
-<ul>
-<li><strong>Sottovalutare lo spazio</strong>: lascia libera l’area attorno e sopra le uscite d’aria, come indica il manuale, e non usarla sotto un pensile basso.</li>
-<li><strong>Dimenticare il divisore</strong>: in modalità Dual Zone, verifica che sia ben inserito prima di avviare due programmi diversi.</li>
-<li><strong>Sovraccaricare la MegaZone</strong>: anche in un cassetto grande il cibo va distribuito bene: se è ammucchiato, cuoce in modo irregolare.</li>
-<li><strong>Rovinare il rivestimento</strong>: usa utensili in silicone o legno ed evita le spugne abrasive.</li>
-<li><strong>Maneggiare il cassetto caldo</strong>: pieno è largo e pesante; tienilo per la maniglia e appoggialo su una superficie resistente al calore.</li>
-<li><strong>Usare una ciabatta sovraccarica</strong>: con quasi 2,5 kW, collegala preferibilmente a una presa a muro.</li>
-</ul>
-
-<h2>Verdetto</h2>
-<p>La Ninja Foodi FlexDrawer 10,4 L risponde bene a un’esigenza precisa: avere in un solo apparecchio una grande friggitrice per i pezzi interi e una a doppia zona per i pasti di tutti i giorni. Scheda tecnica, prove pubblicate e opinioni degli acquirenti concordano: capacità reale, risultati croccanti e una funzione Sync comoda. In cambio richiede spazio, il cassetto è ingombrante da lavare e non ha né Wi-Fi né app.</p>
-<p>Per una famiglia da cinque persone in su con un piano di lavoro ampio, è una delle scelte più sensate del 2026. Se hai poco spazio in larghezza, la Double Stack è l’alternativa naturale. Trovi tutti i nostri consigli nella <a href="/it/guides/airfryers">guida alle friggitrici ad aria</a>.</p>`,
+    it: `<p>La <strong>Ninja Foodi FlexDrawer AF500EU</strong> offre un vano da 10,4 L che diventa due zone da 5,2 L con il divisore. È una soluzione da valutare se cambi spesso formato del pasto; due cassetti separati sono invece più pratici quando vuoi accedere a un alimento senza estrarre l'altro. La capacità dichiarata non garantisce un numero fisso di porzioni. Parti dalla nostra <a href="/it/guides/airfryers">guida alla scelta della friggitrice ad aria</a> se non hai ancora scelto il formato.</p>
+<h2>Che cosa offre esattamente AF500EU</h2><table><thead><tr><th>Dato dichiarato da Ninja</th><th>Conseguenza pratica</th></tr></thead><tbody>
+<tr><td>10,4 L oppure 2 × 5,2 L</td><td>Un unico spazio o due zone: non due cassetti rimovibili separatamente.</td></tr>
+<tr><td>7 funzioni, fra cui lievitazione</td><td>Il numero di programmi non dimostra una cottura migliore.</td></tr>
+<tr><td>SYNC e MATCH</td><td>SYNC coordina la fine delle cotture; MATCH copia le impostazioni.</td></tr>
+<tr><td>2.470 W nominali</td><td>È la potenza dichiarata, non il consumo misurato per un pasto.</td></tr>
+<tr><td>Un cassetto, un divisore e due piastre</td><td>Considera lo spazio per maneggiare e lavare l'intero cassetto.</td></tr></tbody></table>
+<h2>Tre pasti, tre controlli prima dell'acquisto</h2>
+<h3>Un arrosto o una teglia</h3><p>Togliere il divisore libera un vano continuo. Misura però la tua teglia e verifica le dimensioni interne utilizzabili: i litri non dicono se entrano i manici o se rimane spazio per l'aria. Non promettiamo che qualsiasi pollo o arrosto entri senza essere tagliato.</p>
+<h3>Secondo e contorno con tempi diversi</h3><p>Le due zone consentono regolazioni distinte. SYNC aiuta a servirle insieme, ma aprire il cassetto per mescolare il contorno espone entrambe. Se questo accesso separato conta più del vano grande, confronta la <a href="/it/blog/test-ninja-foodi-max-dual-zone">Ninja Double Stack SL400EU: due cassetti verticali</a>.</p>
+<h3>Una piccola preparazione quotidiana</h3><p>Usare un solo lato non elimina l'ingombro del cassetto. Valuta quante volte sfrutteresti davvero la MegaZone: un cestello singolo più piccolo può bastare, purché contenga la tua quantità abituale senza moltiplicare le infornate. Il percorso <a href="/it/blog/airfryer-simple-vs-double-panier">uno o due cestelli: quale struttura scegliere</a> approfondisce questa scelta.</p>
+<h2>Ingombro: controlla cucina, apertura e lavello</h2><ol>
+<li>Annota larghezza, profondità e altezza disponibili, poi chiedi le misure dell'apparecchio disimballato per il codice AF500EU. Non confondere misure della scatola e del prodotto.</li>
+<li>Controlla nella sua guida d'uso le distanze di ventilazione: lo spazio sotto un pensile non basta a stabilire dove usarlo.</li>
+<li>Prevedi lo spazio davanti per estrarre tutto il cassetto e un appoggio adatto quando è caldo.</li>
+<li>Verifica che il cassetto entri nel lavello o nella lavastoviglie, secondo le indicazioni di pulizia del produttore.</li></ol>
+<p>Non riportiamo un peso o un ingombro ricostruito da schede di versioni diverse. Se l'offerta non distingue chiaramente dimensioni del prodotto e confezione, chiedi conferma prima di ordinare.</p>
+<h2>Ricambi: i codici da confrontare</h2><p>La scheda italiana Ninja collega il divisore <strong>4637MD600</strong>, la piastra sinistra <strong>4638SN600</strong>, la destra <strong>4639SN600</strong> e il cassetto <strong>4902HG500EUK</strong>. Sono riferimenti di catalogo consultati il 5 dicembre 2026, non una garanzia di disponibilità futura. Confronta compatibilità, costo e consegna prima dell'acquisto; una piastra generica della stessa marca non è automaticamente adatta.</p>
+<h2>FlexDrawer, Double Stack o un cestello connesso?</h2><ul>
+<li><strong>Ninja Foodi MAX Double Stack XL</strong>: due cassetti sovrapposti, 9,5 L totali. Interessante per l'accesso separato; non crea un vano unico da 9,5 L.</li>
+<li><strong>Philips Airfryer Combi XXL Connected HD9880/90</strong>: 8,3 L, termosonda e connettività dichiarate. Da valutare se queste funzioni contano più di due zone; non dimostrano da sole una migliore cottura.</li>
+<li><strong>Cosori Dual Blaze 6,4 L</strong>: un cestello, resistenze sopra e sotto e app VeSync. Il nome Dual indica il riscaldamento, non due cassetti.</li></ul>
+<p>Per distinguere le versioni Philips e le funzioni dell'app, leggi il <a href="/it/blog/ninja-vs-philips-quel-choisir">confronto Ninja e Philips per riferimento</a>. Per altre esigenze di volume, consulta le <a href="/it/blog/meilleur-airfryer-xxl-grande-famille">alternative XXL per famiglie</a>.</p>
+<h2>Quanto costa un ciclo? Un esempio, non una misura</h2><p>A potenza costante, 2,47 kW × 20/60 ore = circa 0,82 kWh. Con una tariffa puramente illustrativa di 0,30 €/kWh sarebbero circa 0,25 €. Il termostato varia l'assorbimento: questo calcolo non misura un ciclo reale e non prova un risparmio rispetto al forno. Confronta l'energia dell'intero pasto, incluse tutte le infornate.</p>
+<h2>Il nostro consiglio</h2><p>Scegli questo formato se useresti regolarmente sia il vano grande sia le due zone e puoi gestire il cassetto unico. Se estrai spesso le due preparazioni in momenti diversi, dai più peso ai cassetti separati. Controlla il codice AF500EU nell'offerta: un nome commerciale simile non basta a stabilire accessori e versione.</p><h2>Fonti e metodo</h2><p>Revisione documentale del 5 dicembre 2026: specifiche dei produttori e conseguenze pratiche della struttura. Non abbiamo misurato cottura, rumore, consumi o durata e non attribuiamo risultati a recensioni non identificate. <a href="/it/methodologie">Metodo editoriale</a>.</p><ul><li><a href="https://www.sharkninja.it/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html">Ninja AF500EU: specifiche e ricambi</a></li><li><a href="https://www.sharkninja.it/friggitrice-ad-aria-verticale-ninja-double-stack-xl-da-95-l/SL400EU.html">Ninja SL400EU: struttura e capacità</a></li><li><a href="https://www.home-appliances.philips/it/it/p/HD9880_90">Philips HD9880/90: termosonda e connettività</a></li><li><a href="https://cosori.it/products/cosori-dual-blaze-friggitrice-ad-aria-6-4-litri">Cosori Dual Blaze 6,4 L: struttura e app</a></li></ul>`,
 
     nl: `<p><strong>De Ninja Foodi FlexDrawer 10,4 L (typenummer AF500EU) is een van de veelzijdigste airfryers voor gezinnen van vijf personen of meer: één grote lade van 10,4 liter die je met een uitneembaar tussenschot verdeelt in twee onafhankelijke zones van 5,2 liter.</strong> Zijn echte zwakke punten: hij neemt veel ruimte in, de lade is zwaar en groot om af te wassen, en er is geen app of wifi.</p>
 <p>Belangrijk om te weten: Home Nura test de apparaten niet zelf in een lab. Deze review is gebaseerd op de officiële specificaties van Ninja, op tests in de vakpers en op ervaringen van geverifieerde kopers. Een overzicht van de markt vind je in onze <a href="/nl/guides/airfryers">gids met de beste airfryers van 2026</a>.</p>

@@ -11,6 +11,10 @@ test.beforeEach(async ({ page }) => {
 })
 
 const paths = [
+  '/it/guides/airfryers',
+  '/it/blog/test-ninja-foodi-flexdrawer',
+  '/it/blog/ninja-vs-philips-quel-choisir',
+  '/it/blog/test-ninja-foodi-max-dual-zone',
   '/fr/guides/airfryers',
   '/fr/blog/comment-choisir-airfryer-famille',
   '/fr/blog/airfryer-economies-energie',
@@ -33,10 +37,11 @@ for (const path of paths) {
     await expect(page.locator('h1')).toHaveCount(1)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://homenura.com${path}`)
-    await expect(page.locator('main')).toContainText(path.startsWith('/en/') ? '5 December 2026' : '5 décembre 2026')
+    await expect(page.locator('main')).toContainText(path.startsWith('/it/') ? '5 dicembre 2026' : path.startsWith('/en/') ? '5 December 2026' : '5 décembre 2026')
     if (path.startsWith('/en/blog/')) {
       await expect(page.getByRole('region', { name: 'In brief' })).toBeVisible()
     }
+    if (path.startsWith('/it/blog/')) await expect(page.getByRole('region', { name: 'In breve' })).toBeVisible()
     const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((value) => JSON.parse(value))
     const faq = schemas.find((value) => value['@type'] === 'FAQPage')
     expect(faq).toBeDefined()
@@ -44,8 +49,8 @@ for (const path of paths) {
       await expect(page.locator('main')).toContainText(item.name)
       await expect(page.locator('main')).toContainText(item.acceptedAnswer.text)
     }
-    const links = await page.locator('a[href*="amazon.fr/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
+    const links = await page.locator(path.startsWith('/it/') ? 'a[href*="amazon.it/"]' : 'a[href*="amazon.fr/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
     expect(links.length).toBeGreaterThan(0)
-    expect(links.every((link) => new URL(link).searchParams.get('tag') === (path.startsWith('/en/') ? 'homaviseuk-21' : 'homenuraen05-21'))).toBe(true)
+    expect(links.every((link) => new URL(link).searchParams.get('tag') === (path.startsWith('/it/') ? 'homaviseit-21' : path.startsWith('/en/') ? 'homaviseuk-21' : 'homenuraen05-21'))).toBe(true)
   })
 }

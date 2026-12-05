@@ -27,7 +27,7 @@ describe('locale-specific editorial reviews', () => {
     expect(selectChangedUrls(['components/Navbar.tsx'], {}, reviews)).toEqual([])
   })
   it('submits the English batch without resubmitting the French batch', () => {
-    const before = Object.fromEntries(Object.entries(reviews).filter(([path]) => path.startsWith('/fr/')))
+    const before = Object.fromEntries(Object.entries(reviews).filter(([path]) => !path.startsWith('/en/')))
     const files = ['data/editorial-reviews.json', 'app/[lang]/guides/airfryers/page.tsx', 'lib/blog/articles/histoire-evolution-airfryer.ts']
     expect(selectChangedUrls(files, before, reviews).sort()).toEqual(Object.keys(reviews).filter((path) => path.startsWith('/en/')).map((path) => `${BASE_URL}${path}`).sort())
   })
@@ -35,6 +35,11 @@ describe('locale-specific editorial reviews', () => {
     const selected = ['/fr/energie-domotique/hubs-domotique', '/fr/energie-domotique/interrupteurs', '/fr/blog/box-domotique-hub-comparatif', '/fr/blog/interrupteur-connecte-comparatif', '/fr/blog/maison-connectee-matter-thread-2026']
     const before = Object.fromEntries(Object.entries(reviews).filter(([path]) => !selected.includes(path)))
     expect(selectChangedUrls(['data/editorial-reviews.json', 'components/CategoryHub.tsx', 'lib/blog/articles/box-domotique-hub-comparatif.ts'], before, reviews).sort()).toEqual(selected.map((path) => BASE_URL + path).sort())
+  })
+  it('submits only the new Italian airfryer batch', () => {
+    const selected = ["/it/guides/airfryers","/it/blog/test-ninja-foodi-flexdrawer","/it/blog/ninja-vs-philips-quel-choisir","/it/blog/test-ninja-foodi-max-dual-zone"]
+    const before = Object.fromEntries(Object.entries(reviews).filter(([path]) => !selected.includes(path)))
+    expect(selectChangedUrls(['data/editorial-reviews.json', 'app/[lang]/guides/airfryers/page.tsx', 'lib/blog/articles/test-ninja-foodi-flexdrawer.ts'], before, reviews).sort()).toEqual(selected.map((path) => BASE_URL + path).sort())
   })
   it('still notifies translations of an article changed without a locale review', () => {
     const urls = selectChangedUrls(['lib/blog/articles/example.ts'], {}, {})
