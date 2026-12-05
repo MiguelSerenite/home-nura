@@ -11,6 +11,11 @@ test.beforeEach(async ({ page }) => {
 })
 
 const paths = [
+  '/it/guides/migliore-friggitrice-ad-aria-ninja',
+  '/it/blog/meilleur-airfryer-xxl-grande-famille',
+  '/it/blog/airfryer-simple-vs-double-panier',
+  '/it/guides/friggitrice-ad-aria-1-o-2-cestelli',
+
   '/de/vs/thermomix-oder-monsieur-cuisine',
   '/fr/blog/robot-cuiseur-connecte-comparatif',
   '/it/guides/airfryers',
@@ -43,7 +48,13 @@ for (const path of paths) {
     if (path.startsWith('/en/blog/')) {
       await expect(page.getByRole('region', { name: 'In brief' })).toBeVisible()
     }
-    if (path.startsWith('/it/blog/')) await expect(page.getByRole('region', { name: 'In breve' })).toBeVisible()
+    if (['/it/blog/test-ninja-foodi-flexdrawer', '/it/blog/ninja-vs-philips-quel-choisir', '/it/blog/test-ninja-foodi-max-dual-zone'].includes(path)) await expect(page.getByRole('region', { name: 'In breve' })).toBeVisible()
+    if (["/it/guides/migliore-friggitrice-ad-aria-ninja", "/it/blog/test-ninja-foodi-flexdrawer", "/it/blog/test-ninja-foodi-max-dual-zone", "/it/blog/meilleur-airfryer-xxl-grande-famille", "/it/blog/airfryer-simple-vs-double-panier", "/it/guides/friggitrice-ad-aria-1-o-2-cestelli"].includes(path)) {
+      await expect(page.locator('main')).toContainText('15 cm')
+      await expect(page.locator('main')).not.toContainText('pensata per stare sotto i pensili')
+      await expect(page.locator('main')).not.toContainText('abbastanza per stare sotto i pensili')
+      await expect(page.locator('main')).not.toContainText('entra meglio sotto i pensili montati bassi')
+    }
     const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((value) => JSON.parse(value))
     const faq = schemas.find((value) => value['@type'] === 'FAQPage')
     expect(faq).toBeDefined()

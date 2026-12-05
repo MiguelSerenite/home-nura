@@ -2,7 +2,7 @@
   "locale": "it",
   "type": "guide",
   "slug": "friggitrice-ad-aria-1-o-2-cestelli",
-  "updated": "2026-11-01",
+  "updated": "2026-12-05",
   "metaTitle": "Friggitrice ad aria 1 o 2 cestelli: quale scegliere?",
   "metaDescription": "Cestello singolo o doppio? Vantaggi, limiti e consumi a confronto, cosa dicono i test di Altroconsumo e 3 modelli consigliati: Philips, Ninja e Moulinex.",
   "kicker": "Guida all’acquisto · Friggitrici ad aria",
@@ -210,7 +210,7 @@
     },
     {
       "h2": "Prima di comprare: 5 domande da farti",
-      "html": "<ul><li><strong>Quante persone siete, di solito?</strong> Uno o due: cestello singolo. Da tre in su: doppio cestello o divisore.</li><li><strong>Cucini due cose insieme almeno tre volte a settimana?</strong> Se no, il secondo cestello resterà spesso vuoto.</li><li><strong>Prepari arrosti, pollo intero o teglie?</strong> Ti serve un vano unico ampio: cestello singolo grande o modello con divisore.</li><li><strong>Quanto spazio hai?</strong> Misura larghezza del piano e altezza sotto i pensili, e lascia spazio libero intorno all’apparecchio per lo sfogo del vapore.</li><li><strong>Quanto tempo vuoi passare a lavare?</strong> Controlla che cassetti, piastre e divisorio vadano in lavastoviglie.</li></ul>"
+      "html": "<ul><li><strong>Quante persone siete, di solito?</strong> Uno o due: cestello singolo. Da tre in su: doppio cestello o divisore.</li><li><strong>Cucini due cose insieme almeno tre volte a settimana?</strong> Se no, il secondo cestello resterà spesso vuoto.</li><li><strong>Prepari arrosti, pollo intero o teglie?</strong> Ti serve un vano unico ampio: cestello singolo grande o modello con divisore.</li><li><strong>Quanto spazio hai?</strong> I libretti Ninja AF500EU, SL400EU e SL451EU richiedono almeno 15 cm liberi sopra e lungo i lati durante l’uso. Verifica anche lo spazio per estrarre i cassetti: le sole dimensioni esterne non bastano a stabilire se puoi usare l’apparecchio sotto un pensile.</li><li><strong>Quanto tempo vuoi passare a lavare?</strong> Controlla che cassetti, piastre e divisorio vadano in lavastoviglie.</li></ul>"
     }
   ],
   "faq": [
@@ -232,7 +232,7 @@
     },
     {
       "q": "Cestelli sovrapposti o affiancati: cosa cambia?",
-      "a": "I cassetti sovrapposti, come quelli della Ninja Double Stack XL, occupano meno piano di lavoro (la base misura circa 47 × 28 cm) ma salgono in altezza (38,5 cm): verifica lo spazio sotto i pensili. Quelli affiancati sono più bassi ma occupano più piano di lavoro."
+      "a": "I cassetti sovrapposti risparmiano larghezza ma richiedono altezza e profondità. Per Ninja SL400EU e SL451EU il libretto prescrive almeno 15 cm liberi sopra e lungo i lati durante l’uso, oltre allo spazio per estrarre i cassetti. Quelli affiancati sono più bassi, ma la sola altezza non garantisce una collocazione adatta sotto un pensile."
     },
     {
       "q": "La Ninja CRISPi con 2 contenitori è una friggitrice a doppio cestello?",
@@ -245,6 +245,10 @@
     {
       "q": "Cosa fa la funzione Sync?",
       "a": "Fa partire le due zone in momenti diversi, in base ai rispettivi tempi, perché finiscano nello stesso istante. Così il contorno non si raffredda mentre aspetti il secondo. La trovi su Ninja, Philips e Moulinex."
+    },
+    {
+      "q": "Posso usare una Ninja sotto un pensile se ci entra in altezza?",
+      "a": "Non basta che l’apparecchio ci entri. I libretti Ninja AF500EU, SL400EU e SL451EU richiedono almeno 15 cm liberi sopra e lungo i lati durante l’uso. Verifica anche lo spazio per estrarre i cassetti: le sole dimensioni esterne non bastano a stabilire se puoi usare l’apparecchio sotto un pensile. Per altri modelli consulta la relativa guida d’uso; non estendere automaticamente questa misura a tutta la gamma."
     }
   ],
   "independentTesters": [
@@ -277,7 +281,10 @@
     "https://www.altroconsumo.it/elettrodomestici/friggitrici-ad-aria/news/friggitrice-ad-aria-con-doppio-cestello",
     "https://www.altroconsumo.it/elettrodomestici/friggitrici-ad-aria/news/migliori-marche-friggitrici-ad-aria-2026",
     "https://www.altroconsumo.it/elettrodomestici/friggitrici-ad-aria/news/la-miglior-friggitrice-ad-aria-da-10-litri",
-    "https://www.altroconsumo.it/elettrodomestici/friggitrici-ad-aria/come-scegliere"
+    "https://www.altroconsumo.it/elettrodomestici/friggitrici-ad-aria/come-scegliere",
+    "https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=53",
+    "https://manuals.plus/m/a5408420eb84e3a70e5c4f6a9ff098d4ded0060cafb401a56ed3083829dd93db_optim.pdf#page=43",
+    "https://www.vieffetrade.eu/shop/pdf_articoli/Ninja/577857.pdf#page=53"
   ],
   "related": [
     "/it/guides/airfryers",
@@ -285,5 +292,6 @@
     "/it/blog/ninja-vs-philips-quel-choisir",
     "/it/blog/comment-choisir-airfryer-famille",
     "/it/blog/airfryer-economies-energie"
-  ]
+  ],
+  "published": "2026-11-01"
 }

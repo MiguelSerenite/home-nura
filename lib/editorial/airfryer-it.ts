@@ -184,6 +184,14 @@ export const AIRFRYER_ARTICLE_FAQS_IT: Record<string, FAQItem[]> = {
       "answer": {
         "it": "No. 2,47 kW è la potenza nominale. L’energia in kWh dipende dal tempo e dal funzionamento del termostato, oltre che dal numero di infornate."
       }
+    },
+    {
+      "question": {
+        "it": "Quanto spazio libero serve intorno alla Ninja AF500EU?"
+      },
+      "answer": {
+        "it": "Per AF500EU, il libretto Ninja richiede almeno 15 cm liberi sopra e lungo i lati durante l’uso. Verifica anche lo spazio per estrarre completamente il cassetto. Le sole dimensioni dell’apparecchio non garantiscono l’idoneità sotto un pensile."
+      }
     }
   ],
   "test-ninja-foodi-max-dual-zone": [
@@ -224,7 +232,7 @@ export const AIRFRYER_ARTICLE_FAQS_IT: Record<string, FAQItem[]> = {
         "it": "Una friggitrice verticale entra sempre in una cucina piccola?"
       },
       "answer": {
-        "it": "No. Devi verificare anche profondità, altezza, spazio di estrazione e distanze di ventilazione del manuale. Risparmiare larghezza non garantisce una buona collocazione."
+        "it": "No. Per SL400EU il libretto Ninja richiede almeno 15 cm liberi sopra e lungo i lati durante l’uso. Verifica anche profondità e spazio per estrarre entrambi i cassetti. Risparmiare larghezza non garantisce l’idoneità sotto un pensile."
       }
     }
   ],

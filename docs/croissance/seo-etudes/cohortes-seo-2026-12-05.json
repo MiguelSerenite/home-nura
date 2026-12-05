@@ -106,6 +106,24 @@
         "/fr/blog/robot-cuiseur-connecte-comparatif",
         "/de/vs/thermomix-oder-monsieur-cuisine"
       ]
+    },
+    {
+      "id": "ninja-degagements-it",
+      "reviewDate": "2026-12-05",
+      "purpose": "Correction of operating clearances, prioritized over editorial stabilization; two already reviewed URLs and four additional URLs.",
+      "sourceBaseCommit": "ba25a1015c75fdb294bf1240e01c499fcd24edc8",
+      "releaseBranch": "codex/homenura-ninja-clearance-2026-12-05",
+      "publicationEvidence": "Resolve the merged pull request and verified production deployment; see private release-identifiers.json.",
+      "privateEvidenceDirectory": "~/Documents/Homenura/seo-ninja-clearance-2026-12-05",
+      "urls": [
+        "/it/guides/migliore-friggitrice-ad-aria-ninja",
+        "/it/blog/test-ninja-foodi-flexdrawer",
+        "/it/blog/test-ninja-foodi-max-dual-zone",
+        "/it/blog/meilleur-airfryer-xxl-grande-famille",
+        "/it/blog/airfryer-simple-vs-double-panier",
+        "/it/guides/friggitrice-ad-aria-1-o-2-cestelli"
+      ]
     }
-  ]
+  ],
+  "uniqueUrlCount": 23
 }

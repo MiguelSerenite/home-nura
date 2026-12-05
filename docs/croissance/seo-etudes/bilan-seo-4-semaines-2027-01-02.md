@@ -25,3 +25,7 @@ Relever indexation et dernière exploration disponibles, HTTP, canoniques, redir
 Pour les conversions, relever clics marchands et achats attribués seulement si ces données existent. Ne pas assimiler un lien affilié présent à une vente. Pour le mobile, distinguer poids des ressources, Lighthouse de laboratoire et données terrain CrUX ou mesures réelles ; aucun score de laboratoire ne mesure à lui seul l’INP des visiteurs.
 
 Livrer un rapport privé avec résultats par lot, limites et **cinq recommandations maximum**. Expliquer quelles pages laisser stables. Ce rendez-vous autorise le bilan, pas une réécriture, une nouvelle publication ou une modification d’offres, de DNS ou de comptes. Terminer après cette exécution unique, même si certaines données nécessitent l’intervention de Miguel.
+
+## Correctif Ninja du 5 décembre
+
+Inclure le correctif des dégagements sur six pages italiennes, dont deux déjà présentes dans les lots suivis : 23 URL distinctes au total. Son objectif est la précision du conseil d’utilisation. Ne pas compter deux fois ces avis et distinguer leurs révisions successives. Preuves dans `~/Documents/Homenura/seo-ninja-clearance-2026-12-05` et `ninja-degagements-it-2026-12-05.md`. Le rendez-vous et les fenêtres de comparaison restent inchangés.

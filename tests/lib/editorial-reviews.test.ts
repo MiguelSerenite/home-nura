@@ -1,3 +1,4 @@
+import { getMarketPages } from '@/lib/market-pages/data'
 import cookingDuel from '@/data/market-pages/de/thermomix-oder-monsieur-cuisine.json'
 import { describe, expect, it } from 'vitest'
 import sitemap from '@/app/sitemap'
@@ -9,15 +10,17 @@ import { BASE_URL } from '@/lib/seo'
 describe('locale-specific editorial reviews', () => {
   it('updates the reviewed URLs and preserves dates in other languages', () => {
     const entries = sitemap()
+    const marketPaths = new Set(getMarketPages().map((page) => `/${page.locale}${page.path}`))
     for (const [path, date] of Object.entries(reviews)) {
-      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}Z)?$/)
       const entry = entries.find((item) => item.url === `${BASE_URL}${path}`)
       expect(entry, path).toBeDefined()
-      expect(new Date(entry!.lastModified!).toISOString().slice(0, 10)).toBe(date)
-      if (!path.startsWith('/de/vs/')) {
+      expect(new Date(entry!.lastModified!).toISOString().slice(0, 10)).toBe(date.slice(0, 10))
+      // Market pages exist only in their own locale; translated articles/hubs retain their dates.
+      if (!marketPaths.has(path)) {
         const other = entries.find((item) => item.url === `${BASE_URL}${path.replace(/^\/[a-z]{2}\//, '/de/')}`)
         expect(other).toBeDefined()
-        expect(new Date(other!.lastModified!).toISOString().slice(0, 10)).not.toBe(date)
+        expect(new Date(other!.lastModified!).toISOString().slice(0, 10)).not.toBe(date.slice(0, 10))
       }
     }
     expect(editorialModifiedIso('/guides/airfryers', 'de', '2026-11-01')).toBe('2026-11-01')
@@ -52,6 +55,17 @@ describe('locale-specific editorial reviews', () => {
     expect(cookingDuel.published).toBe('2026-11-01')
     expect(cookingDuel.updated).toBe('2026-12-05')
   })
+  it('notifies a second same-day Italian correction without resubmitting other locales', () => {
+    const selected = ["/it/guides/migliore-friggitrice-ad-aria-ninja", "/it/blog/test-ninja-foodi-flexdrawer", "/it/blog/test-ninja-foodi-max-dual-zone", "/it/blog/meilleur-airfryer-xxl-grande-famille", "/it/blog/airfryer-simple-vs-double-panier", "/it/guides/friggitrice-ad-aria-1-o-2-cestelli"]
+    const before: Record<string, string> = { ...reviews }
+    for (const path of selected) delete before[path]
+    before['/it/blog/test-ninja-foodi-flexdrawer'] = '2026-12-05'
+    before['/it/blog/test-ninja-foodi-max-dual-zone'] = '2026-12-05'
+    const files = ['data/editorial-reviews.json', ...selected.filter((path) => path.includes('/blog/')).map((path) => `lib/blog/articles/${path.split('/').pop()}.ts`)]
+    expect(selectChangedUrls(files, before, reviews).sort()).toEqual(selected.map((path) => BASE_URL + path).sort())
+    const entry = sitemap().find((item) => item.url === `${BASE_URL}/it/blog/test-ninja-foodi-flexdrawer`)
+    expect(new Date(entry!.lastModified!).toISOString()).toBe('2026-12-05T18:57:45.000Z')
+  }, 15_000)
   it('still notifies translations of an article changed without a locale review', () => {
     const urls = selectChangedUrls(['lib/blog/articles/example.ts'], {}, {})
     expect(urls).toContain(`${BASE_URL}/fr/blog/example`)
