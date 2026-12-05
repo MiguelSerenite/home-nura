@@ -1,5 +1,6 @@
 import { AIRFRYER_ARTICLE_FAQS_EN, AIRFRYER_ARTICLE_LEADS_EN } from '@/lib/editorial/airfryer-en'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
+import { DOMOTIQUE_ARTICLE_FAQS_FR, DOMOTIQUE_ARTICLE_LEADS_FR } from '@/lib/editorial/domotique-fr'
 import { AIRFRYER_ARTICLE_FAQS_FR } from '@/lib/editorial/airfryer-fr'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -105,8 +106,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   if (!article || !isValidLang(lang) || !article.content[lang]) notFound()
 
   const modifiedIso = editorialModifiedIso(`/blog/${slug}`, lang, article.dateModified)
-  const articleFaq = lang === 'fr' ? AIRFRYER_ARTICLE_FAQS_FR[slug] ?? article.faq : lang === 'en' ? AIRFRYER_ARTICLE_FAQS_EN[slug] ?? article.faq : article.faq
-  const editorialLead = lang === 'en' ? AIRFRYER_ARTICLE_LEADS_EN[slug] : undefined
+  const articleFaq = lang === 'fr' ? DOMOTIQUE_ARTICLE_FAQS_FR[slug] ?? AIRFRYER_ARTICLE_FAQS_FR[slug] ?? article.faq : lang === 'en' ? AIRFRYER_ARTICLE_FAQS_EN[slug] ?? article.faq : article.faq
+  const editorialLead = lang === 'fr' ? DOMOTIQUE_ARTICLE_LEADS_FR[slug] : lang === 'en' ? AIRFRYER_ARTICLE_LEADS_EN[slug] : undefined
   const historyFirst = lang === 'en' && slug === 'histoire-evolution-airfryer'
   const dict = await getDictionary(lang)
   const related = getRelatedArticles(article)
@@ -148,7 +149,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   // without breaking the table layout algorithm (`display: block` shrinks cells).
   const content = enrichedContent.replace(
     /<table(\s[^>]*)?>/gi,
-    '<div class="blog-table-wrap"><table$1>'
+    '<div class="blog-table-wrap" tabindex="0"><table$1>'
   ).replace(/<\/table>/gi, '</table></div>')
   const [contentBeforeCta, contentAfterCta] = splitBeforeNthH2(content, 2)
   const excerpt = article.excerpt[lang] || article.excerpt.fr
@@ -260,7 +261,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
 
         {/* Hero Image */}
         {editorialLead && (
-          <section aria-label="In brief" className="mb-8 rounded-2xl border border-brand-100 bg-brand-50 p-6">
+          <section aria-label={lang === 'fr' ? 'En bref' : 'In brief'} className="mb-8 rounded-2xl border border-brand-100 bg-brand-50 p-6">
             <p className="text-lg leading-relaxed text-slate-800">{editorialLead}</p>
           </section>
         )}

@@ -1310,7 +1310,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   },
   "interrupteur-connecte-comparatif": {
     "question": {
-      "fr": "Quel est le meilleur interrupteur connecté en 2026 ?",
+      "fr": "Quel interrupteur choisir selon le câblage et l’éclairage ?",
       "en": "What is the best smart light switch in 2026?",
       "de": "Was ist der beste smarte Lichtschalter 2026?",
       "es": "¿Cuál es el mejor interruptor inteligente en 2026?",
@@ -1325,7 +1325,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Aqara Light Switch H2 EU",
         "role": {
-          "fr": "Meilleur choix global",
+          "fr": "Filaire avec ou sans neutre",
           "en": "Best overall",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
@@ -1337,7 +1337,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best overall"
         },
         "why": {
-          "fr": "Fonctionne avec ou sans neutre, compatible Zigbee et Matter over Thread, et ouvert à Apple Home, Google Home, Alexa et Home Assistant.",
+          "fr": "Le H2 EU propose Thread/Matter ou Zigbee ; le mode et la présence du neutre changent les fonctions disponibles.",
           "en": "Works with or without a neutral wire, supports Zigbee and Matter over Thread, and is compatible with Apple Home, Google Home, Alexa and Home Assistant.",
           "de": "Funktioniert mit und ohne Neutralleiter, unterstützt Zigbee und Matter over Thread und passt zu Apple Home, Google Home, Alexa und Home Assistant.",
           "es": "Funciona con o sin neutro, admite Zigbee y Matter over Thread y se integra en Apple Home, Google Home, Alexa y Home Assistant.",
@@ -1352,7 +1352,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Shelly 1PM Gen4",
         "role": {
-          "fr": "Meilleur rapport qualité-prix",
+          "fr": "Micromodule avec neutre",
           "en": "Best value",
           "de": "Bestes Preis-Leistungs-Verhältnis",
           "es": "Mejor relación calidad-precio",
@@ -1364,7 +1364,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best value"
         },
         "why": {
-          "fr": "Module 16 A caché derrière vos interrupteurs actuels, avec mesure de consommation, Wi-Fi, Zigbee et Matter sans passerelle (neutre requis).",
+          "fr": "Le Shelly 1PM Gen4 ajoute une commande et une mesure de puissance ; vérifiez la place et la charge admissible.",
           "en": "A 16 A module that hides behind your existing switches, with energy monitoring, Wi-Fi, Zigbee and Matter, and no hub needed (requires a neutral wire).",
           "de": "16-A-Relais hinter Ihren vorhandenen Schaltern, mit Verbrauchsmessung, WLAN, Zigbee und Matter ohne Bridge (Neutralleiter nötig).",
           "es": "Módulo de 16 A que se esconde detrás de tus interruptores, con medición de consumo, wifi, Zigbee y Matter sin pasarela (necesita neutro).",
@@ -1379,7 +1379,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Philips Hue Tap Dial Switch",
         "role": {
-          "fr": "Idéal pour ampoules connectées",
+          "fr": "Commande pour l’éclairage Hue",
           "en": "Best for smart bulbs",
           "de": "Ideal für smarte Lampen",
           "es": "Ideal para bombillas inteligentes",
@@ -1391,7 +1391,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best for smart bulbs"
         },
         "why": {
-          "fr": "Commande sur pile sans câblage, avec quatre boutons de scènes et une molette de variation pour piloter vos ampoules Hue.",
+          "fr": "Le Tap Dial utilise le Hue Bridge ; ses boutons ne sont pas exposés via l’intégration Matter du pont.",
           "en": "A battery-powered switch with no wiring, four scene buttons and a dimmer dial to control your Hue bulbs.",
           "de": "Batteriebetriebener Schalter ohne Verkabelung, mit vier Szenentasten und Drehrad zum Dimmen Ihrer Hue-Lampen.",
           "es": "Mando a pilas, sin cables, con cuatro botones de escena y una rueda para regular la intensidad de tus bombillas Hue.",
@@ -1407,7 +1407,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   },
   "box-domotique-hub-comparatif": {
     "question": {
-      "fr": "Quelle est la meilleure box domotique en 2026 ?",
+      "fr": "Quelle box domotique correspond à votre installation ?",
       "en": "What is the best smart home hub in 2026?",
       "de": "Was ist die beste Smart-Home-Zentrale 2026?",
       "es": "¿Cuál es el mejor hub domótico en 2026?",
@@ -1422,7 +1422,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Homey Pro (Early 2023)",
         "role": {
-          "fr": "Meilleur choix global",
+          "fr": "Plusieurs radios dans une box",
           "en": "Best overall",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
@@ -1434,7 +1434,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best overall"
         },
         "why": {
-          "fr": "Zigbee, Z-Wave, Thread, Matter, infrarouge et 433 MHz intégrés, automatisations locales et application simple.",
+          "fr": "Vérifiez la liste des appareils et applications compatibles avec Homey Pro Early 2023 ; la version 2026 est distincte.",
           "en": "Built-in Zigbee, Z-Wave, Thread, Matter, infrared and 433 MHz, local automations and a simple app.",
           "de": "Zigbee, Z-Wave, Thread, Matter, Infrarot und 433 MHz integriert, lokale Automationen und einfache App.",
           "es": "Zigbee, Z-Wave, Thread, Matter, infrarrojos y 433 MHz integrados, automatizaciones locales y app sencilla.",
@@ -1449,7 +1449,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Aqara Hub M3",
         "role": {
-          "fr": "Meilleur rapport qualité-prix",
+          "fr": "Pour un parc Aqara et Matter",
           "en": "Best value",
           "de": "Bestes Preis-Leistungs-Verhältnis",
           "es": "Mejor relación calidad-precio",
@@ -1461,7 +1461,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best value"
         },
         "why": {
-          "fr": "Contrôleur Matter, routeur Thread, Zigbee, infrarouge 360° et PoE, avec automatisations exécutées en local.",
+          "fr": "Le M3 combine les rôles Matter et les accessoires Aqara Zigbee pris en charge ; vérifiez chaque fonction.",
           "en": "Matter controller, Thread border router, Zigbee, 360° infrared and PoE, with automations that run locally.",
           "de": "Matter-Controller, Thread-Border-Router, Zigbee, 360°-Infrarot und PoE, mit lokal ausgeführten Automationen.",
           "es": "Controlador Matter, router de borde Thread, Zigbee, infrarrojos de 360° y PoE, con automatizaciones en local.",
@@ -1476,7 +1476,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Home Assistant Green",
         "role": {
-          "fr": "Idéal pour les passionnés",
+          "fr": "Pour une installation personnalisée",
           "en": "Best for enthusiasts",
           "de": "Ideal für Technikbegeisterte",
           "es": "Ideal para usuarios avanzados",
@@ -1488,7 +1488,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best for power users"
         },
         "why": {
-          "fr": "Logiciel libre 100 % local, plus de 2 000 intégrations ; radios Zigbee/Thread et Z-Wave via adaptateurs ZBT-2 et ZWA-2.",
+          "fr": "Green se relie en Ethernet ; les radios Zigbee ou Thread demandent un équipement supplémentaire adapté.",
           "en": "Open-source software that runs 100% locally, with more than 2,000 integrations; Zigbee/Thread and Z-Wave radios via the ZBT-2 and ZWA-2 adapters.",
           "de": "Vollständig lokale Open-Source-Software mit über 2.000 Integrationen; Zigbee/Thread und Z-Wave per ZBT-2 und ZWA-2.",
           "es": "Software libre totalmente local con más de 2.000 integraciones; Zigbee/Thread y Z-Wave con adaptadores ZBT-2 y ZWA-2.",
@@ -7924,7 +7924,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   },
   "maison-connectee-matter-thread-2026": {
     "question": {
-      "fr": "Quel hub Matter et Thread choisir en 2026 ?",
+      "fr": "Quel équipement Matter ou Thread manque à votre installation ?",
       "en": "Which Matter and Thread hub should you choose in 2026?",
       "de": "Welchen Hub für Matter und Thread sollten Sie 2026 wählen?",
       "es": "¿Qué hub Matter y Thread elegir en 2026?",
@@ -7939,7 +7939,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Aqara Hub M3",
         "role": {
-          "fr": "Meilleur choix global",
+          "fr": "Réunir plusieurs rôles",
           "en": "Best overall",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
@@ -7951,7 +7951,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best overall"
         },
         "why": {
-          "fr": "Contrôleur Matter, border router Thread, hub Zigbee et Ethernet/PoE réunis, compatible avec tous les grands écosystèmes.",
+          "fr": "Le M3 combine contrôleur Matter, routeur de bordure Thread et pont pour les accessoires Aqara Zigbee pris en charge.",
           "en": "Matter controller, Thread border router, Zigbee hub and Ethernet/PoE in one, compatible with every major ecosystem.",
           "de": "Matter-Controller, Thread-Border-Router, Zigbee-Hub und Ethernet/PoE in einem, kompatibel mit allen großen Ökosystemen.",
           "es": "Controlador Matter, border router Thread, hub Zigbee y Ethernet/PoE en uno, compatible con todos los grandes ecosistemas.",
@@ -7966,7 +7966,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "IKEA DIRIGERA",
         "role": {
-          "fr": "Meilleur rapport qualité-prix",
+          "fr": "Pour un équipement IKEA",
           "en": "Best value",
           "de": "Bestes Preis-Leistungs-Verhältnis",
           "es": "Mejor relación calidad-precio",
@@ -7978,7 +7978,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best value"
         },
         "why": {
-          "fr": "Depuis sa mise à jour de juillet 2025, il est contrôleur Matter et border router Thread, en plus de gérer l’éclairage IKEA Zigbee.",
+          "fr": "DIRIGERA réunit les rôles Matter et Thread avec une connexion Ethernet au routeur ; vérifiez les accessoires pris en charge.",
           "en": "Since its July 2025 update, it also works as a Matter controller and Thread border router, on top of running IKEA’s Zigbee lighting.",
           "de": "Seit dem Update vom Juli 2025 ist er Matter-Controller und Thread-Border-Router und steuert weiterhin die Zigbee-Beleuchtung von IKEA.",
           "es": "Desde su actualización de julio de 2025 es controlador Matter y border router Thread, además de gestionar la iluminación Zigbee de IKEA.",
@@ -7993,7 +7993,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Apple HomePod mini",
         "role": {
-          "fr": "Idéal pour les utilisateurs d’iPhone",
+          "fr": "Pour l’écosystème Apple",
           "en": "Best for iPhone users",
           "de": "Ideal für iPhone-Nutzer",
           "es": "Ideal para usuarios de iPhone",
@@ -8005,7 +8005,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best for iPhone users"
         },
         "why": {
-          "fr": "Enceinte Siri, concentrateur Apple Maison et border router Thread : la façon la plus simple de démarrer Matter chez Apple.",
+          "fr": "Le HomePod mini sert de concentrateur avec Thread ; vérifiez aussi les appareils et fonctions disponibles dans Maison.",
           "en": "Siri speaker, Apple Home hub and Thread border router: the simplest way into Matter if you use Apple devices.",
           "de": "Siri-Lautsprecher, Apple-Home-Zentrale und Thread-Border-Router: der einfachste Matter-Einstieg in der Apple-Welt.",
           "es": "Altavoz con Siri, centro de la casa para la app Casa de Apple y border router Thread: la forma más sencilla de empezar con Matter en el ecosistema de Apple.",

@@ -1,115 +1,30 @@
 import type { BlogArticle } from '../types'
 
-const fr = `<p><strong>En 2026, le meilleur interrupteur connecté pour la plupart des logements européens est l'Aqara Light Switch H2 EU</strong> : il fonctionne avec ou sans fil neutre, parle Zigbee et Matter over Thread, et s'intègre à Apple Home, Google Home, Alexa et Home Assistant. Si vous voulez garder vos interrupteurs actuels, un micromodule <strong>Shelly 1PM Gen4</strong> caché derrière eux est la solution la plus polyvalente, et si vos ampoules sont déjà connectées, une télécommande murale sur pile comme le <strong>Philips Hue Tap Dial Switch</strong> évite tout câblage.</p>
-<p>Ce comparatif s'appuie sur les fiches techniques des fabricants, les analyses indépendantes publiées et les retours d'acheteurs vérifiés. Il couvre les trois grandes familles : interrupteurs muraux connectés, modules à encastrer et télécommandes sans fil. Pour voir tous les modèles disponibles, consultez notre rubrique <a href="/fr/energie-domotique/interrupteurs">interrupteurs connectés</a>.</p>
-
-<h2>Les critères pour bien choisir un interrupteur connecté</h2>
-<p>Avant de regarder les marques, cinq questions permettent d'éliminer 80 % des mauvais achats.</p>
-<ul>
-<li><strong>Avez-vous un fil neutre dans la boîte d'encastrement ?</strong> C'est le critère numéro un. Beaucoup de logements anciens n'amènent que la phase et le retour lampe jusqu'à l'interrupteur. Il faut alors un modèle « sans neutre ».</li>
-<li><strong>Quel protocole sans fil ?</strong> Zigbee, Wi-Fi, Thread et Matter n'ont pas les mêmes exigences (passerelle, routeur de bordure, consommation).</li>
-<li><strong>Vos ampoules sont-elles classiques ou connectées ?</strong> Avec des ampoules classiques, l'interrupteur doit couper le courant. Avec des ampoules connectées, il ne doit surtout pas les priver d'alimentation.</li>
-<li><strong>Quelle charge ?</strong> Les modèles sans neutre ont une puissance minimale : en dessous, certaines LED scintillent ou restent faiblement allumées. Un compensateur (ou « bypass ») règle souvent le problème.</li>
-<li><strong>Quel écosystème ?</strong> Apple Home, Google Home, Alexa, Home Assistant ou l'application du fabricant : vérifiez la compatibilité avant d'acheter.</li>
-</ul>
-
-<h2>Avec ou sans neutre : ce que cela change vraiment</h2>
-<p>Un interrupteur connecté doit rester alimenté en permanence pour écouter les ordres radio. <strong>Avec un neutre</strong>, il s'alimente directement entre phase et neutre : le fonctionnement est stable, et des fonctions comme la mesure de consommation ou la protection contre la surcharge deviennent possibles. <strong>Sans neutre</strong>, le module prélève un très faible courant à travers l'ampoule elle-même. Cela fonctionne bien avec des charges suffisantes, mais peut provoquer des scintillements ou une lueur résiduelle avec des LED de faible puissance.</p>
-<p>Pour vérifier, coupez le disjoncteur, démontez l'interrupteur et regardez les fils : un fil bleu (neutre) présent dans la boîte et non relié à l'interrupteur est bon signe, mais les couleurs ne sont pas toujours fiables dans les installations anciennes. En cas de doute, faites contrôler par un électricien.</p>
-
-<h2>Zigbee, Wi-Fi, Thread ou Matter : quel protocole choisir ?</h2>
-<ul>
-<li><strong>Zigbee</strong> : protocole maillé, sobre et éprouvé. Il nécessite une passerelle (Aqara, Philips Hue, IKEA DIRIGERA, passerelle Netatmo, Home Assistant avec clé Zigbee). Les appareils alimentés sur secteur renforcent le réseau.</li>
-<li><strong>Wi-Fi</strong> : pas de passerelle, configuration directe depuis le smartphone. En contrepartie, la consommation est plus élevée et les modules Wi-Fi demandent en général un neutre. Multiplier les appareils Wi-Fi charge aussi votre box.</li>
-<li><strong>Thread</strong> : réseau maillé à faible consommation, comme Zigbee, mais basé sur IP. Il faut un « routeur de bordure Thread », intégré à certaines enceintes et box domotiques récentes.</li>
-<li><strong>Matter</strong> : ce n'est pas une radio mais un standard commun qui fonctionne sur Thread ou Wi-Fi. Un appareil Matter peut être ajouté à plusieurs écosystèmes en même temps, ce qui limite le risque de rester bloqué chez une seule marque.</li>
-</ul>
-<p>Pour approfondir ces standards, lisez notre guide <a href="/fr/blog/maison-connectee-matter-thread-2026">maison connectée : Matter et Thread en 2026</a>.</p>
-
-<h2>Les 6 meilleurs interrupteurs connectés en 2026</h2>
-
-<h3>1. Aqara Light Switch H2 EU — le meilleur choix global</h3>
-<p>Lancé en Europe début 2025, l'<strong>Aqara Light Switch H2 EU</strong> est un interrupteur mural au format européen qui accepte les installations <strong>avec et sans neutre</strong>. Il combine <strong>Zigbee et Matter over Thread</strong>, ce qui lui permet de rejoindre Apple Home, Google Home, Amazon Alexa ou Home Assistant. Il existe en version 2 boutons (1 canal) et 4 boutons (2 canaux).</p>
-<p><strong>Points forts :</strong> double compatibilité Zigbee et Matter, fonctionnement sans neutre, mesure de consommation et protection contre la surcharge et la surchauffe lorsqu'un neutre est raccordé, boutons supplémentaires utilisables pour des scènes.</p>
-<p><strong>Limites :</strong> Matter over Thread suppose un routeur de bordure Thread ; en Zigbee, il faut une passerelle Aqara ou compatible. Le design ne s'accorde pas avec les gammes d'appareillage existantes.</p>
-<p><strong>Pour qui :</strong> ceux qui veulent un interrupteur moderne, ouvert à tous les écosystèmes, y compris dans un logement sans neutre.</p>
-
-<h3>2. Legrand Céliane with Netatmo — l'intégration la plus soignée en France</h3>
-<p>La gamme <strong>Céliane with Netatmo</strong> reprend le design de l'appareillage Céliane, très répandu en France. Les interrupteurs connectés <strong>sans neutre</strong> existent en version avec option variateur (5 à 125 W selon Legrand) et en version On/Off jusqu'à 200 W, livrée avec un compensateur pour les petites charges LED. Ils communiquent en Zigbee avec la passerelle Netatmo et se pilotent via l'application Home + Control, avec Alexa, l'Assistant Google et Apple HomeKit.</p>
-<p><strong>Points forts :</strong> esthétique identique au reste de l'installation Céliane, pas de neutre requis, compensateur fourni, compatibilité avec les trois grands assistants.</p>
-<p><strong>Limites :</strong> passerelle Netatmo indispensable, gamme d'entrée plus onéreuse que les solutions génériques, intérêt réduit si votre logement n'est pas équipé en Céliane.</p>
-<p><strong>Pour qui :</strong> les rénovations et constructions neuves en Céliane, et ceux qui préfèrent une solution posée par un électricien.</p>
-
-<h3>3. BTicino Living Now with Netatmo — l'équivalent pour le marché italien</h3>
-<p>Appartenant au même groupe que Legrand, <strong>BTicino</strong> propose la gamme <strong>Living Now with Netatmo</strong>, très présente en Italie. L'interrupteur connecté sans neutre avec option variateur (référence K4413CM2) accepte des charges de 5 à 125 W ; une version avec neutre existe aussi. La radio est le <strong>Zigbee 3.0</strong> et la compatibilité couvre Apple HomeKit, Google Assistant et Amazon Alexa via l'application Home + Control.</p>
-<p><strong>Points forts :</strong> design épuré, versions avec ou sans neutre, écosystème cohérent avec prises et commandes de volets de la même gamme.</p>
-<p><strong>Limites :</strong> format pensé pour les boîtiers italiens, passerelle requise, peu d'intérêt hors d'une installation Living Now.</p>
-<p><strong>Pour qui :</strong> les logements équipés BTicino ou ceux qui rénovent avec cette gamme.</p>
-
-<h3>4. Shelly 1PM Gen4 — le meilleur rapport qualité-prix pour garder vos interrupteurs</h3>
-<p>Le <strong>Shelly 1PM Gen4</strong> n'est pas un interrupteur mais un <strong>micromodule à glisser derrière votre interrupteur existant</strong>. Ce relais de 16 A mesure la consommation et gère simultanément <strong>Wi-Fi, Bluetooth, Zigbee et Matter</strong>, sans passerelle obligatoire. Ses dimensions (environ 37 × 42 × 16 mm) lui permettent de loger dans une boîte d'encastrement suffisamment profonde.</p>
-<p><strong>Points forts :</strong> vous conservez votre appareillage et son esthétique, grande polyvalence de protocoles, serveur web local, mode « détaché » qui permet à l'interrupteur d'envoyer une commande sans couper le courant (idéal avec des ampoules connectées).</p>
-<p><strong>Limites :</strong> <strong>neutre obligatoire</strong> (pour une installation sans neutre, Shelly propose le Shelly 1L Gen4, associé à un bypass), câblage plus technique, place parfois insuffisante dans les boîtes peu profondes.</p>
-<p><strong>Pour qui :</strong> les bricoleurs avertis et les installateurs qui veulent rendre tout un logement connecté sans changer l'appareillage.</p>
-
-<h3>5. Philips Hue Tap Dial Switch — le meilleur pour les ampoules connectées</h3>
-<p>Le <strong>Philips Hue Tap Dial Switch</strong> est une commande sans fil sur pile, avec <strong>quatre boutons programmables et une molette de variation</strong>. Il se fixe au mur par adhésif ou se pose sur une surface magnétique, et peut se détacher pour servir de télécommande. Associé au Hue Bridge, que Philips indique comme nécessaire, il peut piloter jusqu'à trois pièces ou une zone, rappeler des scènes selon l'heure ou lancer des automatisations.</p>
-<p><strong>Points forts :</strong> aucun câblage, molette agréable pour varier, scènes multiples, idéal en location.</p>
-<p><strong>Limites :</strong> réservé à l'écosystème Hue, pile à remplacer, ne remplace pas un interrupteur qui coupe le courant d'ampoules classiques.</p>
-<p><strong>Pour qui :</strong> les foyers déjà équipés en ampoules Hue. Pour un usage plus simple, le Hue Dimmer Switch reste une alternative plus basique.</p>
-
-<h3>6. IKEA RODRET — la télécommande la plus accessible</h3>
-<p>Le variateur sans fil <strong>IKEA RODRET</strong> allume, éteint et fait varier jusqu'à dix sources lumineuses IKEA en même temps. Il s'appaire directement aux ampoules et luminaires connectés de la marque, en Zigbee, ou se gère dans l'application IKEA Home smart via le hub DIRIGERA. Pour plus de boutons, l'IKEA STYRBAR offre aussi le changement de teinte.</p>
-<p><strong>Points forts :</strong> très abordable, aucun câblage, fonctionne même sans hub.</p>
-<p><strong>Limites :</strong> conçu pour l'éclairage IKEA, fonctions limitées sans DIRIGERA, finition simple.</p>
-<p><strong>Pour qui :</strong> les petits budgets et les locataires équipés en ampoules IKEA.</p>
-
-<h2>Tableau comparatif</h2>
-<table>
-<thead>
-<tr><th>Modèle</th><th>Type</th><th>Neutre</th><th>Connectivité</th><th>Idéal pour</th></tr>
-</thead>
-<tbody>
-<tr><td>Aqara Light Switch H2 EU</td><td>Interrupteur mural</td><td>Avec ou sans</td><td>Zigbee, Matter over Thread</td><td>Usage polyvalent multi-écosystème</td></tr>
-<tr><td>Legrand Céliane with Netatmo</td><td>Interrupteur mural</td><td>Sans (compensateur fourni)</td><td>Zigbee + passerelle Netatmo</td><td>Installations Céliane</td></tr>
-<tr><td>BTicino Living Now with Netatmo</td><td>Interrupteur mural</td><td>Avec ou sans selon version</td><td>Zigbee 3.0 + passerelle</td><td>Installations BTicino</td></tr>
-<tr><td>Shelly 1PM Gen4</td><td>Module à encastrer</td><td>Obligatoire</td><td>Wi-Fi, Bluetooth, Zigbee, Matter</td><td>Garder ses interrupteurs</td></tr>
-<tr><td>Philips Hue Tap Dial Switch</td><td>Commande sur pile</td><td>Non concerné</td><td>Zigbee (Hue Bridge)</td><td>Ampoules Hue, location</td></tr>
-<tr><td>IKEA RODRET</td><td>Commande sur pile</td><td>Non concerné</td><td>Zigbee (DIRIGERA en option)</td><td>Petit budget, éclairage IKEA</td></tr>
-</tbody>
-</table>
-
-<h2>Garder des interrupteurs physiques avec des ampoules connectées</h2>
-<p>C'est le piège le plus courant : vous installez des ampoules connectées, quelqu'un éteint l'interrupteur mural, et les ampoules deviennent injoignables. Trois solutions existent :</p>
-<ul>
-<li><strong>Remplacer l'interrupteur par une commande sans fil</strong> (Hue Tap Dial, RODRET) et laisser le circuit toujours alimenté, par exemple en shuntant l'interrupteur derrière une plaque, travail à confier à un électricien.</li>
-<li><strong>Poser un module en mode détaché</strong> (Shelly 1PM Gen4) : l'interrupteur envoie un ordre au lieu de couper le courant, tout en gardant le geste habituel.</li>
-<li><strong>Choisir un interrupteur mural dont les boutons peuvent piloter des scènes</strong>, comme certains modèles Aqara, configurés pour ne pas couper l'alimentation.</li>
-</ul>
-<p>À l'inverse, si vous gardez des ampoules classiques, l'interrupteur connecté doit commander la charge : vérifiez la compatibilité avec les ampoules variables si vous utilisez une fonction de variation. Pour choisir vos ampoules, consultez notre <a href="/fr/blog/eclairage-connecte-comparatif">comparatif de l'éclairage connecté</a>.</p>
-
-<h2>Les erreurs à éviter</h2>
-<ul>
-<li><strong>Acheter un modèle avec neutre sans vérifier sa boîte</strong> : c'est la cause numéro un des retours.</li>
-<li><strong>Ignorer la puissance minimale</strong> des modèles sans neutre : une seule LED de faible puissance peut scintiller.</li>
-<li><strong>Oublier les va-et-vient</strong> : un circuit commandé depuis deux endroits demande un câblage spécifique ou une commande secondaire compatible.</li>
-<li><strong>Négliger la profondeur de la boîte</strong> : un module ou un interrupteur connecté prend plus de place qu'un modèle classique.</li>
-<li><strong>Mélanger les écosystèmes sans plan</strong> : choisissez d'abord votre application principale, puis les appareils compatibles.</li>
-<li><strong>Brancher une variation sur des ampoules non variables</strong> : désactivez la fonction ou changez d'ampoules.</li>
-</ul>
-
-<h2>Installation et sécurité</h2>
-<p>Remplacer un interrupteur, c'est intervenir sur l'installation électrique fixe. Quelques règles de base s'imposent :</p>
-<ul>
-<li><strong>Coupez le disjoncteur du circuit</strong> au tableau, pas seulement l'interrupteur, puis vérifiez l'absence de tension avec un vérificateur adapté.</li>
-<li><strong>Respectez la notice du fabricant</strong> : schéma de câblage, section des conducteurs, charge maximale.</li>
-<li><strong>Ne dépassez jamais la puissance nominale</strong> indiquée, en particulier pour les variateurs.</li>
-<li><strong>Faites appel à un électricien qualifié</strong> si vous n'êtes pas sûr de l'identification des fils, si l'installation est ancienne ou si vous avez un doute, quel qu'il soit. En France, l'installation doit rester conforme à la norme NF C 15-100.</li>
-</ul>
-<p>Les télécommandes sur pile, elles, ne demandent aucune intervention électrique : c'est la solution la plus sûre pour les locataires.</p>
-
-<h2>Notre verdict</h2>
-<p>Pour la majorité des logements, l'<strong>Aqara Light Switch H2 EU</strong> offre le meilleur équilibre : avec ou sans neutre, compatible Matter, ouvert à tous les assistants. Si vous tenez à votre appareillage actuel et disposez d'un neutre, le <strong>Shelly 1PM Gen4</strong> est le choix le plus économique et le plus flexible. Les foyers en ampoules Hue opteront pour le <strong>Philips Hue Tap Dial Switch</strong>, tandis que les installations Céliane ou Living Now gagnent à rester dans leur gamme <strong>Legrand</strong> ou <strong>BTicino</strong> with Netatmo. Pour réduire aussi votre facture, découvrez notre <a href="/fr/blog/comparatif-smart-plugs-mesure-energie">comparatif des prises connectées avec mesure d'énergie</a>.</p>`
+const fr = `<h2>Trois équipements à ne pas confondre</h2>
+<p>Un interrupteur filaire agit sur un circuit électrique. Un micromodule peut ajouter une commande connectée derrière un appareillage existant, si l’installation le permet. Une commande sans fil envoie des ordres à des ampoules ou à un système compatible : elle ne remplace pas automatiquement le relais qui alimente une lampe classique. Choisissez d’abord l’action attendue, puis la référence.</p>
+<p>Le <a href="/fr/energie-domotique/interrupteurs">dossier interrupteurs connectés</a> propose des parcours selon votre besoin. Si vous équipez aussi la centrale, consultez le <a href="/fr/energie-domotique/hubs-domotique">dossier hubs domotiques</a> et notre <a href="/fr/blog/box-domotique-hub-comparatif">comparatif des box et de leurs interfaces</a>.</p>
+<h2>Avant l’achat : cinq points à faire vérifier</h2>
+<ul><li>La présence effective du neutre à l’emplacement concerné : une couleur aperçue ne suffit pas à établir le câblage.</li><li>La référence et le type de charge, notamment les LED, ainsi que les limites minimales et maximales de la notice.</li><li>La profondeur disponible, l’encombrement du mécanisme, les conducteurs et l’appareillage de finition.</li><li>Le fonctionnement attendu du va-et-vient ou des autres commandes existantes.</li><li>Le hub, l’application et les fonctions réellement conservées dans le mode choisi.</li></ul>
+<p>Pour les appareils raccordés au secteur, faites vérifier la configuration et réaliser l’installation par un professionnel qualifié selon la notice. Ce guide aide à choisir une référence ; il ne fournit pas de procédure de câblage.</p>
+<h2>Comparer les solutions selon leur rôle</h2>
+<h3>Aqara Light Switch H2 EU : le mode compte autant que le neutre</h3>
+<p>La <a href="https://eu.aqara.com/products/aqara-light-switch-h2">fiche officielle du H2 EU</a> prévoit une installation avec ou sans neutre et un choix entre Thread/Matter et Zigbee. Il ne faut pas lire ces modes comme deux réseaux simultanés. En Matter, vérifiez votre contrôleur et le routeur de bordure Thread ; en Zigbee, les fonctions Aqara passent par le hub compatible. Certaines fonctions avancées, dont la mesure d’énergie, dépendent du neutre ; d’autres réglages dépendent du mode Zigbee. Contrôlez la version exacte du mécanisme et la charge minimale annoncée pour le fonctionnement sans neutre.</p>
+<h3>Legrand Céliane with Netatmo : contrôler le code du mécanisme</h3>
+<p>Dans cette famille, la <a href="https://www.legrand.fr/pro/catalogue/interrupteur-filaire-connecte-sans-neutre-avec-option-variateur-celiane-with-netatmo-5w-a-125w-led-blanc-sans-plaque">référence 067721A</a> est un interrupteur connecté sans neutre avec option variateur, donné pour 5 à 125 W LED. Legrand indique un compensateur et la nécessité d’un pack de démarrage compatible. Ces indications concernent ce code : elles ne doivent pas être transposées à un ancien mécanisme ou à toute la gamme Céliane. Vérifiez aussi ce que comprend l’offre, notamment plaque et équipement de démarrage.</p>
+<h3>BTicino Living Now with Netatmo : ne pas généraliser à la famille</h3>
+<p>La <a href="https://www.bticino.com/products/bt-k4003c">fiche du K4003C</a> indique un neutre nécessaire et une passerelle du système Living Now with Netatmo. Cette référence illustre pourquoi l’intitulé commercial de la famille ne suffit pas. Si une offre propose un autre mécanisme, consultez sa propre notice avant de conclure à une installation sans neutre, à une variation de lumière ou à une compatibilité identique.</p>
+<h3>Shelly 1PM Gen4 : ajouter un module dans une installation adaptée</h3>
+<p>La <a href="https://kb.shelly.cloud/knowledge-base/shelly-1pm-gen4">documentation du Shelly 1PM Gen4</a> décrit un module avec mesure de puissance et neutre nécessaire en alimentation secteur. Il peut être utilisé sur un réseau Wi-Fi local. Le <a href="https://www.shelly.com/blogs/documentation/shelly-1pm-gen4-web-interface-guide">guide de son interface</a> distingue les réglages Matter et Zigbee : ne supposez pas que toutes les liaisons et fonctions sont actives ensemble. Vérifiez l’intégration retenue, l’espace disponible et la charge du circuit. La présence d’une mesure ne prouve pas qu’elle sera affichée dans toutes les applications.</p>
+<h3>Philips Hue Tap Dial Switch : une commande, pas un relais mural</h3>
+<p>Le <a href="https://www.philips-hue.com/en-gb/p/hue-tap-switch/8719514440937">Tap Dial Switch</a> offre des boutons et une molette dans un système Hue avec Hue Bridge. Il convient pour des scènes et lumières Hue sans transformer lui-même le circuit électrique. <a href="https://www.philips-hue.com/fr-fr/explore-hue/works-with/matter">Philips Hue précise que le Tap Dial n’est pas pris en charge via Matter</a>. Le partage des lampes par le pont n’implique donc pas le partage de cette télécommande et de tous ses événements.</p>
+<h3>IKEA RODRET : une commande pour les équipements prévus</h3>
+<p>La <a href="https://www.ikea.com/fr/fr/manuals/rodret-variateur-d-intensite-interrupteur-connecte-blanc__AA-2386992-2-101.pdf">notice RODRET</a> décrit une commande pour les sources lumineuses et prises compatibles du système IKEA. Elle ne contient pas le relais d’un interrupteur secteur. Vérifiez les appareils à associer et l’utilité de DIRIGERA pour les fonctions d’application souhaitées. Une commande sans fil peut convenir pour ajouter un point de commande ; elle ne rend pas à elle seule une ampoule classique connectée.</p>
+<h2>Sans neutre : regarder aussi les LED et la variation</h2>
+<p>« Sans neutre » ne signifie pas « compatible avec toutes les LED ». La notice peut fixer une charge minimale, un type de lampe ou un accessoire précis. Une lampe qui scintille ne justifie pas l’ajout d’un composant quelconque : faites vérifier l’ensemble mécanisme, lampe et câblage. De même, marche/arrêt et variation sont deux fonctions différentes. Comparez le code exact du variateur et la compatibilité de la lampe, pas uniquement la puissance totale.</p>
+<h2>Choisir l’écosystème avant de multiplier les commandes</h2>
+<p>Avec des ampoules connectées, réfléchissez à la disponibilité de leur alimentation et au comportement attendu quand quelqu’un utilise une commande murale. Notre <a href="/fr/blog/eclairage-connecte-comparatif">comparatif de l’éclairage connecté</a> aide à choisir le système ; le <a href="/fr/blog/maison-connectee-matter-thread-2026">guide Matter et Thread</a> distingue contrôleur, pont et réseau. Pour une prise et ses mesures, consultez le <a href="/fr/blog/comparatif-smart-plugs-mesure-energie">comparatif des prises avec mesure d’énergie</a> : il s’agit d’un autre type d’équipement.</p>
+<h2>Méthode et limites</h2>
+<p>Révision documentaire du 5 décembre 2026 à partir des fiches et notices officielles citées. Nous n’avons pas réalisé d’essai électrique de ces mécanismes ni de mesure comparative de fiabilité. Les références 067721A et K4003C sont des exemples vérifiés ; une offre portant seulement le nom de la gamme ne garantit pas ces codes. Contrôlez référence, accessoires, finition, compatibilité et conditions d’installation avant de commander.</p>`
 
 const en = `<p><strong>In 2026, the best smart light switch for most European homes is the Aqara Light Switch H2 EU</strong>: it works with or without a neutral wire, speaks both Zigbee and Matter over Thread, and fits into Apple Home, Google Home, Alexa and Home Assistant. If you would rather keep your existing switches, a <strong>Shelly 1PM Gen4</strong> relay hidden behind them is the most versatile option, and if your bulbs are already smart, a battery-powered wall remote such as the <strong>Philips Hue Tap Dial Switch</strong> needs no wiring at all.</p>
 <p>This comparison is based on manufacturer specifications, published independent reviews and verified buyer feedback. It covers the three main families: smart wall switches, in-wall relay modules and wireless remotes. To browse every model, visit our <a href="/en/energie-domotique/interrupteurs">smart switches</a> section.</p>
@@ -1136,7 +1051,7 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Meilleur Interrupteur Connecté 2026 : Comparatif des 6 Modèles',
+    fr: "Interrupteur connecté : choisir avec ou sans neutre",
     en: 'Best Smart Light Switch 2026: 6 Top Models Compared',
     de: 'Bester smarter Lichtschalter 2026: 6 Modelle im Vergleich',
     es: 'Mejor interruptor inteligente 2026: comparativa de 6 modelos',
@@ -1148,7 +1063,7 @@ export const article: BlogArticle = {
     ca: 'Best Smart Light Switch 2026: The 6 Top Models Compared',
   },
   excerpt: {
-    fr: "Aqara H2, Legrand Céliane, BTicino Living Now, Shelly 1PM Gen4, Hue Tap Dial et IKEA RODRET : quel interrupteur connecté choisir avec ou sans neutre, en Zigbee, Wi-Fi ou Matter.",
+    fr: "Distinguez interrupteur filaire, micromodule et commande sans fil. Comparez H2 EU, Céliane, Living Now, Shelly, Hue et RODRET selon le câblage et les fonctions.",
     en: 'Aqara H2, Legrand Céliane, BTicino Living Now, Shelly 1PM Gen4, Hue Tap Dial and IKEA RODRET: which smart light switch to choose, with or without a neutral wire, on Zigbee, Wi-Fi or Matter.',
     de: 'Aqara H2, Legrand Céliane, BTicino Living Now, Shelly 1PM Gen4, Hue Tap Dial und IKEA RODRET: Welcher smarte Lichtschalter passt zu Ihnen, mit oder ohne Neutralleiter, mit Zigbee, WLAN oder Matter?',
     es: 'Aqara H2, Legrand Céliane, BTicino Living Now, Shelly 1PM Gen4, Hue Tap Dial e IKEA RODRET: qué interruptor inteligente elegir, con o sin neutro, en Zigbee, wifi o Matter.',

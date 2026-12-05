@@ -363,7 +363,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Smart Washing Machine 2026: 6 Models Compared", description: "Bosch, Siemens, Miele, Samsung, LG or Haier: which smart washer to buy in 2026? EU energy label, capacity, noise, auto-dosing and washer-dryer combos." },
   },
   "interrupteur-connecte-comparatif": {
-    fr: { title: "Interrupteur connecté 2026 : les 6 meilleurs modèles", description: "Aqara H2, Legrand Céliane, Shelly 1PM Gen4, Hue Tap Dial : quel interrupteur connecté choisir en 2026, avec ou sans neutre, en Zigbee ou Matter ?" },
+    fr: { title: "Interrupteur connecté : avec ou sans neutre ?", description: "Aqara H2, Céliane, Shelly ou commande Hue : comparez neutre, charge LED, hub et fonctions. Les références exactes à vérifier avant de choisir votre modèle." },
     en: { title: "Best Smart Light Switch 2026: 6 Top Models Compared", description: "Aqara H2, Legrand Céliane, Shelly 1PM Gen4, Hue Tap Dial: which smart light switch to buy in 2026, with or without a neutral wire, on Zigbee or Matter." },
     de: { title: "Smarter Lichtschalter 2026: Die 6 besten Modelle", description: "Aqara H2, Shelly 1PM Gen4, Hue Tap Dial, IKEA RODRET: Welcher smarte Lichtschalter 2026 passt, mit oder ohne Neutralleiter, mit Zigbee oder Matter?" },
     es: { title: "Interruptor inteligente 2026: los 6 mejores modelos", description: "Aqara H2, Legrand Céliane, Shelly 1PM Gen4, Hue Tap Dial: qué interruptor inteligente elegir en 2026, con o sin neutro, con Zigbee o con Matter." },
@@ -375,7 +375,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Smart Light Switch 2026: 6 Top Models Compared", description: "Aqara H2, Legrand Céliane, Shelly 1PM Gen4, Hue Tap Dial: which smart light switch to buy in 2026, with or without neutral, on Zigbee or Matter." },
   },
   "box-domotique-hub-comparatif": {
-    fr: { title: "Meilleure box domotique 2026 : comparatif des hubs", description: "Homey Pro, Home Assistant Green, Aqara Hub M3, IKEA Dirigera : quelle box domotique choisir en 2026 ? Zigbee, Z-Wave, Thread, Matter et local comparés." },
+    fr: { title: "Box domotique : choisir son hub selon ses appareils", description: "Comparez Homey Pro, Home Assistant Green, Aqara M3 et DIRIGERA : radios, fonctionnement local, accessoires et compatibilité à vérifier avant votre achat." },
     en: { title: "Best Smart Home Hub 2026: Matter, Zigbee & Z-Wave", description: "Homey Pro, Home Assistant Green, Aqara Hub M3 or IKEA Dirigera? Compare 2026 smart home hubs: Zigbee, Z-Wave, Thread, Matter, local control, automations." },
     de: { title: "Beste Smart-Home-Zentrale 2026 im großen Vergleich", description: "Homey Pro, Home Assistant Green, Aqara Hub M3 oder IKEA Dirigera? Smart-Home-Zentralen 2026 im Vergleich: Zigbee, Z-Wave, Thread, Matter, lokale Steuerung." },
     es: { title: "Mejor hub domótico 2026: comparativa de centrales", description: "Homey Pro, Home Assistant Green, Aqara Hub M3 o IKEA Dirigera: ¿qué hub domótico elegir en 2026? Comparamos Zigbee, Z-Wave, Thread, Matter y control local." },
@@ -1167,7 +1167,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Wet Dry Vacuum 2026: 6 Floor Cleaners Compared", description: "Dreame H15 Pro, H14 Pro, Tineco S7 Pro, Roborock Flexi Pro, Dyson WashG1, Kärcher FC 7: our 2026 wet dry vacuum guide with buying tips and safety advice." },
   },
   "maison-connectee-matter-thread-2026": {
-    fr: { title: "Matter et Thread 2026 : maison connectée et hubs expliqués", description: "Matter et Thread expliqués : versions 1.5 et 1.6, border routers Apple, Google et Alexa, mise à jour IKEA DIRIGERA et quel hub Matter choisir en 2026." },
+    fr: { title: "Matter et Thread : différences, hubs et compatibilité", description: "Distinguez contrôleur Matter, routeur de bordure Thread et pont Zigbee. Vérifiez vos hubs, les fonctions partagées et le réseau avant un nouvel achat." },
     en: { title: "Matter and Thread Explained 2026: Hubs and Border Routers", description: "Matter and Thread explained: versions 1.5 and 1.6, Apple, Google and Alexa border routers, the IKEA DIRIGERA update and which Matter hub to choose in 2026." },
     de: { title: "Matter und Thread 2026 erklärt: Hubs und Border Router", description: "Matter und Thread erklärt: Versionen 1.5 und 1.6, Border Router von Apple, Google und Alexa, das IKEA-DIRIGERA-Update und welcher Matter-Hub 2026 passt." },
     es: { title: "Matter y Thread 2026: hogar conectado y hubs explicados", description: "Matter y Thread explicados: versiones 1.5 y 1.6, border routers de Apple, Google y Alexa, la actualización de IKEA DIRIGERA y qué hub elegir en 2026." },

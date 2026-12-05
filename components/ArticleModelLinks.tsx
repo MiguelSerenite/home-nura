@@ -95,7 +95,7 @@ export default function ArticleModelLinks({
           </li>
         ))}
       </ul>
-      <PhotoCredits photos={models.map((m) => m.photo)} lang={lang} className="mt-3 text-[11px] leading-snug text-slate-500" />
+      <PhotoCredits photos={models.map((m) => m.photo)} lang={lang} className="mt-3 text-[11px] leading-snug text-slate-600" />
       <AmazonDisclosure lang={lang} note={labels.disclosure} className="mt-3 text-xs text-slate-600" />
     </div>
   )
