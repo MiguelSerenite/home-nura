@@ -6,21 +6,27 @@ import reviews from '@/data/editorial-reviews.json'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { selectChangedUrls } from '@/lib/indexnow-changes'
 import { BASE_URL } from '@/lib/seo'
+import { LANGUAGES } from '@/lib/i18n'
 
 describe('locale-specific editorial reviews', () => {
   it('updates the reviewed URLs and preserves dates in other languages', () => {
-    const entries = sitemap()
+    const entries = new Map(sitemap().map((entry) => [entry.url, entry]))
     const marketPaths = new Set(getMarketPages().map((page) => `/${page.locale}${page.path}`))
     for (const [path, date] of Object.entries(reviews)) {
       expect(date).toMatch(/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}Z)?$/)
-      const entry = entries.find((item) => item.url === `${BASE_URL}${path}`)
+      const entry = entries.get(BASE_URL + path)
       expect(entry, path).toBeDefined()
       expect(new Date(entry!.lastModified!).toISOString().slice(0, 10)).toBe(date.slice(0, 10))
-      // Market pages exist only in their own locale; translated articles/hubs retain their dates.
+      // Another locale can also have a real editorial revision on the same day.
       if (!marketPaths.has(path)) {
-        const other = entries.find((item) => item.url === `${BASE_URL}${path.replace(/^\/[a-z]{2}\//, '/de/')}`)
-        expect(other).toBeDefined()
-        expect(new Date(other!.lastModified!).toISOString().slice(0, 10)).not.toBe(date.slice(0, 10))
+        const route = path.slice(3)
+        for (const locale of LANGUAGES) {
+          const translation = `/${locale}${route}`
+          const other = entries.get(BASE_URL + translation)
+          if (other && !(translation in reviews)) {
+            expect(new Date(other.lastModified!).toISOString().slice(0, 10)).not.toBe(date.slice(0, 10))
+          }
+        }
       }
     }
     expect(editorialModifiedIso('/guides/airfryers', 'de', '2026-11-01')).toBe('2026-11-01')

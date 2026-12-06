@@ -131,7 +131,7 @@ export const article: BlogArticle = {
 <p><strong>Points forts</strong> : un grand volume de 8,3 L, une sonde de cuisson pour les viandes et le pilotage par l’application NutriU. <strong>Limites</strong> : encombrant et positionné haut de gamme. <strong>Pour qui</strong> : ceux qui veulent un appareil polyvalent entre airfryer et mini-four.</p>
 
 <h3>Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L</h3>
-<p><strong>Points forts</strong> : deux tiroirs superposés, soit un grand volume sur une emprise au sol proche de celle d’un appareil à un seul panier. <strong>Limites</strong> : plus haut que la moyenne, à vérifier sous les meubles hauts. <strong>Pour qui</strong> : les familles qui manquent de largeur sur le plan de travail.</p>
+<p><strong>Points forts</strong> : deux tiroirs superposés, soit un grand volume sur une emprise au sol proche de celle d’un appareil à un seul panier. <strong>Limites</strong> : plus haut que la moyenne. Vérifiez le dégagement exigé par la notice du modèle pendant la cuisson et l’espace pour ouvrir les deux tiroirs. <strong>Pour qui</strong> : les familles qui manquent de largeur sur le plan de travail.</p>
 
 <h3>Cosori Dual Blaze Smart Air Fryer - 6.4L</h3>
 <p><strong>Points forts</strong> : une double résistance (en haut et en bas) qui limite le besoin de retourner les aliments, et une application VeSync pour les recettes et le suivi. <strong>Limites</strong> : un seul panier. <strong>Pour qui</strong> : les amateurs de cuisson homogène qui aiment piloter depuis leur téléphone.</p>
@@ -262,7 +262,7 @@ export const article: BlogArticle = {
 <p><strong>Stärken</strong>: 8,3 L Fassungsvermögen, Kerntemperaturfühler für Fleisch und Steuerung über die NutriU-App. <strong>Grenzen</strong>: sperrig und im Premiumsegment angesiedelt. <strong>Für wen</strong>: alle, die ein vielseitiges Gerät zwischen Airfryer und Minibackofen suchen.</p>
 
 <h3>Ninja Foodi MAX Double Stack XL Heißluftfritteuse - 9.5L</h3>
-<p><strong>Stärken</strong>: zwei Schubladen übereinander, also viel Fassungsvermögen auf etwa der Stellfläche eines Geräts mit einem Korb. <strong>Grenzen</strong>: höher als üblich; messen Sie den Abstand zu den Hängeschränken nach. <strong>Für wen</strong>: Familien, denen auf der Arbeitsfläche die Breite fehlt.</p>
+<p><strong>Stärken</strong>: zwei Schubladen übereinander, also viel Fassungsvermögen auf etwa der Stellfläche eines Geräts mit einem Korb. <strong>Grenzen</strong>: höher als üblich. Prüfen Sie die in der Anleitung vorgeschriebenen Abstände im Betrieb und den Platz zum Öffnen der Schubladen. <strong>Für wen</strong>: Familien, denen auf der Arbeitsfläche die Breite fehlt.</p>
 
 <h3>Cosori Dual Blaze Smart Air Fryer - 6.4L</h3>
 <p><strong>Stärken</strong>: Heizelemente oben und unten, die das Wenden seltener nötig machen, dazu die VeSync-App für Rezepte und Überwachung. <strong>Grenzen</strong>: nur ein Korb. <strong>Für wen</strong>: alle, denen ein gleichmäßiges Garergebnis wichtig ist und die gern per Smartphone steuern.</p>
@@ -374,7 +374,7 @@ export const article: BlogArticle = {
 <p><strong>Puntos fuertes</strong>: una gran capacidad de 8,3 L, sonda de cocción para la carne y control desde la app NutriU. <strong>Puntos débiles</strong>: abulta bastante y es de gama alta. <strong>Para quién</strong>: quienes buscan un aparato versátil, a medio camino entre la freidora de aire y el minihorno.</p>
 
 <h3>Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L</h3>
-<p><strong>Puntos fuertes</strong>: dos cajones superpuestos, es decir, mucha capacidad ocupando en la encimera casi lo mismo que un aparato de una sola cesta. <strong>Puntos débiles</strong>: más alta que la media; comprueba que quepa bajo los armarios altos. <strong>Para quién</strong>: familias con una encimera estrecha.</p>
+<p><strong>Puntos fuertes</strong>: dos cajones superpuestos, es decir, mucha capacidad ocupando en la encimera casi lo mismo que un aparato de una sola cesta. <strong>Puntos débiles</strong>: más alta que la media. Comprueba el espacio libre que exige el manual durante el uso y deja sitio para sacar los cajones. <strong>Para quién</strong>: familias con una encimera estrecha.</p>
 
 <h3>Cosori Dual Blaze Smart Air Fryer - 6.4L</h3>
 <p><strong>Puntos fuertes</strong>: doble resistencia (arriba y abajo), que reduce la necesidad de dar la vuelta a los alimentos, y la app VeSync para recetas y seguimiento. <strong>Puntos débiles</strong>: una sola cesta. <strong>Para quién</strong>: quienes buscan una cocción homogénea y les gusta manejar la freidora desde el móvil.</p>
@@ -598,7 +598,7 @@ export const article: BlogArticle = {
 <p><strong>Sterke punten</strong>: veel inhoud (8,3 L), een kerntemperatuurmeter voor vlees en bediening via de NutriU-app. <strong>Minpunten</strong>: neemt veel ruimte in en zit in het duurdere segment. <strong>Voor wie</strong>: wie een veelzijdig apparaat zoekt dat het midden houdt tussen airfryer en mini-oven.</p>
 
 <h3>Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L</h3>
-<p><strong>Sterke punten</strong>: twee lades boven elkaar, dus veel inhoud op een grondvlak dat vergelijkbaar is met dat van een airfryer met één mand. <strong>Minpunten</strong>: hoger dan gemiddeld, dus controleer of hij onder je bovenkastjes past. <strong>Voor wie</strong>: gezinnen met weinig breedte op het aanrecht.</p>
+<p><strong>Sterke punten</strong>: twee lades boven elkaar, dus veel inhoud op een grondvlak dat vergelijkbaar is met dat van een airfryer met één mand. <strong>Minpunten</strong>: hoger dan gemiddeld. Controleer in de handleiding hoeveel ruimte tijdens gebruik vrij moet blijven en of je de lades volledig kunt openen. <strong>Voor wie</strong>: gezinnen met weinig breedte op het aanrecht.</p>
 
 <h3>Cosori Dual Blaze Smart Air Fryer - 6.4L</h3>
 <p><strong>Sterke punten</strong>: verwarmingselementen boven en onder, zodat je het eten minder vaak hoeft om te draaien, plus de VeSync-app voor recepten en om mee te kijken. <strong>Minpunten</strong>: één mand. <strong>Voor wie</strong>: wie een gelijkmatig resultaat wil en de airfryer graag met de telefoon bedient.</p>
@@ -710,7 +710,7 @@ export const article: BlogArticle = {
 <p><strong>Mocne strony</strong>: duża pojemność 8,3 l, sonda do mięsa i sterowanie z aplikacji NutriU. <strong>Ograniczenia</strong>: zajmuje dużo miejsca i należy do wyższej półki cenowej. <strong>Dla kogo</strong>: dla osób, które szukają wszechstronnego urządzenia – czegoś pomiędzy frytkownicą a minipiekarnikiem.</p>
 
 <h3>Ninja Foodi MAX Double Stack XL Air Fryer (9,5 l)</h3>
-<p><strong>Mocne strony</strong>: dwie szuflady jedna nad drugą, czyli duża pojemność na powierzchni zbliżonej do tej, jaką zajmuje frytkownica z jednym koszem. <strong>Ograniczenia</strong>: jest wyższa niż przeciętne modele – sprawdź, czy zmieści się pod wiszącymi szafkami. <strong>Dla kogo</strong>: dla rodzin z wąskim blatem.</p>
+<p><strong>Mocne strony</strong>: dwie szuflady jedna nad drugą, czyli duża pojemność na powierzchni zbliżonej do tej, jaką zajmuje frytkownica z jednym koszem. <strong>Ograniczenia</strong>: jest wyższa od przeciętnej. Sprawdź w instrukcji wymagane odstępy podczas pracy oraz miejsce na wysunięcie szuflad. <strong>Dla kogo</strong>: dla rodzin z wąskim blatem.</p>
 
 <h3>Cosori Dual Blaze Smart Air Fryer (6,4 l)</h3>
 <p><strong>Mocne strony</strong>: dwie grzałki (u góry i na dole), dzięki którym rzadziej trzeba obracać jedzenie, oraz aplikacja VeSync z przepisami i podglądem pracy urządzenia. <strong>Ograniczenia</strong>: tylko jeden kosz. <strong>Dla kogo</strong>: dla osób, którym zależy na równomiernie przyrumienionych potrawach i które lubią sterować urządzeniem z telefonu.</p>
@@ -822,7 +822,7 @@ export const article: BlogArticle = {
 <p><strong>Styrkor</strong>: stor volym på 8,3 liter, stektermometer för kött och styrning via appen NutriU. <strong>Svagheter</strong>: skrymmande och placerad i premiumsegmentet. <strong>Bäst för</strong>: dig som vill ha en mångsidig apparat någonstans mellan airfryer och miniugn.</p>
 
 <h3>Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L</h3>
-<p><strong>Styrkor</strong>: två staplade lådor som ger stor volym på ungefär samma bänkyta som en apparat med en korg. <strong>Svagheter</strong>: högre än genomsnittet, så mät det fria utrymmet under väggskåpen. <strong>Bäst för</strong>: familjer med ont om bredd på köksbänken.</p>
+<p><strong>Styrkor</strong>: två staplade lådor som ger stor volym på ungefär samma bänkyta som en apparat med en korg. <strong>Svagheter</strong>: högre än genomsnittet. Kontrollera vilket avstånd bruksanvisningen kräver vid användning och att lådorna kan dras ut helt. <strong>Bäst för</strong>: familjer med ont om bredd på köksbänken.</p>
 
 <h3>Cosori Dual Blaze Smart Air Fryer - 6.4L</h3>
 <p><strong>Styrkor</strong>: värmeelement både upptill och nedtill som minskar behovet av att vända maten, plus appen VeSync för recept och uppföljning. <strong>Svagheter</strong>: bara en korg. <strong>Bäst för</strong>: dig som vill ha jämn tillagning och gärna styr från mobilen.</p>
@@ -934,7 +934,7 @@ export const article: BlogArticle = {
 <p><strong>Pros</strong>: a large 8.8 qt (8.3 L) capacity, a cooking probe for meat and control through the NutriU app. <strong>Cons</strong>: bulky, and it sits at the premium end of the lineup. <strong>Best for</strong>: anyone who wants a versatile appliance somewhere between an air fryer and a mini oven.</p>
 
 <h3>Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L</h3>
-<p><strong>Pros</strong>: two stacked drawers, so you get a large capacity on a footprint close to that of a single-basket unit. <strong>Cons</strong>: taller than average, so check the clearance under your wall cabinets. <strong>Best for</strong>: families short on counter width.</p>
+<p><strong>Pros</strong>: two stacked drawers, so you get a large capacity on a footprint close to that of a single-basket unit. <strong>Cons</strong>: taller than average. Check the model manual for operating clearances and leave space to pull both drawers out. <strong>Best for</strong>: families short on counter width.</p>
 
 <h3>Cosori Dual Blaze Smart Air Fryer - 6.4L</h3>
 <p><strong>Pros</strong>: top and bottom heating elements that cut down on flipping, plus the VeSync app for recipes and monitoring. <strong>Cons</strong>: a single basket. <strong>Best for</strong>: cooks who want even results and like to control things from their phone.</p>
@@ -1046,7 +1046,7 @@ export const article: BlogArticle = {
 <p><strong>Strengths</strong>: a large 8.3 L (8.8 qt) capacity, a cooking probe for meat and control through the NutriU app. <strong>Limitations</strong>: bulky and positioned at the premium end. <strong>Best for</strong>: anyone who wants a versatile appliance somewhere between an air fryer and a countertop oven.</p>
 
 <h3>Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L</h3>
-<p><strong>Strengths</strong>: two stacked drawers, giving 9.5 L (10.0 qt) on a footprint close to that of a single-basket unit. <strong>Limitations</strong>: taller than average, so check the clearance under your upper cabinets. <strong>Best for</strong>: families short on counter width.</p>
+<p><strong>Strengths</strong>: two stacked drawers, giving 9.5 L (10.0 qt) on a footprint close to that of a single-basket unit. <strong>Limitations</strong>: taller than average. Check the model manual for operating clearances and leave space to pull both drawers out. <strong>Best for</strong>: families short on counter width.</p>
 
 <h3>Cosori Dual Blaze Smart Air Fryer - 6.4L</h3>
 <p><strong>Strengths</strong>: top and bottom heating elements, so you turn food less often, plus the VeSync app for recipes and monitoring. <strong>Limitations</strong>: a single 6.4 L (6.8 qt) basket. <strong>Best for</strong>: fans of even cooking who like to control things from their phone.</p>

@@ -268,7 +268,7 @@ export const AIRFRYER_ARTICLE_FAQS_EN: Record<string, FAQItem[]> = {
         "en": "How much space does the AF500UK need?"
       },
       "answer": {
-        "en": "Confirm the unpacked dimensions and required clearances for the exact unit before buying. Published size and weight values are inconsistent, and Home Nura has not measured the appliance."
+        "en": "The Ninja AF500UK manual requires at least 15 cm above and on all sides during use. Allow room to open the drawer fully. Confirm the unpacked dimensions for the exact unit before buying, since published size and weight figures differ."
       }
     },
     {

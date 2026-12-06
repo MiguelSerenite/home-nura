@@ -119,7 +119,7 @@ export const article: BlogArticle = {
 
 <h2>Erreurs à éviter et conseils d’utilisation</h2>
 <ul>
-<li><strong>Sous-estimer la place</strong> : laissez un dégagement autour et au-dessus des sorties d’air, comme le recommande la notice, et ne placez pas l’appareil sous un placard bas pendant la cuisson.</li>
+<li><strong>Sous-estimer la place</strong> : La notice du AF500EU demande au moins 15 cm libres au-dessus et tout autour de l’appareil pendant la cuisson. Prévoyez aussi l’espace nécessaire pour sortir entièrement le tiroir. <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">Notice Ninja AF500EU</a>.</li>
 <li><strong>Oublier le séparateur</strong> : en mode Dual Zone, vérifiez qu’il est bien enclenché avant de lancer deux cuissons différentes.</li>
 <li><strong>Surcharger la MegaZone</strong> : un grand volume ne dispense pas d’étaler les aliments ; empilés, ils cuisent de manière inégale.</li>
 <li><strong>Abîmer le revêtement</strong> : utilisez des ustensiles en silicone ou en bois et évitez les éponges abrasives.</li>
@@ -141,7 +141,7 @@ export const article: BlogArticle = {
 <p><strong>Two zones:</strong> use the divider when two foods need different settings. SYNC coordinates their finish; it does not make the two recipes cook in the same time or confirm that they are done. Choose the settings and check doneness according to the recipe and appliance instructions.</p>
 <p>The shared drawer is the deciding trade-off. Pulling it out gives access to both compartments together. If you often shake one food while leaving another undisturbed, compare a design with two separately removable drawers. See our <a href="/en/blog/ninja-vs-philips-quel-choisir">Ninja–Philips layout comparison</a> for alternatives without assuming either brand offers only one format.</p>
 <h2>Will it fit your worktop and sink?</h2>
-<p>Measure the intended location, the space in front for opening the drawer and a heat-resistant place to put it down. Check overhead and rear clearance in the instructions. Also check the sink or dishwasher space: fitting an appliance on the worktop does not prove that its largest removable part will be convenient to wash.</p>
+<p>Measure the intended location, the space in front for opening the drawer and a heat-resistant place to put it down. The AF500UK manual requires at least 15 cm of space above and on all sides while the appliance is running. Check there is also enough room to pull the drawer out fully. <a href="https://device.report/m/0e0efdbd77a69c7d322e729e787c0de6ff18344ef7400b8c26fcc81ec3edef83_optim.pdf#page=4">Ninja manual AF500UK</a>. Also check the sink or dishwasher space: fitting an appliance on the worktop does not prove that its largest removable part will be convenient to wash.</p>
 <p><strong>Dimensions need confirmation.</strong> The current UK product page and older published specifications give inconsistent size and weight values. We have not measured an AF500UK, so we do not turn those conflicting figures into a definitive footprint. Ask the manufacturer or seller for the appliance dimensions, excluding packaging, for the exact reference supplied.</p>
 <h2>Cleaning and replacement parts</h2>
 <p>After use, unplug the appliance and let it cool before removing and washing parts as directed. Dishwasher compatibility does not mean the large drawer fits every dishwasher. Use the cleaning method allowed by the manual and avoid abrasive tools on the coating.</p>
@@ -224,7 +224,7 @@ export const article: BlogArticle = {
 
 <h2>Typische Fehler und Tipps für den Alltag</h2>
 <ul>
-<li><strong>Den Platzbedarf unterschätzen</strong>: Lassen Sie, wie in der Bedienungsanleitung empfohlen, rund um die Luftauslässe und darüber Platz, und betreiben Sie das Gerät nicht unter einem niedrigen Hängeschrank.</li>
+<li><strong>Den Platzbedarf unterschätzen</strong>: Laut Anleitung müssen beim Betrieb des AF500EU mindestens 15 cm über und rund um das Gerät frei bleiben. Planen Sie auch Platz ein, um die Schublade ganz herauszuziehen. <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">Ninja-Anleitung AF500EU</a>.</li>
 <li><strong>Die Trennwand vergessen</strong>: Prüfen Sie im Dual-Zone-Modus, ob sie richtig sitzt, bevor Sie zwei verschiedene Programme starten.</li>
 <li><strong>Die MegaZone überladen</strong>: Auch in einer großen Schublade müssen Sie das Gargut verteilen; übereinander gestapelt gart es ungleichmäßig.</li>
 <li><strong>Die Beschichtung beschädigen</strong>: Verwenden Sie Küchenhelfer aus Silikon oder Holz und keine Scheuerschwämme.</li>
@@ -305,7 +305,7 @@ export const article: BlogArticle = {
 
 <h2>Errores que debes evitar y consejos de uso</h2>
 <ul>
-<li><strong>Subestimar el espacio</strong>: deja espacio libre alrededor y encima de las salidas de aire, como indica el manual, y no la pongas a funcionar debajo de un armario colgado a poca altura.</li>
+<li><strong>Subestimar el espacio</strong>: El manual de la AF500EU exige al menos 15 cm libres por encima y alrededor del aparato durante el uso. Deja también espacio para sacar el cajón por completo. <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">Manual de Ninja AF500EU</a>.</li>
 <li><strong>Olvidar el separador</strong>: en modo Dual Zone, comprueba que está bien encajado antes de poner en marcha dos cocciones distintas.</li>
 <li><strong>Sobrecargar la MegaZone</strong>: aunque el cajón sea grande, hay que extender bien los alimentos: si se amontonan, se hacen de forma desigual.</li>
 <li><strong>Estropear el antiadherente</strong>: usa utensilios de silicona o madera y evita los estropajos abrasivos.</li>
@@ -412,7 +412,7 @@ export const article: BlogArticle = {
 
 <h2>Veelgemaakte fouten en gebruikstips</h2>
 <ul>
-<li><strong>De benodigde ruimte onderschatten</strong>: laat zoals de handleiding aangeeft ruimte rond en boven de luchtuitlaten vrij en gebruik hem niet onder een laag hangend kastje.</li>
+<li><strong>De benodigde ruimte onderschatten</strong>: Volgens de handleiding van de AF500EU moet tijdens gebruik boven en rondom het apparaat minstens 15 cm vrij blijven. Zorg dat je de lade ook helemaal kunt uittrekken. <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">Ninja-handleiding AF500EU</a>.</li>
 <li><strong>Het tussenschot vergeten</strong>: controleer in Dual Zone-modus of het goed vastzit voordat je twee verschillende programma’s start.</li>
 <li><strong>De MegaZone te vol doen</strong>: ook in een grote lade moet je het eten spreiden. Opgestapeld eten wordt ongelijk gaar.</li>
 <li><strong>De coating beschadigen</strong>: gebruik siliconen of houten keukengerei en geen schuursponsjes.</li>
@@ -492,7 +492,7 @@ export const article: BlogArticle = {
 
 <h2>Błędy, których warto unikać, i praktyczne wskazówki</h2>
 <ul>
-<li><strong>Niedocenianie potrzebnego miejsca</strong>: zgodnie z instrukcją zostaw wolną przestrzeń wokół i nad wylotami powietrza, a podczas pracy nie stawiaj urządzenia pod niską szafką.</li>
+<li><strong>Niedocenianie potrzebnego miejsca</strong>: Instrukcja modelu AF500EU wymaga co najmniej 15 cm wolnej przestrzeni nad urządzeniem i po wszystkich jego stronach podczas pracy. Zostaw też miejsce na pełne wysunięcie szuflady. <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">Instrukcja Ninja AF500EU</a>.</li>
 <li><strong>Zapominanie o przegrodzie</strong>: w trybie Dual Zone sprawdź, czy dobrze się zatrzasnęła, zanim uruchomisz dwa różne programy.</li>
 <li><strong>Przeładowywanie strefy MegaZone</strong>: duża pojemność nie zwalnia z rozkładania jedzenia – ułożone w stos piecze się nierówno.</li>
 <li><strong>Niszczenie powłoki</strong>: używaj przyborów silikonowych lub drewnianych i unikaj szorstkich gąbek.</li>
@@ -572,7 +572,7 @@ export const article: BlogArticle = {
 
 <h2>Misstag att undvika och tips</h2>
 <ul>
-<li><strong>Underskatta platsbehovet</strong>: lämna fritt utrymme runt och ovanför luftutloppen, som bruksanvisningen rekommenderar, och använd inte apparaten under ett lågt överskåp.</li>
+<li><strong>Underskatta platsbehovet</strong>: Enligt bruksanvisningen för AF500EU ska det finnas minst 15 cm fritt ovanför och runt om apparaten när den används. Kontrollera också att lådan går att dra ut helt. <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">Ninjas bruksanvisning AF500EU</a>.</li>
 <li><strong>Glömma skiljeväggen</strong>: i Dual Zone-läget ska du kontrollera att den sitter ordentligt på plats innan du startar två olika program.</li>
 <li><strong>Överfylla MegaZone</strong>: även i en stor låda måste maten bredas ut; ligger den i högar blir den ojämnt tillagad.</li>
 <li><strong>Skada beläggningen</strong>: använd redskap i silikon eller trä och undvik skursvampar.</li>
@@ -652,7 +652,7 @@ export const article: BlogArticle = {
 
 <h2>Mistakes to avoid and tips</h2>
 <ul>
-<li><strong>Underestimating the space</strong>: leave clearance around and above the air vents, as the manual recommends, and don’t run it under a low upper cabinet.</li>
+<li><strong>Underestimating the space</strong>: The manual for the AF500EU reviewed here specifies at least 15 cm (about 6 in.) of clearance above and on all sides during use. Leave room to pull the drawer all the way out. Check the manual for the exact model sold in your market. <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">Ninja manual AF500EU</a>.</li>
 <li><strong>Forgetting the divider</strong>: in Dual Zone mode, make sure it’s properly seated before starting two different programs.</li>
 <li><strong>Overloading the MegaZone</strong>: a big basket doesn’t mean you can skip spreading food out; piled-up food cooks unevenly.</li>
 <li><strong>Damaging the coating</strong>: use silicone or wooden utensils and avoid abrasive scouring pads.</li>
@@ -732,7 +732,7 @@ export const article: BlogArticle = {
 
 <h2>Mistakes to avoid and usage tips</h2>
 <ul>
-<li><strong>Underestimating the space</strong>: leave clearance around and above the air vents, as the manual recommends, and don’t run it under a low upper cabinet.</li>
+<li><strong>Underestimating the space</strong>: The manual for the AF500EU reviewed here calls for at least 15 cm (about 6 in.) above and on all sides during use. Leave room to pull the drawer out fully. Check the manual for the exact model sold in your market. <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">Ninja manual AF500EU</a>.</li>
 <li><strong>Forgetting the divider</strong>: in Dual Zone mode, make sure it’s properly seated before starting two different programs.</li>
 <li><strong>Overloading the MegaZone</strong>: a large drawer doesn’t mean you can skip spreading food out; piled-up food cooks unevenly.</li>
 <li><strong>Damaging the coating</strong>: use silicone or wooden utensils and avoid abrasive scouring pads.</li>

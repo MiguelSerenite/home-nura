@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test'
+import reviews from '../data/editorial-reviews.json'
+import { BCP47_LOCALE, resolveLang } from '../lib/i18n'
 
 // Keep synthetic visits out of the analytics endpoint's per-IP rate budget.
 // Endpoint behavior is covered by its dedicated unit tests.
@@ -44,7 +46,12 @@ for (const path of paths) {
     await expect(page.locator('h1')).toHaveCount(1)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://homenura.com${path}`)
-    await expect(page.locator('main')).toContainText(path.startsWith('/de/') ? '5. Dezember 2026' : path.startsWith('/it/') ? '5 dicembre 2026' : path.startsWith('/en/') ? '5 December 2026' : '5 décembre 2026')
+    const date = reviews[path as keyof typeof reviews]
+    expect(date, path).toBeDefined()
+    const locale = BCP47_LOCALE[resolveLang(path.split('/')[1])]
+    await expect(page.locator('main')).toContainText(new Date(date).toLocaleDateString(locale, {
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+    }))
     if (path.startsWith('/en/blog/')) {
       await expect(page.getByRole('region', { name: 'In brief' })).toBeVisible()
     }
@@ -52,6 +59,7 @@ for (const path of paths) {
     if (["/it/guides/migliore-friggitrice-ad-aria-ninja", "/it/blog/test-ninja-foodi-flexdrawer", "/it/blog/test-ninja-foodi-max-dual-zone", "/it/blog/meilleur-airfryer-xxl-grande-famille", "/it/blog/airfryer-simple-vs-double-panier", "/it/guides/friggitrice-ad-aria-1-o-2-cestelli"].includes(path)) {
       await expect(page.locator('main')).toContainText('15 cm')
       await expect(page.locator('main')).not.toContainText('pensata per stare sotto i pensili')
+      await expect(page.locator('main')).not.toContainText('Controlla solo l’altezza libera sotto i pensili')
       await expect(page.locator('main')).not.toContainText('abbastanza per stare sotto i pensili')
       await expect(page.locator('main')).not.toContainText('entra meglio sotto i pensili montati bassi')
     }
