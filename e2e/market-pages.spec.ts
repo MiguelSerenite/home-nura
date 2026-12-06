@@ -16,15 +16,15 @@ const OTHER_LOCALES = ['fr', 'en', 'de', 'es', 'it', 'nl', 'pl', 'sv', 'us', 'ca
 /** Store and tracking ID of each locale's links (lib/amazon.ts). */
 const STORE: Readonly<Record<string, [string, string]>> = {
   fr: ['https://www.amazon.fr', 'homenuraen05-21'],
-  en: ['https://www.amazon.fr', 'homaviseuk-21'],
-  de: ['https://www.amazon.fr', 'homavisede-21'],
-  es: ['https://www.amazon.fr', 'homavisees-21'],
-  it: ['https://www.amazon.it', 'homaviseit-21'],
-  nl: ['https://www.amazon.fr', 'homavisenl-21'],
-  pl: ['https://www.amazon.fr', 'homavisepl-21'],
-  sv: ['https://www.amazon.fr', 'homavisese-21'],
-  us: ['https://www.amazon.fr', 'homaviseus-21'],
-  ca: ['https://www.amazon.fr', 'homaviseca-21'],
+  en: ['https://www.amazon.fr', 'homenurauk-21'],
+  de: ['https://www.amazon.fr', 'homenurade-21'],
+  es: ['https://www.amazon.fr', 'homenuraes-21'],
+  it: ['https://www.amazon.it', 'homenurait-21'],
+  nl: ['https://www.amazon.fr', 'homenuranl03-21'],
+  pl: ['https://www.amazon.fr', 'homenurapl-21'],
+  sv: ['https://www.amazon.fr', 'homenurase-21'],
+  us: ['https://www.amazon.fr', 'homenuraus-21'],
+  ca: ['https://www.amazon.fr', 'homenuraca-21'],
 }
 /** Category hubs that list market pages (lib/market-pages/hubs.ts). */
 const HUB = /^\/[a-z]{2}\/(?:guides\/airfryers|cuisine-connectee\/[a-z-]+|(?:energie-domotique|securite-maison|confort-air|entretien-maison|outdoor-connecte)\/[a-z-]+|guides\/floor-care(?:\/[a-z-]+)?)$/

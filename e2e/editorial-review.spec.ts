@@ -72,6 +72,6 @@ for (const path of paths) {
     }
     const links = await page.locator(path.startsWith('/it/') ? 'a[href*="amazon.it/"]' : 'a[href*="amazon.fr/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
     expect(links.length).toBeGreaterThan(0)
-    expect(links.every((link) => new URL(link).searchParams.get('tag') === (path.startsWith('/de/') ? 'homavisede-21' : path.startsWith('/it/') ? 'homaviseit-21' : path.startsWith('/en/') ? 'homaviseuk-21' : 'homenuraen05-21'))).toBe(true)
+    expect(links.every((link) => new URL(link).searchParams.get('tag') === (path.startsWith('/de/') ? 'homenurade-21' : path.startsWith('/it/') ? 'homenurait-21' : path.startsWith('/en/') ? 'homenurauk-21' : 'homenuraen05-21'))).toBe(true)
   })
 }
