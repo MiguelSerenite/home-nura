@@ -29,3 +29,7 @@ Livrer un rapport privé avec résultats par lot, limites et **cinq recommandati
 ## Correctif Ninja du 5 décembre
 
 Inclure le correctif des dégagements sur six pages italiennes, dont deux déjà présentes dans les lots suivis : 23 URL distinctes au total. Son objectif est la précision du conseil d’utilisation. Ne pas compter deux fois ces avis et distinguer leurs révisions successives. Preuves dans `~/Documents/Homenura/seo-ninja-clearance-2026-12-05` et `ninja-degagements-it-2026-12-05.md`. Le rendez-vous et les fenêtres de comparaison restent inchangés.
+
+## Correctif Ninja du 6 décembre
+
+Le manifeste recense 48 URL corrigées, dont quatre déjà suivies, soit 67 URL distinctes après publication du lot. Relever son heure de mise en ligne et sa durée d’exposition réelle. Lire ces corrections comme des améliorations des conseils d’installation et suivre leur indexation séparément des enrichissements éditoriaux du 5 décembre.
