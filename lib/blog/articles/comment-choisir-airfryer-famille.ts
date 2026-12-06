@@ -161,7 +161,7 @@ export const article: BlogArticle = {
 <p>For a family of four using it regularly, mid-range usually gives the best balance of capacity, build quality and durability. If money is tight, see our pick of the <a href="/en/blog/meilleur-airfryer-petit-budget">best budget air fryers</a>.</p>
 
 <h2>Step 5: Size, safety and cleaning</h2>
-<p>A family air fryer takes up space. Measure your worktop before you buy, and leave at least 10 cm of clearance behind the unit for ventilation: air fryers blow hot air out of the back and should not be pushed against the wall.</p>
+<p>Measure the worktop and allow enough room to pull the drawers out. During use, the Ninja <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">AF500EU</a> and <a href="https://manuals.plus/m/a5408420eb84e3a70e5c4f6a9ff098d4ded0060cafb401a56ed3083829dd93db_optim.pdf#page=19">SL400EU</a> manuals require at least 15 cm above and on all sides. For other models, follow the clearances in the matching manual.</p>
 <p>If you have young children, look for a cool-touch exterior, a child lock, non-slip feet and automatic shut-off when the drawer is pulled out. Check the spec sheet, as not every model has all of them.</p>
 <p>With daily family use, cleaning matters too: an air fryer that is a pain to clean ends up at the back of a cupboard. For practical tips, see our <a href="/en/blog/entretien-nettoyage-airfryer">complete air fryer cleaning and maintenance guide</a>.</p>
 
@@ -285,7 +285,7 @@ export const article: BlogArticle = {
 <p>Für eine vierköpfige Familie, die den Airfryer regelmäßig nutzt, bietet die Mittelklasse meist die beste Balance aus Fassungsvermögen, Verarbeitung und Langlebigkeit. Bei knappem Budget lohnt ein Blick auf unsere <a href="/de/blog/meilleur-airfryer-petit-budget">besten Airfryer für kleines Budget</a>.</p>
 
 <h2>Schritt 5: Platzbedarf, Sicherheit und Reinigung</h2>
-<p>Ein Familien-Airfryer braucht Platz. Messen Sie vor dem Kauf Ihre Arbeitsfläche aus und planen Sie hinter dem Gerät mindestens 10 cm Abstand für die Belüftung ein: Die warme Luft wird nach hinten ausgeblasen, das Gerät darf also nicht direkt an der Wand stehen.</p>
+<p>Messen Sie die Arbeitsfläche und planen Sie Platz zum Herausziehen der Schubladen ein. Laut Ninja-Anleitung müssen bei der <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">AF500EU</a> und der <a href="https://manuals.plus/m/a5408420eb84e3a70e5c4f6a9ff098d4ded0060cafb401a56ed3083829dd93db_optim.pdf#page=19">SL400EU</a> im Betrieb mindestens 15 cm über und rund um das Gerät frei bleiben. Halten Sie bei anderen Modellen die Abstände aus der jeweiligen Anleitung ein.</p>
 <p>Mit kleinen Kindern im Haus achten Sie auf kühle Außenwände, Kindersicherung, rutschfeste Füße und eine automatische Abschaltung beim Herausziehen der Schublade. Prüfen Sie das Datenblatt, denn nicht jedes Modell bietet all das.</p>
 <p>Tipps für die tägliche Reinigung finden Sie in unserem Ratgeber <a href="/de/blog/entretien-nettoyage-airfryer">Airfryer reinigen und pflegen</a>.</p>
 
@@ -408,7 +408,7 @@ export const article: BlogArticle = {
 <p>Para una familia de cuatro que la use a menudo, la gama media suele ofrecer el mejor equilibrio entre capacidad, acabados y durabilidad. Si vas justo de presupuesto, echa un vistazo a nuestra selección de las <a href="/es/blog/meilleur-airfryer-petit-budget">mejores freidoras de aire baratas</a>.</p>
 
 <h2>Paso 5: tamaño, seguridad y limpieza</h2>
-<p>Una freidora de aire familiar ocupa sitio. Antes de comprarla, mide el hueco de la encimera y deja al menos 10 cm por detrás para la ventilación: estas freidoras expulsan el aire caliente por la parte trasera y no deben quedar pegadas a la pared.</p>
+<p>Mide el espacio disponible en la encimera y reserva sitio para sacar los cajones. Los manuales de las Ninja <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">AF500EU</a> y <a href="https://manuals.plus/m/a5408420eb84e3a70e5c4f6a9ff098d4ded0060cafb401a56ed3083829dd93db_optim.pdf#page=19">SL400EU</a> exigen al menos 15 cm libres por encima y alrededor durante el uso. Para otros modelos, sigue las distancias de su manual.</p>
 <p>Si tienes niños pequeños, busca paredes exteriores que no se calienten, bloqueo infantil, patas antideslizantes y parada automática al sacar el cajón. Mira la ficha técnica, porque no todos los modelos lo ofrecen todo.</p>
 <p>Para la limpieza del día a día, consulta nuestra <a href="/es/blog/entretien-nettoyage-airfryer">guía completa para limpiar y mantener la freidora de aire</a>.</p>
 
@@ -532,7 +532,7 @@ export const article: BlogArticle = {
 <p>Per una famiglia di quattro persone che la usa spesso, la fascia media offre di solito il miglior equilibrio tra capacità, finiture e durata nel tempo. Se hai un budget ridotto, guarda la nostra selezione delle <a href="/it/blog/meilleur-airfryer-petit-budget">migliori friggitrici ad aria economiche</a>.</p>
 
 <h2>Passo 5: ingombro, sicurezza e pulizia</h2>
-<p>Una friggitrice ad aria per la famiglia occupa spazio. Prima di comprarla, misura il piano di lavoro e lascia almeno 10 cm liberi sul retro per la ventilazione: l'aria calda esce da dietro, quindi l'apparecchio non va appoggiato al muro.</p>
+<p>Misura il piano di lavoro e lascia spazio per estrarre i cassetti. I libretti Ninja <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">AF500EU</a> e <a href="https://manuals.plus/m/a5408420eb84e3a70e5c4f6a9ff098d4ded0060cafb401a56ed3083829dd93db_optim.pdf#page=19">SL400EU</a> richiedono almeno 15 cm liberi sopra e lungo i lati durante l’uso. Per gli altri modelli segui le distanze del relativo libretto.</p>
 <p>Se hai bambini piccoli, cerca pareti esterne fredde al tatto, blocco di sicurezza per bambini, piedini antiscivolo e arresto automatico quando si estrae il cassetto. Controlla la scheda tecnica: non tutti i modelli hanno tutte queste funzioni.</p>
 <p>Per i consigli sulla pulizia di tutti i giorni, leggi la nostra <a href="/it/blog/entretien-nettoyage-airfryer">guida completa alla pulizia e alla manutenzione</a>.</p>
 
@@ -656,7 +656,7 @@ export const article: BlogArticle = {
 <p>Voor een gezin van vier dat de airfryer regelmatig gebruikt, biedt de middenklasse meestal de beste balans tussen inhoud, afwerking en levensduur. Is je budget krap, bekijk dan onze selectie van de <a href="/nl/blog/meilleur-airfryer-petit-budget">beste airfryers voor een klein budget</a>.</p>
 
 <h2>Stap 5: afmetingen, veiligheid en schoonmaken</h2>
-<p>Een airfryer voor het gezin neemt ruimte in. Meet vóór de aankoop je aanrecht op en laat minstens 10 cm vrij achter het apparaat voor de ventilatie: een airfryer blaast warme lucht naar achteren uit.</p>
+<p>Meet je aanrecht en houd rekening met ruimte om de lades uit te trekken. Volgens de handleidingen van de Ninja <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">AF500EU</a> en <a href="https://manuals.plus/m/a5408420eb84e3a70e5c4f6a9ff098d4ded0060cafb401a56ed3083829dd93db_optim.pdf#page=19">SL400EU</a> moet tijdens gebruik boven en rondom het apparaat minstens 15 cm vrij blijven. Volg voor andere modellen de afstanden in hun eigen handleiding.</p>
 <p>Heb je jonge kinderen, kies dan een model met koele buitenwanden, een kinderslot, antislipvoetjes en een automatische stop zodra je de lade opent. Controleer de specificaties, want niet elk model heeft al deze functies.</p>
 <p>Tips voor het dagelijkse schoonmaken vind je in onze <a href="/nl/blog/entretien-nettoyage-airfryer">complete gids voor het onderhoud van je airfryer</a>.</p>
 
@@ -790,7 +790,7 @@ export const article: BlogArticle = {
 <li><strong>Modele z dwoma koszami (7–10 l):</strong> ok. 45 × 35 × 35 cm. Zajmują najwięcej miejsca, ale są też najbardziej wszechstronne.</li>
 </ul>
 
-<p><strong>Wskazówka:</strong> zostaw też z tyłu co najmniej 10 cm wolnego miejsca na wentylację. Frytkownice wydmuchują gorące powietrze do tyłu, więc nie mogą stać tuż przy ścianie.</p>
+<p>Zmierz blat i zostaw miejsce na wysunięcie szuflad. Instrukcje Ninja <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">AF500EU</a> i <a href="https://manuals.plus/m/a5408420eb84e3a70e5c4f6a9ff098d4ded0060cafb401a56ed3083829dd93db_optim.pdf#page=19">SL400EU</a> wymagają co najmniej 15 cm wolnej przestrzeni nad urządzeniem i po wszystkich jego stronach podczas pracy. W przypadku innych modeli zachowaj odstępy podane w ich instrukcjach.</p>
 
 <h2>Krok 6: łatwe czyszczenie</h2>
 <p>Gdy frytkownica pracuje codziennie dla całej rodziny, łatwe czyszczenie staje się kluczowe. Urządzenie, które trudno doczyścić, szybko wyląduje na dnie szafki.</p>
@@ -944,7 +944,7 @@ export const article: BlogArticle = {
 <p>För en familj på fyra som använder airfryern regelbundet ger mellanklassen oftast bäst balans mellan volym, byggkvalitet och hållbarhet. Är budgeten snäv kan du titta på vårt urval av <a href="/sv/blog/meilleur-airfryer-petit-budget">de bästa airfryrarna i budgetklassen</a>.</p>
 
 <h2>Steg 5: storlek, säkerhet och rengöring</h2>
-<p>En airfryer för hela familjen tar plats. Mät köksbänken innan du köper och se till att det finns minst 10 cm fritt bakom apparaten för ventilationen.</p>
+<p>Mät köksbänken och se till att lådorna kan dras ut helt. Bruksanvisningarna för Ninja <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">AF500EU</a> och <a href="https://manuals.plus/m/a5408420eb84e3a70e5c4f6a9ff098d4ded0060cafb401a56ed3083829dd93db_optim.pdf#page=19">SL400EU</a> kräver minst 15 cm fritt ovanför och runt om apparaten vid användning. Följ bruksanvisningen för den modell du köper.</p>
 <p>Har du små barn är det värt att välja en modell med svala ytterväggar, barnlås, halkfria fötter och automatiskt stopp när lådan dras ut. Kontrollera produktbladet – alla modeller har inte allt det här.</p>
 <p>Tips för den dagliga rengöringen hittar du i vår <a href="/sv/blog/entretien-nettoyage-airfryer">kompletta guide till skötsel av airfryern</a>.</p>
 
@@ -1067,7 +1067,7 @@ export const article: BlogArticle = {
 <p>For a family of four that cooks with it regularly, the midrange usually offers the best balance of capacity, build quality and durability. If money is tight, see our <a href="/us/blog/meilleur-airfryer-petit-budget">best budget air fryers</a> roundup.</p>
 
 <h2>Step 5: Footprint, safety and cleanup</h2>
-<p>A family-size air fryer takes up room. Measure your counter before you buy and leave at least 4 inches (10 cm) of clearance behind the unit for ventilation.</p>
+<p>Measure your counter and leave room to pull out the drawers. For the European Ninja <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">AF500EU</a> and <a href="https://manuals.plus/m/a5408420eb84e3a70e5c4f6a9ff098d4ded0060cafb401a56ed3083829dd93db_optim.pdf#page=19">SL400EU</a>, the manuals specify at least 15 cm (about 6 in.) above and on all sides during use. Follow the manual for the exact model sold in your market.</p>
 <p>If you have young kids, look for cool-touch exterior walls, a child lock, nonslip feet and auto-stop when the drawer is pulled out. Check the spec sheet, since not every model has all four.</p>
 <p>For everyday cleaning tips, see our <a href="/us/blog/entretien-nettoyage-airfryer">complete air fryer cleaning and care guide</a>.</p>
 
@@ -1190,7 +1190,7 @@ export const article: BlogArticle = {
 <p>For a family of four with regular use, the mid-range usually offers the best balance of capacity, build quality and durability. If money is tight, see our <a href="/ca/blog/meilleur-airfryer-petit-budget">best budget air fryers</a> picks.</p>
 
 <h2>Step 5: Size, safety and cleaning</h2>
-<p>A family air fryer takes up room. Measure your counter before you buy and leave at least 10 cm (4 in.) of clearance behind the unit for ventilation.</p>
+<p>Measure your counter and leave room to pull out the drawers. For the European Ninja <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=4">AF500EU</a> and <a href="https://manuals.plus/m/a5408420eb84e3a70e5c4f6a9ff098d4ded0060cafb401a56ed3083829dd93db_optim.pdf#page=19">SL400EU</a>, the manuals specify at least 15 cm (about 6 in.) above and on all sides during use. Follow the manual for the exact model sold in your market.</p>
 <p>If you have young children, look for cool-touch exterior walls, a child lock, non-slip feet and auto-stop when the drawer is opened. Check the spec sheet, since not every model offers all of them.</p>
 <p>For day-to-day cleaning tips, see our <a href="/ca/blog/entretien-nettoyage-airfryer">complete air fryer maintenance guide</a>.</p>
 

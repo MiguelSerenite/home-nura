@@ -32,4 +32,4 @@ Inclure le correctif des dégagements sur six pages italiennes, dont deux déjà
 
 ## Correctif Ninja du 6 décembre
 
-Le manifeste recense 48 URL corrigées, dont quatre déjà suivies, soit 67 URL distinctes après publication du lot. Relever son heure de mise en ligne et sa durée d’exposition réelle. Lire ces corrections comme des améliorations des conseils d’installation et suivre leur indexation séparément des enrichissements éditoriaux du 5 décembre.
+Le manifeste recense 57 URL corrigées, dont quatre déjà suivies, soit 76 URL distinctes après publication du lot. Relever son heure de mise en ligne et sa durée d’exposition réelle. Lire ces corrections comme des améliorations des conseils d’installation et suivre leur indexation séparément des enrichissements éditoriaux du 5 décembre.
