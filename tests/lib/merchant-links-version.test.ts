@@ -21,7 +21,7 @@ describe('merchant links follow the displayed version', () => {
       for (const other of AMAZON_TAGS.filter((t) => t !== tag)) expect(url.toString(), lang).not.toContain(other)
     }
     expect(new URL(amazonProductUrl('B0TESTASIN', 'it')).hostname).toBe('www.amazon.it')
-    expect(new URL(amazonProductUrl('B0TESTASIN', 'us')).searchParams.get('tag')).toBe('homaviseus-21')
+    expect(new URL(amazonProductUrl('B0TESTASIN', 'us')).searchParams.get('tag')).toBe('homenuraus-21')
   })
 
   it('never read the country choice, the IP country or any cookie', () => {

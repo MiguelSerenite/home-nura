@@ -48,7 +48,7 @@ describe('kitchen pages: offers matched by the model’s reference code', () => 
 
   it('renders the offer under the Amazon button of a product card, and nothing without one', async () => {
     const offer = offerView({ merchant: 'coolblue-nl', url: 'https://www.awin1.com/pclick.php?p=5001&a=1255925&m=85161', price: 119, priceAt: '2026-11-02T05:12:33Z' })
-    const props = { name: 'Philips Airfryer 3000 Series XL - 6.2L', visual: getStaticProducts('nl')[0].visual, affiliateLink: 'https://www.amazon.fr/dp/B0001?tag=homavisenl-21', asin: 'B0001', lang: 'nl' }
+    const props = { name: 'Philips Airfryer 3000 Series XL - 6.2L', visual: getStaticProducts('nl')[0].visual, affiliateLink: 'https://www.amazon.fr/dp/B0001?tag=homenuranl03-21', asin: 'B0001', lang: 'nl' }
     const withOffer = await renderHtml(await ProductCard({ ...props, offers: [offer] }))
     expect(withOffer).toContain('data-store="coolblue.nl"')
     expect(withOffer).toContain('Bekijk bij Coolblue')

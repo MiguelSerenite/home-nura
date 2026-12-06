@@ -31,11 +31,11 @@ const TAG_LITERAL = /\b(?:homenura|homavise|amazonbe)[a-z0-9]*-\d{2}\b|tag=[a-z0
 // Store links only (image CDN hosts are banned by amazon-compliance.test.ts).
 const STORE_LINK = /https?:\/\/(?:www\.)?amazon\.[a-z.]+/g
 const SINGLE_SOURCE = 'lib/amazon.ts'
-/** Tracking IDs listed in Associates Central ("Gérez vos ID de suivi") on 31/10/2026. */
+/** Homenura-only tracking IDs verified in Associates Central on 06/12/2026. */
 const ACCOUNT_TAGS = new Set([
-  'homenuraen05-21', 'amazonbe08-21',
-  'homavisefr-21', 'homaviseuk-21', 'homavisede-21', 'homavisees-21', 'homaviseit-21',
-  'homavisenl-21', 'homavisepl-21', 'homavisese-21', 'homaviseus-21', 'homaviseca-21',
+  'homenuraen05-21',
+  'homenurauk-21', 'homenurade-21', 'homenuraes-21', 'homenurait-21',
+  'homenuranl03-21', 'homenurapl-21', 'homenurase-21', 'homenuraus-21', 'homenuraca-21',
 ])
 /** Stores the site may link to: amazon.fr (Global Earning) and amazon.it (direct, verified). */
 const LINKED_STORES = ['https://www.amazon.fr', 'https://www.amazon.it']
@@ -88,6 +88,12 @@ describe('Amazon affiliate links in the source', () => {
   it('link to amazon.fr and amazon.it only', () => {
     const stores = new Set([...singleSource.text.matchAll(STORE_LINK)].map((m) => m[0]))
     expect([...stores].filter((store) => !LINKED_STORES.includes(store))).toEqual([])
+  })
+
+  it('keeps every locale separate from Homavise tracking IDs', () => {
+    const tags = LANGUAGES.map((lang) => amazonMarket(lang).tag)
+    expect(tags.every((tag) => tag.startsWith('homenura'))).toBe(true)
+    expect(new Set(tags).size).toBe(LANGUAGES.length)
   })
 
   it('give every locale its own market', () => {

@@ -24,7 +24,7 @@ import { LANGUAGES } from '@/lib/i18n'
 const ASIN_PATTERN = /^[A-Z0-9]{10}$/
 
 // Each locale links to its market (lib/amazon.ts, values pinned in
-// tests/lib/amazon-search.test.ts): amazon.it with homaviseit-21 for
+// tests/lib/amazon-search.test.ts): amazon.it with homenurait-21 for
 // Italian, amazon.fr with the locale's tracking ID everywhere else (Amazon
 // Global Earning sends foreign readers to their own store).
 

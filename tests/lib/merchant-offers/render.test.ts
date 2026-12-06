@@ -16,8 +16,8 @@ const offer = offerView({
   priceAt: '2026-11-02T05:12:33.000Z',
 })
 const picks = [
-  { model: 'Levoit Core 300S', url: 'https://www.amazon.fr/dp/B0001?tag=homavisenl-21' },
-  { model: 'Levoit Core 400S', url: 'https://www.amazon.fr/dp/B0002?tag=homavisenl-21' },
+  { model: 'Levoit Core 300S', url: 'https://www.amazon.fr/dp/B0001?tag=homenuranl03-21' },
+  { model: 'Levoit Core 400S', url: 'https://www.amazon.fr/dp/B0002?tag=homenuranl03-21' },
 ]
 const question = 'Welke luchtreiniger kies je?'
 

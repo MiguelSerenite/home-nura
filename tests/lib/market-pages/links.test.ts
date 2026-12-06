@@ -21,11 +21,11 @@ describe('market page Amazon links', () => {
   it('link the ASIN directly on the two markets whose store is the reader’s own (amazon.fr, amazon.it)', () => {
     expect(AMAZON_OWN_STORE_MARKETS).toEqual(['fr', 'it'])
     expect(marketPickUrl(pick('B0TESTAAA1'), 'fr')).toBe('https://www.amazon.fr/dp/B0TESTAAA1?tag=homenuraen05-21')
-    expect(marketPickUrl(pick('B0TESTAAA1'), 'it')).toBe('https://www.amazon.it/dp/B0TESTAAA1?tag=homaviseit-21')
+    expect(marketPickUrl(pick('B0TESTAAA1'), 'it')).toBe('https://www.amazon.it/dp/B0TESTAAA1?tag=homenurait-21')
   })
 
   it('search the exact model on the locale’s link store otherwise, with its tracking ID', () => {
-    expect(marketPickUrl(pick(null), 'it')).toBe('https://www.amazon.it/s?k=Acme+Fryer+A1&tag=homaviseit-21')
+    expect(marketPickUrl(pick(null), 'it')).toBe('https://www.amazon.it/s?k=Acme+Fryer+A1&tag=homenurait-21')
     expect(marketPickUrl(pick(null), 'fr')).toBe('https://www.amazon.fr/s?k=Acme+Fryer+A1&tag=homenuraen05-21')
     // An amazon.de / amazon.com ASIN means nothing on amazon.fr: Global Earning forwards a search.
     for (const lang of ['de', 'en', 'es', 'nl', 'pl', 'sv', 'us', 'ca'] as const) {
@@ -39,7 +39,7 @@ describe('market page Amazon links', () => {
 
   it('search amazon.it for a catalog ASIN it lacks', () => {
     expect(amazonMarketModelUrl({ model: 'Instant Pot Duo Plus WhisperQuiet', asin: 'B0BYT67H2S' }, 'it')).toBe(
-      'https://www.amazon.it/s?k=Instant+Pot+Duo+Plus+WhisperQuiet&tag=homaviseit-21',
+      'https://www.amazon.it/s?k=Instant+Pot+Duo+Plus+WhisperQuiet&tag=homenurait-21',
     )
   })
 

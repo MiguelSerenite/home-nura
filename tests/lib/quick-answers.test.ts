@@ -34,12 +34,12 @@ describe('quick answers', () => {
     expect(qa.question).toMatch(/\?$/)
     expect(qa.picks[0].model).toBe('Nuki Smart Lock Pro (5th generation)')
     expect(qa.picks[0].url).toContain('https://www.amazon.fr/')
-    expect(qa.picks[0].url).toContain('tag=homavisees-21')
+    expect(qa.picks[0].url).toContain('tag=homenuraes-21')
   })
 
   it('links Italian readers to amazon.it with the Italian tag', () => {
     const lock = articles.find((a) => a.slug === 'serrure-connectee-guide')!
     const qa = getQuickAnswer(lock, 'it')!
-    expect(qa.picks[0].url).toBe('https://www.amazon.it/s?k=Nuki+Smart+Lock+Pro+%285th+generation%29&tag=homaviseit-21')
+    expect(qa.picks[0].url).toBe('https://www.amazon.it/s?k=Nuki+Smart+Lock+Pro+%285th+generation%29&tag=homenurait-21')
   })
 })

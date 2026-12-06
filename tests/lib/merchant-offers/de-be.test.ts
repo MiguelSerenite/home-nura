@@ -183,8 +183,8 @@ describe('German offer box', () => {
 
   it('sits under the matched pick of a German hub', async () => {
     const picks = [
-      { model: 'Levoit Core 300S', url: 'https://www.amazon.fr/dp/B0001?tag=homavisede-21' },
-      { model: 'Levoit Core 400S', url: 'https://www.amazon.fr/dp/B0002?tag=homavisede-21' },
+      { model: 'Levoit Core 300S', url: 'https://www.amazon.fr/dp/B0001?tag=homenurade-21' },
+      { model: 'Levoit Core 400S', url: 'https://www.amazon.fr/dp/B0002?tag=homenurade-21' },
     ]
     const page = await renderHtml(
       createElement(QuickAnswer, { question: 'Welcher Luftreiniger?', picks, lang: 'de', placement: 'picks', compact: true, offers: { 'Levoit Core 300S': [DE] } }),

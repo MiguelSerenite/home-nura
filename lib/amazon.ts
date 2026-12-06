@@ -8,12 +8,15 @@
  * tests/lib/affiliate-tags.test.ts).
  *
  * One French Associates account (store ID homenuraen05-21) with one
- * tracking ID per market, verified on 31/10/2026 in Associates Central
+ * tracking ID per market, created and verified on 06/12/2026 in Associates Central
  * ("Gérez vos ID de suivi"). The market table below maps each language
  * version to a store and a tracking ID:
  *
- * - French keeps homenuraen05-21: it carries every past sale.
- * - Italian links go straight to amazon.it with homaviseit-21: SiteStripe
+ * - French keeps its existing homenuraen05-21 tracking ID.
+ * - International IDs use the homenura prefix exclusively. The old
+ *   homavise IDs remain on Homavise; their historical reports are mixed.
+ *   The cutover is documented in docs/amazon-site-attribution.md.
+ * - Italian links go straight to amazon.it with homenurait-21: SiteStripe
  *   on amazon.it (Store ID homenuraen05-21) offers that tracking ID, so
  *   direct amazon.it links are verified. Catalog ASINs amazon.it does not
  *   carry (AMAZON_MISSING_ASINS) link to a search for the model instead.
@@ -24,8 +27,8 @@
  *   product (else a search) on their local store, and the commission goes
  *   to this same French account; the tracking ID reports it per market.
  *   Direct links to the other local stores are not verified yet.
- * - The Swedish (sv, homavisese-21), US (us, homaviseus-21) and Canadian
- *   (ca, homaviseca-21) versions are among them: their links go to
+ * - The Swedish (sv, homenurase-21), US (us, homenuraus-21) and Canadian
+ *   (ca, homenuraca-21) versions are among them: their links go to
  *   amazon.fr and Global Earning sends readers on to amazon.se, amazon.com
  *   and amazon.ca. Direct links to those three stores are not verified.
  * - Models sold only in North America (US and Canadian floor-care guides,
@@ -66,15 +69,15 @@ const AMAZON_IT = { baseUrl: 'https://www.amazon.it', marketplace: 'amazon.it' }
 /** Store and tracking ID of every language version. */
 export const AMAZON_MARKETS: Readonly<Record<Lang, AmazonMarket>> = {
   fr: { ...AMAZON_FR, market: 'fr', tag: AMAZON_STORE_ID },
-  en: { ...AMAZON_FR, market: 'uk', tag: 'homaviseuk-21' },
-  de: { ...AMAZON_FR, market: 'de', tag: 'homavisede-21' },
-  es: { ...AMAZON_FR, market: 'es', tag: 'homavisees-21' },
-  it: { ...AMAZON_IT, market: 'it', tag: 'homaviseit-21' },
-  nl: { ...AMAZON_FR, market: 'nl', tag: 'homavisenl-21' },
-  pl: { ...AMAZON_FR, market: 'pl', tag: 'homavisepl-21' },
-  sv: { ...AMAZON_FR, market: 'se', tag: 'homavisese-21' },
-  us: { ...AMAZON_FR, market: 'us', tag: 'homaviseus-21' },
-  ca: { ...AMAZON_FR, market: 'ca', tag: 'homaviseca-21' },
+  en: { ...AMAZON_FR, market: 'uk', tag: 'homenurauk-21' },
+  de: { ...AMAZON_FR, market: 'de', tag: 'homenurade-21' },
+  es: { ...AMAZON_FR, market: 'es', tag: 'homenuraes-21' },
+  it: { ...AMAZON_IT, market: 'it', tag: 'homenurait-21' },
+  nl: { ...AMAZON_FR, market: 'nl', tag: 'homenuranl03-21' },
+  pl: { ...AMAZON_FR, market: 'pl', tag: 'homenurapl-21' },
+  sv: { ...AMAZON_FR, market: 'se', tag: 'homenurase-21' },
+  us: { ...AMAZON_FR, market: 'us', tag: 'homenuraus-21' },
+  ca: { ...AMAZON_FR, market: 'ca', tag: 'homenuraca-21' },
 }
 
 /**
@@ -139,8 +142,8 @@ export function amazonProductUrl(asin: string, lang: Lang): string {
  * amazon.fr does not carry). Per market, the store origin to link
  * {store}/dp/{ASIN}?tag={tracking ID} on; null keeps the verified route,
  * an amazon.fr search for the model that Global Earning forwards to the
- * reader's store. Both stay off: direct amazon.com links with homaviseus-21
- * and amazon.ca links with homaviseca-21 are not verified. Switching one on
+ * reader's store. Both stay off: direct amazon.com links with homenuraus-21
+ * and amazon.ca links with homenuraca-21 are not verified. Switching one on
  * (after a SiteStripe check on that store) also means adding its origin to
  * LINKED_STORES in tests/lib/affiliate-tags.test.ts.
  */

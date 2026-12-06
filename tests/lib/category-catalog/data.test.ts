@@ -38,7 +38,7 @@ describe('category catalogue data', () => {
     expect(fr[1].url).toContain('/s?k=Nuki+Smart+Lock+Pro')
     const de = getCatalogEntries('serrures-connectees', 'de', [], catalogs)
     expect(de.map((e) => e.name)).toEqual(['Aqara Smart Lock U200'])
-    expect(de[0].url).toContain('tag=homavisede-21')
+    expect(de[0].url).toContain('tag=homenurade-21')
     expect(getCatalogEntries('serrures-connectees', 'us', [], catalogs)).toEqual([])
   })
 

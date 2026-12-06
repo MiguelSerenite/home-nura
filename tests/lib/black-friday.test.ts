@@ -210,8 +210,8 @@ describe('Black Friday lists by market', () => {
 describe('Black Friday Amazon links', () => {
   it("uses the Black Friday page of each locale's market, with its tag", () => {
     expect(amazonBlackFridayUrl('fr')).toBe('https://www.amazon.fr/blackfriday?tag=homenuraen05-21')
-    expect(amazonBlackFridayUrl('de')).toBe('https://www.amazon.fr/blackfriday?tag=homavisede-21')
-    expect(amazonBlackFridayUrl('it')).toBe('https://www.amazon.it/blackfriday?tag=homaviseit-21')
+    expect(amazonBlackFridayUrl('de')).toBe('https://www.amazon.fr/blackfriday?tag=homenurade-21')
+    expect(amazonBlackFridayUrl('it')).toBe('https://www.amazon.it/blackfriday?tag=homenurait-21')
     for (const lang of LANGUAGES) {
       const { baseUrl, tag } = amazonMarket(lang)
       expect(amazonBlackFridayUrl(lang), lang).toBe(`${baseUrl}/blackfriday?tag=${tag}`)

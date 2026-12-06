@@ -23,7 +23,7 @@ import { getStaticProducts, staticProducts } from '@/lib/products'
 import { getSearchIndex } from '@/lib/search-index'
 import { getSmartKitchenProducts, smartKitchenStaticProducts } from '@/lib/smart-kitchen-products'
 
-const TAG: Readonly<Record<NorthAmericanMarket, string>> = { us: 'homaviseus-21', ca: 'homaviseca-21' }
+const TAG: Readonly<Record<NorthAmericanMarket, string>> = { us: 'homenuraus-21', ca: 'homenuraca-21' }
 const CATALOG = [...staticProducts, ...smartKitchenStaticProducts]
 const articles = getAllArticles()
 
@@ -194,7 +194,7 @@ describe('in-article links on the US and Canadian versions', () => {
     const out = enrichArticleHtml(html, getArticleAffiliateModels(xiaomi, 'us'), 'us')
     expect(out).toContain('<td>Xiaomi Smart Air Fryer Pro 4L</td>')
     expect(out).not.toContain('data-aff-model="Xiaomi Smart Air Fryer Pro 4L"')
-    expect(out).toContain('href="https://www.amazon.fr/dp/B0D9S9Y16Y?tag=homaviseus-21"')
+    expect(out).toContain('href="https://www.amazon.fr/dp/B0D9S9Y16Y?tag=homenuraus-21"')
     // The in-text button carries the North-American name.
     expect(out).toContain('Philips 3000 Series Airfryer with Window (NA331/00)</span>')
     expect(out).not.toContain('>Philips Airfryer 3000 Series XL</span>')

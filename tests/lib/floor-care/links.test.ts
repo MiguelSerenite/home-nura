@@ -9,7 +9,7 @@ import { pickAmazonUrl, pickName } from '@/lib/floor-care/picks'
 import PickCards from '@/components/floor-care/PickCards'
 import ComparisonSection from '@/components/floor-care/ComparisonSection'
 
-const TAGS = { us: 'homaviseus-21', ca: 'homaviseca-21' } as const
+const TAGS = { us: 'homenuraus-21', ca: 'homenuraca-21' } as const
 
 describe('amazonMarketModelUrl', () => {
   it('searches amazon.fr for the exact model with the US tracking ID', () => {
@@ -17,14 +17,14 @@ describe('amazonMarketModelUrl', () => {
     expect(url.origin).toBe('https://www.amazon.fr')
     expect(url.pathname).toBe('/s')
     expect(url.searchParams.get('k')).toBe('Shark StainStriker PX201')
-    expect(url.searchParams.get('tag')).toBe('homaviseus-21')
+    expect(url.searchParams.get('tag')).toBe('homenuraus-21')
   })
 
   it('searches amazon.fr with the Canadian tracking ID on /ca', () => {
     const url = new URL(amazonMarketModelUrl({ model: 'BISSELL Little Green Max Pet 3860B', asin: 'B0D11TKT2Z' }, 'ca'))
     expect(url.origin).toBe('https://www.amazon.fr')
     expect(url.searchParams.get('k')).toBe('BISSELL Little Green Max Pet 3860B')
-    expect(url.searchParams.get('tag')).toBe('homaviseca-21')
+    expect(url.searchParams.get('tag')).toBe('homenuraca-21')
   })
 
   it('keeps direct links off for both markets', () => {
@@ -34,7 +34,7 @@ describe('amazonMarketModelUrl', () => {
   it('links the ASIN directly once a market’s store is switched on, and searches without an ASIN', () => {
     const stores = { us: 'https://store.example' }
     expect(amazonMarketModelUrl({ model: 'Shark StainStriker PX201', asin: 'B0C9H1ZRH4' }, 'us', stores)).toBe(
-      'https://store.example/dp/B0C9H1ZRH4?tag=homaviseus-21',
+      'https://store.example/dp/B0C9H1ZRH4?tag=homenuraus-21',
     )
     expect(new URL(amazonMarketModelUrl({ model: 'Shark CarpetXpert EX201', asin: null }, 'us', stores)).origin).toBe('https://www.amazon.fr')
     expect(new URL(amazonMarketModelUrl({ model: 'X', asin: 'B0D11TKT2Z' }, 'ca', stores)).origin).toBe('https://www.amazon.fr')

@@ -16,20 +16,20 @@ import { smartKitchenStaticProducts } from '@/lib/smart-kitchen-products'
 
 // Tracking IDs of the French Associates account (store homenuraen05-21),
 // read in Associates Central on 31/10/2026. Italian links go straight to
-// amazon.it (homaviseit-21 offered by SiteStripe there); every other
+// amazon.it (homenurait-21 offered by SiteStripe there); every other
 // locale, Swedish, US and Canadian included, links to amazon.fr and relies
 // on Global Earning (amazon.se / amazon.com / amazon.ca are not verified).
 const EXPECTED: Record<Lang, { origin: string; tag: string }> = {
   fr: { origin: 'https://www.amazon.fr', tag: 'homenuraen05-21' },
-  en: { origin: 'https://www.amazon.fr', tag: 'homaviseuk-21' },
-  de: { origin: 'https://www.amazon.fr', tag: 'homavisede-21' },
-  es: { origin: 'https://www.amazon.fr', tag: 'homavisees-21' },
-  it: { origin: 'https://www.amazon.it', tag: 'homaviseit-21' },
-  nl: { origin: 'https://www.amazon.fr', tag: 'homavisenl-21' },
-  pl: { origin: 'https://www.amazon.fr', tag: 'homavisepl-21' },
-  sv: { origin: 'https://www.amazon.fr', tag: 'homavisese-21' },
-  us: { origin: 'https://www.amazon.fr', tag: 'homaviseus-21' },
-  ca: { origin: 'https://www.amazon.fr', tag: 'homaviseca-21' },
+  en: { origin: 'https://www.amazon.fr', tag: 'homenurauk-21' },
+  de: { origin: 'https://www.amazon.fr', tag: 'homenurade-21' },
+  es: { origin: 'https://www.amazon.fr', tag: 'homenuraes-21' },
+  it: { origin: 'https://www.amazon.it', tag: 'homenurait-21' },
+  nl: { origin: 'https://www.amazon.fr', tag: 'homenuranl03-21' },
+  pl: { origin: 'https://www.amazon.fr', tag: 'homenurapl-21' },
+  sv: { origin: 'https://www.amazon.fr', tag: 'homenurase-21' },
+  us: { origin: 'https://www.amazon.fr', tag: 'homenuraus-21' },
+  ca: { origin: 'https://www.amazon.fr', tag: 'homenuraca-21' },
 }
 
 const ASSOCIATES_TAG = /^[a-z0-9]+-21$/
@@ -67,14 +67,14 @@ describe('Amazon market table', () => {
 describe('amazon links', () => {
   it('build product pages from the ASIN on the locale store, with its tag', () => {
     expect(amazonProductUrl('B0CZPJ1HFP', 'fr')).toBe('https://www.amazon.fr/dp/B0CZPJ1HFP?tag=homenuraen05-21')
-    expect(amazonProductUrl('B0CZPJ1HFP', 'de')).toBe('https://www.amazon.fr/dp/B0CZPJ1HFP?tag=homavisede-21')
-    expect(amazonProductUrl('B0CZPJ1HFP', 'it')).toBe('https://www.amazon.it/dp/B0CZPJ1HFP?tag=homaviseit-21')
+    expect(amazonProductUrl('B0CZPJ1HFP', 'de')).toBe('https://www.amazon.fr/dp/B0CZPJ1HFP?tag=homenurade-21')
+    expect(amazonProductUrl('B0CZPJ1HFP', 'it')).toBe('https://www.amazon.it/dp/B0CZPJ1HFP?tag=homenurait-21')
   })
 
   it('build search pages from the model name', () => {
     expect(amazonSearchUrl('Nuki Smart Lock 4.0', 'fr')).toBe('https://www.amazon.fr/s?k=Nuki+Smart+Lock+4.0&tag=homenuraen05-21')
-    expect(amazonSearchUrl('Nuki Smart Lock 4.0', 'en')).toBe('https://www.amazon.fr/s?k=Nuki+Smart+Lock+4.0&tag=homaviseuk-21')
-    expect(amazonSearchUrl('Nuki Smart Lock 4.0', 'it')).toBe('https://www.amazon.it/s?k=Nuki+Smart+Lock+4.0&tag=homaviseit-21')
+    expect(amazonSearchUrl('Nuki Smart Lock 4.0', 'en')).toBe('https://www.amazon.fr/s?k=Nuki+Smart+Lock+4.0&tag=homenurauk-21')
+    expect(amazonSearchUrl('Nuki Smart Lock 4.0', 'it')).toBe('https://www.amazon.it/s?k=Nuki+Smart+Lock+4.0&tag=homenurait-21')
   })
 
   it('encodes special characters', () => {
@@ -85,7 +85,7 @@ describe('amazon links', () => {
 
   it('build other pages with the tag after their own parameters', () => {
     expect(amazonPageUrl('/blackfriday', 'fr')).toBe('https://www.amazon.fr/blackfriday?tag=homenuraen05-21')
-    expect(amazonPageUrl('/blackfriday', 'it')).toBe('https://www.amazon.it/blackfriday?tag=homaviseit-21')
+    expect(amazonPageUrl('/blackfriday', 'it')).toBe('https://www.amazon.it/blackfriday?tag=homenurait-21')
     expect(amazonPageUrl('/amazonprime', 'fr', { _encoding: 'UTF8', primeCampaignId: 'prime_assoc_ft' })).toBe(
       'https://www.amazon.fr/amazonprime?_encoding=UTF8&primeCampaignId=prime_assoc_ft&tag=homenuraen05-21',
     )
@@ -93,7 +93,7 @@ describe('amazon links', () => {
 
   it('never lets a page parameter override the tag', () => {
     const url = new URL(amazonPageUrl('/blackfriday', 'nl', { tag: 'someone-else-21' }))
-    expect(url.searchParams.getAll('tag')).toEqual(['homavisenl-21'])
+    expect(url.searchParams.getAll('tag')).toEqual(['homenuranl03-21'])
   })
 })
 
@@ -116,22 +116,22 @@ describe('catalog ASINs missing from a store', () => {
   })
 
   it('links them to an amazon.it search for the model, with the Italian tag', () => {
-    expect(amazonProductUrl('B0FPWSDF86', 'it')).toBe('https://www.amazon.it/s?k=Cosori+Dual+Blaze+Smart&tag=homaviseit-21')
+    expect(amazonProductUrl('B0FPWSDF86', 'it')).toBe('https://www.amazon.it/s?k=Cosori+Dual+Blaze+Smart&tag=homenurait-21')
     expect(amazonProductUrl('B0BYT67H2S', 'it')).toBe(
-      'https://www.amazon.it/s?k=Instant+Pot+Duo+Plus+WhisperQuiet&tag=homaviseit-21',
+      'https://www.amazon.it/s?k=Instant+Pot+Duo+Plus+WhisperQuiet&tag=homenurait-21',
     )
   })
 
   it('keeps their product page on the other stores', () => {
     expect(amazonProductUrl('B0FPWSDF86', 'fr')).toBe('https://www.amazon.fr/dp/B0FPWSDF86?tag=homenuraen05-21')
-    expect(amazonProductUrl('B0BYT67H2S', 'es')).toBe('https://www.amazon.fr/dp/B0BYT67H2S?tag=homavisees-21')
+    expect(amazonProductUrl('B0BYT67H2S', 'es')).toBe('https://www.amazon.fr/dp/B0BYT67H2S?tag=homenuraes-21')
   })
 
   it('links the 22 other catalog ASINs to their amazon.it product page', () => {
     const onAmazonIt = catalog.filter((p) => !(p.asin in (AMAZON_MISSING_ASINS.it ?? {})))
     expect(onAmazonIt).toHaveLength(22)
     for (const { asin } of onAmazonIt) {
-      expect(amazonProductUrl(asin, 'it')).toBe(`https://www.amazon.it/dp/${asin}?tag=homaviseit-21`)
+      expect(amazonProductUrl(asin, 'it')).toBe(`https://www.amazon.it/dp/${asin}?tag=homenurait-21`)
     }
   })
 })
