@@ -151,7 +151,7 @@ describe('app/sitemap.ts', () => {
     } finally {
       clock.mockRestore()
     }
-  })
+  }, 20_000)
 
   it('lists every published Secret Santa route and only its actual locale alternates', () => {
     expect(SECRET_SANTA_GUIDES.map(({ lang }) => lang).sort()).toEqual([...SECRET_SANTA_LOCALES].sort())

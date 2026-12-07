@@ -1,6 +1,6 @@
 import type { Lang } from '@/lib/i18n'
-import { awinClickref } from './awin-clickref'
-import { AWIN_PUBLISHER_ID, BRAND_PROGRAMMES } from './types'
+import { awinDeepLinkFor } from './awin-deep-link'
+import { BRAND_PROGRAMMES } from './types'
 
 type BrandLocale = keyof typeof BRAND_PROGRAMMES
 type Product = { path: string; names: readonly string[]; variant?: string }
@@ -67,8 +67,6 @@ function brandLocale(lang: string): lang is BrandLocale {
 
 export function brandOfferFor(model: string, lang: string, pagePath: string | null, manufacturerUrl?: string, placement = 'brand_offer') {
   if (!brandLocale(lang) || !pagePath) return null
-  const prefix = '/' + lang
-  if (pagePath !== prefix && !pagePath.startsWith(prefix + '/')) return null
   const programme = BRAND_PROGRAMMES[lang]
   const modelName = modelKey(model)
   const origin = 'https://' + programme.host
@@ -77,8 +75,8 @@ export function brandOfferFor(model: string, lang: string, pagePath: string | nu
     : PRODUCTS[lang].find(({ names }) => names.some((name) => modelKey(name) === modelName))
   if (!product) return null
   const destination = 'https://' + programme.host + product.path
-  const clickref = awinClickref(lang, pagePath, placement)
-  const query = new URLSearchParams({ awinmid: programme.advertiserId, awinaffid: AWIN_PUBLISHER_ID, clickref, ued: destination })
+  const url = awinDeepLinkFor(programme.advertiserId, lang, pagePath, placement, new URL(destination))
+  if (!url) return null
   const { button, note } = BRAND_LABELS[lang]
-  return { ...programme, button: button(programme.brand), note, variant: product.variant, url: 'https://www.awin1.com/cread.php?' + query.toString(), destination }
+  return { ...programme, button: button(programme.brand), note, variant: product.variant, url, destination }
 }

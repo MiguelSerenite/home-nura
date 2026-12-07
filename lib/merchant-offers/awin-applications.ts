@@ -1,0 +1,172 @@
+import 'server-only'
+
+type ApplicationMarket = 'FR' | 'DE' | 'GB' | 'IT' | 'ES' | 'NL' | 'BE' | 'NL/BE' | 'SE' | 'PL' | 'US' | 'CA'
+
+interface AwinApplication {
+  advertiserId: string
+  name: string
+  market: ApplicationMarket
+  status: 'pending' | 'refused'
+}
+
+function applications(
+  market: ApplicationMarket,
+  advertisers: readonly (readonly [string, string])[],
+  status: AwinApplication['status'] = 'pending',
+): AwinApplication[] {
+  return advertisers.map(([advertiserId, name]) => ({ advertiserId, name, market, status }))
+}
+
+/** Operational registry of the applications supplied on 7 December 2026. */
+export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
+  ...applications('FR', [
+    ['6948', 'Cdiscount'],
+    ['18009', 'Dyson'],
+    ['18417', 'Samsung'],
+    ['19556', 'KitchenAid'],
+    ['22897', 'Xiaomi'],
+    ['22920', 'Kenwood'],
+    ['23005', 'SharkNinja'],
+    ['28937', 'Electrolux'],
+    ['29611', 'LG'],
+    ['39498', 'Whirlpool'],
+    ['41324', 'Braun'],
+    ['62745', 'Lidl'],
+    ['108890', 'Arlo'],
+    ['119845', 'Levoit'],
+    ['128137', 'Yale'],
+    ['131716', 'Ecovacs'],
+  ]),
+  ...applications('DE', [
+    ['12802', 'Dyson'],
+    ['14433', 'EURONICS'],
+    ['16503', 'Tado'],
+    ['22852', 'KitchenAid'],
+    ['22915', "De'Longhi"],
+    ['22919', 'Kenwood'],
+    ['23675', 'Xiaomi'],
+    ['23861', 'AEG'],
+    ['25714', 'smaart.haus'],
+    ['30007', 'expert'],
+    ['30691', 'Anker'],
+    ['30763', 'Ecovacs'],
+    ['31107', 'Tefal'],
+    ['31113', 'Krups'],
+    ['31123', 'Rowenta'],
+    ['34689', 'Arlo'],
+    ['42901', 'Hoover'],
+    ['67898', 'Govee'],
+    ['84283', 'Yale'],
+    ['102205', 'Bosch'],
+    ['112896', 'COSORI'],
+    ['112902', 'Levoit'],
+    ['120567', 'Haier'],
+    ['121642', 'Siemens'],
+    ['121792', 'Shelly'],
+  ]),
+  ...applications('GB', [
+    ['3090', 'very.co.uk'],
+    ['16860', 'Swan'],
+    ['18546', 'Hoover'],
+    ['19526', 'AO.com'],
+    ['19571', 'Yale'],
+    ['20823', 'Tower'],
+    ['23680', 'Xiaomi'],
+    ['23934', 'KitchenAid'],
+    ['24881', 'Tado'],
+    ['25779', 'Braun'],
+    ['25783', 'Kenwood'],
+    ['26015', 'Russell Hobbs'],
+    ['30761', 'Ecovacs'],
+    ['32559', 'Salter'],
+    ['36326', 'Anker'],
+    ['43489', 'Haier'],
+    ['74372', 'SMEG'],
+    ['79056', 'VAX'],
+    ['82985', 'Tefal'],
+    ['99139', 'Aqara'],
+    ['107077', 'Meross'],
+    ['110966', 'BISSELL'],
+    ['115194', 'Morphy Richards'],
+    ['119831', 'Cosori'],
+    ['121796', 'Shelly'],
+    ['122208', 'Blueair'],
+    ['122884', 'Arlo'],
+  ]),
+  ...applications('IT', [
+    ['9450', 'Moulinex'],
+    ['10139', 'Unieuro'],
+    ['18529', 'MediaWorld'],
+    ['22922', 'Kenwood'],
+    ['23236', "De'Longhi"],
+    ['23676', 'Xiaomi'],
+    ['27516', 'KitchenAid'],
+    ['30099', 'Dyson'],
+    ['76420', 'AEG'],
+    ['76424', 'Electrolux'],
+    ['121794', 'Shelly'],
+    ['130337', 'Miele'],
+  ]),
+  ...applications('ES', [
+    ['11125', 'Conforama'],
+    ['20982', 'PcComponentes'],
+    ['23677', 'Xiaomi'],
+    ['51549', 'KitchenAid'],
+    ['77630', 'Fnac'],
+    ['125148', 'Cosori'],
+    ['128235', 'Miele'],
+    ['128973', 'Shelly'],
+    ['131249', 'Levoit'],
+  ]),
+  ...applications('NL', [
+    ['12484', 'Dyson'],
+    ['22918', "De'Longhi"],
+    ['23678', 'Xiaomi'],
+    ['25799', 'KitchenAid'],
+    ['25897', 'Tefal'],
+    ['25898', 'Rowenta'],
+    ['81677', 'SharkNinja'],
+  ]),
+  ...applications('BE', [
+    ['12909', 'Dyson'],
+    ['81675', 'SharkNinja'],
+    ['12648', 'Fnac'],
+    ['12677', 'Vanden Borre'],
+    ['31173', 'Electro Depot'],
+  ]),
+  // Awin lists a single Tado programme for the Netherlands and Belgium.
+  ...applications('NL/BE', [['25066', 'Tado']]),
+  ...applications('SE', [['27279', 'KitchenAid']]),
+  ...applications('US', [
+    ['74978', 'SwitchBot'],
+    ['79896', 'Proscenic'],
+  ]),
+  // Home Nura's 12:10 Awin report on 7 December.
+  ...applications('FR', [
+    ['7735', 'Darty'],
+    ['12665', 'Fnac'],
+    ['17547', 'ManoMano'],
+    ['22916', "De'Longhi"],
+    ['121790', 'Shelly'],
+  ], 'refused'),
+  ...applications('DE', [
+    ['14336', 'OTTO'],
+    ['19810', 'SharkNinja'],
+  ], 'refused'),
+  ...applications('GB', [
+    ['1599', 'Currys'],
+    ['8059', 'SharkNinja'],
+    ['25781', "De'Longhi"],
+    ['119839', 'Levoit'],
+    ['128655', 'Electrolux SDA'],
+  ], 'refused'),
+  ...applications('IT', [['23309', 'Rowenta']], 'refused'),
+  ...applications('ES', [
+    ['32297', 'SharkNinja'],
+    ['122484', 'Dyson'],
+  ], 'refused'),
+  ...applications('SE', [['81679', 'SharkNinja']], 'refused'),
+  ...applications('PL', [['103189', 'SharkNinja']], 'refused'),
+  ...applications('US', [['33739', "De'Longhi"]], 'refused'),
+  ...applications('CA', [['33741', "De'Longhi"]], 'refused'),
+]

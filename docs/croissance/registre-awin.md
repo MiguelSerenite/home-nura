@@ -1,0 +1,9 @@
+# Programmes Awin de Home Nura
+
+Le [registre des candidatures](../../lib/merchant-offers/awin-applications.ts) reprend les 108 identifiants distincts du premier relevé du 7 décembre 2026. Le relevé de 12 h 10 a marqué trois de ces candidatures comme refusées et ajouté seize refus. Le registre compte donc 105 candidatures en attente et 19 refus. Le profil de Tado 25066 correspond à un programme commun aux Pays-Bas et à la Belgique. [Profil Tado NL-BE](https://ui.awin.com/merchant-profile/25066?setLocale=nb_NO)
+
+Les programmes branchés sont eufy FR 103269, SharkNinja IT 32299 et Coolblue NL 85161, BE 85165 et DE 85171. La Belgique utilise des flux séparés pour les éditions francophone et néerlandophone. Leur [table d’annonceurs actifs](../../lib/merchant-offers/types.ts) autorise les liens et la mesure des clics. Seuls ces cinq programmes peuvent produire des liens. Les candidatures en attente et les refus restent désactivés.
+
+Après acceptation, relever le marché du programme et vérifier si Awin autorise les liens profonds. Confirmer le domaine et une fiche correspondant exactement au produit. Brancher uniquement l’annonceur accepté. Utiliser l’identifiant éditeur 1255925 et la référence de page et d’emplacement, dans la limite de 50 caractères du rapport Awin. Garder les liens livrés par un flux approuvé, comme pour Coolblue. [Liens profonds Awin](https://success.awin.com/articles/en_US/Knowledge/What-is-deep-linking-and-why-should-I-use-this) · [Références de clic Awin](https://success.awin.com/articles/en_US/Knowledge/What-is-click-reference-and-what-can-I-use-this-for)
+
+Un prix est affiché à partir du flux confirmé du marchand avec sa date de relevé. Une fiche directe sans prix issu du flux conserve un bouton de visite et la mention d’affiliation. Vérifier la concordance du produit, l’identifiant annonceur, le marché et le suivi avant de publier.

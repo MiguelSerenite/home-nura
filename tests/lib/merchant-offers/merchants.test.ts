@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { DIRECT_MERCHANTS, GATED_COUNTRIES, MERCHANTS, audienceIncludes, merchantById, merchantsForLang } from '@/lib/merchant-offers/merchants'
+import { AWIN_APPLICATIONS } from '@/lib/merchant-offers/awin-applications'
+import { awinDeepLinkFor } from '@/lib/merchant-offers/awin-deep-link'
 import { COOLBLUE_FEED_IDS, createAFeedUrl } from '@/lib/merchant-offers/feed'
 import {
   ADVERTISER_STORES,
@@ -88,6 +90,45 @@ describe('merchant table', () => {
     expect(merchantStoreOf(de)).toBe('coolblue.de')
     expect(merchantStoreOf(be)).toBe('coolblue.be')
     expect(merchantStoreOf('https://www.awin1.com/pclick.php?p=1&a=42&m=85171')).toBeNull()
+  })
+
+  it('keeps applications outside the approved feed, deep link and click registries', () => {
+    const ids = AWIN_APPLICATIONS.map(({ advertiserId }) => advertiserId)
+    expect(new Set(ids).size).toBe(ids.length)
+
+    for (const { advertiserId, name } of AWIN_APPLICATIONS) {
+      expect(advertiserId).toMatch(/^\d+$/)
+      expect(name).not.toBe('')
+      expect(ADVERTISER_STORES).not.toHaveProperty(advertiserId)
+      expect(MERCHANTS.some((merchant) => merchant.advertiserId === advertiserId)).toBe(false)
+      const tracked = 'https://www.awin1.com/cread.php?awinaffid=1255925&awinmid=' + advertiserId
+      expect(merchantStoreOf(tracked)).toBeNull()
+      expect(isCoolblueAwinLink(tracked, advertiserId)).toBe(false)
+      expect(awinDeepLinkFor(advertiserId, 'fr', '/fr/guides/airfryers', 'card_1', new URL('https://fr.eufy.com/products/t8410'))).toBeNull()
+    }
+  })
+
+  it('records the refused programmes by advertiser and market', () => {
+    const refused = AWIN_APPLICATIONS.filter(({ status }) => status === 'refused')
+    expect(Object.fromEntries(refused.map(({ advertiserId, market }) => [advertiserId, market]))).toEqual({
+      '1599': 'GB', '7735': 'FR', '8059': 'GB', '12665': 'FR', '14336': 'DE',
+      '17547': 'FR', '19810': 'DE', '22916': 'FR', '23309': 'IT', '25781': 'GB',
+      '32297': 'ES', '33739': 'US', '33741': 'CA', '81679': 'SE', '103189': 'PL',
+      '119839': 'GB', '121790': 'FR', '122484': 'ES', '128655': 'GB',
+    })
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(105)
+    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '32299', '85161', '85165', '85171'])
+  })
+
+  it('binds an approved deep link to its merchant host and market', () => {
+    const destination = new URL('https://fr.eufy.com/products/t8410?variant=a%2Bb&source=guide')
+    const page = '/fr/guides/airfryers'
+    const link = awinDeepLinkFor('103269', 'fr', page, 'card_1', destination)
+    expect(link).toBeTruthy()
+    expect(new URL(link!).searchParams.get('ued')).toBe(destination.href)
+    expect(awinDeepLinkFor('32299', 'fr', page, 'card_1', destination)).toBeNull()
+    expect(awinDeepLinkFor('103269', 'fr', '/it/guides/airfryers', 'card_1', destination)).toBeNull()
+    expect(awinDeepLinkFor('103269', 'fr', page, 'card_1', new URL('https://example.com/products/t8410'))).toBeNull()
   })
 
   it('downloads each merchant feed in its own language, with our columns only', () => {

@@ -7,7 +7,7 @@ import { join, dirname } from 'node:path'
  * modules a client component can reach import only lib/merchant-offers/types
  * (constants and offer props), and the offer island loads lazily.
  */
-const SERVER_ONLY = ['merchants', 'feed', 'match', 'coolblue', 'copy', 'format', 'audience', 'csv', 'view', 'references', 'reference-codes']
+const SERVER_ONLY = ['awin-applications', 'merchants', 'feed', 'match', 'coolblue', 'copy', 'format', 'audience', 'csv', 'view', 'references', 'reference-codes']
 
 function resolve(from: string, spec: string): string | null {
   const base = spec.startsWith('@/') ? join(process.cwd(), spec.slice(2)) : spec.startsWith('.') ? join(dirname(from), spec) : null

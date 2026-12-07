@@ -91,13 +91,14 @@ function searchParam(url: URL, ...names: string[]): string | null {
   return null
 }
 
-/** Advertiser ID of an https awin1.com link of Home Nura, or null for any other URL. */
+/** Approved advertiser ID from a Home Nura Awin link. */
 function awinAdvertiserOf(value: string): string | null {
   try {
     const url = new URL(value)
     if (url.protocol !== 'https:' || !AWIN_LINK_HOSTS.includes(url.hostname)) return null
     if (searchParam(url, 'awinaffid', 'a') !== AWIN_PUBLISHER_ID) return null
-    return searchParam(url, 'awinmid', 'm')
+    const advertiser = searchParam(url, 'awinmid', 'm')
+    return advertiser && Object.hasOwn(ADVERTISER_STORES, advertiser) ? advertiser : null
   } catch {
     return null
   }
@@ -105,20 +106,20 @@ function awinAdvertiserOf(value: string): string | null {
 
 /**
  * True when `url` is an Awin tracked link of Home Nura (https, awin1.com,
- * our publisher ID) to `advertiserId`, by default to any merchant of the
- * table: the only links an offer may carry. Both Awin link shapes are read:
- * pclick.php (`a`, `m`) and cread.php (`awinaffid`, `awinmid`).
+ * our publisher ID) to an approved Coolblue advertiser. When provided,
+ * `advertiserId` must match. Both feed link shapes are supported: pclick.php
+ * (`a`, `m`) and cread.php (`awinaffid`, `awinmid`).
  */
 export function isCoolblueAwinLink(value: string, advertiserId?: string): boolean {
   const advertiser = awinAdvertiserOf(value)
   if (advertiser === null) return false
-  return advertiserId === undefined ? ADVERTISER_STORES[advertiser]?.startsWith('coolblue.') === true : advertiser === advertiserId
+  return ADVERTISER_STORES[advertiser].startsWith('coolblue.') && (advertiserId === undefined || advertiser === advertiserId)
 }
 
 /** Store host of an Awin link of ours to a merchant of the table ("coolblue.de"), or null. */
 export function merchantStoreOf(value: string): string | null {
   const advertiser = awinAdvertiserOf(value)
-  return advertiser === null ? null : (ADVERTISER_STORES[advertiser] ?? null)
+  return advertiser === null ? null : ADVERTISER_STORES[advertiser]
 }
 
 /** Locales whose pages link to `store` (none for a store outside the table). */
