@@ -17,7 +17,11 @@ import { LANGUAGES, type Lang } from '@/lib/i18n'
 import { getStaticProducts } from '@/lib/products'
 import { getSmartKitchenProducts } from '@/lib/smart-kitchen-products'
 
-// Every outgoing link must use the store and tracking ID assigned to its locale.
+// Every Amazon link goes to its locale market (lib/amazon.ts): amazon.it
+// with the Italian tracking ID for Italian pages, amazon.fr with the
+// locale's tracking ID elsewhere (Amazon Global Earning redirects foreign
+// readers to their own store). All tracking IDs belong to the French
+// Associates account; any other store or tag earns nothing.
 const SOURCE_DIRS = ['app', 'components', 'lib', 'scripts', 'dictionaries']
 const ROOT_FILES = ['proxy.ts', 'next.config.ts']
 const TEXT_FILE = /\.(?:tsx?|jsx?|mjs|json|txt|md|sh)$/
@@ -34,7 +38,7 @@ const ACCOUNT_TAGS = new Set([
   'homenuranl03-21', 'homenurapl-21', 'homenurase-21', 'homenuraus-21', 'homenuraca-21',
 ])
 /** Stores the site may link to: amazon.fr (Global Earning) and amazon.it (direct, verified). */
-const LINKED_STORES = ['https://www.amazon.fr', 'https://www.amazon.it', 'https://www.amazon.com', 'https://www.amazon.ca']
+const LINKED_STORES = ['https://www.amazon.fr', 'https://www.amazon.it']
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -51,7 +55,6 @@ const sources = [
 const singleSource = sources.find(({ path }) => path === SINGLE_SOURCE)!
 
 function wrongStoreOrTag(url: string, lang: Lang, where: string): string[] {
-  if (!url && (lang === 'us' || lang === 'ca')) return []
   const parsed = new URL(url)
   const tag = parsed.searchParams.get('tag')
   const market = amazonMarket(lang)
@@ -82,7 +85,7 @@ describe('Amazon affiliate links in the source', () => {
     expect(wrong).toEqual([])
   })
 
-  it('uses only configured store origins', () => {
+  it('link to amazon.fr and amazon.it only', () => {
     const stores = new Set([...singleSource.text.matchAll(STORE_LINK)].map((m) => m[0]))
     expect([...stores].filter((store) => !LINKED_STORES.includes(store))).toEqual([])
   })

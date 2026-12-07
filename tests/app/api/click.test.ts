@@ -86,7 +86,7 @@ describe('POST /api/click', () => {
     request.headers.set('x-vercel-ip-country', 'CA')
     expect((await POST(request)).status).toBe(204)
     expect(loggedLine()).toMatchObject({
-      lang: 'en', market: 'ca', country: 'CA', store: 'amazon.ca', targetStore: 'amazon.ca', tag,
+      lang: 'en', market: 'ca', country: 'CA', store: 'amazon.fr', targetStore: 'amazon.ca', tag,
     })
   })
 

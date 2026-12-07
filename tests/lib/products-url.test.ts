@@ -71,7 +71,7 @@ describe('outbound URL per locale', () => {
 
       it('every URL path carries the appropriate product ASIN, or searches in eligible European stores', () => {
         if (isNorthAmericanMarket(lang)) {
-          for (const product of resolved) expect(product.url).toBe(marketModelUrl(lang, product.title))
+          for (const product of resolved) expect(product.url).toBe(marketModelUrl(lang, product.title, { model: staticProducts.find(({ asin }) => asin === product.asin)!.title.fr, asin: product.asin }))
           return
         }
         for (const product of linked) {

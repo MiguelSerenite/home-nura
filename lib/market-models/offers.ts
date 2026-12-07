@@ -14,13 +14,13 @@ import { productPhoto } from '@/lib/product-images'
 import type { ProductPhoto } from '@/lib/product-photo'
 import { staticProducts } from '@/lib/products'
 import { smartKitchenStaticProducts } from '@/lib/smart-kitchen-products'
-import { marketDecision, marketModelUrl, soldAsIsSources, verifiedMarketAsinOf, type NorthAmericanMarket } from './index'
+import { marketDecision, marketModelUrl, soldAsIsSources, type NorthAmericanMarket } from './index'
 
 export interface MarketOffer {
   /** Canonical North-American name: the label of every buy link. */
   readonly name: string
   readonly url: string
-  /** Verified ASIN of the offer on its local store. */
+  /** amazon.fr ASIN of the catalog product the link opens (sold as is in the market). */
   readonly asin?: string
   /** Official photo of that same product, when the manifest has one. */
   readonly photo?: ProductPhoto
@@ -37,17 +37,18 @@ export function catalogAsinOf(europeanModel: string): string | undefined {
 }
 
 /** The offer behind a canonical North-American name (a market pick, a decision's name). */
-export function offerForMarketName(name: string, market: NorthAmericanMarket): MarketOffer {
+export function offerForMarketName(name: string, market: NorthAmericanMarket, sourceModel?: string): MarketOffer {
   const sources = soldAsIsSources(market, name)
   const catalogSource = sources.find((model) => catalogAsinOf(model))
+  const unchangedSource = sourceModel ?? sources.find((model) => marketDecision(market, model).status === 'same' && catalogAsinOf(model))
+  const asin = unchangedSource && marketDecision(market, unchangedSource).status === 'same' ? catalogAsinOf(unchangedSource) : undefined
   const photo = [...(catalogSource ? [catalogSource] : []), ...sources]
     .map((model) => productPhoto({ asin: catalogAsinOf(model), name: model }, market, name))
     .find((p) => p !== undefined)
-  const verifiedAsin = verifiedMarketAsinOf(market, name)
   return {
     name,
-    url: marketModelUrl(market, name),
-    ...(verifiedAsin ? { asin: verifiedAsin } : {}),
+    url: marketModelUrl(market, name, unchangedSource && asin ? { model: unchangedSource, asin } : undefined),
+    ...(asin ? { asin } : {}),
     ...(photo ? { photo } : {}),
   }
 }
@@ -55,5 +56,5 @@ export function offerForMarketName(name: string, market: NorthAmericanMarket): M
 /** The offer for a European model in `market`: null when the market has no equivalent (`none`). */
 export function offerForEuropeanModel(europeanModel: string, market: NorthAmericanMarket): MarketOffer | null {
   const decision = marketDecision(market, europeanModel)
-  return decision.name === null ? null : offerForMarketName(decision.name, market)
+  return decision.name === null ? null : offerForMarketName(decision.name, market, europeanModel)
 }

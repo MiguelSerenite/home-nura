@@ -157,7 +157,7 @@ function resolveMarketPick(ref: BlackFridayPickRef, category: BlackFridayCategor
   if (!article || decision.name === null) return null
   const pick = marketPicks(market, ref.article).find((p) => p.model === decision.name)
   if (!pick) return null
-  const offer = offerForMarketName(decision.name, market)
+  const offer = offerForMarketName(decision.name, market, ref.model)
   // A label written for the European model only fits that same product.
   const role = isSoldAsIs(decision) ? (ref.role?.[market] ?? pick.role) : pick.role
   return {

@@ -20,9 +20,28 @@
  *   on amazon.it (Store ID homenuraen05-21) offers that tracking ID, so
  *   direct amazon.it links are verified. Catalog ASINs amazon.it does not
  *   carry (AMAZON_MISSING_ASINS) link to a search for the model instead.
- * - US and Canadian links use the local storefront and an ASIN documented
- *   for that market. The catalog's European ASIN is never a fallback.
- * - The other international locales use Amazon France with Global Earning.
+ * - Every other locale links to amazon.fr with its own tracking ID. Amazon
+ *   "Global Earning" (https://www.amazon.fr/b?node=219770841031, read on
+ *   31/10/2026): a shopper from the US, CA, UK, DE, IT, ES, NL, PL or SE
+ *   who clicks an amazon.fr Associate link is sent to the same or a similar
+ *   product (else a search) on their local store, and the commission goes
+ *   to this same French account; the tracking ID reports it per market.
+ *   Direct links to the other local stores are not verified yet.
+ * - The Swedish (sv, homenurase-21), US (us, homenuraus-21) and Canadian
+ *   (ca, homenuraca-21) versions are among them: their links go to
+ *   amazon.fr and Global Earning sends readers on to amazon.se, amazon.com
+ *   and amazon.ca. Direct links to those three stores are not verified.
+ * - Models sold only in North America (US and Canadian floor-care guides,
+ *   and the North-American names of lib/market-models on every other US and
+ *   Canadian page) link to an amazon.fr search for the exact model
+ *   (amazonMarketModelUrl); their amazon.com / amazon.ca ASIN is kept for a
+ *   later direct link, switched off in AMAZON_DIRECT_MODEL_STORES. A catalog
+ *   product sold unchanged in the market keeps its amazon.fr product page.
+ * - Models a market page picks (lib/market-pages, any locale) go through
+ *   the same builder: on the two markets whose links reach the reader's
+ *   own store (AMAZON_OWN_STORE_MARKETS: amazon.fr for French, amazon.it
+ *   for Italian) an ASIN seen there links its product page; everywhere
+ *   else, or without an ASIN, a search for the exact model.
  */
 
 import type { Lang } from '@/lib/i18n'
@@ -46,8 +65,6 @@ export const AMAZON_STORE_ID = 'homenuraen05-21'
 
 const AMAZON_FR = { baseUrl: 'https://www.amazon.fr', marketplace: 'amazon.fr' } as const
 const AMAZON_IT = { baseUrl: 'https://www.amazon.it', marketplace: 'amazon.it' } as const
-const AMAZON_US = { baseUrl: 'https://www.amazon.com', marketplace: 'amazon.com' } as const
-const AMAZON_CA = { baseUrl: 'https://www.amazon.ca', marketplace: 'amazon.ca' } as const
 
 /** Store and tracking ID of every language version. */
 export const AMAZON_MARKETS: Readonly<Record<Lang, AmazonMarket>> = {
@@ -59,8 +76,8 @@ export const AMAZON_MARKETS: Readonly<Record<Lang, AmazonMarket>> = {
   nl: { ...AMAZON_FR, market: 'nl', tag: 'homenuranl03-21' },
   pl: { ...AMAZON_FR, market: 'pl', tag: 'homenurapl-21' },
   sv: { ...AMAZON_FR, market: 'se', tag: 'homenurase-21' },
-  us: { ...AMAZON_US, market: 'us', tag: 'homenuraus-21' },
-  ca: { ...AMAZON_CA, market: 'ca', tag: 'homenuraca-21' },
+  us: { ...AMAZON_FR, market: 'us', tag: 'homenuraus-21' },
+  ca: { ...AMAZON_FR, market: 'ca', tag: 'homenuraca-21' },
 }
 
 /**
@@ -90,7 +107,7 @@ export const AMAZON_TAGS: readonly string[] = Object.values(AMAZON_MARKETS).map(
 
 /** Intended store for a North American offer routed via Global Earning. */
 export function northAmericanTargetStore(market: 'us' | 'ca'): string {
-  return AMAZON_MARKETS[market].marketplace
+  return market === 'us' ? 'amazon.com' : 'amazon.ca'
 }
 
 export function amazonMarket(lang: Lang): AmazonMarket {
@@ -108,7 +125,6 @@ export function amazonMarketplace(lang: Lang): string {
  * products the store does not carry.
  */
 export function amazonSearchUrl(query: string, lang: Lang): string {
-  if (lang === 'us' || lang === 'ca') return ''
   const { baseUrl, tag } = AMAZON_MARKETS[lang]
   const params = new URLSearchParams({ k: query, tag })
   return `${baseUrl}/s?${params.toString()}`
@@ -119,34 +135,64 @@ export function amazonSearchUrl(query: string, lang: Lang): string {
  * or a search for the model when that store lacks the ASIN.
  */
 export function amazonProductUrl(asin: string, lang: Lang): string {
-  if (lang === 'us' || lang === 'ca') return ''
   const missingModel = AMAZON_MISSING_ASINS[lang]?.[asin]
   if (missingModel) return amazonSearchUrl(missingModel, lang)
   const { baseUrl, tag } = AMAZON_MARKETS[lang]
   return `${baseUrl}/dp/${encodeURIComponent(asin)}?tag=${tag}`
 }
 
-export const AMAZON_OWN_STORE_MARKETS: readonly Lang[] = ['fr', 'it', 'us', 'ca']
+/**
+ * Direct product links for market-specific models (the US and Canadian
+ * floor-care guides cite models sold on amazon.com / amazon.ca, which
+ * amazon.fr does not carry). Per market, the store origin to link
+ * {store}/dp/{ASIN}?tag={tracking ID} on; null keeps the verified route,
+ * an amazon.fr search for the model that Global Earning forwards to the
+ * reader's store. Both stay off: direct amazon.com links with homenuraus-21
+ * and amazon.ca links with homenuraca-21 are not verified. Switching one on
+ * (after a SiteStripe check on that store) also means adding its origin to
+ * LINKED_STORES in tests/lib/affiliate-tags.test.ts.
+ */
+export const AMAZON_DIRECT_MODEL_STORES: Readonly<Partial<Record<Lang, string | null>>> = {
+  us: null,
+  ca: null,
+}
+
+/**
+ * Markets whose link store is the reader's own store: French links go to
+ * amazon.fr, Italian links to amazon.it (lib/amazon.ts market table). An
+ * ASIN an editor saw on that store links its product page. Every other
+ * market links to amazon.fr for Global Earning, where an ASIN of the
+ * reader's own store (amazon.de, amazon.com…) means nothing.
+ */
+export const AMAZON_OWN_STORE_MARKETS: readonly Lang[] = ['fr', 'it']
 
 /** Regional electrical variants that must never appear in a North American offer. */
 export function isEuropeanVoltageModel(value: string): boolean {
   return /\b(?:220|230|240)(?:\s*[–—-]\s*(?:230|240))?\s*(?:V\b|volts?\b)|\bSL400EU\b/i.test(value)
 }
 
-/** A local product listing from market-specific data, or no offer. */
-export function amazonNorthAmericanProductUrl(asin: string | null, market: 'us' | 'ca'): string {
-  if (!asin || !/^[A-Z0-9]{10}$/.test(asin) || asin === 'B0CZPJ1HFP') return ''
-  const { baseUrl, tag } = AMAZON_MARKETS[market]
-  return `${baseUrl}/dp/${asin}?tag=${tag}`
-}
-
-/** Market-specific links require a local ASIN in North America. */
+/**
+ * Link for a model sold in the reader's market (floor-care guides, US and
+ * Canadian picks of lib/market-models, market pages): on a market of
+ * AMAZON_OWN_STORE_MARKETS with an ASIN, that product page on the reader's
+ * store (amazonProductUrl); else an amazon.fr search for the exact model
+ * name with the market's tracking ID (amazon.it for Italian; Global
+ * Earning sends other shoppers to their local store), or a direct product
+ * page once AMAZON_DIRECT_MODEL_STORES enables that market and the model
+ * has an ASIN there. The ASIN stays in the data for that switch.
+ */
 export function amazonMarketModelUrl(
-  { model, asin }: { readonly model: string; readonly asin: string | null },
+  { model, asin, sameCatalogAsin }: { readonly model: string; readonly asin: string | null; readonly sameCatalogAsin?: string },
   lang: Lang,
+  directStores: Readonly<Partial<Record<Lang, string | null>>> = AMAZON_DIRECT_MODEL_STORES,
 ): string {
-  if (lang === 'us' || lang === 'ca') return isEuropeanVoltageModel(model) ? '' : amazonNorthAmericanProductUrl(asin, lang)
+  if (lang === 'us' || lang === 'ca') {
+    if (isEuropeanVoltageModel(model)) return ''
+    if (sameCatalogAsin) return amazonProductUrl(sameCatalogAsin, lang)
+  }
   if (asin && AMAZON_OWN_STORE_MARKETS.includes(lang)) return amazonProductUrl(asin, lang)
+  const directStore = directStores[lang]
+  if (directStore && asin) return `${directStore}/dp/${encodeURIComponent(asin)}?tag=${AMAZON_MARKETS[lang].tag}`
   return amazonSearchUrl(model, lang)
 }
 

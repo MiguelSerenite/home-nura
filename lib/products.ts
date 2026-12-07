@@ -472,7 +472,7 @@ export function getStaticProducts(lang: string) {
       priceNumeric: p.priceNumeric[lang] || p.priceNumeric.fr,
       visual: productVisual(brand, title, 'airfryer', productPhoto({ asin: p.asin }, resolveLang(lang), listing.name)),
       asin: p.asin,
-      url: isNorthAmericanMarket(lang) && listing.name ? marketModelUrl(lang, listing.name) : amazonProductUrl(p.asin, resolveLang(lang)),
+      url: isNorthAmericanMarket(lang) && listing.name ? marketModelUrl(lang, listing.name, { model: p.title.fr, asin: p.asin }) : amazonProductUrl(p.asin, resolveLang(lang)),
       badge: p.badge ? (p.badge[lang] || p.badge.fr) : undefined,
       nuraScore: p.nuraScore,
       capacity: p.capacity,

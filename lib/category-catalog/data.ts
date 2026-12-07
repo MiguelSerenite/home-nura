@@ -67,7 +67,7 @@ export function getCatalogEntries(
         segment: m.segment,
         bestFor: m.bestFor[lang] as string,
         facts: m.facts[lang] as readonly string[],
-        url: isNorthAmericanMarket(lang) ? marketModelUrl(lang, name) : amazonMarketModelUrl({ model: name, asin: m.asin }, lang),
+        url: isNorthAmericanMarket(lang) ? marketModelUrl(lang, name, m.asin ? { model: name, asin: m.asin } : undefined) : amazonMarketModelUrl({ model: name, asin: m.asin }, lang),
         ...(photo ? { photo } : {}),
       }
     })

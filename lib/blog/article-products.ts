@@ -1,7 +1,7 @@
 import { amazonSearchUrl } from '@/lib/amazon'
 import { resolveLang } from '@/lib/i18n'
-import { isNorthAmericanMarket, isSoldAsIs, marketDecision, type NorthAmericanMarket } from '@/lib/market-models'
-import { catalogAsinOf, offerForEuropeanModel } from '@/lib/market-models/offers'
+import { hasMarketDecision, isNorthAmericanMarket, isSoldAsIs, marketDecision, type NorthAmericanMarket } from '@/lib/market-models'
+import { offerForEuropeanModel } from '@/lib/market-models/offers'
 import { productPhoto } from '@/lib/product-images'
 import type { ProductPhoto } from '@/lib/product-photo'
 import type { ProductVisualData } from '@/lib/product-visual'
@@ -169,16 +169,13 @@ export function resolveModelLink(name: string, lang: string): ArticleAffiliateMo
 }
 
 /**
- * US / Canada: a European model the market sells as is links under its
- * North-American name (catalog product page, else a search for that name);
- * any other one stays unlinked.
+ * US / Canada: an equivalent links under its North-American name.
+ * An unavailable model stays unlinked.
  */
 function marketModelLink(name: string, market: NorthAmericanMarket, cited: boolean): ArticleAffiliateModel {
-  const asin = catalogAsinOf(name)
-  const decision = marketDecision(market, name)
-  const offer = isSoldAsIs(decision) ? offerForEuropeanModel(name, market) : null
-  if (!offer) return { name, label: name, url: '', ...(asin ? { asin } : {}), cited, unlinked: true }
-  return { name, label: offer.name, url: offer.url, ...(asin ? { asin } : {}), cited, ...(!offer.url ? { unlinked: true } : {}) }
+  const offer = hasMarketDecision(market, name) ? offerForEuropeanModel(name, market) : null
+  if (!offer?.url) return { name, label: name, url: '', cited, unlinked: true }
+  return { name, label: offer.name, url: offer.url, ...(offer.asin ? { asin: offer.asin } : {}), cited }
 }
 
 /**

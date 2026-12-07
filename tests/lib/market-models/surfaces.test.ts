@@ -15,7 +15,6 @@ import {
   marketModelKeys,
   marketPicks,
   soldAsIsSources,
-  verifiedMarketAsinOf,
   type NorthAmericanMarket,
 } from '@/lib/market-models'
 import { catalogAsinOf } from '@/lib/market-models/offers'
@@ -27,11 +26,6 @@ import { getSmartKitchenProducts, smartKitchenStaticProducts } from '@/lib/smart
 const TAG: Readonly<Record<NorthAmericanMarket, string>> = { us: 'homenuraus-21', ca: 'homenuraca-21' }
 const CATALOG = [...staticProducts, ...smartKitchenStaticProducts]
 const articles = getAllArticles()
-
-function expectedUrl(name: string, market: NorthAmericanMarket): string {
-  const asin = verifiedMarketAsinOf(market, name)
-  return asin ? `${amazonMarket(market).baseUrl}/dp/${asin}?tag=${TAG[market]}` : ''
-}
 
 /** The photo ids a North-American name may show: those of the European models that ARE that product. */
 function allowedPhotoIds(name: string, market: NorthAmericanMarket): Set<string> {
@@ -83,9 +77,16 @@ describe.each(NORTH_AMERICAN_MARKETS)('%s: products and links follow the market 
     expect(offenders).toEqual([])
   })
 
-  it('links only corroborated local offers with the market tracking ID', () => {
-    for (const l of links) {
-      expect(l.url, `${l.where}: ${l.label}`).toBe(expectedUrl(l.label, market))
+  it('routes exact market models via Global Earning and preserves only unchanged ASINs', () => {
+    for (const link of links) {
+      const url = new URL(link.url)
+      expect(url.origin, link.where).toBe(amazonMarket(market).baseUrl)
+      expect(url.searchParams.get('tag'), link.where).toBe(TAG[market])
+      if (url.pathname === '/s') expect(url.searchParams.get('k'), link.where).toBe(link.label)
+      else {
+        const allowed = soldAsIsSources(market, link.label).filter((model) => marketDecision(market, model).status === 'same')
+        expect(allowed.map((model) => `/dp/${catalogAsinOf(model)}`), link.where).toContain(url.pathname)
+      }
     }
   })
 
@@ -176,7 +177,7 @@ describe.each(NORTH_AMERICAN_MARKETS)('%s: products and links follow the market 
 describe('in-article links on the US and Canadian versions', () => {
   const xiaomi = getArticleBySlug('test-xiaomi-smart-air-fryer-pro')!
 
-  it('leaves a substituted model as plain text and links a model the market sells', () => {
+  it('retains the editorial model and shows the named substitute in its button', () => {
     const html = [
       '<p>Intro.</p><h2>A</h2><p>Text.</p>',
       '<h2>B</h2><p>The Xiaomi Smart Air Fryer Pro 4L is compact.</p>',
@@ -184,9 +185,9 @@ describe('in-article links on the US and Canadian versions', () => {
       '<table><tr><td>Xiaomi Smart Air Fryer Pro 4L</td><td>Philips Airfryer 3000 Series XL</td></tr></table>',
     ].join('')
     const out = enrichArticleHtml(html, getArticleAffiliateModels(xiaomi, 'ca'), 'ca')
-    expect(out).toContain('<td>Xiaomi Smart Air Fryer Pro 4L</td>')
+    expect(out).toContain('<td>Xiaomi Smart Air Fryer Pro 4L <a ')
     expect(out).not.toContain('data-aff-model="Xiaomi Smart Air Fryer Pro 4L"')
-    expect(out).toContain('href="https://www.amazon.ca/dp/B0D9WCC5KH?tag=homenuraca-21"')
+    expect(out).toContain('k=Philips+3000+Series+Airfryer+with+Window+%28NA331%2F00%29&amp;tag=homenuraca-21')
     // The in-text button carries the North-American name.
     expect(out).toContain('Philips 3000 Series Airfryer with Window (NA331/00)</span>')
     expect(out).not.toContain('>Philips Airfryer 3000 Series XL</span>')

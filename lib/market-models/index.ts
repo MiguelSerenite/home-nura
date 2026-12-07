@@ -1,6 +1,14 @@
-/** Exact North American models, with local links limited to documented offers. */
+/**
+ * North-American market decisions (see ./config.ts): lookups and the link
+ * rule shared by every surface that names a product on the US and Canadian
+ * versions. Catalog-aware helpers (catalog ASIN, photos) live in ./offers.ts.
+ *
+ * The French catalog page is reserved for an unchanged model (`same`).
+ * Regional variants and substitutes use an exact-name search on amazon.fr
+ * with the market’s Global Earning tracking ID.
+ */
 
-import { amazonNorthAmericanProductUrl, isEuropeanVoltageModel, northAmericanTargetStore } from '@/lib/amazon'
+import { amazonMarketModelUrl } from '@/lib/amazon'
 import type { Lang } from '@/lib/i18n'
 import { isNorthAmericanMarket, isSoldAsIs, marketModelsFile, type MarketModelDecision, type MarketPick, type NorthAmericanMarket } from './config'
 import { MARKET_DATA } from './data'
@@ -42,37 +50,21 @@ export function marketPickSlugs(market: NorthAmericanMarket): readonly string[] 
   return Object.keys(MARKET_DATA[market].picks)
 }
 
-function localOfferAsin(market: NorthAmericanMarket, decision: MarketModelDecision): string | null {
-  if (!decision.asin || (decision.name && isEuropeanVoltageModel(decision.name))) return null
-  let evidence: URL
-  try {
-    evidence = new URL(decision.evidence)
-  } catch {
-    return null
-  }
-  if (evidence.protocol !== 'https:' ||
-      evidence.hostname.replace(/^www\./, '') !== northAmericanTargetStore(market)) return null
-  const asin = evidence.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:\/|$)/)?.[1]
-  return asin === decision.asin ? asin : null
-}
-
 interface NameIndexEntry {
   /** European models the market sells as is under this name (same / regional). */
   readonly soldAsIs: readonly string[]
   /** First amazon.com / amazon.ca ASIN recorded for the name. */
   readonly asin: string | null
-  readonly verifiedAsin: string | null
 }
 
 function buildNameIndex(market: NorthAmericanMarket): ReadonlyMap<string, NameIndexEntry> {
   const index = new Map<string, NameIndexEntry>()
   for (const [model, decision] of Object.entries(MARKET_DATA[market].models)) {
     if (decision.name === null) continue
-    const entry = index.get(decision.name) ?? { soldAsIs: [], asin: null, verifiedAsin: null }
+    const entry = index.get(decision.name) ?? { soldAsIs: [], asin: null }
     index.set(decision.name, {
       soldAsIs: isSoldAsIs(decision) ? [...entry.soldAsIs, model] : entry.soldAsIs,
       asin: entry.asin ?? decision.asin,
-      verifiedAsin: entry.verifiedAsin ?? localOfferAsin(market, decision),
     })
   }
   return index
@@ -102,14 +94,18 @@ export function marketAsinOf(market: NorthAmericanMarket, name: string): string 
   return NAME_INDEX[market].get(name)?.asin ?? null
 }
 
-/** ASIN corroborated by the editorial evidence on the same marketplace. */
-export function verifiedMarketAsinOf(market: NorthAmericanMarket, name: string): string | null {
-  return NAME_INDEX[market].get(name)?.verifiedAsin ?? null
-}
-
-/** Buy link for a canonical North American model. */
-export function marketModelUrl(market: NorthAmericanMarket, name: string): string {
-  return amazonNorthAmericanProductUrl(verifiedMarketAsinOf(market, name), market)
+/** Global Earning link for a recorded local model. Only an unchanged catalog product can keep its French listing. */
+export function marketModelUrl(
+  market: NorthAmericanMarket,
+  model: string,
+  catalogSource?: { readonly model: string; readonly asin: string },
+): string {
+  const decision = MARKET_DATA[market].models[model]
+  const name = isMarketName(market, model) ? model : decision?.name
+  if (!name) return ''
+  const sourceDecision = catalogSource ? MARKET_DATA[market].models[catalogSource.model] : undefined
+  const sameCatalogAsin = sourceDecision?.status === 'same' && sourceDecision.name === name ? catalogSource?.asin : undefined
+  return amazonMarketModelUrl({ model: name, asin: marketAsinOf(market, name), sameCatalogAsin }, market)
 }
 
 /** Brands of more than one word, so the neutral visual splits brand and model right. */

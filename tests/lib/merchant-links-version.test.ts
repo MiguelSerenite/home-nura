@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { amazonMarket, amazonNorthAmericanProductUrl, amazonProductUrl, AMAZON_TAGS } from '@/lib/amazon'
+import { amazonMarket, amazonProductUrl, AMAZON_TAGS } from '@/lib/amazon'
 import { LANGUAGES } from '@/lib/i18n'
 
 /**
@@ -14,16 +14,14 @@ import { LANGUAGES } from '@/lib/i18n'
 describe('merchant links follow the displayed version', () => {
   it('build every product link from the page locale alone, with that market tag only', () => {
     for (const lang of LANGUAGES) {
-      const url = new URL(lang === 'us' || lang === 'ca'
-        ? amazonNorthAmericanProductUrl('B0TESTASIN', lang)
-        : amazonProductUrl('B0TESTASIN', lang))
+      const url = new URL(amazonProductUrl('B0TESTASIN', lang))
       const { baseUrl, tag } = amazonMarket(lang)
       expect(url.origin, lang).toBe(new URL(baseUrl).origin)
       expect(url.searchParams.get('tag'), lang).toBe(tag)
       for (const other of AMAZON_TAGS.filter((t) => t !== tag)) expect(url.toString(), lang).not.toContain(other)
     }
     expect(new URL(amazonProductUrl('B0TESTASIN', 'it')).hostname).toBe('www.amazon.it')
-    expect(new URL(amazonNorthAmericanProductUrl('B0TESTASIN', 'us')).searchParams.get('tag')).toBe('homenuraus-21')
+    expect(new URL(amazonProductUrl('B0TESTASIN', 'us')).searchParams.get('tag')).toBe('homenuraus-21')
   })
 
   it('never read the country choice, the IP country or any cookie', () => {

@@ -276,7 +276,7 @@ test.describe('merchant links', () => {
     await page.goto('/us/guides/airfryers')
     const us = await tags(page)
     expect(us.length).toBeGreaterThan(0)
-    expect(new Set(us)).toEqual(new Set(['https://www.amazon.com homenuraus-21']))
+    expect(new Set(us)).toEqual(new Set(['https://www.amazon.fr homenuraus-21']))
     await page.getByTestId('country-selector').click()
     await page.getByRole('link', { name: /Italia/ }).click()
     await expect(page).toHaveURL(/\/it\/guides\/airfryers$/)

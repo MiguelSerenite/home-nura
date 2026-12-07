@@ -7,7 +7,11 @@ import { FLOOR_CARE_GUIDES } from '../lib/floor-care/config'
 import { pickAmazonUrl, pickName } from '../lib/floor-care/picks'
 import { getMarketPages } from '../lib/market-pages/data'
 import { marketPickUrl } from '../lib/market-pages/picks'
-import { marketDecision, marketModelKeys, marketModelUrl } from '../lib/market-models'
+import { hasMarketDecision, marketDecision, marketModelKeys, marketModelUrl } from '../lib/market-models'
+import { CATEGORY_CATALOG_FILES } from '../lib/category-catalog/registry'
+import { loadCatalogs } from '../lib/category-catalog/data'
+import { staticProducts } from '../lib/products'
+import { smartKitchenStaticProducts } from '../lib/smart-kitchen-products'
 
 const APP = '.next/server/app'
 
@@ -34,12 +38,25 @@ function safeProductOffers(market: 'us' | 'ca') {
       if (!isEuropeanVoltageModel(pickName(pick))) registry.add(marketPickUrl(pick, market))
     }
   }
+  const catalogSources = [...staticProducts, ...smartKitchenStaticProducts]
+    .map((product) => ({ model: product.title.fr, asin: product.asin }))
+  for (const catalog of loadCatalogs(CATEGORY_CATALOG_FILES).values()) {
+    for (const product of catalog.models.filter((model) => model.markets.includes(market) && model.asin)) {
+      catalogSources.push({ model: `${product.brand} ${product.model}`, asin: product.asin! })
+    }
+  }
+  const { baseUrl, tag } = amazonMarket(market)
+  for (const source of catalogSources) {
+    if (hasMarketDecision(market, source.model) && marketDecision(market, source.model).status === 'same') {
+      registry.add(`${baseUrl}/dp/${source.asin}?tag=${tag}`)
+    }
+  }
   registry.delete('')
   return registry
 }
 
 for (const market of ['us', 'ca'] as const) {
-  test('Every prerendered ' + market + ' page uses only verified local Amazon products', async () => {
+  test('Every prerendered ' + market + ' page uses Global Earning with exact searches or unchanged catalog ASINs', async () => {
     test.setTimeout(120_000)
     const { baseUrl, tag } = amazonMarket(market)
     const safeProducts = safeProductOffers(market)
@@ -72,12 +89,16 @@ for (const market of ['us', 'ca'] as const) {
   })
 }
 
-test('Canadian air fryer guide links SL401 and T-fal to the exact Canadian product pages', async ({ page }) => {
-  const path = '/ca/guides/airfryers'
-  expect((await page.goto(path))?.status()).toBe(200)
-  const { baseUrl, tag } = amazonMarket('ca')
-  for (const asin of ['B0CZS6SS3Y', 'B0D3M69MFJ']) {
-    await expect(page.locator(`a[href="${baseUrl}/dp/${asin}?tag=${tag}"]`).first()).toBeVisible()
-  }
-  await expect(page.locator('a[href*="B0CZPJ1HFP"], a[href*="B0CG6C26QW"]')).toHaveCount(0)
-})
+for (const market of ['ca', 'us'] as const) {
+  test(`${market} air fryer guide searches for the SL401 and T-fal EY245B50 by their local names`, async ({ page }) => {
+    expect((await page.goto(`/${market}/guides/airfryers`))?.status()).toBe(200)
+    const { baseUrl, tag } = amazonMarket(market)
+    const links = await page.locator('a[rel~="sponsored"]').evaluateAll((anchors) =>
+      anchors.map((anchor) => new URL((anchor as HTMLAnchorElement).href).href),
+    )
+    for (const model of ['Ninja DoubleStack XL 2-Basket Air Fryer (SL401)', 'T-fal Easy Fry Max 5L Air Fryer (EY245B50)']) {
+      expect(links).toContain(`${baseUrl}/s?${new URLSearchParams({ k: model, tag })}`)
+    }
+    await expect(page.locator('a[href*="B0CZPJ1HFP"], a[href*="B0CG6C26QW"]')).toHaveCount(0)
+  })
+}

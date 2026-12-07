@@ -127,10 +127,10 @@ export interface AffiliateClick {
 
 /** The destination intended by our tracking ID, independently of the link's first host. */
 export function affiliateTarget(store: string, tag: string) {
-  if ((store === AMAZON_MARKETS.us.marketplace || store === AMAZON_MARKETS.fr.marketplace) && tag === AMAZON_MARKETS.us.tag) {
+  if (store === AMAZON_MARKETS.us.marketplace && tag === AMAZON_MARKETS.us.tag) {
     return { market: 'us', store: northAmericanTargetStore('us') } as const
   }
-  if ((store === AMAZON_MARKETS.ca.marketplace || store === AMAZON_MARKETS.fr.marketplace) && tag === AMAZON_MARKETS.ca.tag) {
+  if (store === AMAZON_MARKETS.ca.marketplace && tag === AMAZON_MARKETS.ca.tag) {
     return { market: 'ca', store: northAmericanTargetStore('ca') } as const
   }
   return null

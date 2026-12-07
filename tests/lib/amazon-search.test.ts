@@ -14,7 +14,11 @@ import { LANGUAGES, type Lang } from '@/lib/i18n'
 import { staticProducts } from '@/lib/products'
 import { smartKitchenStaticProducts } from '@/lib/smart-kitchen-products'
 
-// IDs already in use for Home Nura, and each locale's link destination.
+// Tracking IDs of the French Associates account (store homenuraen05-21),
+// read in Associates Central on 31/10/2026. Italian links go straight to
+// amazon.it (homenurait-21 offered by SiteStripe there); every other
+// locale, Swedish, US and Canadian included, links to amazon.fr and relies
+// on Global Earning (amazon.se / amazon.com / amazon.ca are not verified).
 const EXPECTED: Record<Lang, { origin: string; tag: string }> = {
   fr: { origin: 'https://www.amazon.fr', tag: 'homenuraen05-21' },
   en: { origin: 'https://www.amazon.fr', tag: 'homenurauk-21' },
@@ -24,8 +28,8 @@ const EXPECTED: Record<Lang, { origin: string; tag: string }> = {
   nl: { origin: 'https://www.amazon.fr', tag: 'homenuranl03-21' },
   pl: { origin: 'https://www.amazon.fr', tag: 'homenurapl-21' },
   sv: { origin: 'https://www.amazon.fr', tag: 'homenurase-21' },
-  us: { origin: 'https://www.amazon.com', tag: 'homenuraus-21' },
-  ca: { origin: 'https://www.amazon.ca', tag: 'homenuraca-21' },
+  us: { origin: 'https://www.amazon.fr', tag: 'homenuraus-21' },
+  ca: { origin: 'https://www.amazon.fr', tag: 'homenuraca-21' },
 }
 
 const ASSOCIATES_TAG = /^[a-z0-9]+-21$/
@@ -41,7 +45,7 @@ describe('Amazon market table', () => {
     expect(new Set(tags).size).toBe(tags.length)
   })
 
-  it('uses the existing tracking ID for each market', () => {
+  it('matches the tracking IDs verified in Associates Central', () => {
     for (const lang of LANGUAGES) {
       const { baseUrl, tag } = amazonMarket(lang)
       expect({ origin: baseUrl, tag }, lang).toEqual(EXPECTED[lang])
@@ -55,8 +59,8 @@ describe('Amazon market table', () => {
 
   it('reports the store host of each locale for click analytics', () => {
     expect(amazonMarketplace('it')).toBe('amazon.it')
-    for (const lang of LANGUAGES) expect(amazonMarketplace(lang), lang).toBe(new URL(EXPECTED[lang].origin).hostname.slice(4))
-    expect([...AMAZON_MARKETPLACES].sort()).toEqual(['amazon.ca', 'amazon.com', 'amazon.fr', 'amazon.it'])
+    for (const lang of LANGUAGES.filter((l) => l !== 'it')) expect(amazonMarketplace(lang), lang).toBe('amazon.fr')
+    expect([...AMAZON_MARKETPLACES].sort()).toEqual(['amazon.fr', 'amazon.it'])
   })
 })
 

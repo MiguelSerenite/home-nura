@@ -3,6 +3,7 @@ import { getAllArticles, getArticleBySlug } from '@/lib/blog'
 import { getArticleAffiliateModels, type ArticleAffiliateModel } from '@/lib/blog/article-products'
 import { enrichArticleHtml, escapeHtml } from '@/lib/blog/enrichContent'
 import { LANGUAGES } from '@/lib/i18n'
+import { isNorthAmericanMarket, marketDecision } from '@/lib/market-models'
 
 const model = (name: string, extra: Partial<ArticleAffiliateModel> = {}): ArticleAffiliateModel => ({
   name,
@@ -115,7 +116,9 @@ describe('enrichArticleHtml on the published articles', () => {
         .filter((a) => a.content[lang])
         .flatMap((article) => {
           const models = getArticleAffiliateModels(article, lang)
-          const names = new Set(models.map((m) => escapeHtml(m.name)))
+          const names = new Set(models.filter((m) => !m.unlinked).map((m) =>
+            escapeHtml(isNorthAmericanMarket(lang) ? marketDecision(lang, m.name).name ?? m.name : m.name),
+          ))
           const html = enrichArticleHtml(article.content[lang], models, lang)
           const inline = inlineModels(html)
           const linked = [...inline, ...tableModels(html)]

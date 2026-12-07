@@ -2,7 +2,8 @@
  * Helpers on floor-care picks: display name, anchor, Amazon link, robots.
  */
 
-import { amazonMarketModelUrl } from '@/lib/amazon'
+import { amazonMarketModelUrl, isEuropeanVoltageModel } from '@/lib/amazon'
+import { hasMarketDecision, isMarketName, marketModelUrl } from '@/lib/market-models'
 import { pickName } from '@/lib/pick-names'
 import type { ProductVisualKind } from '@/lib/product-visual'
 import type { FloorCareGuideKey, FloorCareMarket } from './config'
@@ -12,13 +13,14 @@ import type { FloorCareGuide, FloorCarePick } from './types'
 export { findPick, normalizeModelName, pickId, pickName, pickNames } from '@/lib/pick-names'
 
 /**
- * Amazon link of a pick on its market, or null when the model has no listing on that
- * market's store (asin null): the card then links the manufacturer only,
- * never an Amazon search for a model Amazon does not sell there.
+ * Each floor-care pick is documented on the manufacturer’s local site.
+ * Search for its exact model even when no local Amazon ASIN was recorded.
  */
 export function pickAmazonUrl(pick: FloorCarePick, market: FloorCareMarket): string | null {
-  if (pick.asin === null) return null
-  return amazonMarketModelUrl({ model: pickName(pick), asin: pick.asin }, market) || null
+  if (Object.entries(pick.specs).some(([key, value]) => /voltage|tension/i.test(key) && isEuropeanVoltageModel(value))) return null
+  const model = pickName(pick)
+  if (hasMarketDecision(market, model) || isMarketName(market, model)) return marketModelUrl(market, model) || null
+  return amazonMarketModelUrl({ model, asin: pick.asin }, market) || null
 }
 
 /** Guides whose robots the clearance check lists: robot vacuums, then robot mops. */

@@ -9,7 +9,7 @@
  *
  * Where the text names none of the article's models nothing is added:
  * no link at all beats a link to the wrong product. On the US and Canadian
- * versions a model the market does not sell (`unlinked`) is still matched,
+ * versions a model without a market equivalent (`unlinked`) is still matched,
  * so its mentions are never read as another model, but gets no link.
  *
  * Links carry `data-aff-*` attributes (placement `body_link` for the CTA
@@ -95,7 +95,7 @@ function regionalModel(model: ArticleAffiliateModel, market: ArticleOfferMarket)
 
 interface CtaState {
   parts: readonly string[]
-  used: ReadonlySet<number>
+  used: ReadonlySet<string>
 }
 
 /**
@@ -120,19 +120,22 @@ function addInlineCtas(
     },
     { h2Count: 0, models: [] },
   ).models
-  const leadFirst = models[0]?.cited === true && !models[0].unlinked && named.some((m) => m.includes(0))
-
+  const offers = models.map((model) => {
+    if (model.unlinked) return undefined
+    return market ? regionalModel(model, market) : model
+  })
+  const lead = models[0]?.cited && named.some((matches) => matches.includes(0)) ? offers[0] : undefined
   const initial: CtaState = { parts: [], used: new Set() }
   const { parts } = sections.reduce<CtaState>((state, section, i) => {
-    const leadPending = leadFirst && !state.used.has(0)
-    const candidates = named[i].filter((m) => !state.used.has(m) && !models[m].unlinked && (!leadPending || m === 0))
-    const model = state.used.size < MAX_INLINE_CTAS ? candidates[0] : undefined
-    if (model === undefined) return { parts: [...state.parts, section], used: state.used }
-    const offer = market ? regionalModel(models[model], market) : models[model]
-    const box = offer ? inlineCtaHtml(offer, market ?? lang) : ''
+    const leadPending = lead && !state.used.has(lead.name)
+    const offer = state.used.size < MAX_INLINE_CTAS
+      ? named[i].map((index) => offers[index])
+        .find((candidate) => candidate && !state.used.has(candidate.name) && (!leadPending || candidate === lead))
+      : undefined
+    if (!offer) return { parts: [...state.parts, section], used: state.used }
     return {
-      parts: [...state.parts, section + box],
-      used: new Set([...state.used, model]),
+      parts: [...state.parts, section + inlineCtaHtml(offer, market ?? lang)],
+      used: new Set([...state.used, offer.name]),
     }
   }, initial)
   return parts.join('')
@@ -165,6 +168,7 @@ function linkTables(html: string, models: readonly ArticleAffiliateModel[], keys
 
 export function enrichArticleHtml(html: string, models: readonly ArticleAffiliateModel[], lang: string, market?: ArticleOfferMarket): string {
   if (models.length === 0) return html
+  const offerMarket = market ?? (lang === 'us' || lang === 'ca' ? lang : undefined)
   const keys = models.map((m) => modelKey(m.name))
-  return addInlineCtas(linkTables(html, models, keys, market), models, keys, lang, market)
+  return addInlineCtas(linkTables(html, models, keys, offerMarket), models, keys, lang, offerMarket)
 }

@@ -25,8 +25,8 @@ const STORE: Readonly<Record<string, [string, string]>> = {
   nl: ['https://www.amazon.fr', 'homenuranl03-21'],
   pl: ['https://www.amazon.fr', 'homenurapl-21'],
   sv: ['https://www.amazon.fr', 'homenurase-21'],
-  us: ['https://www.amazon.com', 'homenuraus-21'],
-  ca: ['https://www.amazon.ca', 'homenuraca-21'],
+  us: ['https://www.amazon.fr', 'homenuraus-21'],
+  ca: ['https://www.amazon.fr', 'homenuraca-21'],
 }
 /** Category hubs that list market pages (lib/market-pages/hubs.ts). */
 const HUB = /^\/[a-z]{2}\/(?:guides\/airfryers|cuisine-connectee\/[a-z-]+|(?:energie-domotique|securite-maison|confort-air|entretien-maison|outdoor-connecte)\/[a-z-]+|guides\/floor-care(?:\/[a-z-]+)?)$/

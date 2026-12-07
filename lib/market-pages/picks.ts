@@ -4,6 +4,7 @@
  */
 
 import { AMAZON_OWN_STORE_MARKETS, amazonMarketModelUrl, isEuropeanVoltageModel } from '@/lib/amazon'
+import { hasMarketDecision, isMarketName, isNorthAmericanMarket, marketModelUrl } from '@/lib/market-models'
 import type { Lang } from '@/lib/i18n'
 import { pickName } from '@/lib/pick-names'
 import { productPhoto } from '@/lib/product-images'
@@ -18,10 +19,12 @@ import type { MarketPage, MarketPagePick } from './types'
  * the locale's link store with its tracking ID (lib/amazon.ts).
  */
 export function marketPickUrl(pick: MarketPagePick, locale: Lang): string {
-  if ((locale === 'us' || locale === 'ca') && Object.entries(pick.specs).some(([key, value]) =>
-    /voltage|tension/i.test(key) && isEuropeanVoltageModel(value),
-  )) return ''
-  return amazonMarketModelUrl({ model: pickName(pick), asin: pick.asin }, locale)
+  const model = pickName(pick)
+  if (isNorthAmericanMarket(locale)) {
+    if (Object.entries(pick.specs).some(([key, value]) => /voltage|tension/i.test(key) && isEuropeanVoltageModel(value))) return ''
+    if (hasMarketDecision(locale, model) || isMarketName(locale, model)) return marketModelUrl(locale, model)
+  }
+  return amazonMarketModelUrl({ model, asin: pick.asin }, locale)
 }
 
 /** Neutral card icon per category landing page (the last segment of a related path). */
