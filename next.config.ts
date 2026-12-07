@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LANGUAGES } from "./lib/i18n";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 
 // Phase W: opt-in bundle size introspection. Run `npm run analyze` to get
@@ -15,6 +16,11 @@ const nextConfig: NextConfig = {
   // shared caches must key the HTML on Accept too.
   async headers() {
     return [{ source: '/', headers: [{ key: 'Vary', value: 'Accept' }] }]
+  },
+  async rewrites() {
+    // Serve grouped sitemaps at the site root so they can list URLs in any directory.
+    const groups = ['langues', 'guides', 'comparatifs', 'cadeaux', ...LANGUAGES]
+    return groups.map((group) => ({ source: '/sitemap-' + group + '.xml', destination: '/sitemap-view/' + group }))
   },
   async redirects() {
     return [

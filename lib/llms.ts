@@ -53,6 +53,10 @@ export function buildLlmsTxt(): string {
     '',
     '## Optional',
     link('Sitemap', '/sitemap.xml', 'indexable URLs and hreflang alternates'),
+    link('Sitemap by language', '/sitemap-langues.xml'),
+    link('Guides sitemap', '/sitemap-guides.xml'),
+    link('Comparisons sitemap', '/sitemap-comparatifs.xml'),
+    link('Seasonal gifts sitemap', '/sitemap-cadeaux.xml'),
     link('Full text index', '/llms-full.txt', 'French blog articles and original source URLs'),
   ]
   return lines.join('\n') + '\n'
