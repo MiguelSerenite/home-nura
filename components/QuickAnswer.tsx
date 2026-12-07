@@ -2,6 +2,8 @@
 
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { ProductPhoto } from '@/lib/product-photo'
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
+import AmazonDatedPrice from './AmazonDatedPrice'
 import AmazonDisclosure from './AmazonDisclosure'
 import BrandOfferLink from './BrandOfferLink'
 import RegionalArticleOffers, { type RegionalArticleOfferGroups } from './RegionalArticleOffers'
@@ -16,6 +18,7 @@ export interface QuickAnswerPick {
   role?: string
   why?: string
   url: string
+  amazonOffer?: DatedAmazonOffer
   /** Manufacturer's official photo (lib/product-images.ts), shown with its credit. */
   photo?: ProductPhoto
 }
@@ -86,7 +89,7 @@ export default function QuickAnswer({
       <ol className="mt-4 space-y-4">
         {picks.map((pick, i) => {
           const track = () =>
-            trackAffiliateClick({ asin: '', productName: pick.model, position: i + 1, location, lang, placement, surface, url: pick.url })
+            trackAffiliateClick({ asin: pick.amazonOffer?.asin ?? '', productName: pick.model, position: i + 1, location, lang, placement, surface, url: pick.url })
           return (
             <li key={pick.model}>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -129,6 +132,7 @@ export default function QuickAnswer({
                 {labels.button} →
               </a>}
               </div>
+              <AmazonDatedPrice offer={pick.amazonOffer} />
               <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} />
               <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} slot="pick" className="mt-3" />
             </li>
@@ -161,7 +165,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
       <ol className="mt-3 space-y-4 md:mt-4">
         {picks.map((pick, i) => {
           const track = () =>
-            trackAffiliateClick({ asin: '', productName: pick.model, position: i + 1, location, lang, placement, surface, url: pick.url })
+            trackAffiliateClick({ asin: pick.amazonOffer?.asin ?? '', productName: pick.model, position: i + 1, location, lang, placement, surface, url: pick.url })
           return (
             <li key={pick.model} className="flex items-start gap-3 md:gap-4">
               {pick.photo && !pick.url && (
@@ -199,6 +203,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                 >
                   {labels.button} →
                 </a>)}
+                <AmazonDatedPrice offer={pick.amazonOffer} />
                 <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} />
                 <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} slot="pick" className="mt-2" />
               </div>

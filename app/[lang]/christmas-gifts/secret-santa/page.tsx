@@ -6,7 +6,7 @@ import ChristmasProductCards from '@/components/gift-guides/ChristmasProductCard
 import GiftGuidePage from '@/components/gift-guides/GiftGuidePage'
 import { CHRISTMAS_GUIDES, CHRISTMAS_PATH } from '@/lib/gift-guides/copy/christmas-gifts'
 import { getSecretSantaGuide, SECRET_SANTA_GUIDES, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
-import { secretSantaCandidates, verifiedSecretSantaOffers } from '@/lib/gift-guides/secret-santa-offers'
+import { secretSantaCandidates, verifiedFrenchSecretSantaBudgets, verifiedSecretSantaOffers } from '@/lib/gift-guides/secret-santa-offers'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { buildPageMetadata } from '@/lib/seo'
 
@@ -39,7 +39,20 @@ export default async function SecretSantaPage({ params }: { params: Promise<{ la
 
   // Budget offers make their credentials and price checks at request time.
   await connection()
-  const prices = await christmasAmazonPrices(market, secretSantaCandidates(market).map(({ url }) => url))
+  const prices = await christmasAmazonPrices(market, secretSantaCandidates(market, true).map(({ url }) => url))
+  if (market === 'fr') {
+    const budgets = verifiedFrenchSecretSantaBudgets(prices).filter(({ picks }) => picks.length)
+    return (
+      <GiftGuidePage guide={guide} parent={hub} relatedGuide={hub}>
+        {budgets.map(({ limit, picks }, index) => (
+          <section key={limit} data-secret-santa-budget={limit} aria-labelledby={`secret-santa-${limit}`} className="mx-auto max-w-6xl px-4 pb-8 md:px-6">
+            <h2 id={`secret-santa-${limit}`} className="mb-3 text-2xl font-bold text-slate-900">Moins de {limit} €</h2>
+            <ChristmasProductCards picks={picks} lang={guide.lang} offers={{}} amazonOnly start={index * 6} priceMarket={market} prices={prices} />
+          </section>
+        ))}
+      </GiftGuidePage>
+    )
+  }
   const picks = verifiedSecretSantaOffers(market, prices)
   if (!picks.length) return <GiftGuidePage guide={guide} parent={hub} relatedGuide={hub} />
 

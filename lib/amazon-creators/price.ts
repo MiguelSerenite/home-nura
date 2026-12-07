@@ -24,6 +24,14 @@ export interface AmazonPrice {
   href: string
 }
 
+export interface DatedAmazonOffer {
+  href: string
+  asin: string
+  market: CreatorsMarket
+  checkedAt: string
+  displayAmount: string
+}
+
 export const PRICE_MAX_AGE_SECONDS = 15 * 60
 const ASIN_PATH = /(?:^|\/)dp\/([A-Z0-9]{10})\/?$/
 

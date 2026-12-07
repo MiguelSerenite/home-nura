@@ -1,6 +1,7 @@
 import FaqSection from '@/components/FaqSection'
 import Navbar from '@/components/Navbar'
 import { SiteFooter } from '@/components/ui'
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import { relatedLinks } from '@/lib/market-pages/data'
 import { marketHubOf } from '@/lib/market-pages/switch'
 import type { MarketPage } from '@/lib/market-pages/types'
@@ -10,6 +11,7 @@ import PickCards from './PickCards'
 
 interface MarketPageViewProps {
   page: MarketPage
+  amazonOffers?: ReadonlyMap<string, DatedAmazonOffer>
   /** Store-neutral CTA ("View on Amazon"), the dictionary's buy_button. */
   buyLabel: string
   /** FAQ heading, the dictionary's faq_title. */
@@ -23,7 +25,7 @@ interface MarketPageViewProps {
  * screens → why this ranking → the sections → independent testers (no
  * buy button there) → FAQ (FAQPage) → sources → related pages.
  */
-export default function MarketPageView({ page, buyLabel, faqTitle }: MarketPageViewProps) {
+export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers }: MarketPageViewProps) {
   return (
     <div className="min-h-screen overflow-x-clip bg-white">
       <JsonLd page={page} />
@@ -32,8 +34,8 @@ export default function MarketPageView({ page, buyLabel, faqTitle }: MarketPageV
       <main id="main" data-market-page={page.type}>
         <PageHeader page={page} />
         <AnswerBox page={page} />
-        <PickCards page={page} buyLabel={buyLabel} />
-        <ComparisonTable page={page} buyLabel={buyLabel} />
+        <PickCards page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} />
+        <ComparisonTable page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} />
         <Ranking page={page} />
         <Sections page={page} />
         <IndependentTesters page={page} />

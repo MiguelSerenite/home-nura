@@ -3,6 +3,8 @@
 import type { ClickPlacement } from '@/lib/affiliate-click'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { ProductPhoto } from '@/lib/product-photo'
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
+import AmazonDatedPrice from './AmazonDatedPrice'
 import AmazonDisclosure from './AmazonDisclosure'
 import BrandOfferLink from './BrandOfferLink'
 import PhotoCredits from './PhotoCredits'
@@ -11,6 +13,7 @@ import ProductPhotoImage from './ProductPhotoImage'
 export interface ModelLink {
   name: string
   url: string
+  amazonOffer?: DatedAmazonOffer
   /** Manufacturer's official photo (lib/product-images.ts). */
   photo?: ProductPhoto
 }
@@ -79,7 +82,7 @@ export default function ArticleModelLinks({
               data-aff-placement={PLACEMENT}
               onClick={() =>
                 trackAffiliateClick({
-                  asin: '',
+                  asin: model.amazonOffer?.asin ?? '',
                   productName: model.name,
                   position: i + 1,
                   location: isBottom ? 'article_bottom' : 'article_models',
@@ -93,6 +96,7 @@ export default function ArticleModelLinks({
             >
               {labels.button} →
             </a>)}
+            <AmazonDatedPrice offer={model.amazonOffer} />
             <BrandOfferLink model={model.name} lang={lang} position={i + 1} slot={isBottom ? 'bottom-model' : 'mid-model'} />
           </li>
         ))}

@@ -4,6 +4,8 @@ import Link from 'next/link'
 import type { ClickPlacement } from '@/lib/affiliate-click'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { ProductVisualData } from '@/lib/product-visual'
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
+import AmazonDatedPrice from './AmazonDatedPrice'
 import AmazonDisclosure from './AmazonDisclosure'
 import BrandOfferLink from './BrandOfferLink'
 import PhotoCredits from './PhotoCredits'
@@ -16,6 +18,7 @@ interface Product {
   priceNumeric: number
   visual: ProductVisualData
   url: string
+  amazonOffer?: DatedAmazonOffer
   nuraScore: number
   capacity: string
 }
@@ -168,6 +171,7 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
         >
           {labels.button} →
         </a>)}
+        <AmazonDatedPrice offer={p.amazonOffer} />
         <BrandOfferLink model={p.title} lang={lang} position={1} slot="model" />
         <PhotoCredits photos={[p.visual.photo]} lang={lang} className="mt-3 text-[11px] leading-snug text-slate-600" />
         <AmazonDisclosure lang={lang} note={labels.disclosure} className="mt-3 text-xs text-slate-600" />
@@ -213,6 +217,7 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
             >
               {labels.button} →
             </a>)}
+            <AmazonDatedPrice offer={p.amazonOffer} />
             <BrandOfferLink model={p.title} lang={lang} position={i + 1} slot="bottom-card" />
           </div>
         ))}

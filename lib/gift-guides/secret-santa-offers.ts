@@ -3,6 +3,7 @@ import { freshAmazonPrices, type AmazonPrice, type CreatorsMarket } from '@/lib/
 import { giftPriceForReference, type GiftReference } from './christmas-offers'
 
 const CAP_EUROS = 20
+const FRENCH_HIGH_CAP_EUROS = 30
 
 interface SmallGiftReference extends GiftReference {
   category: string
@@ -26,14 +27,35 @@ const ITALIAN_CANDIDATES: readonly SmallGiftReference[] = [
   { category: 'prises-connectees', asin: 'B09ZBGWYH9', model: 'Tapo P115', reference: /\bP115\b/i },
 ]
 
-export function secretSantaCandidates(market: CreatorsMarket) {
-  const candidates = market === 'it' ? [...COMMON_CANDIDATES, ...ITALIAN_CANDIDATES] : COMMON_CANDIDATES
+const FRENCH_CANDIDATES: readonly SmallGiftReference[] = [
+  ...ITALIAN_CANDIDATES.filter(({ asin }) => asin !== 'B08QRPVW9S'),
+  { category: 'stations-meteo', asin: 'B07BRP6K7H', model: 'Bresser Meteo Temp 7004200', reference: /\b7004200\b/i },
+  { category: 'eclairage-connecte', asin: 'B08QRPVW9S', model: 'Tapo L510E (lot de 2)', reference: /\bL510E\b/i, variant: /lot de 2|\b2\s*(?:pièces|unités|pack)\b/i },
+  {
+    category: 'prises-connectees', asin: 'B08HKV28ZR', model: 'Tapo P100 FR (lot de 2)',
+    reference: /\bP100\b/i, variant: /\bType E\b|\bP100[ (]+FR\b/i,
+    exclude: /\b(?:[134]\s*pack|lot de [134])\b/i,
+  },
+  { category: 'hubs-domotique', asin: 'B07TTH5TMW', model: 'SwitchBot Hub Mini', reference: /\bHub Mini\b/i, exclude: /Matter/i },
+]
+
+export function verifiedFrenchSecretSantaBudgets(prices: Record<string, AmazonPrice>, now = Date.now()) {
+  const picks = verifiedSmallGiftOffers('fr', prices, now)
+  return [
+    { limit: CAP_EUROS, picks: picks.filter(({ price }) => price.amount < CAP_EUROS).slice(0, 6) },
+    { limit: FRENCH_HIGH_CAP_EUROS, picks: picks.filter(({ price }) => price.amount >= CAP_EUROS && price.amount < FRENCH_HIGH_CAP_EUROS).slice(0, 6) },
+  ]
+}
+
+export function secretSantaCandidates(market: CreatorsMarket, includeFrenchBudget = false) {
+  const local = market === 'it' ? ITALIAN_CANDIDATES : includeFrenchBudget ? FRENCH_CANDIDATES : []
+  const candidates = [...COMMON_CANDIDATES, ...local]
   return candidates.map((candidate) => ({ ...candidate, url: amazonProductUrl(candidate.asin, market) }))
 }
 
 export function verifiedSmallGiftOffers(market: CreatorsMarket, prices: Record<string, AmazonPrice>, now = Date.now()) {
   const fresh = freshAmazonPrices(prices, now)
-  return secretSantaCandidates(market).flatMap((candidate) => {
+  return secretSantaCandidates(market, true).flatMap((candidate) => {
     const price = giftPriceForReference(candidate, market, fresh)
     if (!price || !Number.isFinite(price.amount) || price.amount <= 0) return []
     return [{ category: candidate.category, model: candidate.model, url: candidate.url, price }]

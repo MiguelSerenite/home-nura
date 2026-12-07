@@ -11,6 +11,7 @@ import ArticleProductCTA from '@/components/ArticleProductCTA'
 import ChristmasGiftArticleLink from '@/components/gift-guides/ChristmasGiftArticleLink'
 import { getDictionary } from '../../dictionaries'
 import { getArticleBySlug, getRelatedArticles, getAllArticles } from '@/lib/blog'
+import { editorialAmazonOffer, editorialAmazonOffers } from '@/lib/amazon-creators/editorial'
 import { getArticleAffiliateModels, getArticleRecommendations } from '@/lib/blog/article-products'
 import { marketAvailabilityNotice } from '@/lib/blog/market-notice'
 import { assertMarketCoverage } from '@/lib/market-models/coverage'
@@ -155,18 +156,41 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
       }
     }),
   }
-  const topProducts = recommendations?.kind === 'catalog' ? recommendations.products : []
-  const citedModels = recommendations?.kind === 'models' ? recommendations.models : []
+  const catalog = recommendations?.kind === 'catalog' ? recommendations.products : []
+  const cited = recommendations?.kind === 'models' ? recommendations.models : []
+  const articleModels = getArticleAffiliateModels(article, lang)
+  const prices = await editorialAmazonOffers(`/${lang}/blog/${slug}`, lang, [
+    ...articleModels,
+    ...cited,
+    ...catalog.map((product) => ({ name: product.title, url: product.url })),
+    ...(quickAnswer?.picks ?? []).map((pick) => ({ name: pick.model, url: pick.url })),
+  ])
+  const showOffer = (name: string, url: string) => editorialAmazonOffer(prices, name, url)
+  const topProducts = catalog.map((product) => {
+    const offer = showOffer(product.title, product.url)
+    return offer ? { ...product, url: offer.href, asin: offer.asin, amazonOffer: offer } : product
+  })
+  const citedModels = cited.map((model) => {
+    const offer = showOffer(model.name, model.url)
+    return offer ? { ...model, url: offer.href, amazonOffer: quickAnswer?.picks.some((pick) => pick.model === model.name) ? undefined : offer } : model
+  })
+  const verdictPicks = (quickAnswer?.picks ?? []).map((pick) => {
+    const offer = showOffer(pick.model, pick.url)
+    return offer ? { ...pick, url: offer.href, amazonOffer: offer } : pick
+  })
+  const affiliateModels = articleModels.map((model) => {
+    const offer = showOffer(model.name, model.url)
+    return offer ? { ...model, url: offer.href, asin: offer.asin } : model
+  })
   const seeAllHref = recommendations?.kind !== 'catalog' || recommendations.source === 'airfryers'
     ? `/${lang}/guides/airfryers`
     : `/${lang}/cuisine-connectee/${recommendations.source}`
-  const stickyProduct = topProducts[0] ?? (citedModels[0] && { asin: '', title: citedModels[0].name, url: citedModels[0].url })
+  const stickyProduct = topProducts[0] ?? (citedModels[0] && { asin: showOffer(cited[0].name, cited[0].url)?.asin ?? '', title: citedModels[0].name, url: citedModels[0].url })
   const pillarSilo = getMetaSilo(article.pillar)
   const title = article.title[lang] || article.title.fr
   const rawContent = article.content[lang]
   // Buy links where the text names one of the article's own models:
   // in-text CTAs after h2 sections, model names in comparison tables.
-  const affiliateModels = getArticleAffiliateModels(article, lang)
   const regionalGroups = (names: readonly string[]) => market
     ? [{ market, offers: regionalArticleOffers(names, market) }]
     : undefined
@@ -182,7 +206,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const verdict = quickAnswer && (
     <>
       <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(quickAnswerSchema) }} />
-      <QuickAnswer question={quickAnswer.question} picks={quickAnswer.picks} lang={lang} placement="quick_answer"
+      <QuickAnswer question={quickAnswer.question} picks={verdictPicks} lang={lang} placement="quick_answer"
         regionalOffers={quickAnswerOffers ?? undefined} priorityOffer={verdictBeforeImage} />
     </>
   )

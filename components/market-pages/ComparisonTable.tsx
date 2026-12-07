@@ -1,15 +1,16 @@
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import ComparisonTableFrame, { NoLink, TableBuyButton, type TableRow } from '@/components/answer-first/ComparisonTableFrame'
 import { marketPickUrl } from '@/lib/market-pages/picks'
 import type { MarketPage, MarketPagePick } from '@/lib/market-pages/types'
 import { MARKET_PAGE_UI } from '@/lib/market-pages/ui'
-import { findPick, pickName } from '@/lib/pick-names'
+import { findPick, pickId, pickName } from '@/lib/pick-names'
 
-function BuyButton({ page, pick, position, buyLabel }: { page: MarketPage; pick: MarketPagePick; position: number; buyLabel: string }) {
+function BuyButton({ page, pick, position, buyLabel, offer }: { page: MarketPage; pick: MarketPagePick; position: number; buyLabel: string; offer?: DatedAmazonOffer }) {
   return (
     <TableBuyButton
-      href={marketPickUrl(pick, page.locale)}
-      asin={pick.asin ?? ''}
+      href={offer?.href ?? marketPickUrl(pick, page.locale)}
+      asin={offer?.asin ?? pick.asin ?? ''}
       name={pickName(pick)}
       position={position}
       lang={page.locale}
@@ -26,7 +27,7 @@ function BuyButton({ page, pick, position, buyLabel }: { page: MarketPage; pick:
  * page's picks), or, on a duel, one spec per row with the two models as
  * columns (an Amazon row under them).
  */
-export default function ComparisonTable({ page, buyLabel }: { page: MarketPage; buyLabel: string }) {
+export default function ComparisonTable({ page, buyLabel, amazonOffers }: { page: MarketPage; buyLabel: string; amazonOffers?: ReadonlyMap<string, DatedAmazonOffer> }) {
   const { columns, rows, rowsAreModels } = page.comparison
   if (rows.length === 0) return null
   const ui = MARKET_PAGE_UI[page.locale]
@@ -37,12 +38,12 @@ export default function ComparisonTable({ page, buyLabel }: { page: MarketPage; 
 
   const modelRows: TableRow[] = rows.map((row, r) => {
     const pick = rowPicks[r]
-    const amazon = pick ? <BuyButton page={page} pick={pick} position={r + 1} buyLabel={buyLabel} /> : <NoLink />
+    const amazon = pick ? <BuyButton page={page} pick={pick} position={r + 1} buyLabel={buyLabel} offer={amazonOffers?.get(pickId(pick))} /> : <NoLink />
     return { key: row[0], head: row[0], cells: [...row.slice(1), ...(amazonColumn ? [amazon] : [])] }
   })
   const amazonRow: TableRow[] =
     !rowsAreModels && withLinks
-      ? [{ key: 'Amazon', head: 'Amazon', cells: columnPicks.map((pick, c) => pick && <BuyButton key={c} page={page} pick={pick} position={c + 1} buyLabel={buyLabel} />) }]
+      ? [{ key: 'Amazon', head: 'Amazon', cells: columnPicks.map((pick, c) => pick && <BuyButton key={c} page={page} pick={pick} position={c + 1} buyLabel={buyLabel} offer={amazonOffers?.get(pickId(pick))} />) }]
       : []
 
   return (

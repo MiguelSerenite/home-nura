@@ -1,0 +1,71 @@
+import 'server-only'
+
+import { connection } from 'next/server'
+import { amazonProductUrl } from '@/lib/amazon'
+import { giftPriceForReference, recipientReference, type GiftReference } from '@/lib/gift-guides/christmas-offers'
+import { christmasAmazonPrices, christmasPriceMarket } from './client'
+import { hasEditorialAmazonPrices } from './editorial-cohort'
+import { amazonPriceAsin, type CreatorsMarket, type DatedAmazonOffer } from './price'
+
+interface EditorialModel {
+  name: string
+  url: string
+}
+
+/** Public catalogue references, still conditional on an exact API offer in the reader's market. */
+const REFERENCES: Readonly<Record<string, GiftReference>> = {
+  'Eufy Video Doorbell E340': { asin: 'B0CF8RPX5M', reference: /\bE340\b|\bT8214(?:311)?\b/i, exclude: /kit|bundle/i },
+  'TP-Link Tapo D235': { asin: 'B0DDL95M8Z', reference: /\bD235\b/i },
+  'Netatmo Smart Smoke Alarm': { asin: 'B07F3HWJPD', reference: /\bNetatmo\b/i, variant: /fumée|smoke/i },
+  'Dreame X50 Ultra Complete': { asin: 'B0DPB7RN2L', reference: /\bX50\s+Ultra\s+Complete\b/i },
+  'Roborock Qrevo Curv 2 Flow': { asin: 'B0FS16B394', reference: /\bQrevo\s+Curv\s+2\s+Flow\b/i },
+  'Dyson V15 Detect': { asin: 'B0979R48CX', reference: /\bV15\s+Detect\b/i, exclude: /Submarine|accessor|ricambio|batteria per/i },
+  'eufy SoloCam S340': { asin: 'B0CF8R2P24', reference: /S340|\bT8170(?:3W1)?\b/i, exclude: /confezione da 2|lot de 2|\b2\s*pack|bundle/i },
+  'Dreame H15 Pro': { asin: 'B0DT9Y8RWH', reference: /\bH15\s*Pro\b/i, exclude: /\bheat\b/i },
+  'Apple AirTag (2nd generation)': {
+    asin: 'B0GJTCB2QM', reference: /\bAirTag\b/i, variant: /2(?:e|ᵉ|ème|nd)\s*g[ée]n[ée]ration/i,
+    exclude: /(?:pack|lot)\s*(?:de\s*)?4|\b4\s*(?:pack|pezzi|pcs)\b/i,
+  },
+  'X-Sense XS01-WX': { asin: 'B0BTPQRBKC', reference: /\bXS01[ -]?WX\b/i, exclude: /(?:lot|pack) de [2-9]/i },
+  'Philips Hue Tap Dial Switch': { asin: 'B0B2PSDNV1', reference: /\bTap Dial\b/i },
+  'Gardena smart Sensor': { asin: 'B08LNQGB99', reference: /\bsmart\s+Sensor\b/i, exclude: /(?:set|kit|Gateway)/i },
+  'Dreame L40 Ultra': { asin: 'B0DCW1WZJ4', reference: /\bL40\s+Ultra\b/i, exclude: /\b(?:AE|Gen\s*2|CE)\b/i },
+  'Aqara Hub M3': { asin: 'B0CWLHSKYC', reference: /\bHub\s*M3\b/i },
+  'Cecotec Mambo Touch': { asin: 'B0BGSQZW3Q', reference: /\bMambo\s+Touch\b/i, exclude: /\bHabana\b/i },
+}
+
+function exactReference(name: string, market: CreatorsMarket) {
+  return REFERENCES[name] ?? recipientReference(name, market)
+}
+
+function offerKey({ name, url }: EditorialModel) {
+  return JSON.stringify([name, url])
+}
+
+export async function editorialAmazonOffers(path: string, lang: string, models: readonly EditorialModel[]) {
+  const market = christmasPriceMarket(lang)
+  const offers = new Map<string, DatedAmazonOffer>()
+  if (!market || !hasEditorialAmazonPrices(path)) return offers
+  await connection()
+
+  const candidates = models.flatMap<{ model: EditorialModel; url: string; asin: string; reference?: GiftReference }>((model) => {
+    if (!model.url) return []
+    const asin = amazonPriceAsin(model.url, market)
+    if (asin) return [{ model, url: model.url, asin, reference: undefined }]
+    const reference = exactReference(model.name, market)
+    if (!reference) return []
+    return [{ model, url: amazonProductUrl(reference.asin, market), asin: reference.asin, reference }]
+  })
+  const prices = await christmasAmazonPrices(market, candidates.map(({ url }) => url))
+  for (const { model, asin, reference } of candidates) {
+    const price = reference ? giftPriceForReference(reference, market, prices) : prices[asin]
+    if (price && amazonPriceAsin(price.href, market) === asin) {
+      offers.set(offerKey(model), { href: price.href, asin, market, checkedAt: price.checkedAt, displayAmount: price.displayAmount })
+    }
+  }
+  return offers
+}
+
+export function editorialAmazonOffer(offers: ReadonlyMap<string, DatedAmazonOffer>, name: string, url: string) {
+  return offers.get(offerKey({ name, url }))
+}

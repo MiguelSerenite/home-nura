@@ -31,16 +31,16 @@ export const SECRET_SANTA_GUIDES = [
     faq: [{ question: 'What if I do not know their smart-home system?', answer: 'Choose a gift that works on its own, and check if batteries or a separate accessory are needed.' }],
   },
   {
-    ...shared, lang: 'fr', label: 'Père Noël secret à moins de 20 €', metaTitle: 'Père Noël secret à moins de 20 €',
-    metaDescription: 'Pour un Père Noël secret à 20 €, choisissez un petit cadeau utile en vérifiant les piles, les accessoires et le coût complet.',
-    h1: 'Quel cadeau offrir pour un Père Noël secret à moins de 20 € ?',
-    intro: 'Au bureau ou en famille, repérez un usage simple et évitez d’imposer une application ou un abonnement. Gardez une marge pour les piles et le port si le groupe compte ces frais dans les 20 €.',
+    ...shared, lang: 'fr', label: 'Père Noël secret à moins de 20 ou 30 €', metaTitle: 'Père Noël secret à moins de 20 ou 30 €',
+    metaDescription: 'Des idées de cadeaux pour un Père Noël secret à moins de 20 ou 30 €, avec le prix relevé et les accessoires à prévoir.',
+    h1: 'Père Noël secret : quels cadeaux offrir à moins de 20 ou 30 € ?',
+    intro: 'Au bureau ou en famille, repérez un usage simple et évitez d’imposer une application ou un abonnement. Gardez une marge pour les piles et le port si le groupe inclut ces frais dans le budget.',
     categoriesTitle: 'Deux idées pour choisir selon la personne',
     cards: [
       { category: 'stations-meteo', name: 'Un thermomètre lisible d’un coup d’œil', line: 'Pour la personne qui ouvre la fenêtre au bureau, vérifiez l’angle de lecture de l’écran et les piles fournies.' },
       { category: 'eclairage-connecte', name: 'Une ampoule pour un coin lecture connu', line: 'Relevez le culot et la luminosité de l’ampoule actuelle. Sans cette information, mieux vaut choisir un autre cadeau.' },
     ],
-    faq: [{ question: 'Le port est-il compris dans les 20 € ?', answer: 'Appliquez la règle de l’échange. Si elle est imprécise, comptez livraison et accessoires dans votre plafond avant de valider la commande.' }],
+    faq: [{ question: 'Le port est-il compris dans le budget ?', answer: 'Appliquez la règle de l’échange. Si elle est imprécise, comptez livraison et accessoires dans votre plafond avant de valider la commande.' }],
   },
   {
     ...shared, lang: 'es', label: 'Amigo invisible por menos de 20 €', metaTitle: 'Amigo invisible por menos de 20 €',

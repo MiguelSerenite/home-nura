@@ -1,5 +1,7 @@
 import { Fragment } from 'react'
 import AffiliateLink from '@/components/AffiliateLink'
+import AmazonDatedPrice from '@/components/AmazonDatedPrice'
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import PhotoCredits from '@/components/PhotoCredits'
 import ProductVisual from '@/components/ProductVisual'
@@ -12,6 +14,7 @@ interface PickCardProps {
   page: MarketPage
   pick: MarketPagePick
   position: number
+  amazonOffer?: DatedAmazonOffer
   /** Store-neutral CTA ("View on Amazon"), from the locale dictionary. */
   buyLabel: string
 }
@@ -52,15 +55,16 @@ function WhyText({ pick }: { pick: MarketPagePick }) {
   return <p className="mt-3 hidden text-sm leading-relaxed text-slate-600 md:block">{pick.why}</p>
 }
 
-function Actions({ page, pick, position, buyLabel }: PickCardProps) {
+function Actions({ page, pick, position, buyLabel, amazonOffer }: PickCardProps) {
   const ui = MARKET_PAGE_UI[page.locale]
   const name = pickName(pick)
   return (
     <div className="mt-auto flex flex-col gap-1.5 pt-3 md:gap-2 md:pt-4">
+      <AmazonDatedPrice offer={amazonOffer} />
       <AffiliateLink
-        href={marketPickUrl(pick, page.locale)}
+        href={amazonOffer?.href ?? marketPickUrl(pick, page.locale)}
         manufacturerUrl={pick.manufacturerUrl}
-        asin={pick.asin ?? ''}
+        asin={amazonOffer?.asin ?? pick.asin ?? ''}
         productName={name}
         position={position}
         location="category_picks"
@@ -138,8 +142,8 @@ function GuideCard(props: PickCardProps) {
   )
 }
 
-/** The page's picks as neutral product cards (no Amazon image, no price), with Amazon's disclosure. */
-export default function PickCards({ page, buyLabel }: { page: MarketPage; buyLabel: string }) {
+/** The page's picks as product cards, with Amazon's disclosure. */
+export default function PickCards({ page, buyLabel, amazonOffers }: { page: MarketPage; buyLabel: string; amazonOffers?: ReadonlyMap<string, DatedAmazonOffer> }) {
   if (page.picks.length === 0) return null
   const ui = MARKET_PAGE_UI[page.locale]
   const duel = page.type === 'duel'
@@ -152,7 +156,7 @@ export default function PickCards({ page, buyLabel }: { page: MarketPage; buyLab
       <ol className={`mt-3 grid gap-3 md:mt-6 md:gap-6 ${duel ? 'grid-cols-2' : 'grid-cols-1 md:grid-cols-3'}`}>
         {page.picks.map((pick, i) => (
           <li key={pickId(pick)}>
-            <Card page={page} pick={pick} position={i + 1} buyLabel={buyLabel} />
+            <Card page={page} pick={pick} position={i + 1} buyLabel={buyLabel} amazonOffer={amazonOffers?.get(pickId(pick))} />
           </li>
         ))}
       </ol>

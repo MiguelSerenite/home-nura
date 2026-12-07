@@ -9,6 +9,11 @@
 
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { editorialAmazonOffer, editorialAmazonOffers } from '@/lib/amazon-creators/editorial'
+import { hasEditorialAmazonPrices } from '@/lib/amazon-creators/editorial-cohort'
+import { marketPageHref } from '@/lib/market-pages/data'
+import { marketPickUrl } from '@/lib/market-pages/picks'
+import { pickId, pickName } from '@/lib/pick-names'
 import MarketPageView from '@/components/market-pages/MarketPageView'
 import type { MarketPageType } from '@/lib/market-pages/config'
 import { marketPageMetadata, marketPageStaticParams, resolveMarketPage } from '@/lib/market-pages/routes'
@@ -31,7 +36,16 @@ export function marketPageRoute(type: MarketPageType) {
       const page = resolveMarketPage(lang, type, slug)
       if (!page) notFound()
       const dict = await getDictionary(page.locale)
-      return <MarketPageView page={page} buyLabel={dict.buy_button} faqTitle={dict.faq_title} />
+      const path = marketPageHref(page)
+      const models = hasEditorialAmazonPrices(path) ? page.picks.map((pick) => ({
+        id: pickId(pick), name: pickName(pick), url: marketPickUrl(pick, page.locale),
+      })) : []
+      const verified = await editorialAmazonOffers(path, page.locale, models)
+      const amazonOffers = new Map(models.flatMap(({ id, name, url }) => {
+        const offer = editorialAmazonOffer(verified, name, url)
+        return offer ? [[id, offer] as const] : []
+      }))
+      return <MarketPageView page={page} buyLabel={dict.buy_button} faqTitle={dict.faq_title} amazonOffers={amazonOffers} />
     },
   }
 }

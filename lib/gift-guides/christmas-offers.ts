@@ -54,7 +54,7 @@ const BUDGET_REFERENCES: readonly BudgetReference[] = [
   { asin: 'B0B7RZBWLR', model: 'Philips Airfryer HD9252/70', reference: /\bHD9252[\s/-]*70\b/i },
 ]
 
-function recipientReference(model: string, market: CreatorsMarket): GiftReference | undefined {
+export function recipientReference(model: string, market: CreatorsMarket): GiftReference | undefined {
   if (market === 'it' && model === 'TP-Link Tapo P100, confezione da 4 prese smart') return ITALIAN_P100
   return RECIPIENT_REFERENCES[model]
 }
