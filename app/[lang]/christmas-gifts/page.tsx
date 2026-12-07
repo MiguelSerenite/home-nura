@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import GiftGuidePage from '@/components/gift-guides/GiftGuidePage'
 import { CHRISTMAS_GUIDES, CHRISTMAS_LOCALES, CHRISTMAS_PATH, type ChristmasLocale } from '@/lib/gift-guides/copy/christmas-gifts'
+import { getSecretSantaGuide, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
 import { buildPageMetadata } from '@/lib/seo'
 
 export const dynamicParams = false
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function ChristmasGiftPage({ params }: { params: Promise<{ lang: string }> }) {
   const guide = getGuide((await params).lang)
   if (!guide) notFound()
+  const exchange = getSecretSantaGuide(guide.lang)
   return (
     <GiftGuidePage guide={guide}>
       <section aria-labelledby="gift-budget" className="mx-auto max-w-6xl px-4 pb-12 md:px-6">
@@ -42,6 +44,11 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
             </div>
           ))}
         </dl>
+        {exchange && (
+          <Link href={'/' + guide.lang + SECRET_SANTA_PATH} className="mt-4 flex min-h-11 items-center font-semibold text-brand-700 underline">
+            {exchange.label}
+          </Link>
+        )}
         {guide.blanketGuide && (
           <Link href={'/' + guide.lang + guide.blanketGuide.path} className="mt-4 inline-block font-semibold text-brand-700 underline">
             {guide.blanketGuide.label}

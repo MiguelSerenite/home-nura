@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { getChristmasGuideInSeason } from '../lib/gift-guides/copy/christmas-gifts'
 
 const LOCALES = [
   { lang: 'us', topBudget: 'Under $200', source: 'Amazon US same-day delivery help' },
@@ -31,3 +32,25 @@ for (const { lang, topBudget, source } of LOCALES as readonly { lang: string; to
     for (const href of categoryLinks) expect((await page.request.get(href)).ok(), href).toBe(true)
   })
 }
+
+test('Seasonal navigation and Secret Santa connect to the right markets', async ({ page }) => {
+  for (const lang of ['en', 'us', 'fr', 'it', 'de', 'es', 'ca']) {
+    const hub = '/' + lang + '/christmas-gifts'
+    const exchange = hub + '/secret-santa'
+    await page.setViewportSize({ width: 1280, height: 800 })
+    expect((await page.goto(hub))?.status()).toBe(200)
+    const desktopLink = page.locator('nav').first().locator('a[href="' + hub + '"]')
+    if (getChristmasGuideInSeason(lang)) {
+      await expect(desktopLink).toBeVisible()
+    } else {
+      await expect(desktopLink).toHaveCount(0)
+    }
+    await expect(page.locator('main a[href="' + exchange + '"]')).toBeVisible()
+    expect((await page.goto(exchange))?.status()).toBe(200)
+    await expect(page.locator('h1')).toHaveCount(1)
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://homenura.com' + exchange)
+    await expect(page.locator('main a[href="' + hub + '"]').first()).toBeVisible()
+    await page.setViewportSize({ width: 390, height: 844 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  }
+})

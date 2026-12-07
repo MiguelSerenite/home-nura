@@ -271,10 +271,9 @@ describe('Black Friday links and routing', () => {
     ])
   })
 
-  it('lists the French Black Friday pages in llms.txt', () => {
+  it('links the French Black Friday hub from the short llms.txt', () => {
     const txt = buildLlmsTxt()
     expect(txt).toContain(`${BASE_URL}/fr/black-friday)`)
-    for (const page of getBlackFridayPages('fr')) expect(txt).toContain(`${BASE_URL}/fr${page.path})`)
   })
 
   it('shows the seasonal promos until the day after Cyber Monday only', () => {

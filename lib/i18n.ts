@@ -92,6 +92,9 @@ export function resolveLang(value: string | undefined | null): Lang {
 
 const LOCALE_PREFIX = /^\/([a-z]{2})(\/.*)?$/
 
+export const SECRET_SANTA_PATH = '/christmas-gifts/secret-santa'
+export const SECRET_SANTA_LOCALES = ['us', 'en', 'fr', 'es', 'de', 'it', 'ca'] as const satisfies readonly Lang[]
+
 /**
  * Sections that exist in some locales only, with the page every other
  * locale offers instead. The floor-care guides are US and Canadian only
@@ -119,6 +122,7 @@ export const LOCALE_LIMITED_SECTIONS: ReadonlyArray<{ readonly prefix: string; r
   { prefix: '/black-friday/purificateurs-air', langs: ['pl', 'us'], fallback: '/black-friday' },
   { prefix: '/black-friday/detecteurs-fumee-co', langs: ['pl', 'ca'], fallback: '/black-friday' },
   { prefix: '/black-friday/bornes-recharge-ve', langs: ['sv'], fallback: '/black-friday' },
+  { prefix: SECRET_SANTA_PATH, langs: SECRET_SANTA_LOCALES, fallback: '/christmas-gifts' },
   { prefix: '/sinterklaas', langs: ['nl'], fallback: '/black-friday' },
   { prefix: '/boxing-day', langs: ['ca'], fallback: '/black-friday' },
   { prefix: '/regalos-de-reyes', langs: ['es'], fallback: '/black-friday' },
@@ -170,6 +174,7 @@ export interface SwitchContext {
 const FALLBACK_REASONS: Readonly<Record<string, SwitchReason>> = {
   '/entretien-maison': 'cleaning',
   '/black-friday': 'black-friday',
+  '/christmas-gifts': 'market',
 }
 
 function limitedSwitch(rest: string, target: Lang): LocaleSwitch {

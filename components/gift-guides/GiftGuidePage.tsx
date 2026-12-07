@@ -17,7 +17,7 @@ import { UI } from '@/lib/black-friday/copy/ui'
 import { giftGuideCards, giftGuidePath, type GiftGuide } from '@/lib/gift-guides'
 import { buildBreadcrumbListSchema, buildClusterItemListSchema } from '@/lib/seo'
 
-export default function GiftGuidePage({ guide, children }: { guide: GiftGuide; children?: ReactNode }) {
+export default function GiftGuidePage({ guide, children, parent }: { guide: GiftGuide; children?: ReactNode; parent?: { label: string; path: string } }) {
   const { lang } = guide
   const ui = UI[lang]
   const path = giftGuidePath(guide)
@@ -25,6 +25,7 @@ export default function GiftGuidePage({ guide, children }: { guide: GiftGuide; c
 
   const breadcrumbSchema = buildBreadcrumbListSchema(lang, [
     { name: ui.home, path: '' },
+    ...(parent ? [{ name: parent.label, path: parent.path }] : []),
     { name: guide.label, path },
   ])
   const itemListSchema = buildClusterItemListSchema({
@@ -49,7 +50,7 @@ export default function GiftGuidePage({ guide, children }: { guide: GiftGuide; c
       <Navbar currentLang={lang} />
 
       <main id="main">
-        <BlackFridayBreadcrumb items={[{ name: ui.home, href: `/${lang}` }, { name: guide.label }]} />
+        <BlackFridayBreadcrumb items={[{ name: ui.home, href: `/${lang}` }, ...(parent ? [{ name: parent.label, href: `/${lang}${parent.path}` }] : []), { name: guide.label }]} />
 
         <SectionHero title={guide.h1} className="[overflow-wrap:anywhere]">
           <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-600">{guide.intro}</p>

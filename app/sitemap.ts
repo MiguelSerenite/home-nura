@@ -27,6 +27,7 @@ import {
   smartKitchenCategoryImages,
 } from '@/lib/sitemap-images'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH, CHRISTMAS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-gifts'
+import { SECRET_SANTA_GUIDES, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
 import { GIFT_GUIDES, SEASONAL_PAGES_UPDATED_ISO, giftGuidePath } from '@/lib/gift-guides'
 
 /** Manufacturer photos a page renders, per locale (<image:image> entries). */
@@ -242,6 +243,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   entries.push(...localized(CHRISTMAS_PATH, CHRISTMAS_LOCALES, {
+    lastModified: new Date(CHRISTMAS_REVIEW_DATE), changeFrequency: 'weekly', priority: 0.7,
+  }))
+
+  entries.push(...localized(SECRET_SANTA_PATH, SECRET_SANTA_GUIDES.map(({ lang }) => lang), {
     lastModified: new Date(CHRISTMAS_REVIEW_DATE), changeFrequency: 'weekly', priority: 0.7,
   }))
 

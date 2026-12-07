@@ -18,13 +18,13 @@ describe('buildLlmsTxt', () => {
     expect(txt).toContain(`${BASE_URL}/en/methodologie`)
   })
 
-  it('lists every indexable hub and every blog article', () => {
+  it('links every indexable hub and gives the full article index its own URL', () => {
     for (const silo of getIndexableSilos()) {
       expect(txt).toContain(`${BASE_URL}/fr/${silo.slug}`)
     }
-    for (const article of getAllArticles()) {
-      expect(txt).toContain(`${BASE_URL}/fr/blog/${article.slug}`)
-    }
+    expect(txt).toContain(`${BASE_URL}/en/blog`)
+    expect(txt).toContain(`${BASE_URL}/llms-full.txt`)
+    expect(txt.length).toBeLessThan(4000)
   })
 
   it('names every locale prefix with its language tag', () => {
@@ -34,7 +34,7 @@ describe('buildLlmsTxt', () => {
 
   it('uses markdown links only with absolute URLs', () => {
     const links = [...txt.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1])
-    expect(links.length).toBeGreaterThan(80)
+    expect(links.length).toBeGreaterThan(10)
     expect(links.filter((u) => !u.startsWith(BASE_URL))).toEqual([])
   })
 })
