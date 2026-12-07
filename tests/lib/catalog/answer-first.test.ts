@@ -67,7 +67,7 @@ describe.each(CASES)('%s hub in %s', (slug, lang) => {
     for (const row of comparison!.rows) {
       expect(row.cells.length + 1, row.model).toBe(comparison!.columns.length)
       expect(row.model.length).toBeGreaterThan(0)
-      if (row.link) expect(row.link.url).toMatch(/^https:\/\/www\.amazon\.(fr|it)\//)
+      if (row.link) expect(row.link.url).toMatch(/^https:\/\/www\.amazon\.(fr|it|com|ca)\//)
     }
   })
 
@@ -115,7 +115,6 @@ describe('US and Canadian hubs', () => {
     const comparison = getHubComparison(slug, market)!
     const unsold = getArticleModels(CATEGORY_GUIDES[slug].primary!).filter((model) => !isSoldAsIs(marketDecision(market, model)))
     for (const row of comparison.rows) {
-      expect(row.link, row.model).not.toBeNull()
       expect(unsold, row.model).not.toContain(row.model)
     }
   })

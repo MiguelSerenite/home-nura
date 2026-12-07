@@ -10,7 +10,7 @@ import { amazonProductUrl } from '@/lib/amazon'
 import { resolveLang } from '@/lib/i18n'
 import { productPhoto } from '@/lib/product-images'
 import { productVisual } from '@/lib/product-visual'
-import { catalogListing, marketBrand } from '@/lib/market-models'
+import { catalogListing, isNorthAmericanMarket, marketBrand, marketModelUrl } from '@/lib/market-models'
 
 export interface StaticProduct {
   title: Record<string, string>
@@ -472,7 +472,7 @@ export function getStaticProducts(lang: string) {
       priceNumeric: p.priceNumeric[lang] || p.priceNumeric.fr,
       visual: productVisual(brand, title, 'airfryer', productPhoto({ asin: p.asin }, resolveLang(lang), listing.name)),
       asin: p.asin,
-      url: amazonProductUrl(p.asin, resolveLang(lang)),
+      url: isNorthAmericanMarket(lang) && listing.name ? marketModelUrl(lang, listing.name) : amazonProductUrl(p.asin, resolveLang(lang)),
       badge: p.badge ? (p.badge[lang] || p.badge.fr) : undefined,
       nuraScore: p.nuraScore,
       capacity: p.capacity,

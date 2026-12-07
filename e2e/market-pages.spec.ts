@@ -2,6 +2,8 @@ import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { getMarketPages } from '../lib/market-pages/data'
+import { marketPickUrl } from '../lib/market-pages/picks'
 
 /**
  * Market pages (data/market-pages/{locale}/{slug}.json): served under the
@@ -23,8 +25,8 @@ const STORE: Readonly<Record<string, [string, string]>> = {
   nl: ['https://www.amazon.fr', 'homenuranl03-21'],
   pl: ['https://www.amazon.fr', 'homenurapl-21'],
   sv: ['https://www.amazon.fr', 'homenurase-21'],
-  us: ['https://www.amazon.fr', 'homenuraus-21'],
-  ca: ['https://www.amazon.fr', 'homenuraca-21'],
+  us: ['https://www.amazon.com', 'homenuraus-21'],
+  ca: ['https://www.amazon.ca', 'homenuraca-21'],
 }
 /** Category hubs that list market pages (lib/market-pages/hubs.ts). */
 const HUB = /^\/[a-z]{2}\/(?:guides\/airfryers|cuisine-connectee\/[a-z-]+|(?:energie-domotique|securite-maison|confort-air|entretien-maison|outdoor-connecte)\/[a-z-]+|guides\/floor-care(?:\/[a-z-]+)?)$/
@@ -108,14 +110,16 @@ for (const sample of samples) {
       await page.goto(href(sample))
       const picks = sample.picks ?? []
       const links = page.locator('#picks a[data-aff-placement="market_page"][rel~="sponsored"]')
-      await expect(links).toHaveCount(picks.length)
+      const marketPage = getMarketPages().find((entry) => entry.locale === sample.locale && entry.slug === sample.slug)!
+      const available = marketPage.picks.filter((pick) => marketPickUrl(pick, marketPage.locale)).length
+      await expect(links).toHaveCount(available)
       for (const url of await links.evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href))) {
         const parsed = new URL(url)
         expect(parsed.origin).toBe(STORE[sample.locale][0])
         expect(parsed.searchParams.get('tag')).toBe(STORE[sample.locale][1])
       }
       await expect(page.locator('#picks [data-amazon-disclosure]')).toHaveCount(picks.length > 0 ? 1 : 0)
-      if (picks.length > 0) await expect(links.first()).toHaveAttribute('data-aff-placement', 'market_page')
+      if (available > 0) await expect(links.first()).toHaveAttribute('data-aff-placement', 'market_page')
       await expect(page.locator('#testers a[rel~="sponsored"]')).toHaveCount(0)
     })
 

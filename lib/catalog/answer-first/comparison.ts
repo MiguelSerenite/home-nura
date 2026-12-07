@@ -16,7 +16,7 @@
 import { getArticleBySlug } from '@/lib/blog'
 import { getArticleAffiliateModels, type ArticleAffiliateModel } from '@/lib/blog/article-products'
 import { bestMatch, modelKey } from '@/lib/blog/model-match'
-import { isNorthAmericanMarket } from '@/lib/market-models'
+import { isNorthAmericanMarket, isSoldAsIs, marketDecision } from '@/lib/market-models'
 import type { Lang } from '@/lib/i18n'
 import { CATEGORY_GUIDES, getCategoryGuides } from '../category-guides'
 import { MIN_TABLE_ROWS } from './config'
@@ -102,12 +102,14 @@ function guideRows(categorySlug: string, lang: Lang, table: RawTable): HubTableR
   if (!article) return []
   const models = getArticleAffiliateModels(article, lang)
   const keys = models.map((m) => modelKey(m.name))
-  const northAmerican = isNorthAmericanMarket(lang)
   return table.rows.flatMap(([name, ...cells]) => {
     const match = bestMatch(name, keys)
-    const link = linkOf(match ? models[match.model] : undefined)
-    if (northAmerican && !link) return []
-    return [{ model: northAmerican && link ? link.name : name, cells, link }]
+    const model = match ? models[match.model] : undefined
+    if (isNorthAmericanMarket(lang)) {
+      if (!model || !isSoldAsIs(marketDecision(lang, model.name))) return []
+      return [{ model: model.label, cells, link: linkOf(model) }]
+    }
+    return [{ model: name, cells, link: linkOf(model) }]
   })
 }
 

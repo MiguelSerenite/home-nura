@@ -32,6 +32,8 @@ export default function BlackFridayAmazonLink({
   decorative?: boolean
   children: ReactNode
 }) {
+  if (!href) return null
+
   return (
     <a
       href={href}

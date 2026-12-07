@@ -12,14 +12,13 @@ import type { FloorCareGuide, FloorCarePick } from './types'
 export { findPick, normalizeModelName, pickId, pickName, pickNames } from '@/lib/pick-names'
 
 /**
- * Amazon link of a pick on its market (search for the exact model, see
- * amazonMarketModelUrl), or null when the model has no listing on that
+ * Amazon link of a pick on its market, or null when the model has no listing on that
  * market's store (asin null): the card then links the manufacturer only,
  * never an Amazon search for a model Amazon does not sell there.
  */
 export function pickAmazonUrl(pick: FloorCarePick, market: FloorCareMarket): string | null {
   if (pick.asin === null) return null
-  return amazonMarketModelUrl({ model: pickName(pick), asin: pick.asin }, market)
+  return amazonMarketModelUrl({ model: pickName(pick), asin: pick.asin }, market) || null
 }
 
 /** Guides whose robots the clearance check lists: robot vacuums, then robot mops. */

@@ -10,7 +10,7 @@ import { ANSWER_FIRST_CATEGORIES, ANSWER_FIRST_UI, getAnswerFirstHub, type Answe
 import { LANGUAGES } from '@/lib/i18n'
 
 const BUY = 'View on Amazon'
-const AMAZON_LINK = /<a [^>]*href="https:\/\/www\.amazon\.(?:fr|it)\/[^"]*"[^>]*>/g
+const AMAZON_LINK = /<a [^>]*href="https:\/\/www\.amazon\.(?:fr|it|com|ca)\/[^"]*"[^>]*>/g
 const CASES = ANSWER_FIRST_CATEGORIES.flatMap((slug) => LANGUAGES.map((lang) => [slug, lang] as const))
 /** Text as React escapes it in the markup. */
 const escaped = (text: string) => renderToStaticMarkup(createElement(Fragment, null, text))
@@ -54,7 +54,7 @@ describe.each(CASES)('%s hub in %s', (slug, lang) => {
       expect(link).toContain('data-aff-placement="table"')
       expect(link).toContain(`aria-label="${BUY}: `)
     }
-    expect(table).toContain(amazonAssociateDisclosure(lang))
+    if (links.length > 0) expect(table).toContain(amazonAssociateDisclosure(lang))
     expect(table).not.toMatch(/\d\s?[€£$]|[€£$]\s?\d|\d\s?zł|\d\s?kr\b/)
   })
 
@@ -70,7 +70,9 @@ describe.each(CASES)('%s hub in %s', (slug, lang) => {
   it('names the picks block after its count', () => {
     const picks = html.slice(html.indexOf('id="picks"'), html.indexOf('id="comparison"'))
     expect(picks).toContain(escaped(ui.picksLabel(hub.picks.length)))
-    expect(picks.match(AMAZON_LINK)?.length ?? 0).toBeGreaterThan(0)
+    const expected = hub.picks.filter((pick) => pick.url).length
+    const buttons = (picks.match(AMAZON_LINK) ?? []).filter((link) => !link.includes('aria-hidden="true"'))
+    expect(buttons.length).toBe(expected)
   })
 })
 

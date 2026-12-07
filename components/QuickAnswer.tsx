@@ -91,12 +91,12 @@ export default function QuickAnswer({
             <li key={pick.model}>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex min-w-0 items-start gap-4">
-                {pick.photo && regionalOffers && (
+                {pick.photo && (regionalOffers || !pick.url) && (
                   <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-24">
                     <ProductPhotoImage photo={pick.photo} sizes="96px" className="h-full w-full object-contain" />
                   </div>
                 )}
-                {pick.photo && !regionalOffers && (
+                {pick.photo && pick.url && !regionalOffers && (
                   // Same Amazon link as the button; kept out of the tab order and the accessibility tree.
                   <a
                     href={pick.url}
@@ -118,7 +118,7 @@ export default function QuickAnswer({
                   {pick.photo && <p className="mt-1 text-[11px] text-slate-500">{pick.photo.credit}</p>}
                 </div>
               </div>
-              {!regionalOffers && <a
+              {!regionalOffers && pick.url && <a
                 href={pick.url}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
@@ -164,7 +164,12 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
             trackAffiliateClick({ asin: '', productName: pick.model, position: i + 1, location, lang, placement, surface, url: pick.url })
           return (
             <li key={pick.model} className="flex items-start gap-3 md:gap-4">
-              {pick.photo && (
+              {pick.photo && !pick.url && (
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl md:h-24 md:w-24">
+                  <ProductPhotoImage photo={pick.photo} sizes="96px" className="h-full w-full object-contain" />
+                </div>
+              )}
+              {pick.photo && pick.url && (
                 // Same Amazon link as the button; kept out of the tab order and the accessibility tree.
                 <a
                   href={pick.url}
@@ -184,7 +189,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                 <p className="text-[15px] font-bold leading-snug text-slate-900 md:text-base">{pick.model}</p>
                 {pick.why && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-700 md:line-clamp-none">{pick.why}</p>}
                 {pick.photo && <p className="mt-1 hidden text-[11px] text-slate-500 md:block">{pick.photo.credit}</p>}
-                <a
+                {pick.url && (<a
                   href={pick.url}
                   target="_blank"
                   rel="sponsored nofollow noopener noreferrer"
@@ -193,7 +198,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                   className="mt-2 inline-flex min-h-10 items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white transition-colors hover:bg-brand-700 active:bg-brand-700"
                 >
                   {labels.button} →
-                </a>
+                </a>)}
                 <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement === 'quick_answer' ? 'verdict' : 'pick'} />
                 <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} slot="pick" className="mt-2" />
               </div>

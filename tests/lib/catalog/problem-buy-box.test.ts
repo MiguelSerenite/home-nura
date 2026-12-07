@@ -18,6 +18,7 @@ describe('problem page buy box', () => {
         if (!box) continue
         const market = amazonMarket(lang)
         for (const pick of box.picks) {
+          if (!pick.url && (lang === 'us' || lang === 'ca')) continue
           const url = new URL(pick.url)
           expect(url.origin, `${problem.slug} ${lang}`).toBe(market.baseUrl)
           expect(url.searchParams.get('tag'), `${problem.slug} ${lang}`).toBe(market.tag)

@@ -72,7 +72,7 @@ export default function ArticleModelLinks({
               )}
               <span className="text-sm font-semibold text-slate-900">{model.name}</span>
             </span>
-            <a
+            {model.url && (<a
               href={model.url}
               target="_blank"
               rel="sponsored nofollow noopener noreferrer"
@@ -92,7 +92,7 @@ export default function ArticleModelLinks({
               className="inline-flex min-h-12 shrink-0 items-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white hover:bg-brand-700 active:bg-brand-700 transition-colors"
             >
               {labels.button} →
-            </a>
+            </a>)}
             <BrandOfferLink model={model.name} lang={lang} position={i + 1} slot={isBottom ? 'bottom-model' : 'mid-model'} />
           </li>
         ))}

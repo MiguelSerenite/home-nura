@@ -1,12 +1,11 @@
-import { amazonMarketModelUrl } from '@/lib/amazon'
-import { hasMarketDecision, isMarketName, marketAsinOf, marketDecision, type NorthAmericanMarket } from '@/lib/market-models'
+import { hasMarketDecision, isMarketName, marketDecision, marketModelUrl, type NorthAmericanMarket } from '@/lib/market-models'
 
 export interface RegionalArticleOffer {
   name: string
   url: string
 }
 
-/** Use the exact local model name with the market's existing Global Earning link. */
+/** Use verified local offers for the exact regional models. */
 export function regionalArticleOffers(models: readonly string[], market: NorthAmericanMarket): RegionalArticleOffer[] {
   const names = new Set<string>()
   for (const model of models) {
@@ -15,8 +14,8 @@ export function regionalArticleOffers(models: readonly string[], market: NorthAm
       : hasMarketDecision(market, model) ? marketDecision(market, model).name : null
     if (name) names.add(name)
   }
-  return [...names].map((name) => ({
-    name,
-    url: amazonMarketModelUrl({ model: name, asin: marketAsinOf(market, name) }, market),
-  }))
+  return [...names].flatMap((name) => {
+    const url = marketModelUrl(market, name)
+    return url ? [{ name, url }] : []
+  })
 }

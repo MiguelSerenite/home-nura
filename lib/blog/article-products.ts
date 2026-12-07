@@ -1,4 +1,4 @@
-import { amazonProductUrl, amazonSearchUrl } from '@/lib/amazon'
+import { amazonSearchUrl } from '@/lib/amazon'
 import { resolveLang } from '@/lib/i18n'
 import { isNorthAmericanMarket, isSoldAsIs, marketDecision, type NorthAmericanMarket } from '@/lib/market-models'
 import { catalogAsinOf, offerForEuropeanModel } from '@/lib/market-models/offers'
@@ -178,9 +178,7 @@ function marketModelLink(name: string, market: NorthAmericanMarket, cited: boole
   const decision = marketDecision(market, name)
   const offer = isSoldAsIs(decision) ? offerForEuropeanModel(name, market) : null
   if (!offer) return { name, label: name, url: '', ...(asin ? { asin } : {}), cited, unlinked: true }
-  // A catalog product the market sells keeps its own amazon.fr page.
-  const url = asin ? amazonProductUrl(asin, market) : offer.url
-  return { name, label: offer.name, url, ...(asin ? { asin } : {}), cited }
+  return { name, label: offer.name, url: offer.url, ...(asin ? { asin } : {}), cited, ...(!offer.url ? { unlinked: true } : {}) }
 }
 
 /**

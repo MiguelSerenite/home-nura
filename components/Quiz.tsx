@@ -880,7 +880,7 @@ export default function Quiz({ products, currentLang }: QuizProps) {
                       {recommendation.title}
                     </h3>
                     <p className="text-sm text-slate-500 mb-5">{recommendation.bestFor}</p>
-                    <a
+                    {recommendation.url && (<a
                       href={recommendation.url}
                       target="_blank"
                       rel="sponsored nofollow noopener noreferrer"
@@ -900,7 +900,7 @@ export default function Quiz({ products, currentLang }: QuizProps) {
                       className="block w-full rounded-full bg-brand-600 px-5 py-3 text-sm font-bold text-white hover:bg-brand-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
                     >
                       {t.seePrice}
-                    </a>
+                    </a>)}
                     <AmazonDisclosure lang={currentLang} className="mt-4 text-xs text-slate-500" />
                   </div>
                 </div>

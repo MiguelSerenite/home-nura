@@ -18,8 +18,8 @@ const pick = (asin: string | null): MarketPagePick => ({
 })
 
 describe('market page Amazon links', () => {
-  it('link the ASIN directly on the two markets whose store is the reader’s own (amazon.fr, amazon.it)', () => {
-    expect(AMAZON_OWN_STORE_MARKETS).toEqual(['fr', 'it'])
+  it('links the ASIN directly in the four markets with a local storefront', () => {
+    expect(AMAZON_OWN_STORE_MARKETS).toEqual(['fr', 'it', 'us', 'ca'])
     expect(marketPickUrl(pick('B0TESTAAA1'), 'fr')).toBe('https://www.amazon.fr/dp/B0TESTAAA1?tag=homenuraen05-21')
     expect(marketPickUrl(pick('B0TESTAAA1'), 'it')).toBe('https://www.amazon.it/dp/B0TESTAAA1?tag=homenurait-21')
   })
@@ -27,14 +27,21 @@ describe('market page Amazon links', () => {
   it('search the exact model on the locale’s link store otherwise, with its tracking ID', () => {
     expect(marketPickUrl(pick(null), 'it')).toBe('https://www.amazon.it/s?k=Acme+Fryer+A1&tag=homenurait-21')
     expect(marketPickUrl(pick(null), 'fr')).toBe('https://www.amazon.fr/s?k=Acme+Fryer+A1&tag=homenuraen05-21')
-    // An amazon.de / amazon.com ASIN means nothing on amazon.fr: Global Earning forwards a search.
-    for (const lang of ['de', 'en', 'es', 'nl', 'pl', 'sv', 'us', 'ca'] as const) {
+    // An amazon.de ASIN means nothing on amazon.fr: Global Earning forwards a search.
+    for (const lang of ['de', 'en', 'es', 'nl', 'pl', 'sv'] as const) {
       const url = new URL(marketPickUrl(pick('B0TESTAAA1'), lang))
       expect(url.origin, lang).toBe('https://www.amazon.fr')
       expect(url.pathname, lang).toBe('/s')
       expect(url.searchParams.get('k'), lang).toBe('Acme Fryer A1')
       expect(url.searchParams.get('tag'), lang).toBe(amazonMarket(lang).tag)
     }
+  })
+
+  it('requires a local ASIN and omits European-voltage offers on US and Canadian pages', () => {
+    expect(marketPickUrl(pick('B0TESTAAA1'), 'us')).toBe('https://www.amazon.com/dp/B0TESTAAA1?tag=homenuraus-21')
+    expect(marketPickUrl(pick('B0TESTAAA1'), 'ca')).toBe('https://www.amazon.ca/dp/B0TESTAAA1?tag=homenuraca-21')
+    expect(marketPickUrl(pick(null), 'ca')).toBe('')
+    expect(marketPickUrl({ ...pick('B0TESTAAA1'), specs: { Voltage: '220–240 V' } }, 'us')).toBe('')
   })
 
   it('search amazon.it for a catalog ASIN it lacks', () => {
@@ -46,7 +53,9 @@ describe('market page Amazon links', () => {
   it('send every pick of every page to its locale market', () => {
     const problems = getMarketPages().flatMap((page) =>
       page.picks.flatMap((p) => {
-        const url = new URL(marketPickUrl(p, page.locale))
+        const href = marketPickUrl(p, page.locale)
+        if (!href && (page.locale === 'us' || page.locale === 'ca')) return []
+        const url = new URL(href)
         const market = amazonMarket(page.locale)
         return url.origin === market.baseUrl && url.searchParams.get('tag') === market.tag ? [] : [`${marketPageHref(page)}: ${url.href}`]
       }),

@@ -127,10 +127,12 @@ describe('Black Friday picks', () => {
   it('links every pick to the locale market, product page when the ASIN is known', () => {
     for (const { lang, category } of PAGES) {
       for (const pick of getBlackFridayPicks(category, lang)) {
+        if (isNorthAmericanMarket(lang)) {
+          expect(pick.url).toBe(pick.asin ? `${amazonMarket(lang).baseUrl}/dp/${pick.asin}?tag=${amazonMarket(lang).tag}` : '')
+          continue
+        }
         expect(pick.url, `${lang}/${pick.model}`).toMatch(marketLink(lang))
         if (pick.asin) expect(pick.url).toBe(amazonProductUrl(pick.asin, lang))
-        // US / Canada: a search for the North-American name the page shows.
-        else if (isNorthAmericanMarket(lang)) expect(pick.url).toBe(amazonSearchUrl(pick.model, lang))
         else expect(pick.url).toBe(amazonSearchUrl(blackFridayPickRefs(category, lang).find((r) => r.model === pick.model)!.model, lang))
       }
     }

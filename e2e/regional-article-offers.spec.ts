@@ -29,8 +29,7 @@ for (const { country, market, name } of CASES) {
       expect(url.origin).toBe(baseUrl)
       expect(url.searchParams.get('tag')).toBe(tag)
       if (market !== 'en') {
-        expect(url.pathname).toBe('/s')
-        expect(url.searchParams.get('k')).toBeTruthy()
+        expect(url.pathname).toMatch(/^\/dp\/[A-Z0-9]{10}$/)
       }
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)

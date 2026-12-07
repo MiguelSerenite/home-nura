@@ -53,6 +53,8 @@ export default function AffiliateLink({
   surface,
   manufacturerUrl,
 }: AffiliateLinkProps) {
+  if (!href) return null
+
   return (
     <>
     <a

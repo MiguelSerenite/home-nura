@@ -121,7 +121,7 @@ export default function ComparisonTable({ products, dict, lang = 'fr' }: Compari
                   <span className="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full">{p.bestFor}</span>
                 </td>
                 <td className="px-6 py-5">
-                  <a
+                  {p.url && (<a
                     href={p.url}
                     target="_blank"
                     rel="sponsored nofollow noopener noreferrer"
@@ -141,7 +141,7 @@ export default function ComparisonTable({ products, dict, lang = 'fr' }: Compari
                     className="inline-flex px-5 py-2 bg-brand-600 text-white text-xs font-bold rounded-full hover:bg-brand-700 transition-colors"
                   >
                     {dict.buy_button}
-                  </a>
+                  </a>)}
                 </td>
               </tr>
             ))}
@@ -177,7 +177,7 @@ export default function ComparisonTable({ products, dict, lang = 'fr' }: Compari
                 <div>
                   <span className="block text-sm font-semibold text-slate-700">{p.capacity}</span>
                 </div>
-                <a
+                {p.url && (<a
                   href={p.url}
                   target="_blank"
                   rel="sponsored nofollow noopener noreferrer"
@@ -197,7 +197,7 @@ export default function ComparisonTable({ products, dict, lang = 'fr' }: Compari
                   className="inline-flex min-h-12 items-center px-5 bg-brand-600 text-white text-sm font-bold rounded-full hover:bg-brand-700 active:bg-brand-700 transition-colors"
                 >
                   {dict.buy_button}
-                </a>
+                </a>)}
               </div>
             </div>
 

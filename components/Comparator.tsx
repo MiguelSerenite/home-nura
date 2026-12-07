@@ -252,7 +252,7 @@ export default function Comparator({
                         </ul>
                       </div>
                     </div>
-                    <a
+                    {product.url && (<a
                       href={product.url}
                       target="_blank"
                       rel="sponsored nofollow noopener noreferrer"
@@ -272,7 +272,7 @@ export default function Comparator({
                       className="mt-5 block w-full rounded-full bg-brand-600 px-4 py-3 text-center text-xs md:text-sm font-bold text-white hover:bg-brand-700 transition-colors"
                     >
                       {t.viewOnAmazon}
-                    </a>
+                    </a>)}
                   </div>
                 </>
               ) : (

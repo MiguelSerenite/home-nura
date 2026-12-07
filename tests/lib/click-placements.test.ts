@@ -159,7 +159,8 @@ describe('placement in rendered blocks', () => {
     expectAll(renderedPlacements(card), 'card')
     // A plain function component without hooks: called directly, like ProductCard.
     const link = AffiliateLink({ href: p.url, asin: p.asin, productName: p.title, location: 'product_card', placement: 'picks', lang: 'fr', children: 'Amazon' })
-    expectAll(renderedPlacements(link), 'picks')
+    expect(link).not.toBeNull()
+    expectAll(renderedPlacements(link!), 'picks')
   })
 
   it('Black Friday picks, event page and Prime trial', () => {

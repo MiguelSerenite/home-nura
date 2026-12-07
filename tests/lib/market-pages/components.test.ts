@@ -10,7 +10,7 @@ import { AUTHORS } from '@/lib/authors'
 import { getMarketPages, marketPageHref } from '@/lib/market-pages/data'
 import type { MarketPage } from '@/lib/market-pages/types'
 import { MARKET_PAGE_UI } from '@/lib/market-pages/ui'
-import { pickName } from '@/lib/pick-names'
+import { marketPickUrl } from '@/lib/market-pages/picks'
 import type { Lang } from '@/lib/i18n'
 import ca from '@/dictionaries/ca.json'
 import de from '@/dictionaries/de.json'
@@ -26,7 +26,7 @@ import us from '@/dictionaries/us.json'
 const DICTS: Record<Lang, { buy_button: string; faq_title: string }> = { ca, de, en, es, fr, it: it_, nl, pl, sv, us }
 /** Text as React escapes it in the markup. */
 const escaped = (text: string) => renderToStaticMarkup(createElement(Fragment, null, text))
-const AMAZON_LINK = /<a [^>]*href="https:\/\/www\.amazon\.(?:fr|it)\/[^"]*"[^>]*>/g
+const AMAZON_LINK = /<a [^>]*href="https:\/\/www\.amazon\.(?:fr|it|com|ca)\/[^"]*"[^>]*>/g
 const AMAZON_IMAGE_HOST = /media-amazon\.com|images-amazon\.com|ssl-images-amazon/i
 
 function render(page: MarketPage): string {
@@ -48,7 +48,8 @@ describe.each(pages.map((page) => [marketPageHref(page), page] as const))('%s', 
   const html = render(page)
   const dict = DICTS[page.locale]
   /** Blocks of Amazon links this page has. */
-  const amazonBlocks = [...(page.picks.length > 0 ? ['picks'] : []), ...(page.comparison.rows.length > 0 && page.picks.length > 0 ? ['comparison'] : [])]
+  const hasOffers = page.picks.some((pick) => marketPickUrl(pick, page.locale))
+  const amazonBlocks = hasOffers ? ['picks', ...(page.comparison.rows.length > 0 ? ['comparison'] : [])] : []
 
   it('puts the answer first, then picks, table, ranking, body, testers, FAQ, sources and related links', () => {
     const order = [

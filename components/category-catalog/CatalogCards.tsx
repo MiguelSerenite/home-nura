@@ -39,7 +39,12 @@ export default function CatalogCards({
         return (
           <li key={entry.id} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4">
             <div className="flex items-start gap-3">
-              {entry.photo && (
+              {entry.photo && !entry.url && (
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl">
+                  <ProductPhotoImage photo={entry.photo} sizes="80px" className="h-full w-full object-contain" />
+                </div>
+              )}
+              {entry.photo && entry.url && (
                 // Same Amazon link as the button; kept out of the tab order and the accessibility tree.
                 <a
                   href={entry.url}
@@ -69,7 +74,7 @@ export default function CatalogCards({
             </ul>
             {entry.photo && <p className="mt-2 text-[11px] text-slate-500">{entry.photo.credit}</p>}
             <div className="mt-auto pt-4">
-              <a
+              {entry.url && (<a
                 href={entry.url}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
@@ -78,7 +83,7 @@ export default function CatalogCards({
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-700 active:bg-brand-700"
               >
                 {ui.button} →
-              </a>
+              </a>)}
               <CoolblueOfferSlot offers={offers?.[entry.name]} model={entry.name} lang={lang} position={i + 1} slot="catalog" className="mt-3" />
             </div>
           </li>

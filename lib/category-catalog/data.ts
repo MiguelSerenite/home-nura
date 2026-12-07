@@ -4,6 +4,7 @@
  * problem listed.
  */
 import { amazonMarketModelUrl } from '@/lib/amazon'
+import { isNorthAmericanMarket, marketModelUrl } from '@/lib/market-models'
 import type { Lang } from '@/lib/i18n'
 import { productPhoto } from '@/lib/product-images'
 import { CATEGORY_CATALOG_FILES, type CatalogFile } from './registry'
@@ -66,7 +67,7 @@ export function getCatalogEntries(
         segment: m.segment,
         bestFor: m.bestFor[lang] as string,
         facts: m.facts[lang] as readonly string[],
-        url: amazonMarketModelUrl({ model: name, asin: m.asin }, lang),
+        url: isNorthAmericanMarket(lang) ? marketModelUrl(lang, name) : amazonMarketModelUrl({ model: name, asin: m.asin }, lang),
         ...(photo ? { photo } : {}),
       }
     })

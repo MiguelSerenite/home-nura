@@ -14,13 +14,13 @@ import { productPhoto } from '@/lib/product-images'
 import type { ProductPhoto } from '@/lib/product-photo'
 import { staticProducts } from '@/lib/products'
 import { smartKitchenStaticProducts } from '@/lib/smart-kitchen-products'
-import { marketDecision, marketModelUrl, soldAsIsSources, type NorthAmericanMarket } from './index'
+import { marketDecision, marketModelUrl, soldAsIsSources, verifiedMarketAsinOf, type NorthAmericanMarket } from './index'
 
 export interface MarketOffer {
   /** Canonical North-American name: the label of every buy link. */
   readonly name: string
   readonly url: string
-  /** amazon.fr ASIN of the catalog product the link opens (sold as is in the market). */
+  /** Verified ASIN of the offer on its local store. */
   readonly asin?: string
   /** Official photo of that same product, when the manifest has one. */
   readonly photo?: ProductPhoto
@@ -40,14 +40,14 @@ export function catalogAsinOf(europeanModel: string): string | undefined {
 export function offerForMarketName(name: string, market: NorthAmericanMarket): MarketOffer {
   const sources = soldAsIsSources(market, name)
   const catalogSource = sources.find((model) => catalogAsinOf(model))
-  const asin = catalogSource ? catalogAsinOf(catalogSource) : undefined
   const photo = [...(catalogSource ? [catalogSource] : []), ...sources]
     .map((model) => productPhoto({ asin: catalogAsinOf(model), name: model }, market, name))
     .find((p) => p !== undefined)
+  const verifiedAsin = verifiedMarketAsinOf(market, name)
   return {
     name,
-    url: marketModelUrl(market, name, asin),
-    ...(asin ? { asin } : {}),
+    url: marketModelUrl(market, name),
+    ...(verifiedAsin ? { asin: verifiedAsin } : {}),
     ...(photo ? { photo } : {}),
   }
 }

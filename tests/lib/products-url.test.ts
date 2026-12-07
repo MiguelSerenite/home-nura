@@ -17,16 +17,12 @@
 import { describe, it, expect } from 'vitest'
 import { AMAZON_MISSING_ASINS, amazonMarket } from '@/lib/amazon'
 import { staticProducts, getStaticProducts } from '@/lib/products'
+import { isNorthAmericanMarket, marketModelUrl } from '@/lib/market-models'
 import { LANGUAGES } from '@/lib/i18n'
 
 // Amazon ASINs are always 10 characters, uppercase alphanumeric.
 // Historically pre-2000 books used ISBN-10 which are the same shape.
 const ASIN_PATTERN = /^[A-Z0-9]{10}$/
-
-// Each locale links to its market (lib/amazon.ts, values pinned in
-// tests/lib/amazon-search.test.ts): amazon.it with homenurait-21 for
-// Italian, amazon.fr with the locale's tracking ID everywhere else (Amazon
-// Global Earning sends foreign readers to their own store).
 
 describe('product ASIN integrity', () => {
   it('every staticProduct has a 10-char uppercase alphanumeric ASIN', () => {
@@ -51,6 +47,7 @@ describe('outbound URL per locale', () => {
   for (const lang of LANGUAGES) {
     describe(`locale: ${lang}`, () => {
       const resolved = getStaticProducts(lang)
+      const linked = resolved.filter((product) => product.url)
       const market = amazonMarket(lang)
       const missing: Readonly<Record<string, string>> = AMAZON_MISSING_ASINS[lang] ?? {}
 
@@ -59,21 +56,25 @@ describe('outbound URL per locale', () => {
       })
 
       it('every URL is a parseable HTTPS URL', () => {
-        for (const product of resolved) {
+        for (const product of linked) {
           const url = new URL(product.url)
           expect(url.protocol, `${lang} / ${product.asin}`).toBe('https:')
         }
       })
 
       it('every URL points at the locale store', () => {
-        for (const product of resolved) {
+        for (const product of linked) {
           const url = new URL(product.url)
           expect(url.origin, `${lang} / ${product.asin} — wrong store`).toBe(market.baseUrl)
         }
       })
 
-      it('every URL path carries the product ASIN, or searches a model the store lacks', () => {
-        for (const product of resolved) {
+      it('every URL path carries the appropriate product ASIN, or searches in eligible European stores', () => {
+        if (isNorthAmericanMarket(lang)) {
+          for (const product of resolved) expect(product.url).toBe(marketModelUrl(lang, product.title))
+          return
+        }
+        for (const product of linked) {
           const url = new URL(product.url)
           if (product.asin in missing) {
             expect(url.pathname, `${lang} / ${product.asin}`).toBe('/s')
@@ -85,7 +86,7 @@ describe('outbound URL per locale', () => {
       })
 
       it('every URL carries the locale tracking ID', () => {
-        for (const product of resolved) {
+        for (const product of linked) {
           const tag = new URL(product.url).searchParams.get('tag')
           expect(tag, `${lang} / ${product.asin} — wrong or missing tag`).toBe(market.tag)
         }
