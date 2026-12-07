@@ -18,7 +18,7 @@ const OTHER_LOCALES = ['fr', 'en', 'de', 'es', 'it', 'nl', 'pl', 'sv', 'us', 'ca
 /** Store and tracking ID of each locale's links (lib/amazon.ts). */
 const STORE: Readonly<Record<string, [string, string]>> = {
   fr: ['https://www.amazon.fr', 'homenuraen05-21'],
-  en: ['https://www.amazon.fr', 'homenurauk-21'],
+  en: ['https://www.amazon.fr', 'homenuraen05-21'],
   de: ['https://www.amazon.fr', 'homenurade-21'],
   es: ['https://www.amazon.fr', 'homenuraes-21'],
   it: ['https://www.amazon.it', 'homenurait-21'],

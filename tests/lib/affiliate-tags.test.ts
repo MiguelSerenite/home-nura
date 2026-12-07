@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { amazonMarket } from '@/lib/amazon'
+import { AMAZON_TAGS, amazonMarket } from '@/lib/amazon'
 import { amazonBlackFridayUrl, getBlackFridayPages, getBlackFridayPicks, primeTrialUrl } from '@/lib/black-friday'
 import { getAllArticles } from '@/lib/blog'
 import { getArticleAffiliateModels, getArticleRecommendations } from '@/lib/blog/article-products'
@@ -93,7 +93,7 @@ describe('Amazon affiliate links in the source', () => {
   it('keeps every locale separate from Homavise tracking IDs', () => {
     const tags = LANGUAGES.map((lang) => amazonMarket(lang).tag)
     expect(tags.every((tag) => tag.startsWith('homenura'))).toBe(true)
-    expect(new Set(tags).size).toBe(LANGUAGES.length)
+    expect(new Set(AMAZON_TAGS)).toEqual(ACCOUNT_TAGS)
   })
 
   it('give every locale its own market', () => {

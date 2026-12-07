@@ -72,7 +72,7 @@ it('preserves the Reolink distinction between the battery doorbell and a bundle 
 
 it('uses a named UK variant and an eligible link only inside the UK cohort', async () => {
   const name = 'Ninja Foodi FlexDrawer 10.4L Dual Zone'
-  const original = 'https://www.amazon.fr/dp/B0CFL49C1J?tag=homenurauk-21'
+  const original = 'https://www.amazon.fr/dp/B0CFL49C1J?tag=homenuraen05-21'
   const model = { name, url: original }
   const offer = { ...OFFER, href: 'https://www.amazon.co.uk/dp/B0C9JD2B4D?tag=homenurauk-21', displayAmount: '£99' }
   const guide = '/en/guides/airfryers'

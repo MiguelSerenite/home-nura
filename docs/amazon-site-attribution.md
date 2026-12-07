@@ -8,7 +8,7 @@ deployed to production; the deployment timestamp is the cutover.
 | Market | Homenura | Homavise (unchanged) |
 | --- | --- | --- |
 | FR | homenuraen05-21 | homavisefr-21 |
-| UK | homenurauk-21 | homaviseuk-21 |
+| UK | homenurauk-21 on amazon.co.uk, homenuraen05-21 on amazon.fr | homaviseuk-21 |
 | DE | homenurade-21 | homavisede-21 |
 | ES | homenuraes-21 | homavisees-21 |
 | IT | homenurait-21 | homaviseit-21 |
@@ -23,8 +23,7 @@ traffic and orders by site. The account/store total combines both sites.
 Keep all old IDs: past international traffic and orders may belong to either
 site and cannot be reattributed retrospectively. Previously opened or cached
 links and delayed orders may still appear under old IDs after the cutover.
-These IDs distinguish sites and language versions, not individual pages.
+These IDs distinguish sites, with the French and English editions sharing the same Amazon.fr tracking ID. Affiliate click events still identify the English edition and link destination.
 
-The Amazon destination stores, product ASINs, fallback searches and Global
-Earning routing are unchanged. The Dutch name without a numeric suffix was
+Verified British Creators API offers link to amazon.co.uk. English Amazon.fr fallback links use the French store ID and can use Global Earning. The Dutch name without a numeric suffix was
 unavailable; Amazon created `homenuranl03-21` instead.

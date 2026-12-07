@@ -20,13 +20,15 @@
  *   on amazon.it (Store ID homenuraen05-21) offers that tracking ID, so
  *   direct amazon.it links are verified. Catalog ASINs amazon.it does not
  *   carry (AMAZON_MISSING_ASINS) link to a search for the model instead.
- * - Every other locale links to amazon.fr with its own tracking ID. Amazon
+ * - English fallback links use the French store ID on amazon.fr. Verified
+ *   British Creators API offers use the British tracking ID on amazon.co.uk.
+ * - The remaining locales link to amazon.fr with their own tracking IDs. Amazon
  *   "Global Earning" (https://www.amazon.fr/b?node=219770841031, read on
  *   31/10/2026): a shopper from the US, CA, UK, DE, IT, ES, NL, PL or SE
  *   who clicks an amazon.fr Associate link is sent to the same or a similar
  *   product (else a search) on their local store, and the commission goes
  *   to this same French account; the tracking ID reports it per market.
- *   Direct links to the other local stores are not verified yet.
+ *   Direct links to the remaining local stores are not verified yet.
  * - The Swedish (sv, homenurase-21), US (us, homenuraus-21) and Canadian
  *   (ca, homenuraca-21) versions are among them: their links go to
  *   amazon.fr and Global Earning sends readers on to amazon.se, amazon.com
@@ -64,13 +66,17 @@ export interface AmazonMarket {
 export const AMAZON_STORE_ID = 'homenuraen05-21'
 
 const AMAZON_FR = { baseUrl: 'https://www.amazon.fr', marketplace: 'amazon.fr' } as const
-export const AMAZON_UK_DIRECT = { baseUrl: 'https://www.amazon.co.uk', marketplace: 'amazon.co.uk' } as const
+export const AMAZON_UK_DIRECT = {
+  baseUrl: 'https://www.amazon.co.uk',
+  marketplace: 'amazon.co.uk',
+  tag: 'homenurauk-21',
+} as const
 const AMAZON_IT = { baseUrl: 'https://www.amazon.it', marketplace: 'amazon.it' } as const
 
 /** Store and tracking ID of every language version. */
 export const AMAZON_MARKETS: Readonly<Record<Lang, AmazonMarket>> = {
   fr: { ...AMAZON_FR, market: 'fr', tag: AMAZON_STORE_ID },
-  en: { ...AMAZON_FR, market: 'uk', tag: 'homenurauk-21' },
+  en: { ...AMAZON_FR, market: 'uk', tag: AMAZON_STORE_ID },
   de: { ...AMAZON_FR, market: 'de', tag: 'homenurade-21' },
   es: { ...AMAZON_FR, market: 'es', tag: 'homenuraes-21' },
   it: { ...AMAZON_IT, market: 'it', tag: 'homenurait-21' },
@@ -104,7 +110,9 @@ export const AMAZON_MARKETPLACES: readonly string[] = [
 export const AMAZON_MARKET_CODES: readonly AmazonMarketCode[] = Object.values(AMAZON_MARKETS).map((market) => market.market)
 
 /** Every tracking ID the site links with, for click validation. */
-export const AMAZON_TAGS: readonly string[] = Object.values(AMAZON_MARKETS).map((market) => market.tag)
+export const AMAZON_TAGS: readonly string[] = [
+  ...new Set([...Object.values(AMAZON_MARKETS).map((market) => market.tag), AMAZON_UK_DIRECT.tag]),
+]
 
 /** Intended store for a North American offer routed via Global Earning. */
 export function northAmericanTargetStore(market: 'us' | 'ca'): string {

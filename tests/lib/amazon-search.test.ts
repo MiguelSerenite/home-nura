@@ -1,3 +1,5 @@
+import { parseAffiliateClick } from '@/lib/affiliate-click'
+import { creatorsProductUrl } from '@/lib/amazon-creators/price'
 import { describe, it, expect } from 'vitest'
 import {
   AMAZON_MARKETPLACES,
@@ -21,7 +23,7 @@ import { smartKitchenStaticProducts } from '@/lib/smart-kitchen-products'
 // on Global Earning (amazon.se / amazon.com / amazon.ca are not verified).
 const EXPECTED: Record<Lang, { origin: string; tag: string }> = {
   fr: { origin: 'https://www.amazon.fr', tag: 'homenuraen05-21' },
-  en: { origin: 'https://www.amazon.fr', tag: 'homenurauk-21' },
+  en: { origin: 'https://www.amazon.fr', tag: 'homenuraen05-21' },
   de: { origin: 'https://www.amazon.fr', tag: 'homenurade-21' },
   es: { origin: 'https://www.amazon.fr', tag: 'homenuraes-21' },
   it: { origin: 'https://www.amazon.it', tag: 'homenurait-21' },
@@ -39,10 +41,10 @@ describe('Amazon market table', () => {
     expect(Object.keys(AMAZON_MARKETS).sort()).toEqual([...LANGUAGES].sort())
   })
 
-  it('uses Associates tracking IDs, one per locale', () => {
+  it('uses Associates tracking IDs across locales', () => {
     const tags = LANGUAGES.map((lang) => amazonMarket(lang).tag)
     tags.forEach((tag) => expect(tag).toMatch(ASSOCIATES_TAG))
-    expect(new Set(tags).size).toBe(tags.length)
+    expect(amazonMarket('en').tag).toBe(AMAZON_STORE_ID)
   })
 
   it('matches the tracking IDs verified in Associates Central', () => {
@@ -73,7 +75,7 @@ describe('amazon links', () => {
 
   it('build search pages from the model name', () => {
     expect(amazonSearchUrl('Nuki Smart Lock 4.0', 'fr')).toBe('https://www.amazon.fr/s?k=Nuki+Smart+Lock+4.0&tag=homenuraen05-21')
-    expect(amazonSearchUrl('Nuki Smart Lock 4.0', 'en')).toBe('https://www.amazon.fr/s?k=Nuki+Smart+Lock+4.0&tag=homenurauk-21')
+    expect(amazonSearchUrl('Nuki Smart Lock 4.0', 'en')).toBe('https://www.amazon.fr/s?k=Nuki+Smart+Lock+4.0&tag=homenuraen05-21')
     expect(amazonSearchUrl('Nuki Smart Lock 4.0', 'it')).toBe('https://www.amazon.it/s?k=Nuki+Smart+Lock+4.0&tag=homenurait-21')
   })
 
@@ -134,4 +136,26 @@ describe('catalog ASINs missing from a store', () => {
       expect(amazonProductUrl(asin, 'it')).toBe(`https://www.amazon.it/dp/${asin}?tag=homenurait-21`)
     }
   })
+})
+
+it('keeps the English fallback tag on Amazon.fr and the UK tag only on direct UK offers', () => {
+  const product = 'B0CZPJ1HFP'
+  const french = ['www.amazon.fr', 'homenuraen05-21']
+  for (const href of [
+    amazonProductUrl(product, 'en'),
+    amazonSearchUrl('Ninja DoubleStack', 'en'),
+    amazonPageUrl('/amazonprime', 'en', { tag: 'homenurauk-21' }),
+  ]) {
+    const url = new URL(href)
+    expect([url.hostname, url.searchParams.get('tag')]).toEqual(french)
+    expect(url.searchParams.getAll('tag')).toEqual([french[1]])
+  }
+  const direct = new URL(creatorsProductUrl('B0CXTPK12L', 'en'))
+  expect([direct.hostname, direct.searchParams.get('tag')]).toEqual(['www.amazon.co.uk', 'homenurauk-21'])
+
+  const click = { path: '/en/guides/airfryers', lang: 'en', placement: 'card', model: 'Ninja DoubleStack' }
+  expect(parseAffiliateClick({ ...click, store: 'amazon.fr', tag: 'homenurauk-21' })).toBeNull()
+  expect(parseAffiliateClick({ ...click, store: 'amazon.co.uk', tag: 'homenuraen05-21' })).toBeNull()
+  expect(parseAffiliateClick({ ...click, store: 'amazon.fr', tag: 'homenuraen05-21' })).toMatchObject({ market: 'uk', store: 'amazon.fr' })
+  expect(parseAffiliateClick({ ...click, store: 'amazon.co.uk', tag: 'homenurauk-21' })).toMatchObject({ market: 'uk', store: 'amazon.co.uk' })
 })

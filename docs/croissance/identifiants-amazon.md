@@ -5,7 +5,8 @@ Registre initial à partir du code Home Nura, de la [preuve d’attribution du 6
 | Site | Marché | Famille | Identifiant | Boutique du lien ou preuve de boutique | Création | Vérification |
 | --- | --- | --- | --- | --- | --- | --- |
 | Home Nura | FR | Repli | homenuraen05-21 | amazon.fr | Existait au 06/12 | Associates Central le 06/12, HTML public le 07/12 |
-| Home Nura | UK | Repli | homenurauk-21 | amazon.fr | 06/12/2026 | Associates Central le 06/12, HTML public le 07/12 |
+| Home Nura | UK | Offre directe vérifiée | homenurauk-21 | amazon.co.uk | 06/12/2026 | ID créé dans Associates Central le 06/12 ; une offre directe exige une réponse API au même identifiant et sur amazon.co.uk |
+| Home Nura | UK | Repli Global Earning | homenuraen05-21 | amazon.fr | ID FR existant | Même couple boutique–identifiant que la version FR ; le suivi du site conserve la langue en |
 | Home Nura | IT | Repli | homenurait-21 | amazon.it | 06/12/2026 | Associates Central et SiteStripe IT le 06/12, HTML public le 07/12 |
 | Home Nura | ES | Repli | homenuraes-21 | amazon.fr | 06/12/2026 | Associates Central le 06/12 |
 | Home Nura | DE | Repli | homenurade-21 | amazon.fr | 06/12/2026 | Associates Central le 06/12 |

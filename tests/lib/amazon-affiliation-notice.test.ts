@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { AMAZON_ASSOCIATE_DISCLOSURE } from '@/lib/affiliate-disclosure'
-import { AMAZON_STORE_ID, amazonMarket } from '@/lib/amazon'
+import { AMAZON_STORE_ID, AMAZON_UK_DIRECT, amazonMarket } from '@/lib/amazon'
 import { amazonAffiliationNotice } from '@/lib/amazon-affiliation-notice'
 import { LANGUAGES } from '@/lib/i18n'
 
@@ -27,6 +27,13 @@ describe('Amazon affiliation notice (legal notice)', () => {
   it.each(LANGUAGES)('%s ends with the exact Associates disclosure', (lang) => {
     const notice = amazonAffiliationNotice(lang)
     expect(notice.endsWith(` ${AMAZON_ASSOCIATE_DISCLOSURE[lang]}`)).toBe(true)
+  })
+
+  it('names both UK destinations and only the UK edition gives the direct UK tracking ID', () => {
+    expect(amazonAffiliationNotice('en')).toContain(`uses ${AMAZON_STORE_ID} for Amazon.fr links and ${AMAZON_UK_DIRECT.tag} for direct Amazon.co.uk offers`)
+    for (const lang of LANGUAGES.filter((value) => value !== 'en')) {
+      expect(amazonAffiliationNotice(lang)).not.toContain(AMAZON_UK_DIRECT.tag)
+    }
   })
 
   it('names no other version tracking ID than its own', () => {

@@ -72,6 +72,20 @@ for (const path of paths) {
     }
     const links = await page.locator(path.startsWith('/it/') ? 'a[href*="amazon.it/"]:visible' : 'a[href*="amazon.fr/"]:visible').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
     expect(links.length).toBeGreaterThan(0)
-    expect(links.every((link) => new URL(link).searchParams.get('tag') === (path.startsWith('/de/') ? 'homenurade-21' : path.startsWith('/it/') ? 'homenurait-21' : path.startsWith('/en/') ? 'homenurauk-21' : 'homenuraen05-21'))).toBe(true)
+    expect(links.every((link) => new URL(link).searchParams.get('tag') === (path.startsWith('/de/') ? 'homenurade-21' : path.startsWith('/it/') ? 'homenurait-21' : 'homenuraen05-21'))).toBe(true)
+  })
+}
+
+for (const path of ['/en', '/en/guides/airfryers']) {
+  test(`matches the Amazon tracking ID to the store on ${path}`, async ({ page }) => {
+    await page.goto(path)
+    const hrefs = await page.locator('a[href*="amazon."][href*="tag="]').evaluateAll((anchors) =>
+      anchors.map((anchor) => (anchor as HTMLAnchorElement).href))
+    expect(hrefs.length).toBeGreaterThan(0)
+    for (const href of hrefs) {
+      const url = new URL(href)
+      expect(['www.amazon.fr', 'www.amazon.co.uk']).toContain(url.hostname)
+      expect(url.searchParams.getAll('tag')).toEqual([url.hostname === 'www.amazon.fr' ? 'homenuraen05-21' : 'homenurauk-21'])
+    }
   })
 }
