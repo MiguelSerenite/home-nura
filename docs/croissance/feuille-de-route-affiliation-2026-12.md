@@ -56,6 +56,10 @@ Programmes US à examiner pour une candidature distincte, selon le catalogue et 
 
 ## Recette par publication
 
+Espacer les mises en production d’au moins deux heures et regrouper les lots prêts et testés. Publier immédiatement un correctif qui touche les revenus ou la conformité, par exemple un lien cassé, un identifiant incorrect, une mention absente, une page en erreur ou un prix faux. Vérifier l’ascendance du commit `90c3148` avant toute publication.
+
+Conserver les changements de documentation avec le prochain lot de code. Le contrôle Vercel compare `HEAD` au dernier déploiement réussi **pour la branche**. Il ignore les modifications dans `docs/` et les guides de dépôt `README.md`, `AGENTS.md` et `CLAUDE.md`. Un fichier public, une base Git absente ou divergente, une erreur Git ou un redéploiement du même commit déclenchent une compilation. Aucun réglage du projet Vercel ne fait partie de ce lot.
+
 Contrôler le créneau de production, la base Git, le lint, les tests, la compilation et les liens des pages touchées. Sur le domaine public, vérifier le bon déploiement, titres, descriptions, canoniques, offre, tags, panier d’événements et absence de débordement à 390 px. Les vérifications automatiques d’existence des fiches utilisent leur URL sans tag. IndexNow reçoit seulement les URL modifiées et déjà publiques. Suivre clics qualifiés, part ciblée US/CA, ventes expédiées et commissions par devise. Utiliser des fenêtres comparables après publication et relever les données manquantes.
 
 
