@@ -7,11 +7,13 @@
 
 import Link from 'next/link'
 import { giftGuidePath, homeGiftGuidesFor } from '@/lib/gift-guides'
+import { getChristmasGuideInSeason } from '@/lib/gift-guides/copy/christmas-gifts'
 import { resolveLang } from '@/lib/i18n'
 
 export function GiftGuideHomeBanner({ lang }: { lang: string }) {
   const safeLang = resolveLang(lang)
-  const guides = homeGiftGuidesFor(safeLang)
+  const christmas = getChristmasGuideInSeason(safeLang)
+  const guides = [...(christmas ? [christmas] : []), ...homeGiftGuidesFor(safeLang)]
   if (guides.length === 0) return null
   return (
     <nav aria-label={guides[0].label} className="px-4 sm:px-6 pb-12">

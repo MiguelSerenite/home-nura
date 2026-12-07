@@ -8,6 +8,7 @@ import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import CookieBanner from '@/components/CookieBanner'
 import ArticleProductCTA from '@/components/ArticleProductCTA'
+import ChristmasGiftArticleLink from '@/components/gift-guides/ChristmasGiftArticleLink'
 import { getDictionary } from '../../dictionaries'
 import { getArticleBySlug, getRelatedArticles, getAllArticles } from '@/lib/blog'
 import { getArticleAffiliateModels, getArticleRecommendations } from '@/lib/blog/article-products'
@@ -359,6 +360,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         {contentAfterCta && <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentAfterCta }} />}
 
         {historyFirst && !verdictBeforeImage && verdict}
+
+        <ChristmasGiftArticleLink lang={lang} slug={slug} />
 
         {/* FAQ Section */}
         {articleFaq && articleFaq.length > 0 && (

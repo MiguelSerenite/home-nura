@@ -4,6 +4,7 @@ import { getAllArticles } from '@/lib/blog'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { describe, it, expect } from 'vitest'
 import { GIFT_GUIDES, giftGuidePath } from '@/lib/gift-guides'
+import { CHRISTMAS_LOCALES, CHRISTMAS_PATH, CHRISTMAS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-gifts'
 import sitemap from '@/app/sitemap'
 import { BASE_URL, SITE_LAST_UPDATED_ISO } from '@/lib/seo'
 import { PROBLEMS, categoryLocales, categoryPath, getCategory, getPartiallyIndexableCategories } from '@/lib/catalog'
@@ -26,6 +27,7 @@ const MARKET_PAGE_URLS = new Set(getMarketPages().map((page) => `${BASE_URL}${ma
 const PARTIAL_PATHS = [
   ...BLACK_FRIDAY_CATEGORIES.filter((c) => blackFridayLocales(c).length < LANGUAGES.length).map((c) => blackFridayPath(c.slug)),
   ...GIFT_GUIDES.map(giftGuidePath),
+  CHRISTMAS_PATH,
   ...getPartiallyIndexableCategories().map(categoryPath),
 ]
 const isPartialUrl = (url: string) => PARTIAL_PATHS.some((path) => LANGUAGES.some((lang) => url === `${BASE_URL}/${lang}${path}`))
@@ -103,6 +105,16 @@ describe('app/sitemap.ts', () => {
     const countFor = (lang: string) =>
       shared.filter((u) => u === `${BASE_URL}/${lang}` || u.startsWith(`${BASE_URL}/${lang}/`)).length
     for (const lang of LANGS) expect(countFor(lang), lang).toBe(countFor('fr'))
+  })
+
+  it('lists the Christmas guides for the published markets with reciprocal alternates', () => {
+    const expected = CHRISTMAS_LOCALES.map((lang) => BASE_URL + '/' + lang + CHRISTMAS_PATH).sort()
+    const christmas = entries.filter((entry) => entry.url.endsWith(CHRISTMAS_PATH))
+    expect(christmas.map((entry) => entry.url).sort()).toEqual(expected)
+    for (const entry of christmas) {
+      expect([...new Set(Object.values(entry.alternates?.languages ?? {}))].sort()).toEqual(expected)
+      expect(entry.lastModified).toEqual(new Date(CHRISTMAS_REVIEW_DATE))
+    }
   })
 
   it('lists the floor-care hub and guides for the US and Canada only, paired en-US ↔ en-CA without x-default', () => {

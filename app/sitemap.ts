@@ -26,6 +26,7 @@ import {
   problemImages,
   smartKitchenCategoryImages,
 } from '@/lib/sitemap-images'
+import { CHRISTMAS_LOCALES, CHRISTMAS_PATH, CHRISTMAS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-gifts'
 import { GIFT_GUIDES, SEASONAL_PAGES_UPDATED_ISO, giftGuidePath } from '@/lib/gift-guides'
 
 /** Manufacturer photos a page renders, per locale (<image:image> entries). */
@@ -239,6 +240,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ),
     )
   }
+
+  entries.push(...localized(CHRISTMAS_PATH, CHRISTMAS_LOCALES, {
+    lastModified: new Date(CHRISTMAS_REVIEW_DATE), changeFrequency: 'weekly', priority: 0.7,
+  }))
 
   // Floor-care hub and guides: US and Canadian versions only, each listing
   // its own models. hreflang pairs en-US with en-CA, without x-default

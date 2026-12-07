@@ -5,6 +5,8 @@
  */
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
+import { chromium, type Page } from '@playwright/test'
 import { AWIN_PUBLISHER_ID, BRAND_PROGRAMMES } from '@/lib/merchant-offers/types'
 import { BASE_URL } from '@/lib/seo'
 
@@ -54,6 +56,18 @@ async function pool<T>(items: readonly T[], processItem: (item: T) => Promise<vo
   }
 }
 
+async function productionResponse(page: Page, path: string) {
+  for (let attempt = 0; ; attempt++) {
+    const response = await page.goto(BASE_URL + path, { waitUntil: 'domcontentloaded', timeout: 20000 })
+    if (!response) throw new Error('Empty response for ' + path)
+    if (response.status() !== 429 || attempt >= 2) return response
+    const reset = await response.headerValue('retry-after')
+    const seconds = reset && /^\d+$/.test(reset) ? Number(reset) : reset ? (Date.parse(reset) - Date.now()) / 1000 : 3
+    if (Number.isFinite(seconds) && seconds > 45) return response
+    await delay(1000 * (Number.isFinite(seconds) ? Math.max(1, seconds) : 3))
+  }
+}
+
 async function main() {
   const destinations = new Set<string>()
   const pages = new Map<string, string[]>()
@@ -72,13 +86,21 @@ async function main() {
   if (!anchors) throw new Error('The local build did not render any brand offers')
   console.log(anchors + ' liens sur ' + pages.size + ' pages, ' + destinations.size + ' fiches distinctes')
   if (PRODUCTION) {
-    await pool([...pages], async ([path, expected]) => {
-      const response = await fetch(BASE_URL + path, { signal: AbortSignal.timeout(20000) })
-      const live = offersIn(await response.text()).map((offer) => offer.href).sort()
-      if (response.status !== 200 || JSON.stringify(live) !== JSON.stringify(expected)) {
-        throw new Error('Production incompatible pour ' + path + ' (HTTP ' + response.status + ')')
+    const browser = await chromium.launch()
+    try {
+      const page = await browser.newPage({ extraHTTPHeaders: { DNT: '1' } })
+      await page.route('**/_vercel/insights/**', (route) => route.abort())
+      for (const [path, expected] of pages) {
+        const response = await productionResponse(page, path)
+        const live = offersIn(await response.text()).map((offer) => offer.href).sort()
+        if (response.status() !== 200 || JSON.stringify(live) !== JSON.stringify(expected)) {
+          throw new Error('Production incompatible pour ' + path + ' (HTTP ' + response.status() + ')')
+        }
+        await delay(250)
       }
-    })
+    } finally {
+      await browser.close()
+    }
     console.log('Tous les liens Awin publics correspondent au HTML compilé')
   }
   if (MERCHANTS) {

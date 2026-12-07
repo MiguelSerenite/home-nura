@@ -6,6 +6,7 @@
  */
 
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import Navbar from '@/components/Navbar'
 import FaqSection from '@/components/FaqSection'
 import { SectionHero, SiteFooter } from '@/components/ui'
@@ -16,7 +17,7 @@ import { UI } from '@/lib/black-friday/copy/ui'
 import { giftGuideCards, giftGuidePath, type GiftGuide } from '@/lib/gift-guides'
 import { buildBreadcrumbListSchema, buildClusterItemListSchema } from '@/lib/seo'
 
-export default function GiftGuidePage({ guide }: { guide: GiftGuide }) {
+export default function GiftGuidePage({ guide, children }: { guide: GiftGuide; children?: ReactNode }) {
   const { lang } = guide
   const ui = UI[lang]
   const path = giftGuidePath(guide)
@@ -50,10 +51,11 @@ export default function GiftGuidePage({ guide }: { guide: GiftGuide }) {
       <main id="main">
         <BlackFridayBreadcrumb items={[{ name: ui.home, href: `/${lang}` }, { name: guide.label }]} />
 
-        <SectionHero title={guide.h1}>
+        <SectionHero title={guide.h1} className="[overflow-wrap:anywhere]">
           <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-600">{guide.intro}</p>
         </SectionHero>
 
+        {children}
         <section aria-labelledby="gift-categories" className="max-w-6xl mx-auto px-4 md:px-6 pb-14">
           <h2 id="gift-categories" className="mb-6 text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
             {guide.categoriesTitle}

@@ -10,6 +10,7 @@
 import { getAllArticles } from '@/lib/blog'
 import { blackFridayPath, getBlackFridayPages } from '@/lib/black-friday'
 import { giftGuidePath, giftGuidesFor } from '@/lib/gift-guides'
+import { CHRISTMAS_LOCALES, CHRISTMAS_PATH } from '@/lib/gift-guides/copy/christmas-gifts'
 import {
   PROBLEMS,
   categoryPath,
@@ -74,6 +75,7 @@ function sharedPages(lang: Lang): [string, string | null][] {
     ...getBlackFridayPages(lang).map((page): [string, string] => [page.path, page.copy.name]),
     // Gift guides: one locale each (Sinterklaas, Boxing Day, Reyes).
     ...giftGuidesFor(lang).map((guide): [string, string] => [giftGuidePath(guide), guide.label]),
+    ...((CHRISTMAS_LOCALES as readonly Lang[]).includes(lang) ? [[CHRISTMAS_PATH, null] as [string, null]] : []),
   ]
 }
 
