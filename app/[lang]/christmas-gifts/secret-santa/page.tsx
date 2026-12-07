@@ -37,6 +37,7 @@ export default async function SecretSantaPage({ params }: { params: Promise<{ la
   const market = christmasPriceMarket(guide.lang)
   if (!market) return <GiftGuidePage guide={guide} parent={hub} relatedGuide={hub} />
 
+  // Budget offers make their credentials and price checks at request time.
   await connection()
   const prices = await christmasAmazonPrices(market, secretSantaCandidates(market).map(({ url }) => url))
   const picks = verifiedSecretSantaOffers(market, prices)

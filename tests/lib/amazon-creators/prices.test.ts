@@ -64,21 +64,38 @@ describe('Creators API prices for Christmas', () => {
     vi.stubEnv('AMAZON_CREATORS_CREDENTIAL_VERSION', '3.2')
   })
   afterEach(() => {
+    vi.restoreAllMocks()
     vi.unstubAllEnvs()
     vi.unstubAllGlobals()
     vi.useRealTimers()
   })
 
-  it('is inactive with an incomplete configuration or outside France and Italy', async () => {
+  it('selects FR and IT for request-time handling even when build credentials are absent', async () => {
     vi.stubEnv('AMAZON_CREATORS_CREDENTIAL_SECRET', '')
     const request = vi.fn()
     vi.stubGlobal('fetch', request)
+    const log = vi.spyOn(console, 'info').mockImplementation(() => {})
     const { christmasPriceMarket, christmasAmazonPrices } = await import('@/lib/amazon-creators/client')
-    expect(christmasPriceMarket('fr')).toBeNull()
+    expect(christmasPriceMarket('fr')).toBe('fr')
+    expect(christmasPriceMarket('it')).toBe('it')
     expect(christmasPriceMarket('es')).toBeNull()
+    expect(christmasPriceMarket('en')).toBeNull()
     expect(await christmasAmazonPrices('fr', [FR_LINK])).toEqual({})
+    expect(await christmasAmazonPrices('it', [IT_LINK])).toEqual({})
+    expect(log.mock.calls).toEqual([['[amazon-creators] configuration', 'absent']])
     expect(request).not.toHaveBeenCalled()
     expect(cache.get).not.toHaveBeenCalled()
+  })
+
+  it('reports an invalid credential version without logging its value', async () => {
+    vi.stubEnv('AMAZON_CREATORS_CREDENTIAL_VERSION', 'invalid-fixture')
+    const request = vi.fn()
+    vi.stubGlobal('fetch', request)
+    const log = vi.spyOn(console, 'info').mockImplementation(() => {})
+    const { christmasAmazonPrices } = await import('@/lib/amazon-creators/client')
+    expect(await christmasAmazonPrices('fr', [FR_LINK])).toEqual({})
+    expect(log.mock.calls).toEqual([['[amazon-creators] configuration', 'invalid_version']])
+    expect(request).not.toHaveBeenCalled()
   })
 
   it('uses the European token endpoint, the local tag, batches ten ASINs, and coalesces equal lookups', async () => {
@@ -108,10 +125,36 @@ describe('Creators API prices for Christmas', () => {
     expect(cache.set).toHaveBeenCalledWith(expect.stringContaining('it:homenurait-21'), first, { ttl: PRICE_MAX_AGE_SECONDS })
   })
 
-  it('keeps prices hidden after API rejection and caps repeated requests during outages', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 429 })))
+  it('diagnoses a failed token request without reading the raw error body', async () => {
+    const response = new Response('private-fixture', { status: 401 })
+    const body = vi.spyOn(response, 'json')
+    vi.stubGlobal('fetch', vi.fn(async () => response))
+    const log = vi.spyOn(console, 'info').mockImplementation(() => {})
     const { christmasAmazonPrices } = await import('@/lib/amazon-creators/client')
     expect(await christmasAmazonPrices('fr', [FR_LINK])).toEqual({})
+    expect(log.mock.calls).toEqual([
+      ['[amazon-creators] configuration', 'configured'],
+      ['[amazon-creators] token HTTP', 401],
+    ])
+    expect(body).not.toHaveBeenCalled()
+    expect(cache.set).toHaveBeenCalledWith(expect.stringContaining('fr:homenuraen05-21'), {}, { ttl: 60 })
+  })
+
+  it('logs only HTTP codes for GetItems and keeps prices hidden on rejection', async () => {
+    const response = new Response('private-fixture', { status: 403 })
+    const body = vi.spyOn(response, 'json')
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(Response.json({ access_token: 'fixture-token', expires_in: 3600 }))
+      .mockResolvedValueOnce(response))
+    const log = vi.spyOn(console, 'info').mockImplementation(() => {})
+    const { christmasAmazonPrices } = await import('@/lib/amazon-creators/client')
+    expect(await christmasAmazonPrices('fr', [FR_LINK])).toEqual({})
+    expect(log.mock.calls).toEqual([
+      ['[amazon-creators] configuration', 'configured'],
+      ['[amazon-creators] token HTTP', 200],
+      ['[amazon-creators] getItems', 'fr', 'HTTP', 403],
+    ])
+    expect(body).not.toHaveBeenCalled()
     expect(cache.set).toHaveBeenCalledWith(expect.stringContaining('fr:homenuraen05-21'), {}, { ttl: 60 })
   })
 })

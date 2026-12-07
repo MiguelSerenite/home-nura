@@ -48,7 +48,7 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
   }))
   const picks = recipients.flatMap((recipient) => recipient.picks)
   const priceMarket = christmasPriceMarket(guide.lang)
-  // Price-enabled pages are rendered on request; editorial pages still prerender with no credentials.
+  // Branch by market before reading credentials, which may only exist at request time.
   if (priceMarket) await connection()
   const prices = priceMarket ? christmasAmazonPrices(priceMarket, picks.map(({ url }) => url)) : undefined
   const offers = await coolblueOffersForPage(guide.lang, picks.map(({ model }) => model))

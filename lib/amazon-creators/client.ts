@@ -22,18 +22,28 @@ let token: { value: string; expiresAt: number } | undefined
 let tokenRequest: Promise<string> | undefined
 let nextRequestAt = 0
 
-function credentials() {
+type CredentialVersion = keyof typeof TOKENS
+type Credentials = { id: string; secret: string; version: CredentialVersion }
+type CredentialResolution =
+  | { status: 'absent' | 'invalid_version' }
+  | { status: 'configured'; credentials: Credentials }
+
+let lastCredentialStatus: CredentialResolution['status'] | undefined
+
+function resolveAmazonCredentials(): CredentialResolution {
   const id = process.env.AMAZON_CREATORS_CREDENTIAL_ID?.trim()
   const secret = process.env.AMAZON_CREATORS_CREDENTIAL_SECRET?.trim()
-  const version = process.env.AMAZON_CREATORS_CREDENTIAL_VERSION?.trim() as keyof typeof TOKENS | undefined
-  return id && secret && version && Object.hasOwn(TOKENS, version) ? { id, secret, version } : null
+  const version = process.env.AMAZON_CREATORS_CREDENTIAL_VERSION?.trim()
+  if (!id || !secret || !version) return { status: 'absent' }
+  if (!Object.hasOwn(TOKENS, version)) return { status: 'invalid_version' }
+  return { status: 'configured', credentials: { id, secret, version: version as CredentialVersion } }
 }
 
 export function christmasPriceMarket(lang: string): CreatorsMarket | null {
-  return (lang === 'fr' || lang === 'it') && credentials() ? lang : null
+  return lang === 'fr' || lang === 'it' ? lang : null
 }
 
-function accessToken(config: NonNullable<ReturnType<typeof credentials>>): Promise<string> {
+function accessToken(config: Credentials): Promise<string> {
   if (token && token.expiresAt > Date.now()) return Promise.resolve(token.value)
   tokenRequest ??= fetch(TOKENS[config.version], {
     method: 'POST',
@@ -43,6 +53,7 @@ function accessToken(config: NonNullable<ReturnType<typeof credentials>>): Promi
     cache: 'no-store',
     signal: AbortSignal.timeout(2500),
   }).then(async (response) => {
+    console.info('[amazon-creators] token HTTP', response.status)
     if (!response.ok) throw new Error('Creators token rejected')
     const body = await response.json() as { access_token?: string; expires_in?: number }
     if (typeof body.access_token !== 'string' || !body.access_token || typeof body.expires_in !== 'number' || !Number.isFinite(body.expires_in) || body.expires_in <= 0) {
@@ -70,12 +81,13 @@ async function getItems(market: CreatorsMarket, itemIds: string[], bearer: strin
     cache: 'no-store',
     signal: AbortSignal.timeout(2500),
   })
+  console.info('[amazon-creators] getItems', market, 'HTTP', response.status)
   if (response.status === 401) token = undefined
   if (!response.ok) throw new Error(`Creators GetItems ${response.status}`)
   return parseAmazonPrices(await response.json(), market, itemIds, new Date().toISOString())
 }
 
-async function refreshPrices(key: string, market: CreatorsMarket, ids: string[], config: NonNullable<ReturnType<typeof credentials>>): Promise<Prices> {
+async function refreshPrices(key: string, market: CreatorsMarket, ids: string[], config: Credentials): Promise<Prices> {
   const cache = getCache({ namespace: 'homenura-amazon-creators-gifts-v2' })
   const existing = await cache.get(key).catch(() => undefined) as Prices | undefined
   if (existing) return freshAmazonPrices(existing)
@@ -98,14 +110,18 @@ async function refreshPrices(key: string, market: CreatorsMarket, ids: string[],
 
 /** Prices are loaded for the curated links on the server, with no public product lookup endpoint. */
 export async function christmasAmazonPrices(market: CreatorsMarket, links: readonly string[]): Promise<Prices> {
-  const config = credentials()
-  if (!config) return {}
+  const resolution = resolveAmazonCredentials()
+  if (lastCredentialStatus !== resolution.status) {
+    console.info('[amazon-creators] configuration', resolution.status)
+    lastCredentialStatus = resolution.status
+  }
+  if (resolution.status !== 'configured') return {}
   const ids = [...new Set(links.flatMap((link) => amazonPriceAsin(link, market) ?? []))].sort()
   if (!ids.length) return {}
   const key = `${market}:${amazonMarket(market).tag}:${ids.join(',')}`
   const pending = pendingPrices.get(key)
   if (pending) return pending
-  const request = refreshPrices(key, market, ids, config).catch(() => ({})).finally(() => pendingPrices.delete(key))
+  const request = refreshPrices(key, market, ids, resolution.credentials).catch(() => ({})).finally(() => pendingPrices.delete(key))
   pendingPrices.set(key, request)
   return request
 }
