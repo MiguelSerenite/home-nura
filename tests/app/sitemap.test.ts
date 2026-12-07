@@ -1,6 +1,7 @@
 import { HTML_LANG, LANGUAGES, type Lang } from '@/lib/i18n'
 import type { MetadataRoute } from 'next'
 import { getAllArticles } from '@/lib/blog'
+import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { describe, it, expect } from 'vitest'
 import { GIFT_GUIDES, giftGuidePath } from '@/lib/gift-guides'
 import sitemap from '@/app/sitemap'
@@ -284,13 +285,15 @@ describe('app/sitemap.ts', () => {
     }
   })
 
-  it('dates each answer-first hub per locale with its changelog (US and Canada: 1 November 2026)', () => {
+  it('dates each answer-first hub from its changelog and locale-specific editorial revisions', () => {
     for (const slug of ANSWER_FIRST_CATEGORIES) {
       const path = categoryPath(getCategory(slug)!)
       for (const lang of LANGS) {
         const hit = entries.find((e) => e.url === `${BASE_URL}/${lang}${path}`)
         expect(hit, `${lang}${path}`).toBeDefined()
-        expect((hit?.lastModified as Date).toISOString().slice(0, 10), `${lang}${path}`).toBe(hubModifiedIso(slug, lang))
+        expect((hit?.lastModified as Date).toISOString().slice(0, 10), `${lang}${path}`).toBe(
+          editorialModifiedIso(path, lang, hubModifiedIso(slug, lang)).slice(0, 10),
+        )
       }
       expect(hubModifiedIso(slug, 'us')).toBe('2026-11-01')
       expect(hubModifiedIso(slug, 'ca')).toBe('2026-11-01')

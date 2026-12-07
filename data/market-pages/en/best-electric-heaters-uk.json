@@ -2,7 +2,7 @@
   "locale": "en",
   "type": "guide",
   "slug": "best-electric-heaters-uk",
-  "updated": "2026-11-01",
+  "updated": "2026-12-06",
   "metaTitle": "Best Electric Heater UK 2026: Running Costs per Hour",
   "metaDescription": "Best electric heaters in the UK: Dimplex, Dreo and Russell Hobbs compared, with hourly running costs at Ofgem's 26.32p/kWh cap (Oct to Dec 2026).",
   "kicker": "Buying guide · Electric heaters & oil-filled radiators",
@@ -205,7 +205,7 @@
     },
     {
       "h2": "Timers, smart plugs and extension leads: what the manuals say",
-      "html": "<p>A timer is the simplest way to cut running costs, because a 2 kW heater left on by mistake costs 52.6p an hour. Use the timer built into the heater, though, not a plug-in one.</p><ul><li><strong>Dimplex</strong> says in its ECR manual that the radiator must not be supplied through an external switching device such as a timer, and that it does not recommend extension leads, plug-in timers or remote-control plug adaptors, because heaters draw a high current and a weak connection can overheat.</li><li><strong>Russell Hobbs</strong> says in its RHOFR manual not to use the radiator with a programmer, timer or any other device that switches it on automatically.</li><li>If you want to control a heater from your phone, buy one with Wi-Fi built in, such as the Dimplex EvoRad 2kW Smart, rather than putting a smart plug on an ordinary radiator.</li></ul><p>Plug the heater straight into a wall socket and keep it away from the area directly below one, as Dimplex advises. Both the Dimplex and Russell Hobbs manuals also say these heaters are only suitable for well-insulated spaces or occasional use: Dimplex describes the ECR as background heat, ideally used alongside a main heating system.</p>"
+      "html": "<p>A timer is the simplest way to cut running costs, because a 2 kW heater left on by mistake costs 52.6p an hour. Use the timer built into the heater, though, not a plug-in one.</p><ul><li><strong>Dimplex</strong> says in its ECR manual that the radiator must not be supplied through an external switching device such as a timer, and that it does not recommend extension leads, plug-in timers or remote-control plug adaptors, because heaters draw a high current and a weak connection can overheat.</li><li><strong>Russell Hobbs</strong> says in its RHOFR manual not to use the radiator with a programmer, timer or any other device that switches it on automatically.</li><li>If you want to control a heater from your phone, buy one with Wi-Fi built in, such as the Dimplex EvoRad 2kW Smart, rather than putting a smart plug on an ordinary radiator.</li></ul><p>Plug the portable heater directly into a wall socket. Never use an extension lead or multiway adaptor, and switch it off before going to sleep or leaving the room. Do not position it directly below the socket if the manufacturer warns against it. Both the Dimplex and Russell Hobbs manuals also say these heaters are only suitable for well-insulated spaces or occasional use: Dimplex describes the ECR as background heat, ideally used alongside a main heating system.</p>"
     },
     {
       "h2": "Is an electric heater cheaper than central heating?",
@@ -247,7 +247,7 @@
     },
     {
       "q": "Can I run an electric heater from an extension lead?",
-      "a": "Dimplex does not recommend it for its ECR radiators, because heaters draw a high current and a weak connection can overheat. Plug the heater straight into a wall socket, uncoil the cable fully, and don't stand it directly below the socket."
+      "a": "No. Plug the portable heater directly into a wall socket. Never use an extension lead or a multiway adaptor. Switch it off before going to sleep or leaving the room."
     },
     {
       "q": "What size electric heater do I need?",
@@ -285,12 +285,14 @@
     "https://www.delonghi.com/en-gb/p/TRDX4_sp.html?pid=0110878300",
     "https://www.which.co.uk/reviews/electric-heaters",
     "https://www.which.co.uk/reviews/electric-heaters/article/best-electric-heaters/best-oil-filled-radiators-agOUe2W90Y1r",
-    "https://www.which.co.uk/news/article/electric-heaters-temu-tiktok-shop-a6c744h4Olcl"
+    "https://www.which.co.uk/news/article/electric-heaters-temu-tiktok-shop-a6c744h4Olcl",
+    "https://www.electricalsafetyfirst.org.uk/safety-advice/products-and-appliances/heating-cooling/portable-heaters/"
   ],
   "related": [
     "/en/confort-air/chauffages-appoint",
     "/en/confort-air/deshumidificateurs",
     "/en/energie-domotique/thermostats",
     "/en/blog/guide-domotique-economie-energie-2026"
-  ]
+  ],
+  "published": "2026-11-01"
 }

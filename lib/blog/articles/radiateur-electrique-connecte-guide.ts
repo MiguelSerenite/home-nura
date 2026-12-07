@@ -129,7 +129,7 @@ export const article: BlogArticle = {
 <li><strong>Oublier la passerelle</strong> : un radiateur « connectable » n'est pas toujours connecté d'origine. Vérifiez s'il faut un bridge ou un boîtier.</li>
 <li><strong>Choisir l'inertie maximale partout</strong> : dans une chambre d'amis ou un bureau occupé quelques heures, un modèle réactif est plus adapté.</li>
 <li><strong>Sous-dimensionner la puissance</strong> : un radiateur trop faible fonctionne en permanence sans atteindre la consigne.</li>
-<li><strong>Brancher un radiateur mobile sur une multiprise ou une prise connectée sous-dimensionnée</strong> : utilisez une prise murale, et uniquement une prise connectée explicitement prévue pour la puissance de l'appareil.</li>
+<li><strong>Chauffage d’appoint</strong> : Branchez le chauffage d’appoint directement sur une prise murale, sans rallonge, multiprise ni prise connectée. Éteignez-le avant de dormir ou de quitter la pièce.</li>
 <li><strong>Acheter une marque inconnue</strong> : sans éditeur sérieux derrière l'application, la partie connectée peut cesser de fonctionner au bout de quelques années.</li>
 </ul>
 
@@ -219,7 +219,7 @@ export const article: BlogArticle = {
 <li><strong>Forgetting the gateway</strong>: a heater sold as “connectable” is not always smart out of the box. Check whether you need a bridge or box.</li>
 <li><strong>Choosing the highest thermal mass for every room</strong>: for a guest room or a study used a few hours a day, a responsive model is a better fit.</li>
 <li><strong>Choosing too low a wattage</strong>: an underpowered heater runs constantly without reaching the target temperature.</li>
-<li><strong>Plugging a portable heater into an extension lead or an underrated smart plug</strong>: use a wall socket, and only a smart plug specifically rated for the heater’s wattage.</li>
+<li><strong>Portable heaters</strong>: Plug a portable heater directly into a wall socket, without an extension lead, multiway adaptor or smart plug. Switch it off before going to sleep or leaving the room.</li>
 <li><strong>Buying an unknown brand</strong>: without a reputable company behind the app, the smart features may stop working after a few years.</li>
 </ul>
 
@@ -309,7 +309,7 @@ export const article: BlogArticle = {
 <li><strong>Die Bridge vergessen</strong>: „Vernetzbar“ heißt nicht immer, dass das Gerät ab Werk vernetzt ist. Prüfen Sie, ob Sie eine Bridge oder Box brauchen.</li>
 <li><strong>Überall maximale Speicherwirkung wählen</strong>: Im Gästezimmer oder in einem Büro, das nur ein paar Stunden am Tag genutzt wird, passt ein schnell reagierendes Modell besser.</li>
 <li><strong>Die Leistung zu knapp bemessen</strong>: Ein zu schwaches Gerät läuft ständig und erreicht die Solltemperatur trotzdem nicht.</li>
-<li><strong>Mobile Heizgeräte an einer Steckdosenleiste oder einer zu schwachen WLAN-Steckdose betreiben</strong>: Nutzen Sie eine Wandsteckdose und nur eine WLAN-Steckdose, die ausdrücklich für die Leistung des Geräts ausgelegt ist.</li>
+<li><strong>Mobile Heizgeräte</strong>: Schließen Sie ein mobiles Heizgerät direkt an eine Wandsteckdose an, ohne Verlängerungskabel, Steckdosenleiste oder WLAN-Zwischenstecker. Schalten Sie es aus, bevor Sie schlafen gehen oder den Raum verlassen.</li>
 <li><strong>Eine unbekannte Marke kaufen</strong>: Steht kein seriöser Anbieter hinter der App, können die smarten Funktionen nach ein paar Jahren ausfallen.</li>
 </ul>
 
@@ -399,7 +399,7 @@ export const article: BlogArticle = {
 <li><strong>Olvidarse de la pasarela</strong>: un radiador «conectable» no siempre viene conectado de serie. Comprueba si necesita un bridge o un módulo aparte.</li>
 <li><strong>Poner la máxima inercia en todas partes</strong>: en una habitación de invitados o en un despacho que se usa pocas horas, encaja mejor un modelo rápido.</li>
 <li><strong>Quedarse corto de potencia</strong>: un radiador poco potente funciona sin parar y nunca llega a la temperatura fijada.</li>
-<li><strong>Enchufar un radiador portátil a una regleta o a un enchufe inteligente que no aguanta esa potencia</strong>: usa un enchufe de pared y, si pones un enchufe inteligente, que esté preparado expresamente para la potencia del aparato.</li>
+<li><strong>Calefactores portátiles</strong>: Enchufa el calefactor portátil directamente a una toma de pared, sin alargadores, regletas ni enchufes inteligentes. Apágalo antes de dormir o de salir de la habitación.</li>
 <li><strong>Comprar una marca desconocida</strong>: si no hay una empresa seria detrás de la app, la parte conectada puede dejar de funcionar al cabo de pocos años.</li>
 </ul>
 
@@ -489,7 +489,7 @@ export const article: BlogArticle = {
 <li><strong>Dimenticare il gateway</strong>: un radiatore «predisposto» per la connessione non sempre è smart appena uscito dalla scatola. Controlla se serve un bridge o un modulo aggiuntivo.</li>
 <li><strong>Scegliere l'inerzia massima ovunque</strong>: in una camera degli ospiti o in uno studio usato poche ore al giorno, un modello reattivo è più adatto.</li>
 <li><strong>Sottodimensionare la potenza</strong>: un radiatore troppo debole resta sempre acceso senza mai raggiungere la temperatura impostata.</li>
-<li><strong>Collegare un radiatore portatile a una ciabatta o a una presa smart non adeguata</strong>: usa una presa a muro e, se vuoi una presa smart, solo un modello espressamente previsto per la potenza dell'apparecchio.</li>
+<li><strong>Riscaldatori portatili</strong>: Collega il riscaldatore portatile direttamente a una presa a muro, senza prolunghe, multiprese o prese smart. Spegnilo prima di andare a dormire o di lasciare la stanza.</li>
 <li><strong>Comprare un marchio sconosciuto</strong>: se dietro l'app non c'è uno sviluppatore affidabile, le funzioni smart possono smettere di funzionare dopo qualche anno.</li>
 </ul>
 
@@ -579,7 +579,7 @@ export const article: BlogArticle = {
 <li><strong>De bridge vergeten</strong>: een radiator ‘met app-ondersteuning’ maakt niet altijd meteen verbinding. Controleer of je een bridge of losse module nodig hebt.</li>
 <li><strong>Overal maximale inertie kiezen</strong>: voor een logeerkamer of een werkkamer die je maar een paar uur gebruikt, is een snel model beter.</li>
 <li><strong>Een te laag vermogen kiezen</strong>: een te zwakke radiator draait continu zonder de ingestelde temperatuur te halen.</li>
-<li><strong>Een mobiele radiator via een stekkerdoos of een te lichte slimme stekker aansluiten</strong>: gebruik een stopcontact in de muur, en alleen een slimme stekker die uitdrukkelijk geschikt is voor dat vermogen.</li>
+<li><strong>Draagbare elektrische kachels</strong>: Sluit een draagbare elektrische kachel rechtstreeks aan op een wandstopcontact, zonder verlengsnoer, stekkerdoos of slimme stekker. Zet de kachel uit voordat je gaat slapen of de kamer verlaat.</li>
 <li><strong>Een onbekend merk kopen</strong>: zonder serieus bedrijf achter de app kunnen de slimme functies na een paar jaar ophouden te werken.</li>
 </ul>
 
@@ -668,7 +668,7 @@ export const article: BlogArticle = {
 <li><strong>Zapominanie o bramce</strong>: grzejnik opisany jako „przystosowany do sterowania z aplikacji” nie zawsze ma łączność od razu po wyjęciu z pudełka. Sprawdź, czy potrzebny jest bridge lub dodatkowy moduł.</li>
 <li><strong>Wybieranie wszędzie maksymalnej bezwładności</strong>: w pokoju gościnnym lub gabinecie, z którego korzystasz przez kilka godzin, lepiej sprawdzi się model szybko reagujący.</li>
 <li><strong>Zaniżanie mocy</strong>: za słaby grzejnik pracuje bez przerwy i nie osiąga zadanej temperatury.</li>
-<li><strong>Podłączanie przenośnego grzejnika do listwy zasilającej lub zbyt słabego inteligentnego gniazdka</strong>: korzystaj z gniazdka ściennego, a z inteligentnego gniazdka tylko wtedy, gdy producent wyraźnie dopuszcza je do urządzeń o takiej mocy.</li>
+<li><strong>Przenośne grzejniki</strong>: Podłącz przenośny grzejnik bezpośrednio do gniazdka ściennego, bez przedłużacza, listwy zasilającej ani inteligentnej wtyczki. Wyłącz go przed snem lub przed wyjściem z pokoju.</li>
 <li><strong>Kupowanie sprzętu nieznanej marki</strong>: jeśli za aplikacją nie stoi solidna firma, funkcje inteligentne mogą po kilku latach przestać działać.</li>
 </ul>
 
@@ -757,7 +757,7 @@ export const article: BlogArticle = {
 <li><strong>Att glömma bryggan</strong>: ett element som är ”förberett för uppkoppling” är inte alltid uppkopplat direkt ur kartongen. Kontrollera om det krävs en brygga eller box.</li>
 <li><strong>Att välja maximal värmelagring överallt</strong>: i ett gästrum eller arbetsrum som bara används några timmar om dagen passar en snabbare modell bättre.</li>
 <li><strong>Att underdimensionera effekten</strong>: ett för svagt element går hela tiden utan att nå den inställda temperaturen.</li>
-<li><strong>Att koppla ett portabelt element till ett grenuttag eller en för klen smart plugg</strong>: använd ett vägguttag, och bara en smart plugg som uttryckligen är avsedd för elementets effekt.</li>
+<li><strong>Portabla värmare</strong>: Anslut en portabel värmare direkt till ett vägguttag, utan förlängningssladd, grenuttag eller smart plugg. Stäng av den innan du går och lägger dig eller lämnar rummet.</li>
 <li><strong>Att köpa ett okänt märke</strong>: utan en seriös utvecklare bakom appen kan de smarta funktionerna sluta fungera efter några år.</li>
 </ul>
 
@@ -847,7 +847,7 @@ export const article: BlogArticle = {
 <li><strong>Forgetting the bridge</strong>: a “smart-ready” heater isn’t always connected out of the box. Check whether you need a bridge or a module.</li>
 <li><strong>Going for maximum thermal mass everywhere</strong>: in a guest room or an office used a few hours a day, a fast-response model is a better fit.</li>
 <li><strong>Undersizing the wattage</strong>: an underpowered heater runs nonstop and never reaches the target temperature.</li>
-<li><strong>Plugging a portable heater into a power strip or an undersized smart plug</strong>: use a wall outlet, and only a smart plug explicitly rated for the heater’s wattage.</li>
+<li><strong>Portable space heaters</strong>: Plug a portable space heater directly into a wall outlet, without an extension cord, power strip, or smart plug. Turn it off before going to sleep or leaving the room.</li>
 <li><strong>Buying from an unknown brand</strong>: without a reliable company behind the app, the smart features may stop working after a few years.</li>
 </ul>
 
@@ -936,7 +936,7 @@ export const article: BlogArticle = {
 <li><strong>Forgetting the gateway</strong>: a heater sold as “connectable” doesn’t always connect out of the box. Check whether you need a bridge or box.</li>
 <li><strong>Choosing maximum thermal mass everywhere</strong>: for a guest room or office used a few hours a day, a fast-response model is a better fit.</li>
 <li><strong>Undersizing the power</strong>: an underpowered heater runs constantly without ever reaching the set temperature.</li>
-<li><strong>Plugging a portable heater into a power bar or an undersized smart plug</strong>: use a wall outlet, and only a smart plug explicitly rated for the heater’s wattage.</li>
+<li><strong>Portable space heaters</strong>: Plug a portable space heater directly into a wall outlet, without an extension cord, power bar or smart plug. Turn it off before leaving the room and unplug it before going to bed or leaving home.</li>
 <li><strong>Buying an unknown brand</strong>: without a reliable company behind the app, the smart features may stop working after a few years.</li>
 </ul>
 
@@ -1066,16 +1066,16 @@ export const article: BlogArticle = {
         ca: "Can you plug a heater into a smart plug?",
       },
       answer: {
-        fr: "Seulement si la prise connectée est explicitement prévue pour la puissance du radiateur, et jamais via une multiprise. Un radiateur avec Wi-Fi intégré est plus sûr et plus pratique, car il conserve son thermostat et ses détections.",
-        en: "Only if the smart plug is specifically rated for the heater's wattage, and never through an extension lead. A heater with built-in Wi-Fi is safer and more practical, as it keeps its own thermostat and detection features.",
-        de: "Nur wenn die WLAN-Steckdose ausdrücklich für die Leistung des Heizgeräts ausgelegt ist, und nie über eine Steckdosenleiste. Ein Heizkörper mit eingebautem WLAN ist sicherer und praktischer, weil Thermostat und Erkennungsfunktionen erhalten bleiben.",
-        es: "Solo si el enchufe inteligente está preparado expresamente para la potencia del radiador, y nunca a través de una regleta. Un radiador con wifi integrado es más seguro y más práctico, porque conserva su termostato y sus funciones de detección.",
-        it: "Solo se la presa smart è espressamente prevista per la potenza del radiatore, e mai tramite una ciabatta. Un radiatore con Wi-Fi integrato è più sicuro e più pratico, perché conserva il suo termostato e i suoi sensori.",
-        nl: "Alleen als de slimme stekker uitdrukkelijk geschikt is voor het vermogen van de radiator, en nooit via een stekkerdoos. Een radiator met ingebouwde wifi is veiliger en handiger, omdat hij zijn eigen thermostaat en detectiefuncties (open raam, aanwezigheid) houdt.",
-        pl: "Tylko wtedy, gdy inteligentne gniazdko jest wyraźnie przeznaczone do urządzeń o mocy grzejnika – i nigdy przez listwę zasilającą. Grzejnik z wbudowanym Wi-Fi jest bezpieczniejszy i wygodniejszy, bo zachowuje własny termostat i funkcje wykrywania.",
-        sv: "Bara om den smarta pluggen uttryckligen är avsedd för elementets effekt, och aldrig via ett grenuttag. Ett element med inbyggt wifi är säkrare och smidigare, eftersom det behåller sin egen termostat och sina avkänningsfunktioner.",
-        us: "Only if the smart plug is explicitly rated for the heater's wattage, and never through a power strip. A heater with built-in Wi-Fi is safer and more convenient, since it keeps its own thermostat and detection features.",
-        ca: "Only if the smart plug is explicitly rated for the heater's wattage, and never through a power bar. A heater with built-in Wi-Fi is safer and more practical, since it keeps its own thermostat and detection features.",
+        fr: "Non. Branchez le chauffage d’appoint directement sur une prise murale, sans rallonge, multiprise ni prise connectée. Éteignez-le avant de dormir ou de quitter la pièce.",
+        en: "No. Plug a portable heater directly into a wall socket, without an extension lead, multiway adaptor or smart plug. Switch it off before going to sleep or leaving the room.",
+        de: "Nein. Schließen Sie ein mobiles Heizgerät direkt an eine Wandsteckdose an, ohne Verlängerungskabel, Steckdosenleiste oder WLAN-Zwischenstecker. Schalten Sie es aus, bevor Sie schlafen gehen oder den Raum verlassen.",
+        es: "No. Enchufa el calefactor portátil directamente a una toma de pared, sin alargadores, regletas ni enchufes inteligentes. Apágalo antes de dormir o de salir de la habitación.",
+        it: "No. Collega il riscaldatore portatile direttamente a una presa a muro, senza prolunghe, multiprese o prese smart. Spegnilo prima di andare a dormire o di lasciare la stanza.",
+        nl: "Nee. Sluit een draagbare elektrische kachel rechtstreeks aan op een wandstopcontact, zonder verlengsnoer, stekkerdoos of slimme stekker. Zet de kachel uit voordat je gaat slapen of de kamer verlaat.",
+        pl: "Nie. Podłącz przenośny grzejnik bezpośrednio do gniazdka ściennego, bez przedłużacza, listwy zasilającej ani inteligentnej wtyczki. Wyłącz go przed snem lub przed wyjściem z pokoju.",
+        sv: "Nej. Anslut en portabel värmare direkt till ett vägguttag, utan förlängningssladd, grenuttag eller smart plugg. Stäng av den innan du går och lägger dig eller lämnar rummet.",
+        us: "No. Plug a portable space heater directly into a wall outlet, without an extension cord, power strip, or smart plug. Turn it off before going to sleep or leaving the room.",
+        ca: "No. Plug a portable space heater directly into a wall outlet, without an extension cord, power bar or smart plug. Turn it off before leaving the room and unplug it before going to bed or leaving home.",
       },
     },
     {

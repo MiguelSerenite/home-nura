@@ -65,7 +65,7 @@ export const article: BlogArticle = {
 
 <h2>Les critères pour bien choisir</h2>
 <h3>La charge maximale</h3>
-<p>C’est le critère de sécurité numéro un. Les prises 16 A (3 680 W) comme la Tapo P115 ou la Meross MSS310 acceptent les gros appareils : lave-linge, sèche-linge, airfryer ou radiateur d’appoint. Les modèles limités à 11 ou 12 A (environ 2 500 W), comme l’Eve Energy ou le Shelly Plug S Gen3, conviennent très bien à l’électronique, au réfrigérateur ou à la box internet, mais pas aux appareils de chauffage puissants.</p>
+<p>Vérifiez la puissance et le type de charge autorisés dans les deux notices. Une valeur maximale en watts ne garantit pas la compatibilité avec tous les appareils. Branchez le chauffage d’appoint directement sur une prise murale, sans rallonge, multiprise ni prise connectée.</p>
 <h3>Le protocole : Wi-Fi, Thread et Matter</h3>
 <p>Les prises Wi-Fi se connectent directement à votre box, sans passerelle, mais elles fonctionnent presque toutes en 2,4 GHz uniquement. Thread (Eve Energy) crée un réseau maillé basse consommation qui nécessite un routeur de bordure Thread, par exemple un HomePod mini, une Apple TV 4K compatible ou un Nest Hub de 2e génération. Matter est la couche commune qui permet d’utiliser une même prise avec Apple Maison, Google Home, Alexa ou SmartThings. Attention : toutes les prises ne sont pas Matter. Chez TP-Link, par exemple, ce sont les variantes à suffixe « M » (P110M, P115M) qui le sont, pas la P115 classique.</p>
 <h3>L’application et l’historique</h3>
@@ -121,7 +121,7 @@ export const article: BlogArticle = {
 </ul>
 <p><strong>Limites :</strong></p>
 <ul>
-<li>12 A / 2 500 W : à éviter pour un radiateur ou un sèche-linge puissant</li>
+<li>12 A / 2 500 W : à éviter pour un sèche-linge puissant</li>
 <li>Application Shelly riche mais moins intuitive pour un débutant</li>
 </ul>
 <p><strong>Pour qui ?</strong> Les passionnés de domotique qui veulent des données exploitables en local, des automatisations fines et aucune dépendance au cloud.</p>
@@ -171,7 +171,7 @@ export const article: BlogArticle = {
 
 <h2>Les erreurs à éviter</h2>
 <ul>
-<li><strong>Brancher un radiateur sur une prise 2 500 W.</strong> Vérifiez toujours la puissance de l’appareil sur sa plaque signalétique et choisissez une prise 16 A pour le chauffage, le séchage ou la cuisson.</li>
+<li><strong>Chauffage d’appoint</strong> : Branchez le chauffage d’appoint directement sur une prise murale, sans rallonge, multiprise ni prise connectée. Éteignez-le avant de dormir ou de quitter la pièce.</li>
 <li><strong>Couper un appareil qui doit rester alimenté.</strong> Ne programmez jamais de coupure sur un réfrigérateur, un congélateur, une pompe ou un équipement médical.</li>
 <li><strong>Empiler les adaptateurs.</strong> Une prise connectée se branche directement dans la prise murale, pas au bout d’une rallonge déjà chargée.</li>
 <li><strong>Acheter une prise Matter par erreur… ou l’inverse.</strong> Les références se ressemblent : vérifiez la mention Matter, HomeKit ou Thread sur la fiche du modèle exact.</li>
@@ -199,7 +199,7 @@ export const article: BlogArticle = {
 
 <h2>How to choose</h2>
 <h3>Maximum load</h3>
-<p>This is the number one safety criterion. Plugs rated at 16 A (3,680 W), such as the EU Tapo P115 or the Meross MSS310, can handle large appliances: washing machines, tumble dryers, air fryers or electric heaters. UK plugs are rated at up to 13 A (around 3,000 W), so check the rating of the version sold where you live. Models limited to 11 or 12 A (about 2,500 W), such as the Eve Energy or Shelly Plug S Gen3, are fine for electronics, a fridge or a broadband router, but not for powerful heating appliances.</p>
+<p>Match the load and appliance type to both manuals. Check the rating of the UK version, which may differ from the European version. Plug a portable heater directly into a wall socket, without an extension lead, multiway adaptor or smart plug.</p>
 <h3>Protocol: Wi-Fi, Thread and Matter</h3>
 <p>Wi-Fi plugs connect straight to your router with no hub, but almost all of them work on 2.4 GHz only. Thread (Eve Energy) creates a low-power mesh network and needs a Thread border router, such as a HomePod mini, a compatible Apple TV 4K or a second-generation Nest Hub. Matter is the common layer that lets the same plug work with Apple Home, Google Home, Alexa or SmartThings. Be aware that not every plug supports Matter. With TP-Link, for example, it’s the versions with an “M” suffix (P110M, P115M) that do, not the standard P115.</p>
 <h3>App and history</h3>
@@ -255,7 +255,7 @@ export const article: BlogArticle = {
 </ul>
 <p><strong>Cons:</strong></p>
 <ul>
-<li>12 A / 2,500 W: not for a heater or a powerful tumble dryer</li>
+<li>12 A / 2,500 W: not for a powerful tumble dryer</li>
 <li>Feature-packed Shelly app, but less intuitive for beginners</li>
 </ul>
 <p><strong>Best for:</strong> smart home enthusiasts who want data they can use locally, fine-grained automations and no reliance on the cloud.</p>
@@ -305,7 +305,7 @@ export const article: BlogArticle = {
 
 <h2>Mistakes to avoid</h2>
 <ul>
-<li><strong>Plugging a heater into a 2,500 W plug.</strong> Always check the appliance’s rating plate, and use a plug rated for the full load for heating, drying or cooking.</li>
+<li><strong>Portable heaters</strong>: Plug a portable heater directly into a wall socket, without an extension lead, multiway adaptor or smart plug. Switch it off before going to sleep or leaving the room.</li>
 <li><strong>Switching off something that needs constant power.</strong> Never schedule a fridge, freezer, pump or medical equipment to switch off.</li>
 <li><strong>Daisy-chaining adaptors.</strong> Plug the smart plug straight into the wall socket, not into an extension lead that is already heavily loaded.</li>
 <li><strong>Buying the Matter version by mistake, or the other way round.</strong> Model numbers look alike: check for Matter, HomeKit or Thread on the listing for the exact model.</li>
@@ -333,7 +333,7 @@ export const article: BlogArticle = {
 
 <h2>Worauf Sie beim Kauf achten sollten</h2>
 <h3>Maximale Last</h3>
-<p>Das ist das wichtigste Sicherheitskriterium. Steckdosen mit 16 A (3.680 W) wie die Tapo P115 oder die Meross MSS310 vertragen große Verbraucher: Waschmaschine, Trockner, Airfryer oder Heizlüfter. Modelle mit 11 oder 12 A (etwa 2.500 W) wie die Eve Energy oder die Shelly Plug S Gen3 eignen sich gut für Elektronik, Kühlschrank oder Router, aber nicht für leistungsstarke Heizgeräte.</p>
+<p>Prüfen Sie in beiden Anleitungen die zulässige Leistung und Lastart. Die Wattzahl allein sagt nicht, ob die Steckdose zum Gerät passt. Schließen Sie ein mobiles Heizgerät direkt an eine Wandsteckdose an, ohne Verlängerungskabel, Steckdosenleiste oder WLAN-Zwischenstecker.</p>
 <h3>Funkstandard: WLAN, Thread und Matter</h3>
 <p>WLAN-Steckdosen verbinden sich direkt mit dem Router, ohne Bridge, funken aber fast immer nur im 2,4-GHz-Band. Thread (Eve Energy) bildet ein stromsparendes Mesh-Netz und benötigt einen Thread-Border-Router, etwa einen HomePod mini, ein kompatibles Apple TV 4K oder einen Nest Hub der 2. Generation. Matter ist der gemeinsame Standard, mit dem dieselbe Steckdose in Apple Home, Google Home, Alexa oder SmartThings funktioniert. Achtung: Nicht jede Steckdose ist Matter-fähig. Bei TP-Link tragen die Matter-Versionen ein „M“ im Namen (P110M, P115M), die normale P115 nicht.</p>
 <h3>App und Verlauf</h3>
@@ -389,7 +389,7 @@ export const article: BlogArticle = {
 </ul>
 <p><strong>Schwächen:</strong></p>
 <ul>
-<li>12 A / 2.500 W: nicht für Heizlüfter oder leistungsstarke Trockner</li>
+<li>12 A / 2.500 W: nicht für leistungsstarke Trockner</li>
 <li>Umfangreiche, aber für Einsteiger weniger intuitive Shelly-App</li>
 </ul>
 <p><strong>Für wen?</strong> Für Smart-Home-Fans, die lokal nutzbare Daten, feine Automationen und keine Cloud-Abhängigkeit wollen.</p>
@@ -439,7 +439,7 @@ export const article: BlogArticle = {
 
 <h2>Fehler, die Sie vermeiden sollten</h2>
 <ul>
-<li><strong>Einen Heizlüfter an eine 2.500-W-Steckdose anschließen.</strong> Prüfen Sie immer die Leistung auf dem Typenschild des Geräts und nutzen Sie für Heizen, Trocknen oder Kochen eine 16-A-Steckdose.</li>
+<li><strong>Mobile Heizgeräte</strong>: Schließen Sie ein mobiles Heizgerät direkt an eine Wandsteckdose an, ohne Verlängerungskabel, Steckdosenleiste oder WLAN-Zwischenstecker. Schalten Sie es aus, bevor Sie schlafen gehen oder den Raum verlassen.</li>
 <li><strong>Geräte abschalten, die durchgehend Strom brauchen.</strong> Programmieren Sie niemals Abschaltungen für Kühlschrank, Gefriertruhe, Pumpen oder medizinische Geräte.</li>
 <li><strong>Adapter hintereinanderstecken.</strong> Die smarte Steckdose gehört direkt in die Wandsteckdose, nicht ans Ende einer bereits belasteten Verlängerung.</li>
 <li><strong>Aus Versehen eine Matter-Steckdose kaufen – oder umgekehrt.</strong> Die Modellnamen ähneln sich: Prüfen Sie beim exakten Modell, ob Matter, HomeKit oder Thread angegeben ist.</li>
@@ -467,7 +467,7 @@ export const article: BlogArticle = {
 
 <h2>Criterios de compra</h2>
 <h3>La carga máxima</h3>
-<p>Es el criterio de seguridad número uno. Los enchufes de 16 A (3.680 W), como el Tapo P115 o el Meross MSS310, admiten aparatos grandes: lavadora, secadora, freidora de aire o radiador eléctrico. Los modelos limitados a 11 o 12 A (unos 2.500 W), como el Eve Energy o el Shelly Plug S Gen3, sirven para electrónica, frigorífico o router, pero no para aparatos de calefacción potentes.</p>
+<p>Consulta en ambos manuales la potencia y el tipo de carga permitidos. El límite en vatios no basta para decidir si el enchufe y el aparato son compatibles. Enchufa el calefactor portátil directamente a una toma de pared, sin alargadores, regletas ni enchufes inteligentes.</p>
 <h3>El protocolo: wifi, Thread y Matter</h3>
 <p>Los enchufes wifi se conectan directamente al router, sin pasarela, pero casi todos funcionan solo en 2,4 GHz. Thread (Eve Energy) crea una red mallada de bajo consumo y necesita un router de borde Thread, como un HomePod mini, un Apple TV 4K compatible o un Nest Hub de 2.ª generación. Matter es la capa común que permite usar un mismo enchufe con la app Casa de Apple, Google Home, Alexa o SmartThings. Ojo: no todos los enchufes son compatibles con Matter. En TP-Link, por ejemplo, lo son las versiones con el sufijo «M» (P110M, P115M), no el P115 estándar.</p>
 <h3>La app y el historial</h3>
@@ -523,7 +523,7 @@ export const article: BlogArticle = {
 </ul>
 <p><strong>Limitaciones:</strong></p>
 <ul>
-<li>12 A / 2.500 W: evítalo para un radiador o una secadora potente</li>
+<li>12 A / 2.500 W: evítalo para una secadora potente</li>
 <li>App Shelly muy completa, pero menos intuitiva para principiantes</li>
 </ul>
 <p><strong>¿Para quién?</strong> Para aficionados a la domótica que quieren datos aprovechables en local, automatizaciones finas y ninguna dependencia de la nube.</p>
@@ -573,7 +573,7 @@ export const article: BlogArticle = {
 
 <h2>Errores que debes evitar</h2>
 <ul>
-<li><strong>Conectar un radiador a un enchufe de 2.500 W.</strong> Revisa siempre la placa de características del aparato y usa un enchufe de 16 A para calefacción, secado o cocina.</li>
+<li><strong>Calefactores portátiles</strong>: Enchufa el calefactor portátil directamente a una toma de pared, sin alargadores, regletas ni enchufes inteligentes. Apágalo antes de dormir o de salir de la habitación.</li>
 <li><strong>Apagar algo que debe seguir encendido.</strong> No programes nunca cortes en frigoríficos, congeladores, bombas o equipos médicos.</li>
 <li><strong>Encadenar adaptadores.</strong> El enchufe inteligente va directamente a la toma de pared, no al final de un alargador ya cargado.</li>
 <li><strong>Comprar sin querer la versión con Matter… o al revés.</strong> Las referencias se parecen: comprueba Matter, HomeKit o Thread en la ficha del modelo exacto.</li>
@@ -601,7 +601,7 @@ export const article: BlogArticle = {
 
 <h2>Come scegliere</h2>
 <h3>Il carico massimo</h3>
-<p>È il primo criterio di sicurezza. Le prese da 16 A (3.680 W) come la Tapo P115 o la Meross MSS310 reggono gli apparecchi più potenti: lavatrice, asciugatrice, friggitrice ad aria o stufa elettrica. I modelli limitati a 11 o 12 A (circa 2.500 W), come l’Eve Energy o la Shelly Plug S Gen3, vanno benissimo per l’elettronica, il frigorifero o il router, ma non per gli apparecchi di riscaldamento potenti.</p>
+<p>Controlla in entrambi i manuali la potenza e il tipo di carico ammessi. Il limite in watt da solo non garantisce la compatibilità. Collega il riscaldatore portatile direttamente a una presa a muro, senza prolunghe, multiprese o prese smart.</p>
 <h3>Il protocollo: Wi-Fi, Thread e Matter</h3>
 <p>Le prese Wi-Fi si collegano direttamente al router, senza gateway, ma quasi tutte funzionano solo a 2,4 GHz. Thread (Eve Energy) crea una rete mesh a basso consumo e richiede un border router Thread, come un HomePod mini, una Apple TV 4K compatibile o un Nest Hub di 2ª generazione. Matter è lo standard comune che permette di usare la stessa presa con Apple Casa, Google Home, Alexa o SmartThings. Attenzione: non tutte le prese sono Matter. Nella gamma TP-Link, ad esempio, sono Matter le versioni con il suffisso «M» (P110M, P115M), non la P115 standard.</p>
 <h3>L’app e lo storico</h3>
@@ -657,7 +657,7 @@ export const article: BlogArticle = {
 </ul>
 <p><strong>Limiti:</strong></p>
 <ul>
-<li>12 A / 2.500 W: da evitare con stufe elettriche o asciugatrici potenti</li>
+<li>12 A / 2.500 W: da evitare con asciugatrici potenti</li>
 <li>App Shelly ricca ma meno intuitiva per chi è alle prime armi</li>
 </ul>
 <p><strong>Per chi?</strong> Per gli appassionati di domotica che vogliono dati utilizzabili in locale, automazioni precise e nessuna dipendenza dal cloud.</p>
@@ -707,7 +707,7 @@ export const article: BlogArticle = {
 
 <h2>Errori da evitare</h2>
 <ul>
-<li><strong>Collegare una stufa elettrica a una presa da 2.500 W.</strong> Controlla sempre la potenza sulla targhetta dell’apparecchio e usa una presa da 16 A per riscaldamento, asciugatura o cottura.</li>
+<li><strong>Riscaldatori portatili</strong>: Collega il riscaldatore portatile direttamente a una presa a muro, senza prolunghe, multiprese o prese smart. Spegnilo prima di andare a dormire o di lasciare la stanza.</li>
 <li><strong>Spegnere ciò che deve restare alimentato.</strong> Non programmare mai interruzioni su frigoriferi, congelatori, pompe o apparecchi medicali.</li>
 <li><strong>Usare adattatori su adattatori.</strong> La presa smart va inserita direttamente nella presa a muro, non in fondo a una prolunga già carica.</li>
 <li><strong>Comprare la versione sbagliata.</strong> I codici si somigliano: verifica Matter, HomeKit o Thread nella scheda del modello esatto.</li>
@@ -735,7 +735,7 @@ export const article: BlogArticle = {
 
 <h2>Waar let je op bij het kiezen?</h2>
 <h3>Maximale belasting</h3>
-<p>Dit is het belangrijkste veiligheidscriterium. Stekkers van 16 A (3.680 W) zoals de Tapo P115 of de Meross MSS310 kunnen grote apparaten aan: wasmachine, droger, airfryer of elektrische kachel. Modellen tot 11 of 12 A (ongeveer 2.500 W), zoals de Eve Energy of de Shelly Plug S Gen3, zijn prima voor elektronica, een koelkast of de router, maar niet voor krachtige verwarmingsapparaten.</p>
+<p>Controleer in beide handleidingen het toegestane vermogen en het type belasting. Alleen het maximale wattage zegt niet of de combinatie geschikt is. Sluit een draagbare elektrische kachel rechtstreeks aan op een wandstopcontact, zonder verlengsnoer, stekkerdoos of slimme stekker.</p>
 <h3>Protocol: wifi, Thread en Matter</h3>
 <p>Wifistekkers maken rechtstreeks verbinding met je router, zonder hub, maar werken bijna allemaal alleen op 2,4 GHz. Thread (Eve Energy) vormt een zuinig meshnetwerk en heeft een Thread-borderrouter nodig, zoals een HomePod mini, een compatibele Apple TV 4K of een Nest Hub van de tweede generatie. Matter is de gemeenschappelijke standaard waarmee dezelfde stekker werkt met Apple Woning, Google Home, Alexa of SmartThings. Let op: niet elke stekker ondersteunt Matter. Bij TP-Link herken je de Matter-versies aan de “M” achter het typenummer (P110M, P115M); de gewone P115 heeft geen Matter.</p>
 <h3>App en geschiedenis</h3>
@@ -791,7 +791,7 @@ export const article: BlogArticle = {
 </ul>
 <p><strong>Minpunten:</strong></p>
 <ul>
-<li>12 A / 2.500 W: niet voor een kachel of krachtige droger</li>
+<li>12 A / 2.500 W: niet voor een krachtige droger</li>
 <li>Shelly-app met veel mogelijkheden, maar minder intuïtief voor beginners</li>
 </ul>
 <p><strong>Voor wie?</strong> Voor domoticaliefhebbers die lokaal bruikbare data, verfijnde automatiseringen en geen afhankelijkheid van de cloud willen.</p>
@@ -841,7 +841,7 @@ export const article: BlogArticle = {
 
 <h2>Veelgemaakte fouten</h2>
 <ul>
-<li><strong>Een kachel op een stekker van 2.500 W aansluiten.</strong> Controleer altijd het vermogen op het typeplaatje van het apparaat en gebruik een stekker van 16 A voor verwarmen, drogen of koken.</li>
+<li><strong>Draagbare elektrische kachels</strong>: Sluit een draagbare elektrische kachel rechtstreeks aan op een wandstopcontact, zonder verlengsnoer, stekkerdoos of slimme stekker. Zet de kachel uit voordat je gaat slapen of de kamer verlaat.</li>
 <li><strong>Een apparaat uitschakelen dat altijd stroom moet krijgen.</strong> Plan nooit uitschakelingen voor een koelkast, vriezer, pomp of medische apparatuur.</li>
 <li><strong>Adapters stapelen.</strong> Steek de slimme stekker rechtstreeks in het stopcontact, niet aan het eind van een verlengsnoer waar al veel op is aangesloten.</li>
 <li><strong>Per ongeluk de verkeerde versie kopen.</strong> Typenummers lijken op elkaar: controleer bij het exacte model of er Matter, HomeKit of Thread vermeld staat.</li>
@@ -868,7 +868,7 @@ export const article: BlogArticle = {
 
 <h2>Kryteria wyboru</h2>
 <h3>Maksymalne obciążenie</h3>
-<p>To najważniejsze kryterium ze względu na bezpieczeństwo. Gniazdka 16 A (3680 W), takie jak Tapo P115 czy Meross MSS310, poradzą sobie z dużymi urządzeniami: pralką, suszarką, frytkownicą beztłuszczową czy przenośnym grzejnikiem. Modele ograniczone do 11 lub 12 A (ok. 2500 W), takie jak Eve Energy czy Shelly Plug S Gen3, świetnie nadają się do elektroniki, lodówki czy routera, ale nie do mocnych urządzeń grzewczych.</p>
+<p>Sprawdź w obu instrukcjach dopuszczalną moc i rodzaj obciążenia. Sama wartość w watach nie potwierdza zgodności z danym urządzeniem. Podłącz przenośny grzejnik bezpośrednio do gniazdka ściennego, bez przedłużacza, listwy zasilającej ani inteligentnej wtyczki.</p>
 <h3>Protokół: Wi-Fi, Thread i Matter</h3>
 <p>Gniazdka Wi-Fi łączą się bezpośrednio z routerem, bez bramki, ale prawie wszystkie działają tylko w paśmie 2,4 GHz. Thread (Eve Energy) tworzy energooszczędną sieć typu mesh, do której potrzebny jest router brzegowy Thread, np. HomePod mini, zgodny model Apple TV 4K lub Nest Hub 2. generacji. Matter to wspólny standard, dzięki któremu tym samym gniazdkiem można sterować przez Apple Home, Google Home, Alexę lub SmartThings. Uwaga: nie każde gniazdko obsługuje Matter. W ofercie TP-Link robią to na przykład warianty z literą „M” na końcu oznaczenia (P110M, P115M), a nie klasyczne P115.</p>
 <h3>Aplikacja i historia</h3>
@@ -924,7 +924,7 @@ export const article: BlogArticle = {
 </ul>
 <p><strong>Ograniczenia:</strong></p>
 <ul>
-<li>12 A / 2500 W: lepiej nie podłączać do niego grzejnika ani mocnej suszarki</li>
+<li>12 A / 2500 W: nie podłączaj mocnej suszarki</li>
 <li>Aplikacja Shelly ma wiele funkcji, ale dla początkujących jest mniej intuicyjna</li>
 </ul>
 <p><strong>Dla kogo?</strong> Dla entuzjastów inteligentnego domu, którzy chcą korzystać z danych lokalnie, tworzyć precyzyjne automatyzacje i w ogóle nie zależeć od chmury.</p>
@@ -974,7 +974,7 @@ export const article: BlogArticle = {
 
 <h2>Błędy, których warto unikać</h2>
 <ul>
-<li><strong>Podłączanie grzejnika do gniazdka 2500 W.</strong> Zawsze sprawdzaj moc urządzenia na tabliczce znamionowej, a do ogrzewania, suszenia i gotowania wybieraj gniazdko 16 A.</li>
+<li><strong>Przenośne grzejniki</strong>: Podłącz przenośny grzejnik bezpośrednio do gniazdka ściennego, bez przedłużacza, listwy zasilającej ani inteligentnej wtyczki. Wyłącz go przed snem lub przed wyjściem z pokoju.</li>
 <li><strong>Wyłączanie urządzeń, które muszą być stale zasilane.</strong> Nigdy nie ustawiaj harmonogramu wyłączania lodówki, zamrażarki, pompy ani sprzętu medycznego.</li>
 <li><strong>Wpinanie przejściówek jedna w drugą.</strong> Inteligentne gniazdko wpina się bezpośrednio w gniazdo ścienne, a nie na końcu obciążonego już przedłużacza.</li>
 <li><strong>Kupowanie gniazdka z Matter przez pomyłkę… lub odwrotnie.</strong> Oznaczenia modeli są łudząco podobne: sprawdź, czy na karcie konkretnego modelu jest wzmianka o Matter, HomeKit lub Thread.</li>
@@ -1001,7 +1001,7 @@ export const article: BlogArticle = {
 
 <h2>Köpkriterier</h2>
 <h3>Maxlast</h3>
-<p>Det är det viktigaste säkerhetskriteriet. Pluggar för 16 A (3 680 W), som Tapo P115 och Meross MSS310, klarar stora apparater: tvättmaskin, torktumlare, airfryer eller elelement. Modeller som är begränsade till 11 eller 12 A (ca 2 500 W), som Eve Energy och Shelly Plug S Gen3, fungerar utmärkt för elektronik, kylskåp eller router, men inte för kraftfulla värmeapparater.</p>
+<p>Kontrollera högsta effekt och tillåten typ av last i båda bruksanvisningarna. Maxeffekten ensam visar inte att utrustningen kan användas tillsammans. Anslut en portabel värmare direkt till ett vägguttag, utan förlängningssladd, grenuttag eller smart plugg.</p>
 <h3>Protokoll: wifi, Thread och Matter</h3>
 <p>Pluggar med wifi ansluter direkt till din router utan hubb, men nästan alla fungerar bara med wifi på 2,4 GHz. Thread (Eve Energy) bygger upp ett strömsnålt meshnätverk och kräver en Thread Border Router (gränsrouter för Thread), till exempel en HomePod mini, en kompatibel Apple TV 4K eller en Nest Hub av andra generationen. Matter är det gemensamma lagret som gör att en och samma plugg fungerar med Apple Home, Google Home, Alexa eller SmartThings. Observera att inte alla pluggar har stöd för Matter. Hos TP-Link är det till exempel varianterna med bokstaven ”M” på slutet (P110M, P115M) som har det, inte den vanliga P115.</p>
 <h3>App och historik</h3>
@@ -1057,7 +1057,7 @@ export const article: BlogArticle = {
 </ul>
 <p><strong>Svagheter:</strong></p>
 <ul>
-<li>12 A / 2 500 W: undvik den för elelement eller en kraftfull torktumlare</li>
+<li>12 A / 2 500 W: undvik den för en kraftfull torktumlare</li>
 <li>Shelly-appen har många funktioner men är mindre lättanvänd för nybörjare</li>
 </ul>
 <p><strong>Vem passar den för?</strong> Smarthemsentusiaster som vill ha data som går att använda lokalt, finjusterade automationer och inget beroende av molnet.</p>
@@ -1107,7 +1107,7 @@ export const article: BlogArticle = {
 
 <h2>Misstag att undvika</h2>
 <ul>
-<li><strong>Att ansluta ett elelement till en plugg för 2 500 W.</strong> Kontrollera alltid apparatens effekt på typskylten och välj en plugg för 16 A till uppvärmning, torkning och matlagning.</li>
+<li><strong>Portabla värmare</strong>: Anslut en portabel värmare direkt till ett vägguttag, utan förlängningssladd, grenuttag eller smart plugg. Stäng av den innan du går och lägger dig eller lämnar rummet.</li>
 <li><strong>Att stänga av en apparat som måste ha ström hela tiden.</strong> Schemalägg aldrig avstängning av kylskåp, frys, pump eller medicinsk utrustning.</li>
 <li><strong>Att koppla adaptrar efter varandra.</strong> Sätt den smarta pluggen direkt i vägguttaget, inte i änden av en förlängningssladd som redan är belastad.</li>
 <li><strong>Att råka köpa Matter-versionen – eller tvärtom.</strong> Modellbeteckningarna liknar varandra: kontrollera att Matter, HomeKit eller Thread står i beskrivningen av exakt den modell du köper.</li>
@@ -1134,7 +1134,7 @@ export const article: BlogArticle = {
 
 <h2>What to look for</h2>
 <h3>Maximum load</h3>
-<p>This is the number one safety spec. 16 A plugs (3,680 W) such as the EU Tapo P115 or Meross MSS310 can handle big appliances: washers, dryers, air fryers or space heaters. Models limited to 11 or 12 A (about 2,500 W), such as the Eve Energy or Shelly Plug S Gen3, are fine for electronics, a refrigerator or a router, but not for powerful heating appliances. Keep in mind that these wattages assume Europe’s 230 V grid: models sold in Europe are built for 230 V, so check that the version on your Amazon store is rated for 120 V.</p>
+<p>Check the voltage, load and appliance type in both manuals. The ratings for European 230 V models do not apply to US 120 V versions. Plug a portable space heater directly into a wall outlet, without an extension cord, power strip, or smart plug.</p>
 <h3>Protocol: Wi-Fi, Thread and Matter</h3>
 <p>Wi-Fi plugs connect straight to your router with no hub, but almost all of them are 2.4 GHz only. Thread (Eve Energy) builds a low-power mesh network and needs a Thread border router, such as a HomePod mini, a compatible Apple TV 4K or a second-generation Nest Hub. Matter is the common layer that lets one plug work with Apple Home, Google Home, Alexa or SmartThings. Watch out: not every plug supports Matter. At TP-Link, for example, the Matter versions carry an “M” suffix (P110M, P115M); the standard P115 doesn’t.</p>
 <h3>App and history</h3>
@@ -1190,7 +1190,7 @@ export const article: BlogArticle = {
 </ul>
 <p><strong>Cons:</strong></p>
 <ul>
-<li>12 A / 2,500 W: skip it for a heater or a powerful dryer</li>
+<li>12 A / 2,500 W: skip it for a powerful dryer</li>
 <li>The Shelly app is packed with features but less intuitive for beginners</li>
 </ul>
 <p><strong>Who it’s for:</strong> Smart home enthusiasts who want data they can use locally, fine-grained automations and no cloud dependency.</p>
@@ -1240,7 +1240,7 @@ export const article: BlogArticle = {
 
 <h2>Mistakes to avoid</h2>
 <ul>
-<li><strong>Plugging a heater into a 2,500 W plug.</strong> Always check the wattage on the appliance’s rating label, and use a plug rated for the full load for heating, drying or cooking.</li>
+<li><strong>Portable space heaters</strong>: Plug a portable space heater directly into a wall outlet, without an extension cord, power strip, or smart plug. Turn it off before going to sleep or leaving the room.</li>
 <li><strong>Cutting power to something that has to stay on.</strong> Never schedule shutoffs for a refrigerator, freezer, pump or medical equipment.</li>
 <li><strong>Daisy-chaining adapters.</strong> Plug the smart plug straight into the wall, not into the end of an extension cord that’s already loaded up.</li>
 <li><strong>Buying the Matter version by mistake, or the other way around.</strong> Model numbers look alike: check for Matter, HomeKit or Thread on the listing for the exact model.</li>
@@ -1267,7 +1267,7 @@ export const article: BlogArticle = {
 
 <h2>Buying criteria</h2>
 <h3>Maximum load</h3>
-<p>This is the number one safety criterion. 16 A plugs (3,680 W) such as the EU Tapo P115 or Meross MSS310 handle large appliances: washing machines, dryers, air fryers or space heaters. Models limited to 11 or 12 A (about 2,500 W), such as the Eve Energy or Shelly Plug S Gen3, are fine for electronics, fridges or a router, but not for powerful heating appliances. These ratings apply to the European 230 V versions: in Canada, household outlets supply 120 V, a standard 15 A circuit delivers up to 1,800 W, and clothes dryers run on a dedicated 240 V circuit.</p>
+<p>Check the voltage, load and appliance type in both manuals. The ratings for European 230 V models do not apply to Canadian 120 V versions. Plug a portable space heater directly into a wall outlet, without an extension cord, power bar or smart plug.</p>
 <h3>Protocol: Wi-Fi, Thread and Matter</h3>
 <p>Wi-Fi plugs connect straight to your router with no hub, but almost all of them are 2.4 GHz only. Thread (Eve Energy) builds a low-power mesh network and needs a Thread border router, such as a HomePod mini, a compatible Apple TV 4K or a second-generation Nest Hub. Matter is the shared layer that lets one plug work with Apple Home, Google Home, Alexa or SmartThings. Be careful: not every plug supports Matter. At TP-Link, for example, the Matter versions carry an “M” suffix (P110M, P115M); the standard P115 does not.</p>
 <h3>App and history</h3>
@@ -1323,7 +1323,7 @@ export const article: BlogArticle = {
 </ul>
 <p><strong>Limitations:</strong></p>
 <ul>
-<li>12 A / 2,500 W: avoid it for a space heater or a powerful dryer</li>
+<li>12 A / 2,500 W: avoid it for a powerful dryer</li>
 <li>Feature-rich Shelly app, but less intuitive for beginners</li>
 </ul>
 <p><strong>Who is it for?</strong> Smart home enthusiasts who want data they can use locally, fine-grained automations and no cloud dependency.</p>
@@ -1373,7 +1373,7 @@ export const article: BlogArticle = {
 
 <h2>Mistakes to avoid</h2>
 <ul>
-<li><strong>Plugging a space heater into a 2,500 W plug.</strong> Always check the appliance’s rating plate and use a plug rated for the full load for heating, drying or cooking.</li>
+<li><strong>Portable space heaters</strong>: Plug a portable space heater directly into a wall outlet, without an extension cord, power bar or smart plug. Turn it off before leaving the room and unplug it before going to bed or leaving home.</li>
 <li><strong>Switching off something that must stay powered.</strong> Never schedule cut-offs on a fridge, freezer, pump or medical equipment.</li>
 <li><strong>Stacking adapters.</strong> Plug the smart plug straight into the wall, not into an extension cord or power bar that’s already loaded.</li>
 <li><strong>Buying the Matter version by mistake, or the other way around.</strong> Model numbers look alike: check for Matter, HomeKit or Thread on the exact model listing.</li>
@@ -1427,16 +1427,16 @@ export const article: BlogArticle = {
         ca: 'Can I plug a space heater or a dryer into a smart plug?',
       },
       answer: {
-        fr: 'Oui, si la prise est donnée pour 16 A (3 680 W), comme la Tapo P115 ou la Meross MSS310, et si l’appareil ne dépasse pas cette puissance. Évitez les modèles limités à 2 500 W pour le chauffage et branchez la prise directement au mur.',
-        en: 'Yes, as long as the plug is rated for the appliance’s full load (16 A / 3,680 W on EU models such as the Tapo P115 or Meross MSS310; 13 A in the UK) and the appliance stays within that rating. Avoid plugs limited to 2,500 W for heating, and put the smart plug straight into a wall socket.',
-        de: 'Ja, wenn die Steckdose für 16 A (3.680 W) ausgelegt ist, wie die Tapo P115 oder die Meross MSS310, und das Gerät diese Leistung nicht überschreitet. Für Heizgeräte sollten Sie keine Modelle mit 2.500 W nutzen, und stecken Sie die smarte Steckdose direkt in die Wandsteckdose.',
-        es: 'Sí, si el enchufe admite 16 A (3.680 W), como el Tapo P115 o el Meross MSS310, y el aparato no supera esa potencia. Para calefacción, evita los modelos limitados a 2.500 W y conecta el enchufe directamente a la toma de pared.',
-        it: 'Sì, se la presa è da 16 A (3.680 W), come la Tapo P115 o la Meross MSS310, e l’apparecchio non supera quella potenza. Per il riscaldamento evita i modelli da 2.500 W e inserisci la presa smart direttamente nella presa a muro.',
-        nl: 'Ja, als de stekker geschikt is voor 16 A (3.680 W), zoals de Tapo P115 of de Meross MSS310, en het apparaat daar niet boven komt. Gebruik voor verwarming geen modellen van 2.500 W en steek de slimme stekker rechtstreeks in het stopcontact.',
-        pl: 'Tak, jeśli gniazdko ma deklarowaną obciążalność 16 A (3680 W), jak Tapo P115 czy Meross MSS310, a moc urządzenia nie przekracza tej wartości. Do ogrzewania nie wybieraj modeli ograniczonych do 2500 W, a samo gniazdko wpinaj bezpośrednio w gniazdo ścienne.',
-        sv: 'Ja, om pluggen är märkt för 16 A (3 680 W), som Tapo P115 och Meross MSS310, och apparaten inte drar mer än så. Undvik modeller som är begränsade till 2 500 W för uppvärmning, och sätt pluggen direkt i vägguttaget.',
-        us: 'Yes, if the plug is rated for the appliance’s full load (16 A / 3,680 W on the 230 V European versions of the Tapo P115 or Meross MSS310) and the appliance stays within it. Avoid 2,500 W plugs for heating, and plug straight into the wall.',
-        ca: 'Yes, if the plug is rated for the appliance’s full load (16 A / 3,680 W on the EU versions of the Tapo P115 and Meross MSS310) and the appliance stays within it. Avoid 2,500 W plugs for heating, and plug straight into the wall. In Canada, a standard 15 A household circuit delivers up to 1,800 W, and clothes dryers run on a dedicated 240 V circuit, so they can’t go through a standard smart plug.',
+        fr: 'Branchez le chauffage d’appoint directement sur une prise murale, sans rallonge, multiprise ni prise connectée. Pour un autre appareil, suivez sa notice et celle de la prise, notamment les limites de charge.',
+        en: 'Plug a portable heater directly into a wall socket, without an extension lead, multiway adaptor or smart plug. For other appliances, follow both manuals and check that the plug is suitable for the load.',
+        de: 'Schließen Sie ein mobiles Heizgerät direkt an eine Wandsteckdose an, ohne Verlängerungskabel, Steckdosenleiste oder WLAN-Zwischenstecker. Beachten Sie bei anderen Geräten beide Anleitungen und die zulässige Last der Steckdose.',
+        es: 'Enchufa el calefactor portátil directamente a una toma de pared, sin alargadores, regletas ni enchufes inteligentes. Para otros aparatos, consulta ambos manuales y comprueba la carga máxima del enchufe.',
+        it: 'Collega il riscaldatore portatile direttamente a una presa a muro, senza prolunghe, multiprese o prese smart. Per gli altri apparecchi, segui entrambi i manuali e verifica il carico ammesso dalla presa.',
+        nl: 'Sluit een draagbare elektrische kachel rechtstreeks aan op een wandstopcontact, zonder verlengsnoer, stekkerdoos of slimme stekker. Volg voor andere apparaten beide handleidingen en controleer de toegestane belasting.',
+        pl: 'Podłącz przenośny grzejnik bezpośrednio do gniazdka ściennego, bez przedłużacza, listwy zasilającej ani inteligentnej wtyczki. W przypadku innych urządzeń stosuj obie instrukcje i sprawdź dopuszczalne obciążenie.',
+        sv: 'Anslut en portabel värmare direkt till ett vägguttag, utan förlängningssladd, grenuttag eller smart plugg. För andra apparater, följ båda bruksanvisningarna och kontrollera den tillåtna belastningen.',
+        us: 'Plug a portable space heater directly into a wall outlet, without an extension cord, power strip, or smart plug. For other appliances, follow both manuals and check the plug’s load rating.',
+        ca: 'Plug a portable space heater directly into a wall outlet, without an extension cord, power bar or smart plug. For other appliances, follow both manuals. A 240 V clothes dryer cannot use a standard 120 V smart plug.',
       },
     },
     {

@@ -19,7 +19,7 @@ export function categoryHubMetadata(category: Category, lang: Lang): Metadata {
   return buildPageMetadata({
     lang,
     path: categoryPath(category),
-    title: `${review?.title ?? seo.title} | Home Nura`,
+    title: `${seo.title} | Home Nura`,
     description: review?.description ?? seo.description,
     index: isCategoryIndexableIn(category, lang),
     locales: categoryLocales(category),

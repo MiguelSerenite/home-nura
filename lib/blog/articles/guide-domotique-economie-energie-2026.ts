@@ -79,7 +79,7 @@ export const article: BlogArticle = {
 <p><strong>Points forts :</strong> Matter natif, mise en service rapide, idéale pour faire l’inventaire des appareils gourmands. <strong>Limites :</strong> Wi-Fi 2,4 GHz uniquement, fonctions avancées limitées par rapport à Shelly. <strong>Pour qui :</strong> ceux qui veulent mesurer plusieurs appareils sans dépenser beaucoup.</p>
 <h3>Shelly Plug S Gen3 : la prise des utilisateurs avancés</h3>
 <p>La Shelly Plug S Gen3 mesure la puissance, supporte des charges jusqu’à 2 500 W, est certifiée Matter et fonctionne sans pont. Elle se distingue par son API locale et son intégration très appréciée dans Home Assistant, ce qui permet de déclencher des automatisations sur un seuil de puissance (par exemple prévenir quand le lave-linge a terminé).</p>
-<p><strong>Points forts :</strong> contrôle local, nombreuses options d’automatisation, fonction de répéteur Wi-Fi. <strong>Limites :</strong> réglages plus techniques, et la limite de 2 500 W exclut les gros radiateurs d’appoint. Vérifiez aussi le format de prise vendu pour votre pays. <strong>Pour qui :</strong> les utilisateurs de Home Assistant et ceux qui veulent des automatisations fines.</p>
+<p><strong>Points forts :</strong> contrôle local, nombreuses options d’automatisation, fonction de répéteur Wi-Fi. <strong>Limites :</strong> réglages plus techniques. Vérifiez aussi le format de prise vendu pour votre pays. <strong>Pour qui :</strong> les utilisateurs de Home Assistant et ceux qui veulent des automatisations fines.</p>
 <h3>Shelly Pro 3EM : la vision de toute la maison</h3>
 <p>Le Shelly Pro 3EM est un compteur d’énergie sur rail DIN, avec pinces ampèremétriques, qui mesure en monophasé comme en triphasé. Il mesure dans les deux sens, consommation et production, ce qui le rend utile avec des panneaux solaires. Il existe en versions 120 A et 400 A, avec une précision annoncée de 1 %, et fonctionne en Wi-Fi ou en Ethernet, localement ou via le cloud.</p>
 <p><strong>Points forts :</strong> vue complète du logement, suivi de l’autoconsommation solaire, historique stocké dans l’appareil. <strong>Limites :</strong> installation dans le tableau électrique, à confier à un électricien qualifié. <strong>Pour qui :</strong> les foyers équipés de solaire, d’une pompe à chaleur ou d’une borne de recharge. Notre <a href="/fr/blog/compteur-energie-connecte-comparatif">comparatif des compteurs d’énergie connectés</a> présente aussi les solutions sans travaux.</p>
@@ -112,7 +112,7 @@ export const article: BlogArticle = {
 <li><strong>Programme de nuit et d’absence :</strong> baisser la consigne de chauffage la nuit et en journée quand le logement est vide.</li>
 <li><strong>Détection de fenêtre ouverte :</strong> couper le radiateur quand une fenêtre est ouverte pour aérer.</li>
 <li><strong>Extinction groupée :</strong> une routine « Je pars » qui coupe lumières et prises des appareils en veille.</li>
-<li><strong>Présence pièce par pièce :</strong> éteindre lumières et chauffage d’appoint quand le capteur ne détecte plus personne.</li>
+<li><strong>Présence pièce par pièce :</strong> éteindre les lumières quand le capteur ne détecte plus personne.</li>
 <li><strong>Solaire :</strong> lancer un appareil programmable quand la production dépasse la consommation, si vous avez des <a href="/fr/blog/balkonkraftwerk-panneau-solaire-balcon">panneaux solaires de balcon</a> ou en toiture.</li>
 </ul>
 
@@ -120,7 +120,7 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Commencer par l’éclairage :</strong> les LED consomment déjà peu ; le gain se trouve d’abord dans le chauffage.</li>
 <li><strong>Acheter sans vérifier la compatibilité :</strong> chaudière, pompe à chaleur, robinets de radiateur et format de prise doivent correspondre.</li>
-<li><strong>Brancher un radiateur d’appoint sur une petite prise connectée :</strong> respectez la puissance maximale indiquée par le fabricant.</li>
+<li><strong>Chauffage d’appoint</strong> : Branchez le chauffage d’appoint directement sur une prise murale, sans rallonge, multiprise ni prise connectée. Éteignez-le avant de dormir ou de quitter la pièce.</li>
 <li><strong>Multiplier les applications :</strong> privilégiez Matter ou un hub central pour tout gérer au même endroit.</li>
 <li><strong>Croire aux économies garanties :</strong> les pourcentages annoncés dépendent du logement ; mesurez avant et après.</li>
 </ul>
@@ -160,7 +160,7 @@ export const article: BlogArticle = {
 <p><strong>Pros:</strong> native Matter, quick to set up, ideal for tracking down power-hungry appliances. <strong>Cons:</strong> 2.4 GHz Wi-Fi only, fewer advanced features than Shelly. <strong>Best for:</strong> anyone who wants to monitor several appliances without spending much.</p>
 <h3>Shelly Plug S Gen3: the plug for advanced users</h3>
 <p>The Shelly Plug S Gen3 monitors power, handles loads of up to 2,500 W, is Matter certified and needs no hub. It stands out for its local API and its popular Home Assistant integration, which lets you trigger automations at a power threshold (for example, a notification when the washing machine has finished).</p>
-<p><strong>Pros:</strong> local control, plenty of automation options, doubles as a Wi-Fi range extender. <strong>Cons:</strong> more technical to set up, and the 2,500 W limit rules out the most powerful plug-in heaters. Also check that you’re buying the plug type for your country. <strong>Best for:</strong> Home Assistant users and anyone who wants fine-grained automations.</p>
+<p><strong>Pros:</strong> local control, plenty of automation options, doubles as a Wi-Fi range extender. <strong>Cons:</strong> more technical to set up. Also check that you’re buying the plug type for your country. <strong>Best for:</strong> Home Assistant users and anyone who wants fine-grained automations.</p>
 <h3>Shelly Pro 3EM: the whole-home view</h3>
 <p>The Shelly Pro 3EM is a DIN-rail energy meter with current clamps that works on both single-phase and three-phase supplies. It measures in both directions, consumption and generation, which makes it useful if you have solar panels. It comes in 120 A and 400 A versions, with a claimed accuracy of 1%, and connects over Wi-Fi or Ethernet, locally or through the cloud.</p>
 <p><strong>Pros:</strong> complete view of the home, solar self-consumption tracking, history stored on the device. <strong>Cons:</strong> it’s fitted in the consumer unit, which is a job for a qualified electrician. <strong>Best for:</strong> homes with solar panels, a heat pump or an EV charger. Our <a href="/en/blog/compteur-energie-connecte-comparatif">home energy monitor comparison</a> also covers options that need no wiring work.</p>
@@ -193,7 +193,7 @@ export const article: BlogArticle = {
 <li><strong>Night and away schedule:</strong> turn the heating down at night and during the day when nobody is home.</li>
 <li><strong>Open-window detection:</strong> turn the radiator off while a window is open to air the room.</li>
 <li><strong>One-tap switch-off:</strong> a “Leaving home” routine that turns off the lights and the plugs of devices left on standby.</li>
-<li><strong>Room-by-room presence:</strong> switch off the lights and any plug-in heaters when the sensor stops detecting anyone.</li>
+<li><strong>Room-by-room presence:</strong> switch off the lights when the sensor stops detecting anyone.</li>
 <li><strong>Solar:</strong> start an appliance on a timer when you’re generating more than you’re using, if you have <a href="/en/blog/balkonkraftwerk-panneau-solaire-balcon">plug-in solar panels</a> or a rooftop system.</li>
 </ul>
 
@@ -201,7 +201,7 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Starting with lighting:</strong> LEDs already use little power; the real gains are in heating.</li>
 <li><strong>Buying without checking compatibility:</strong> your boiler, heat pump, radiator valves and plug type all need to match.</li>
-<li><strong>Running an electric heater from a small smart plug:</strong> stay within the maximum load stated by the manufacturer.</li>
+<li><strong>Portable heaters</strong>: Plug a portable heater directly into a wall socket, without an extension lead, multiway adaptor or smart plug. Switch it off before going to sleep or leaving the room.</li>
 <li><strong>Juggling multiple apps:</strong> go for Matter or a central hub to manage everything in one place.</li>
 <li><strong>Believing in guaranteed savings:</strong> advertised percentages depend on the home, so measure before and after.</li>
 </ul>
@@ -241,7 +241,7 @@ export const article: BlogArticle = {
 <p><strong>Stärken:</strong> Matter direkt integriert, schnell eingerichtet, ideal, um Stromfresser aufzuspüren. <strong>Schwächen:</strong> nur 2,4-GHz-WLAN, weniger Profifunktionen als Shelly. <strong>Für wen:</strong> alle, die mehrere Geräte mit kleinem Budget messen wollen.</p>
 <h3>Shelly Plug S Gen3: die Steckdose für Fortgeschrittene</h3>
 <p>Die Shelly Plug S Gen3 misst die Leistung, verkraftet Lasten bis 2.500 W, ist Matter-zertifiziert und braucht keinen Hub. Sie zeichnet sich durch ihre lokale API und die sehr beliebte Home-Assistant-Integration aus: Damit lassen sich Automatisierungen an Leistungsschwellen knüpfen (etwa eine Meldung, wenn die Waschmaschine fertig ist).</p>
-<p><strong>Stärken:</strong> lokale Steuerung, viele Automatisierungsmöglichkeiten, WLAN-Repeater-Funktion. <strong>Schwächen:</strong> technischere Einrichtung, und die Grenze von 2.500 W schließt große Elektroheizgeräte aus. Achten Sie außerdem auf die Steckerversion für Ihr Land. <strong>Für wen:</strong> Home-Assistant-Nutzer und alle, die Automatisierungen genau einstellen möchten.</p>
+<p><strong>Stärken:</strong> lokale Steuerung, viele Automatisierungsmöglichkeiten, WLAN-Repeater-Funktion. <strong>Schwächen:</strong> technischere Einrichtung. Achten Sie außerdem auf die Steckerversion für Ihr Land. <strong>Für wen:</strong> Home-Assistant-Nutzer und alle, die Automatisierungen genau einstellen möchten.</p>
 <h3>Shelly Pro 3EM: der Blick aufs ganze Haus</h3>
 <p>Der Shelly Pro 3EM ist ein Energiezähler für die Hutschiene mit Klappwandlern, der ein- und dreiphasig misst. Er erfasst beide Richtungen, also Verbrauch und Erzeugung, und eignet sich daher für Photovoltaik. Es gibt ihn als 120-A- und als 400-A-Version mit einer angegebenen Genauigkeit von 1 %; er verbindet sich per WLAN oder Ethernet und arbeitet lokal oder über die Cloud.</p>
 <p><strong>Stärken:</strong> Gesamtüberblick, Erfassung des Solar-Eigenverbrauchs, Verlauf im Gerät gespeichert. <strong>Schwächen:</strong> Der Einbau in den Sicherungskasten gehört in die Hände einer Elektrofachkraft. <strong>Für wen:</strong> Haushalte mit Solaranlage, Wärmepumpe oder Wallbox. Unser <a href="/de/blog/compteur-energie-connecte-comparatif">Vergleich smarter Energiezähler</a> zeigt auch Lösungen ohne Elektroarbeiten.</p>
@@ -274,7 +274,7 @@ export const article: BlogArticle = {
 <li><strong>Nacht- und Abwesenheitsprogramm:</strong> Solltemperatur nachts und tagsüber bei leerer Wohnung absenken.</li>
 <li><strong>Fenster-offen-Erkennung:</strong> Heizkörper abschalten, solange zum Lüften ein Fenster offen ist.</li>
 <li><strong>Gruppenabschaltung:</strong> eine Routine „Ich gehe“, die Licht und die Steckdosen von Standby-Geräten ausschaltet.</li>
-<li><strong>Anwesenheit pro Raum:</strong> Licht und Zusatzheizung ausschalten, wenn der Sensor niemanden mehr erkennt.</li>
+<li><strong>Anwesenheit pro Raum:</strong> Licht ausschalten, wenn der Sensor niemanden mehr erkennt.</li>
 <li><strong>Solarstrom:</strong> ein Gerät mit Startzeitwahl einschalten, wenn die Anlage mehr erzeugt, als Sie gerade verbrauchen, etwa mit einem <a href="/de/blog/balkonkraftwerk-panneau-solaire-balcon">Balkonkraftwerk</a> oder einer Dachanlage.</li>
 </ul>
 
@@ -282,7 +282,7 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Mit der Beleuchtung anfangen:</strong> LEDs verbrauchen bereits wenig; das größte Potenzial steckt in der Heizung.</li>
 <li><strong>Ohne Kompatibilitätsprüfung kaufen:</strong> Heizkessel, Wärmepumpe, Heizkörperventile und Steckerformat müssen passen.</li>
-<li><strong>Eine Elektroheizung an eine kleine WLAN-Steckdose hängen:</strong> Halten Sie die maximale Last laut Hersteller ein.</li>
+<li><strong>Mobile Heizgeräte</strong>: Schließen Sie ein mobiles Heizgerät direkt an eine Wandsteckdose an, ohne Verlängerungskabel, Steckdosenleiste oder WLAN-Zwischenstecker. Schalten Sie es aus, bevor Sie schlafen gehen oder den Raum verlassen.</li>
 <li><strong>Zu viele Apps:</strong> Setzen Sie auf Matter oder eine zentrale Steuerung, um alles an einem Ort zu verwalten.</li>
 <li><strong>An garantierte Einsparungen glauben:</strong> Prozentangaben hängen von der Wohnung ab; messen Sie vorher und nachher.</li>
 </ul>
@@ -322,7 +322,7 @@ export const article: BlogArticle = {
 <p><strong>Puntos fuertes:</strong> Matter nativo, configuración rápida, ideal para hacer inventario de los aparatos que más gastan. <strong>Limitaciones:</strong> solo wifi de 2,4 GHz y menos funciones avanzadas que Shelly. <strong>Para quién:</strong> quien quiera medir varios aparatos sin gastar mucho.</p>
 <h3>Shelly Plug S Gen3: el enchufe para usuarios avanzados</h3>
 <p>El Shelly Plug S Gen3 mide la potencia, admite cargas de hasta 2.500 W, tiene certificación Matter y no necesita hub. Destaca por su API local y por su integración con Home Assistant, muy valorada, que permite lanzar automatizaciones en función de un umbral de potencia (por ejemplo, avisarte cuando la lavadora ha terminado).</p>
-<p><strong>Puntos fuertes:</strong> control local, muchas opciones de automatización, función de repetidor wifi. <strong>Limitaciones:</strong> ajustes más técnicos, y el límite de 2.500 W deja fuera los calefactores grandes. Comprueba también que el modelo que compras lleve el enchufe de tu país. <strong>Para quién:</strong> usuarios de Home Assistant y quien busque automatizaciones a medida.</p>
+<p><strong>Puntos fuertes:</strong> control local, muchas opciones de automatización, función de repetidor wifi. <strong>Limitaciones:</strong> ajustes más técnicos. Comprueba también que el modelo que compras lleve el enchufe de tu país. <strong>Para quién:</strong> usuarios de Home Assistant y quien busque automatizaciones a medida.</p>
 <h3>Shelly Pro 3EM: la visión de toda la casa</h3>
 <p>El Shelly Pro 3EM es un medidor de energía para carril DIN, con pinzas amperimétricas, que funciona tanto en monofásico como en trifásico. Mide en los dos sentidos, consumo y producción, lo que lo hace útil si tienes placas solares. Hay versiones de 120 A y 400 A, con una precisión declarada del 1 %, y se conecta por wifi o Ethernet, en local o a través de la nube.</p>
 <p><strong>Puntos fuertes:</strong> visión completa de la vivienda, seguimiento del autoconsumo solar, historial guardado en el propio equipo. <strong>Limitaciones:</strong> va en el cuadro eléctrico y debe instalarlo un electricista cualificado. <strong>Para quién:</strong> hogares con placas solares, bomba de calor o cargador para coche eléctrico. Nuestra <a href="/es/blog/compteur-energie-connecte-comparatif">comparativa de medidores de consumo eléctrico</a> incluye también soluciones sin obras.</p>
@@ -355,7 +355,7 @@ export const article: BlogArticle = {
 <li><strong>Programa de noche y de ausencia:</strong> bajar la temperatura por la noche y durante el día, cuando no hay nadie en casa.</li>
 <li><strong>Detección de ventana abierta:</strong> apagar el radiador mientras ventilas.</li>
 <li><strong>Apagado general:</strong> una rutina «Me voy» que apaga las luces y los enchufes de los aparatos en espera.</li>
-<li><strong>Presencia por habitación:</strong> apagar las luces y la calefacción de apoyo cuando el sensor ya no detecta a nadie.</li>
+<li><strong>Presencia por habitación:</strong> apagar las luces cuando el sensor ya no detecta a nadie.</li>
 <li><strong>Solar:</strong> poner en marcha un aparato programable cuando la producción supera el consumo, si tienes <a href="/es/blog/balkonkraftwerk-panneau-solaire-balcon">placas solares en el balcón</a> o en el tejado.</li>
 </ul>
 
@@ -363,7 +363,7 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Empezar por la iluminación:</strong> los LED ya consumen poco; donde de verdad se ahorra es en la calefacción.</li>
 <li><strong>Comprar sin comprobar la compatibilidad:</strong> caldera, bomba de calor, válvulas de los radiadores y formato de enchufe tienen que encajar.</li>
-<li><strong>Conectar un calefactor a un enchufe inteligente pequeño:</strong> respeta la potencia máxima que indica el fabricante.</li>
+<li><strong>Calefactores portátiles</strong>: Enchufa el calefactor portátil directamente a una toma de pared, sin alargadores, regletas ni enchufes inteligentes. Apágalo antes de dormir o de salir de la habitación.</li>
 <li><strong>Acumular aplicaciones:</strong> da prioridad a Matter o a un hub central para gestionarlo todo desde un mismo sitio.</li>
 <li><strong>Creer en ahorros garantizados:</strong> los porcentajes anunciados dependen de cada vivienda; mide antes y después.</li>
 </ul>
@@ -403,7 +403,7 @@ export const article: BlogArticle = {
 <p><strong>Punti di forza:</strong> Matter nativo, configurazione rapida, ideale per scoprire quali apparecchi consumano di più. <strong>Limiti:</strong> solo Wi-Fi a 2,4 GHz, meno funzioni avanzate rispetto a Shelly. <strong>Per chi:</strong> chi vuole misurare più apparecchi spendendo poco.</p>
 <h3>Shelly Plug S Gen3: la presa per utenti esperti</h3>
 <p>La Shelly Plug S Gen3 misura la potenza, regge carichi fino a 2.500 W, è certificata Matter e non richiede bridge. Si distingue per l’API locale e per l’integrazione con Home Assistant, molto apprezzata, che permette di avviare automazioni al superamento di una soglia di potenza (per esempio un avviso quando la lavatrice ha finito).</p>
-<p><strong>Punti di forza:</strong> controllo locale, molte opzioni di automazione, funzione di ripetitore Wi-Fi. <strong>Limiti:</strong> impostazioni più tecniche, e il limite di 2.500 W esclude le stufe elettriche più potenti. Verifica anche che il tipo di spina in vendita sia quello del tuo paese. <strong>Per chi:</strong> chi usa Home Assistant e chi cerca automazioni precise.</p>
+<p><strong>Punti di forza:</strong> controllo locale, molte opzioni di automazione, funzione di ripetitore Wi-Fi. <strong>Limiti:</strong> impostazioni più tecniche. Verifica anche che il tipo di spina in vendita sia quello del tuo paese. <strong>Per chi:</strong> chi usa Home Assistant e chi cerca automazioni precise.</p>
 <h3>Shelly Pro 3EM: i consumi di tutta la casa</h3>
 <p>Lo Shelly Pro 3EM è un misuratore di energia su guida DIN, con pinze amperometriche, che funziona sia in monofase sia in trifase. Misura in entrambe le direzioni, prelievo e produzione, quindi è utile se hai il fotovoltaico. È disponibile nelle versioni da 120 A e 400 A, con una precisione dichiarata dell’1%, e si collega via Wi-Fi o Ethernet, in locale o tramite cloud.</p>
 <p><strong>Punti di forza:</strong> visione completa dei consumi di casa, monitoraggio dell’autoconsumo fotovoltaico, storico salvato nel dispositivo. <strong>Limiti:</strong> va installato nel quadro elettrico, da un elettricista qualificato. <strong>Per chi:</strong> famiglie con fotovoltaico, pompa di calore o wallbox. Il nostro <a href="/it/blog/compteur-energie-connecte-comparatif">confronto dei misuratori di consumi elettrici</a> presenta anche soluzioni che non richiedono lavori.</p>
@@ -436,7 +436,7 @@ export const article: BlogArticle = {
 <li><strong>Programma notte e assenza:</strong> abbassare la temperatura di notte e durante il giorno, quando in casa non c’è nessuno.</li>
 <li><strong>Rilevamento finestra aperta:</strong> spegnere il radiatore quando si apre la finestra per cambiare l’aria.</li>
 <li><strong>Spegnimento di gruppo:</strong> una routine «Esco» che spegne le luci e le prese degli apparecchi in standby.</li>
-<li><strong>Presenza stanza per stanza:</strong> spegnere luci e stufe elettriche quando il sensore non rileva più nessuno.</li>
+<li><strong>Presenza stanza per stanza:</strong> spegnere le luci quando il sensore non rileva più nessuno.</li>
 <li><strong>Fotovoltaico:</strong> avviare un apparecchio programmabile quando la produzione supera il consumo, se hai un impianto <a href="/it/blog/balkonkraftwerk-panneau-solaire-balcon">fotovoltaico da balcone</a> o sul tetto.</li>
 </ul>
 
@@ -444,7 +444,7 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Partire dall’illuminazione:</strong> i LED consumano già poco; il vero risparmio sta nel riscaldamento.</li>
 <li><strong>Comprare senza verificare la compatibilità:</strong> caldaia, pompa di calore, valvole dei radiatori e tipo di spina devono corrispondere al modello scelto.</li>
-<li><strong>Collegare una stufa elettrica a una piccola presa smart:</strong> rispetta il carico massimo indicato dal produttore.</li>
+<li><strong>Riscaldatori portatili</strong>: Collega il riscaldatore portatile direttamente a una presa a muro, senza prolunghe, multiprese o prese smart. Spegnilo prima di andare a dormire o di lasciare la stanza.</li>
 <li><strong>Moltiplicare le app:</strong> preferisci Matter o un hub centrale per gestire tutto da un unico posto.</li>
 <li><strong>Credere nei risparmi garantiti:</strong> le percentuali annunciate dipendono dalla casa; misura i consumi prima e dopo.</li>
 </ul>
@@ -484,7 +484,7 @@ export const article: BlogArticle = {
 <p><strong>Sterke punten:</strong> Matter ingebouwd, snel geïnstalleerd, ideaal om grootverbruikers in kaart te brengen. <strong>Minpunten:</strong> alleen wifi op 2,4 GHz, minder geavanceerde functies dan Shelly. <strong>Voor wie:</strong> wie meerdere apparaten wil meten zonder veel uit te geven.</p>
 <h3>Shelly Plug S Gen3: de stekker voor gevorderden</h3>
 <p>De Shelly Plug S Gen3 meet het vermogen, kan belastingen tot 2.500 W aan, is Matter-gecertificeerd en heeft geen hub nodig. Hij onderscheidt zich door zijn lokale API en de populaire Home Assistant-integratie: zo kun je automatiseringen laten starten bij een bepaald vermogen (bijvoorbeeld een melding als de wasmachine klaar is).</p>
-<p><strong>Sterke punten:</strong> lokale bediening, veel automatiseringsopties, kan ook als repeater voor je wifi dienen. <strong>Minpunten:</strong> technischere instellingen, en door de grens van 2.500 W vallen grote elektrische kachels af. Controleer ook of je de stekkerversie voor jouw land koopt. <strong>Voor wie:</strong> gebruikers van Home Assistant en wie automatiseringen tot in detail wil instellen.</p>
+<p><strong>Sterke punten:</strong> lokale bediening, veel automatiseringsopties, kan ook als repeater voor je wifi dienen. <strong>Minpunten:</strong> technischere instellingen. Controleer ook of je de stekkerversie voor jouw land koopt. <strong>Voor wie:</strong> gebruikers van Home Assistant en wie automatiseringen tot in detail wil instellen.</p>
 <h3>Shelly Pro 3EM: overzicht van de hele woning</h3>
 <p>De Shelly Pro 3EM is een energiemeter voor de DIN-rail met stroomtangen, geschikt voor zowel eenfase- als driefasestroom. Hij meet in beide richtingen, afname en teruglevering, en is daardoor handig bij zonnepanelen. Er zijn versies van 120 A en 400 A, met een opgegeven nauwkeurigheid van 1%, en hij werkt via wifi of ethernet, lokaal of via de cloud.</p>
 <p><strong>Sterke punten:</strong> volledig overzicht van de woning, inzicht in hoeveel zonnestroom je zelf verbruikt, geschiedenis opgeslagen in het apparaat zelf. <strong>Minpunten:</strong> moet in de meterkast worden ingebouwd, en dat laat je over aan een erkende installateur. <strong>Voor wie:</strong> huishoudens met zonnepanelen, een warmtepomp of een laadpaal. Onze <a href="/nl/blog/compteur-energie-connecte-comparatif">vergelijking van energiemonitors</a> bespreekt ook oplossingen waarvoor je niet in de meterkast hoeft te werken.</p>
@@ -517,7 +517,7 @@ export const article: BlogArticle = {
 <li><strong>Nacht- en afwezigheidsprogramma:</strong> de temperatuur lager zetten ’s nachts en overdag als er niemand thuis is.</li>
 <li><strong>Open-raamdetectie:</strong> de radiator uitzetten zolang er een raam openstaat om te luchten.</li>
 <li><strong>Alles in één keer uit:</strong> een routine “Ik ga weg” die de lampen en de stekkers van apparaten op stand-by uitschakelt.</li>
-<li><strong>Aanwezigheid per kamer:</strong> licht en elektrische kachels uitzetten als de sensor niemand meer ziet.</li>
+<li><strong>Aanwezigheid per kamer:</strong> licht uitzetten als de sensor niemand meer ziet.</li>
 <li><strong>Zonnestroom:</strong> een programmeerbaar apparaat starten zodra je meer stroom opwekt dan je verbruikt, als je <a href="/nl/blog/balkonkraftwerk-panneau-solaire-balcon">balkonzonnepanelen</a> of zonnepanelen op het dak hebt.</li>
 </ul>
 
@@ -525,7 +525,7 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Beginnen met verlichting:</strong> ledlampen verbruiken al weinig; de echte winst zit in de verwarming.</li>
 <li><strong>Kopen zonder de compatibiliteit te controleren:</strong> ketel, warmtepomp, radiatorkranen en stekkertype moeten passen.</li>
-<li><strong>Een elektrische kachel op een kleine slimme stekker aansluiten:</strong> blijf onder het maximale vermogen dat de fabrikant opgeeft.</li>
+<li><strong>Draagbare elektrische kachels</strong>: Sluit een draagbare elektrische kachel rechtstreeks aan op een wandstopcontact, zonder verlengsnoer, stekkerdoos of slimme stekker. Zet de kachel uit voordat je gaat slapen of de kamer verlaat.</li>
 <li><strong>Te veel losse apps:</strong> kies voor Matter of een centrale hub, zodat je alles op één plek beheert.</li>
 <li><strong>Rekenen op gegarandeerde besparingen:</strong> de beloofde percentages hangen af van de woning. Meet vooraf en achteraf.</li>
 </ul>
@@ -564,7 +564,7 @@ export const article: BlogArticle = {
 <p><strong>Mocne strony:</strong> natywna obsługa Matter, szybka konfiguracja, łatwe wyszukanie urządzeń, które pobierają najwięcej prądu. <strong>Ograniczenia:</strong> tylko Wi-Fi 2,4 GHz, mniej zaawansowanych funkcji niż w urządzeniach Shelly. <strong>Dla kogo:</strong> osoby, które chcą niewielkim kosztem zmierzyć zużycie kilku urządzeń.</p>
 <h3>Shelly Plug S Gen3: gniazdko dla zaawansowanych użytkowników</h3>
 <p>Shelly Plug S Gen3 mierzy moc, obsługuje obciążenie do 2500 W, ma certyfikat Matter i działa bez mostka. Wyróżnia się lokalnym API i bardzo cenioną integracją z Home Assistant, dzięki czemu automatyzacje można uruchamiać po przekroczeniu określonego progu mocy (na przykład powiadomienie, że pralka skończyła pranie).</p>
-<p><strong>Mocne strony:</strong> sterowanie lokalne, wiele możliwości automatyzacji, funkcja wzmacniacza Wi-Fi. <strong>Ograniczenia:</strong> konfiguracja wymaga więcej wiedzy technicznej, a limit 2500 W wyklucza mocniejsze grzejniki elektryczne. Sprawdź też, czy sprzedawana wersja ma typ wtyczki właściwy dla Twojego kraju. <strong>Dla kogo:</strong> użytkownicy Home Assistant i osoby, które chcą precyzyjnie dopracowanych automatyzacji.</p>
+<p><strong>Mocne strony:</strong> sterowanie lokalne, wiele możliwości automatyzacji, funkcja wzmacniacza Wi-Fi. <strong>Ograniczenia:</strong> konfiguracja wymaga więcej wiedzy technicznej. Sprawdź też, czy sprzedawana wersja ma typ wtyczki właściwy dla Twojego kraju. <strong>Dla kogo:</strong> użytkownicy Home Assistant i osoby, które chcą precyzyjnie dopracowanych automatyzacji.</p>
 <h3>Shelly Pro 3EM: zużycie całego domu jak na dłoni</h3>
 <p>Shelly Pro 3EM to licznik energii na szynę DIN z cęgami prądowymi, który mierzy zarówno w instalacjach jednofazowych, jak i trójfazowych. Liczy energię w obu kierunkach – zużycie i produkcję – dlatego przydaje się przy panelach fotowoltaicznych. Jest dostępny w wersjach 120 A i 400 A, z deklarowaną dokładnością 1%, i działa przez Wi-Fi lub Ethernet, lokalnie albo przez chmurę.</p>
 <p><strong>Mocne strony:</strong> pełny obraz zużycia w całym domu, śledzenie autokonsumpcji z fotowoltaiki, historia zapisywana w samym urządzeniu. <strong>Ograniczenia:</strong> montaż w rozdzielnicy, który trzeba zlecić wykwalifikowanemu elektrykowi. <strong>Dla kogo:</strong> gospodarstwa domowe z fotowoltaiką, pompą ciepła lub ładowarką do samochodu elektrycznego. W naszym <a href="/pl/blog/compteur-energie-connecte-comparatif">porównaniu mierników zużycia energii</a> znajdziesz też rozwiązania, które nie wymagają prac instalacyjnych.</p>
@@ -597,7 +597,7 @@ export const article: BlogArticle = {
 <li><strong>Program nocny i na czas nieobecności:</strong> obniżanie temperatury zadanej w nocy i w ciągu dnia, gdy w domu nikogo nie ma.</li>
 <li><strong>Wykrywanie otwartego okna:</strong> wyłączanie grzejnika, gdy otwierasz okno, żeby wywietrzyć.</li>
 <li><strong>Wyłączanie wszystkiego naraz:</strong> rutyna „Wychodzę”, która gasi światła i odcina zasilanie gniazdek z urządzeniami w trybie czuwania.</li>
-<li><strong>Obecność w poszczególnych pokojach:</strong> wyłączanie świateł i dodatkowego ogrzewania, gdy czujnik nikogo już nie wykrywa.</li>
+<li><strong>Obecność w poszczególnych pokojach:</strong> wyłączanie świateł, gdy czujnik nikogo już nie wykrywa.</li>
 <li><strong>Fotowoltaika:</strong> uruchamianie urządzenia z programatorem, gdy produkcja przewyższa zużycie – jeśli masz <a href="/pl/blog/balkonkraftwerk-panneau-solaire-balcon">elektrownię balkonową</a> albo panele fotowoltaiczne na dachu.</li>
 </ul>
 
@@ -605,7 +605,7 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Zaczynanie od oświetlenia:</strong> żarówki LED i tak zużywają niewiele – największe oszczędności daje ogrzewanie.</li>
 <li><strong>Kupowanie bez sprawdzenia zgodności:</strong> urządzenie musi pasować do Twojego kotła lub pompy ciepła, zaworów grzejnikowych i typu gniazd elektrycznych.</li>
-<li><strong>Podłączanie grzejnika elektrycznego do małego inteligentnego gniazdka:</strong> przestrzegaj maksymalnego obciążenia podanego przez producenta.</li>
+<li><strong>Przenośne grzejniki</strong>: Podłącz przenośny grzejnik bezpośrednio do gniazdka ściennego, bez przedłużacza, listwy zasilającej ani inteligentnej wtyczki. Wyłącz go przed snem lub przed wyjściem z pokoju.</li>
 <li><strong>Mnożenie aplikacji:</strong> postaw na Matter lub centralny hub, aby zarządzać wszystkim w jednym miejscu.</li>
 <li><strong>Wiara w gwarantowane oszczędności:</strong> podawane procenty zależą od konkretnego domu, dlatego mierz zużycie przed instalacją i po niej.</li>
 </ul>
@@ -644,7 +644,7 @@ export const article: BlogArticle = {
 <p><strong>Styrkor:</strong> inbyggt stöd för Matter, snabb installation, perfekt för att kartlägga vilka apparater som drar mest. <strong>Svagheter:</strong> bara wifi på 2,4 GHz, färre avancerade funktioner än Shelly. <strong>Passar för:</strong> dig som vill mäta flera apparater utan att det kostar för mycket.</p>
 <h3>Shelly Plug S Gen3: pluggen för den som vill mer</h3>
 <p>Shelly Plug S Gen3 mäter effekten, klarar laster upp till 2 500 W, är Matter-certifierad och behöver ingen hubb. Det som skiljer den från mängden är det lokala API:et och den omtyckta integrationen med Home Assistant, som låter dig starta automationer när effekten passerar ett visst värde (till exempel en notis när tvättmaskinen är klar).</p>
-<p><strong>Styrkor:</strong> lokal styrning, många möjligheter till automation, kan fungera som wifi-förstärkare. <strong>Svagheter:</strong> mer tekniska inställningar, och gränsen på 2 500 W utesluter större elelement. Kontrollera också att du köper rätt kontakttyp för ditt land. <strong>Passar för:</strong> dig som använder Home Assistant eller vill finjustera dina automationer.</p>
+<p><strong>Styrkor:</strong> lokal styrning, många möjligheter till automation, kan fungera som wifi-förstärkare. <strong>Svagheter:</strong> mer tekniska inställningar. Kontrollera också att du köper rätt kontakttyp för ditt land. <strong>Passar för:</strong> dig som använder Home Assistant eller vill finjustera dina automationer.</p>
 <h3>Shelly Pro 3EM: överblick över hela bostaden</h3>
 <p>Shelly Pro 3EM är en energimätare för DIN-skena med strömtänger som fungerar på både enfas och trefas. Den mäter i båda riktningarna, förbrukning och produktion, vilket gör den användbar om du har solceller. Den finns i versioner för 120 A och 400 A, med en uppgiven noggrannhet på 1 %, och ansluts via wifi eller Ethernet, lokalt eller via molnet.</p>
 <p><strong>Styrkor:</strong> fullständig bild av bostadens förbrukning, uppföljning av hur mycket solel du använder själv, historiken sparas i enheten. <strong>Svagheter:</strong> monteras i elcentralen, ett jobb för en behörig elektriker. <strong>Passar för:</strong> hushåll med solceller, värmepump eller laddbox. Vår <a href="/sv/blog/compteur-energie-connecte-comparatif">jämförelse av smarta energimätare</a> tar också upp lösningar som inte kräver något installationsarbete.</p>
@@ -677,7 +677,7 @@ export const article: BlogArticle = {
 <li><strong>Natt- och bortaschema:</strong> sänk temperaturen på natten och på dagen när ingen är hemma.</li>
 <li><strong>Öppet fönster:</strong> stäng av elementet när ett fönster står öppet för vädring.</li>
 <li><strong>Släck allt på en gång:</strong> en rutin, ”Jag går hemifrån”, som släcker lamporna och stänger av pluggarna till apparater i viloläge.</li>
-<li><strong>Närvaro rum för rum:</strong> släck lamporna och stäng av extra värmekällor när sensorn inte längre känner av någon.</li>
+<li><strong>Närvaro rum för rum:</strong> släck lamporna när sensorn inte längre känner av någon.</li>
 <li><strong>Solel:</strong> starta en apparat med timerfunktion när produktionen är större än förbrukningen, om du har <a href="/sv/blog/balkonkraftwerk-panneau-solaire-balcon">balkongsolceller</a> eller solceller på taket.</li>
 </ul>
 
@@ -685,7 +685,7 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Att börja med belysningen:</strong> LED-lampor drar redan lite; den stora vinsten finns i uppvärmningen.</li>
 <li><strong>Att köpa utan att kontrollera kompatibiliteten:</strong> värmepanna, värmepump, elementventiler och kontakttyp måste stämma.</li>
-<li><strong>Att koppla ett elelement till en liten smart plugg:</strong> håll dig inom den maxbelastning som tillverkaren anger.</li>
+<li><strong>Portabla värmare</strong>: Anslut en portabel värmare direkt till ett vägguttag, utan förlängningssladd, grenuttag eller smart plugg. Stäng av den innan du går och lägger dig eller lämnar rummet.</li>
 <li><strong>Att samla på appar:</strong> välj Matter eller en central hubb så att du styr allt på ett ställe.</li>
 <li><strong>Att lita på utlovade besparingar:</strong> procentsatserna beror på bostaden; mät före och efter.</li>
 </ul>
@@ -724,7 +724,7 @@ export const article: BlogArticle = {
 <p><strong>Pros:</strong> native Matter, quick setup, ideal for auditing power-hungry appliances. <strong>Cons:</strong> 2.4 GHz Wi-Fi only, fewer advanced features than Shelly. <strong>Best for:</strong> anyone who wants to measure several appliances on a modest budget.</p>
 <h3>Shelly Plug S Gen3: the plug for power users</h3>
 <p>The Shelly Plug S Gen3 monitors power, handles loads up to 2,500 W, is Matter certified and needs no hub. It stands out for its local API and its popular Home Assistant integration, which lets you trigger automations at a power threshold (for example, a notification when the washer is done).</p>
-<p><strong>Pros:</strong> local control, lots of automation options, a built-in Wi-Fi range extender. <strong>Cons:</strong> more technical settings, and the 2,500 W limit rules out the most powerful space heaters. Check the plug type sold for your country, too. <strong>Best for:</strong> Home Assistant users and anyone who wants fine-grained automations.</p>
+<p><strong>Pros:</strong> local control, lots of automation options, a built-in Wi-Fi range extender. <strong>Cons:</strong> more technical settings. Check the plug type sold for your country, too. <strong>Best for:</strong> Home Assistant users and anyone who wants fine-grained automations.</p>
 <h3>Shelly Pro 3EM: the whole-home view</h3>
 <p>The Shelly Pro 3EM is a DIN-rail energy meter with CT clamps that works on single-phase and three-phase power. It measures in both directions, consumption and production, which makes it useful with solar panels. It comes in 120 A and 400 A versions with a stated accuracy of 1%, and it connects over Wi-Fi or Ethernet, locally or through the cloud.</p>
 <p><strong>Pros:</strong> a complete view of your home, solar self-consumption tracking, history stored on the device. <strong>Cons:</strong> it goes inside your electrical panel, a job for a licensed electrician. <strong>Best for:</strong> homes with solar panels, a heat pump or an EV charger. Our <a href="/us/blog/compteur-energie-connecte-comparatif">home energy monitor comparison</a> also covers options that don’t require any wiring work.</p>
@@ -757,7 +757,7 @@ export const article: BlogArticle = {
 <li><strong>Night and away schedules:</strong> turn the heat down at night and during the day when no one’s home.</li>
 <li><strong>Open-window detection:</strong> shut off the radiator while a window is open to air out the room.</li>
 <li><strong>One-tap shutoff:</strong> a “Leaving home” routine that turns off the lights and the plugs feeding standby devices.</li>
-<li><strong>Room-by-room presence:</strong> turn off the lights and any space heater when the sensor no longer detects anyone.</li>
+<li><strong>Room-by-room presence:</strong> turn off the lights when the sensor no longer detects anyone.</li>
 <li><strong>Solar:</strong> start a programmable appliance when production exceeds consumption, if you have <a href="/us/blog/balkonkraftwerk-panneau-solaire-balcon">balcony solar panels</a> or a rooftop system.</li>
 </ul>
 
@@ -765,7 +765,7 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Starting with lighting:</strong> LEDs already use little power; the real gains are in heating.</li>
 <li><strong>Buying without checking compatibility:</strong> your boiler, heat pump, radiator valves and plug type all have to match.</li>
-<li><strong>Plugging a space heater into a small smart plug:</strong> stay within the maximum load stated by the manufacturer.</li>
+<li><strong>Portable space heaters</strong>: Plug a portable space heater directly into a wall outlet, without an extension cord, power strip, or smart plug. Turn it off before going to sleep or leaving the room.</li>
 <li><strong>Piling up apps:</strong> favor Matter or a central hub so you can manage everything in one place.</li>
 <li><strong>Believing in guaranteed savings:</strong> advertised percentages depend on the home; measure before and after.</li>
 </ul>
@@ -804,7 +804,7 @@ export const article: BlogArticle = {
 <p><strong>Strengths:</strong> native Matter, quick setup, ideal for auditing power-hungry appliances. <strong>Limitations:</strong> 2.4 GHz Wi-Fi only, fewer advanced features than Shelly. <strong>Who it’s for:</strong> anyone who wants to measure several appliances on a modest budget.</p>
 <h3>Shelly Plug S Gen3: the plug for advanced users</h3>
 <p>The Shelly Plug S Gen3 meters power, handles loads up to 2,500 W, is Matter certified and needs no hub. It stands out for its local API and its popular Home Assistant integration, which lets you trigger automations on a power threshold (for example, a notification when the washer is done).</p>
-<p><strong>Strengths:</strong> local control, lots of automation options, Wi-Fi range extender function. <strong>Limitations:</strong> more technical settings, and the 2,500 W limit rules out large space heaters. Also check that the version you buy has the right plug for your outlets. <strong>Who it’s for:</strong> Home Assistant users and anyone who wants fine-grained automations.</p>
+<p><strong>Strengths:</strong> local control, lots of automation options, Wi-Fi range extender function. <strong>Limitations:</strong> more technical settings. Also check that the version you buy has the right plug for your outlets. <strong>Who it’s for:</strong> Home Assistant users and anyone who wants fine-grained automations.</p>
 <h3>Shelly Pro 3EM: the whole-home view</h3>
 <p>The Shelly Pro 3EM is a DIN-rail energy meter with current clamps that works on single-phase and three-phase supplies. It measures in both directions, consumption and production, which makes it useful with solar panels. It comes in 120 A and 400 A versions, with a stated accuracy of 1%, and connects over Wi-Fi or Ethernet, locally or through the cloud.</p>
 <p><strong>Strengths:</strong> a complete view of the home, solar self-consumption tracking, history stored on the device. <strong>Limitations:</strong> it’s installed in the electrical panel, a job for a licensed electrician. <strong>Who it’s for:</strong> homes with solar panels, a heat pump or an EV charger. Our <a href="/ca/blog/compteur-energie-connecte-comparatif">home energy monitor comparison</a> also covers options that need no wiring work.</p>
@@ -837,7 +837,7 @@ export const article: BlogArticle = {
 <li><strong>Night and away schedule:</strong> lower the heating setpoint at night and during the day when nobody’s home.</li>
 <li><strong>Open-window detection:</strong> turn the heat off while a window is open to air out the room.</li>
 <li><strong>Everything off:</strong> a “Leaving home” routine that turns off the lights and the plugs of standby devices.</li>
-<li><strong>Room-by-room presence:</strong> switch off lights and supplementary heating when the sensor no longer detects anyone.</li>
+<li><strong>Room-by-room presence:</strong> switch off the lights when the sensor no longer detects anyone.</li>
 <li><strong>Solar:</strong> start a programmable appliance when production exceeds consumption, if you have <a href="/ca/blog/balkonkraftwerk-panneau-solaire-balcon">balcony solar panels</a> or a rooftop system.</li>
 </ul>
 
@@ -845,7 +845,7 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Starting with lighting:</strong> LEDs already use little power; the real gains are in heating.</li>
 <li><strong>Buying without checking compatibility:</strong> your furnace or boiler, heat pump, radiator valves and plug type must all be compatible.</li>
-<li><strong>Plugging a space heater into a small smart plug:</strong> respect the maximum load stated by the manufacturer.</li>
+<li><strong>Portable space heaters</strong>: Plug a portable space heater directly into a wall outlet, without an extension cord, power bar or smart plug. Turn it off before leaving the room and unplug it before going to bed or leaving home.</li>
 <li><strong>Collecting apps:</strong> favour Matter or a central hub to manage everything in one place.</li>
 <li><strong>Believing in guaranteed savings:</strong> advertised percentages depend on the home; measure before and after.</li>
 </ul>
