@@ -19,6 +19,7 @@
 import type { ClickPlacement } from '@/lib/affiliate-click'
 import type { ArticleAffiliateModel } from '@/lib/blog/article-products'
 import { bestMatch, findMentions, modelKey, normalizeTokens, type ModelKey } from '@/lib/blog/model-match'
+import { ARTICLE_OFFER_MARKETS, regionalArticleOffers } from '@/lib/blog/regional-article-offers'
 
 const MAX_INLINE_CTAS = 2
 /** Product block position: before this h2 (see splitBeforeNthH2 in the page). */
@@ -44,7 +45,7 @@ const LABELS: Record<string, { button: string; note: string }> = {
   nl: { button: 'Bekijk de prijs op Amazon', note: 'Amazon-affiliatelink' },
   pl: { button: 'Sprawdź cenę na Amazon', note: 'Link afiliacyjny Amazon' },
   sv: { button: 'Se priset på Amazon', note: 'Affiliatelänk till Amazon' },
-  us: { button: 'Check price on Amazon', note: 'Amazon affiliate link' },
+  us: { button: 'View on Amazon', note: 'Amazon affiliate link' },
   ca: { button: 'Check price on Amazon', note: 'Amazon affiliate link' },
 }
 
@@ -85,6 +86,15 @@ function modelsNamed(sectionHtml: string, keys: readonly ModelKey[]): number[] {
   return [...new Set(mentions.map((m) => m.model))]
 }
 
+/** Existing copy stays in the article. Only the purchase destination is regional. */
+function regionalMarkup(model: ArticleAffiliateModel, render: (local: ArticleAffiliateModel) => string): string {
+  return ARTICLE_OFFER_MARKETS.map((market) => {
+    const [offer] = regionalArticleOffers([model.name], market)
+    return offer ? render({ ...model, asin: undefined, name: offer.name, label: offer.name, url: offer.url })
+      .replace(/^(<[^ >]+)/, '$1 data-north-america-only="' + market.toUpperCase() + '"') : ''
+  }).join('')
+}
+
 interface CtaState {
   parts: readonly string[]
   used: ReadonlySet<number>
@@ -101,6 +111,7 @@ function addInlineCtas(
   models: readonly ArticleAffiliateModel[],
   keys: readonly ModelKey[],
   lang: string,
+  regional: boolean,
 ): string {
   const sections = html.split(/(?=<h2[\s>])/i)
   const named = sections.reduce<{ h2Count: number; models: number[][] }>(
@@ -119,8 +130,12 @@ function addInlineCtas(
     const candidates = named[i].filter((m) => !state.used.has(m) && !models[m].unlinked && (!leadPending || m === 0))
     const model = state.used.size < MAX_INLINE_CTAS ? candidates[0] : undefined
     if (model === undefined) return { parts: [...state.parts, section], used: state.used }
+    const original = inlineCtaHtml(models[model], lang)
+    const box = regional
+      ? original.replace('<aside ', '<aside data-north-america-default ') + regionalMarkup(models[model], (local) => inlineCtaHtml(local, 'us'))
+      : original
     return {
-      parts: [...state.parts, section + inlineCtaHtml(models[model], lang)],
+      parts: [...state.parts, section + box],
       used: new Set([...state.used, model]),
     }
   }, initial)
@@ -128,7 +143,7 @@ function addInlineCtas(
 }
 
 /** Links each model once per table: the first cell that is its name. */
-function linkTable(tableHtml: string, models: readonly ArticleAffiliateModel[], keys: readonly ModelKey[]): string {
+function linkTable(tableHtml: string, models: readonly ArticleAffiliateModel[], keys: readonly ModelKey[], regional: boolean): string {
   const linked = new Set<number>()
   return tableHtml.replace(/(<td\b[^>]*>)([\s\S]*?)(<\/td>)/gi, (cell, open: string, inner: string, close: string) => {
     if (/<a\b/i.test(inner)) return cell
@@ -137,16 +152,24 @@ function linkTable(tableHtml: string, models: readonly ArticleAffiliateModel[], 
     if (!match || linked.has(match.model) || models[match.model].unlinked) return cell
     if (normalizeTokens(text).length > match.end - match.start + MAX_CELL_EXTRA_TOKENS) return cell
     linked.add(match.model)
-    return `${open}<a ${linkAttributes(models[match.model], 'table')}>${inner}</a>${close}`
+    const model = models[match.model]
+    const linkedName = '<a ' + linkAttributes(model, 'table') + '>' + inner + '</a>'
+    if (!regional) return open + linkedName + close
+    // Keep the table's editorial name and specifications independent of the region.
+    const buyLinks = regionalMarkup(model, (local) =>
+      '<span> <a ' + linkAttributes(local, 'table') + '>View ' + escapeHtml(local.label) + ' on Amazon</a></span>',
+    )
+    return open + '<span data-north-america-default>' + linkedName + '</span>' +
+      '<span data-north-america-only="both">' + inner + '</span>' + buyLinks + close
   })
 }
 
-function linkTables(html: string, models: readonly ArticleAffiliateModel[], keys: readonly ModelKey[]): string {
-  return html.replace(/<table\b[\s\S]*?<\/table>/gi, (table) => linkTable(table, models, keys))
+function linkTables(html: string, models: readonly ArticleAffiliateModel[], keys: readonly ModelKey[], regional: boolean): string {
+  return html.replace(/<table\b[\s\S]*?<\/table>/gi, (table) => linkTable(table, models, keys, regional))
 }
 
-export function enrichArticleHtml(html: string, models: readonly ArticleAffiliateModel[], lang: string): string {
+export function enrichArticleHtml(html: string, models: readonly ArticleAffiliateModel[], lang: string, regional = false): string {
   if (models.length === 0) return html
   const keys = models.map((m) => modelKey(m.name))
-  return addInlineCtas(linkTables(html, models, keys), models, keys, lang)
+  return addInlineCtas(linkTables(html, models, keys, regional), models, keys, lang, regional)
 }

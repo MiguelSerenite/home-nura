@@ -81,6 +81,18 @@ body {
   }
 }
 
+/* The same static article keeps its UK offers by default. Country is
+   applied by the existing head script, before painting the offers. */
+html:not([data-hn-country="US"]) [data-north-america-only="US"],
+html:not([data-hn-country="CA"]) [data-north-america-only="CA"],
+html:not([data-hn-country="US"]):not([data-hn-country="CA"]) [data-north-america-only="both"] {
+  display: none;
+}
+html[data-hn-country="US"] [data-north-america-default],
+html[data-hn-country="CA"] [data-north-america-default] {
+  display: none;
+}
+
 /* Merchant offers for one country only (lib/merchant-offers/audience.ts):
    <html data-hn-country> comes from the hn_country cookie (proxy.ts), set
    by the inline script of app/[lang]/layout.tsx before the first paint.

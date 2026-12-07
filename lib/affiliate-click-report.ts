@@ -25,6 +25,8 @@ export interface ClickRecord {
   surface: string
   model: string
   store: string
+  targetStore: string
+  country: string
   tag: string
 }
 
@@ -56,6 +58,8 @@ function toRecord(line: Record<string, unknown>): ClickRecord {
     surface: text(line.surface),
     model: text(line.model),
     store: text(line.store ?? line.marketplace),
+    targetStore: text(line.targetStore),
+    country: text(line.country),
     tag: text(line.tag),
   }
 }
@@ -159,7 +163,9 @@ export function formatClickReport(clicks: readonly ClickRecord[]): string {
     `${total} clics affiliés${period}`,
     countTable('Par emplacement (placement)', countBy(clicks, 'placement'), total),
     countTable('Par marché (market)', countBy(clicks, 'market'), total),
-    countTable('Par boutique (store)', countBy(clicks, 'store'), total),
+    countTable('Par boutique du lien (store)', countBy(clicks, 'store'), total),
+    countTable('Par boutique visée (targetStore)', countBy(clicks, 'targetStore'), total),
+    countTable('Par pays du visiteur (country)', countBy(clicks, 'country'), total),
     countTable('Par identifiant de suivi (tag)', countBy(clicks, 'tag'), total),
     crossTable('Emplacement × marché', crossTab(clicks, 'placement', 'market')),
     crossTable('Emplacement × position (surface : after-h2 = milieu d\'article, bottom = fin)', crossTab(clicks, 'placement', 'surface')),

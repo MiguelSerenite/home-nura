@@ -14,6 +14,8 @@ import { getArticleAffiliateModels, getArticleRecommendations } from '@/lib/blog
 import { marketAvailabilityNotice } from '@/lib/blog/market-notice'
 import { assertMarketCoverage } from '@/lib/market-models/coverage'
 import ArticleModelLinks from '@/components/ArticleModelLinks'
+import RegionalArticleOffers from '@/components/RegionalArticleOffers'
+import { ARTICLE_OFFER_MARKETS, regionalArticleOffers } from '@/lib/blog/regional-article-offers'
 import MarketAvailabilityNotice from '@/components/MarketAvailabilityNotice'
 import QuickAnswer from '@/components/QuickAnswer'
 import { getQuickAnswer } from '@/lib/blog/quick-answers'
@@ -139,7 +141,16 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   // Buy links where the text names one of the article's own models:
   // in-text CTAs after h2 sections, model names in comparison tables.
   const affiliateModels = getArticleAffiliateModels(article, lang)
-  const enrichedContent = enrichArticleHtml(rawContent, affiliateModels, lang)
+  const regionalGroups = (names: readonly string[]) => lang === 'en'
+    ? ARTICLE_OFFER_MARKETS.map((market) => ({ market, offers: regionalArticleOffers(names, market) }))
+    : undefined
+  const quickAnswerOffers = quickAnswer && regionalGroups(quickAnswer.picks.map(({ model }) => model))
+  const ctaNames = topProducts.length > 0
+    ? topProducts.map(({ asin, title }) => affiliateModels.find((item) => item.asin === asin)?.name ?? title)
+    : citedModels.map(({ name }) => name)
+  const inlineOffers = regionalGroups(topProducts.length > 0 ? ctaNames.slice(0, 1) : ctaNames)
+  const bottomOffers = regionalGroups(ctaNames)
+  const enrichedContent = enrichArticleHtml(rawContent, affiliateModels, lang, lang === 'en')
   // US / Canada: some models the article discusses are sold in Europe only.
   const availabilityNotice = marketAvailabilityNotice(article, lang, {
     picksAbove: quickAnswer !== null,
@@ -283,23 +294,25 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         {quickAnswer && !historyFirst && (
           <>
             <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(quickAnswerSchema) }} />
-            <QuickAnswer question={quickAnswer.question} picks={quickAnswer.picks} lang={lang} placement="quick_answer" />
+            <QuickAnswer question={quickAnswer.question} picks={quickAnswer.picks} lang={lang} placement="quick_answer" regionalOffers={quickAnswerOffers ?? undefined} />
           </>
         )}
         {availabilityNotice && <MarketAvailabilityNotice text={availabilityNotice} />}
 
         {/* Article Content — product block after the 2nd h2, not after the FAQ */}
         <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentBeforeCta }} />
-        <ArticleModelLinks models={citedModels} lang={lang} id="article-products" />
-        {topProducts.length > 0 && (
-          <ArticleProductCTA products={topProducts.slice(0, 1)} lang={lang} variant="inline" seeAllHref={seeAllHref} />
-        )}
+        <RegionalArticleOffers groups={inlineOffers} placement="product_block" surface="after-h2">
+          <ArticleModelLinks models={citedModels} lang={lang} id="article-products" />
+          {topProducts.length > 0 && (
+            <ArticleProductCTA products={topProducts.slice(0, 1)} lang={lang} variant="inline" seeAllHref={seeAllHref} />
+          )}
+        </RegionalArticleOffers>
         {contentAfterCta && <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentAfterCta }} />}
 
         {quickAnswer && historyFirst && (
           <>
             <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(quickAnswerSchema) }} />
-            <QuickAnswer question={quickAnswer.question} picks={quickAnswer.picks} lang={lang} placement="quick_answer" />
+            <QuickAnswer question={quickAnswer.question} picks={quickAnswer.picks} lang={lang} placement="quick_answer" regionalOffers={quickAnswerOffers ?? undefined} />
           </>
         )}
 
@@ -334,11 +347,17 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         </div>
 
         {/* Product Recommendations CTA */}
-        {topProducts.length > 0 && (
-          <ArticleProductCTA products={topProducts} lang={lang} variant="bottom" seeAllHref={seeAllHref} />
-        )}
-        <ArticleModelLinks models={citedModels} lang={lang} surface="bottom" />
-        {stickyProduct && <ArticleStickyBuyBar product={stickyProduct} lang={lang} />}
+        <RegionalArticleOffers groups={bottomOffers} placement="product_block" surface="bottom">
+          {topProducts.length > 0 && (
+            <ArticleProductCTA products={topProducts} lang={lang} variant="bottom" seeAllHref={seeAllHref} />
+          )}
+          <ArticleModelLinks models={citedModels} lang={lang} surface="bottom" />
+        </RegionalArticleOffers>
+        {stickyProduct && <ArticleStickyBuyBar product={stickyProduct} lang={lang} defaultMarket={lang === 'en'} />}
+        {bottomOffers?.map(({ market, offers: [offer] }) => offer && (
+          <ArticleStickyBuyBar key={market} market={market} lang={lang}
+            product={{ asin: '', title: offer.name, url: offer.url }} />
+        ))}
         <AffiliateClickTracker lang={lang} />
 
         {/* Related Articles */}

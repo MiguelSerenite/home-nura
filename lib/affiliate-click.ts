@@ -8,7 +8,7 @@
  * data (no IP, no user agent, no identifier, no cookie): only where the
  * click happened, on what, and which store and tracking ID it went to.
  */
-import { AMAZON_MARKET_CODES, AMAZON_MARKETPLACES, AMAZON_MARKETS, AMAZON_TAGS, type AmazonMarketCode } from '@/lib/amazon'
+import { AMAZON_MARKET_CODES, AMAZON_MARKETPLACES, AMAZON_MARKETS, AMAZON_TAGS, northAmericanTargetStore, type AmazonMarketCode } from '@/lib/amazon'
 import { LANGUAGES, type Lang } from '@/lib/i18n'
 import { COOLBLUE_TAG, MERCHANT_STORES, langsOfStore, merchantStoreOf } from '@/lib/merchant-offers/types'
 
@@ -122,6 +122,17 @@ export interface AffiliateClick {
   tag: string
 }
 
+/** The destination intended by our tracking ID, independently of the link's first host. */
+export function affiliateTarget(store: string, tag: string) {
+  if (store === AMAZON_MARKETS.us.marketplace && tag === AMAZON_MARKETS.us.tag) {
+    return { market: 'us', store: northAmericanTargetStore('us') } as const
+  }
+  if (store === AMAZON_MARKETS.ca.marketplace && tag === AMAZON_MARKETS.ca.tag) {
+    return { market: 'ca', store: northAmericanTargetStore('ca') } as const
+  }
+  return null
+}
+
 const PLACEMENTS: ReadonlySet<string> = new Set(CLICK_PLACEMENTS)
 const SURFACES: ReadonlySet<string> = new Set(CLICK_SURFACES)
 const STORES: ReadonlySet<string> = new Set(CLICK_STORES)
@@ -199,7 +210,7 @@ export function parseAffiliateClick(body: unknown): AffiliateClick | null {
   return {
     path,
     lang,
-    market: AMAZON_MARKETS[lang].market,
+    market: affiliateTarget(store, tag)?.market ?? AMAZON_MARKETS[lang].market,
     placement,
     surface: clickSurface,
     model: modelName,

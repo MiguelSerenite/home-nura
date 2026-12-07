@@ -70,7 +70,7 @@ for (const path of paths) {
       await expect(page.locator('main')).toContainText(item.name)
       await expect(page.locator('main')).toContainText(item.acceptedAnswer.text)
     }
-    const links = await page.locator(path.startsWith('/it/') ? 'a[href*="amazon.it/"]' : 'a[href*="amazon.fr/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
+    const links = await page.locator(path.startsWith('/it/') ? 'a[href*="amazon.it/"]:visible' : 'a[href*="amazon.fr/"]:visible').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
     expect(links.length).toBeGreaterThan(0)
     expect(links.every((link) => new URL(link).searchParams.get('tag') === (path.startsWith('/de/') ? 'homenurade-21' : path.startsWith('/it/') ? 'homenurait-21' : path.startsWith('/en/') ? 'homenurauk-21' : 'homenuraen05-21'))).toBe(true)
   })

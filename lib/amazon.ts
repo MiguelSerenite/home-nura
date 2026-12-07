@@ -105,6 +105,11 @@ export const AMAZON_MARKET_CODES: readonly AmazonMarketCode[] = Object.values(AM
 /** Every tracking ID the site links with, for click validation. */
 export const AMAZON_TAGS: readonly string[] = Object.values(AMAZON_MARKETS).map((market) => market.tag)
 
+/** Intended store for a North American offer routed via Global Earning. */
+export function northAmericanTargetStore(market: 'us' | 'ca'): string {
+  return market === 'us' ? 'amazon.com' : 'amazon.ca'
+}
+
 export function amazonMarket(lang: Lang): AmazonMarket {
   return AMAZON_MARKETS[lang]
 }

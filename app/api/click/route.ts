@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { rateLimited, getClientIp } from '@/lib/rate-limit'
-import { articleSlugOf, MAX_CLICK_BODY_LENGTH, parseAffiliateClick } from '@/lib/affiliate-click'
+import { affiliateTarget, articleSlugOf, MAX_CLICK_BODY_LENGTH, parseAffiliateClick } from '@/lib/affiliate-click'
 
 /**
  * /api/click — first-party affiliate click log.
@@ -49,6 +49,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'invalid_payload' }, { status: 400 })
   }
 
+  const country = request.headers.get('x-vercel-ip-country')?.toUpperCase()
   console.log(
     JSON.stringify({
       event: 'affiliate_click',
@@ -61,6 +62,8 @@ export async function POST(request: Request) {
       surface: click.surface,
       model: click.model,
       store: click.store,
+      targetStore: affiliateTarget(click.store, click.tag)?.store ?? click.store,
+      country: country && /^[A-Z]{2}$/.test(country) ? country : null,
       tag: click.tag,
     }),
   )

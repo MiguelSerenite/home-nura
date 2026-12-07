@@ -46,7 +46,14 @@ const AFFILIATE_NOTE: Record<string, string> = {
 const SHOW_AFTER_SCROLL_PX = 600
 
 /** Mobile-only bottom bar keeping the top pick one tap away while reading. */
-export default function ArticleStickyBuyBar({ product, lang }: { product: StickyProduct; lang: string }) {
+export default function ArticleStickyBuyBar({
+  product, lang, market, defaultMarket = false,
+}: {
+  product: StickyProduct
+  lang: string
+  market?: 'us' | 'ca'
+  defaultMarket?: boolean
+}) {
   const [pastHero, setPastHero] = useState(false)
   const [productsVisible, setProductsVisible] = useState(false)
 
@@ -77,7 +84,7 @@ export default function ArticleStickyBuyBar({ product, lang }: { product: Sticky
 
   if (!pastHero || productsVisible) return null
 
-  return (
+  const bar = (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] lg:hidden">
       <div className="mx-auto flex max-w-xl items-center gap-3">
         <div className="min-w-0 flex-1">
@@ -106,9 +113,11 @@ export default function ArticleStickyBuyBar({ product, lang }: { product: Sticky
           }
           className="inline-flex min-h-12 flex-shrink-0 items-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white active:bg-brand-700"
         >
-          {BUTTON_LABEL[lang] ?? BUTTON_LABEL.fr} →
+          {market ? 'View on Amazon' : BUTTON_LABEL[lang] ?? BUTTON_LABEL.fr} →
         </a>
       </div>
     </div>
   )
+  if (!defaultMarket && !market) return bar
+  return <div data-north-america-default={defaultMarket || undefined} data-north-america-only={market?.toUpperCase()}>{bar}</div>
 }

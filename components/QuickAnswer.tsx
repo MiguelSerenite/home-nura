@@ -3,6 +3,7 @@
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { ProductPhoto } from '@/lib/product-photo'
 import AmazonDisclosure from './AmazonDisclosure'
+import RegionalArticleOffers, { type RegionalArticleOfferGroups } from './RegionalArticleOffers'
 import CoolblueOfferSlot from './CoolblueOfferSlot'
 import type { CoolblueOffers } from '@/lib/merchant-offers/types'
 import PhotoCredits from './PhotoCredits'
@@ -54,6 +55,7 @@ export default function QuickAnswer({
   surface = 'verdict',
   compact = false,
   offers,
+  regionalOffers,
 }: {
   question: string
   picks: QuickAnswerPick[]
@@ -67,6 +69,7 @@ export default function QuickAnswer({
   compact?: boolean
   /** Coolblue offers keyed by pick model (lib/merchant-offers): /nl, /de and /fr (Belgian visitors) only. */
   offers?: CoolblueOffers
+  regionalOffers?: RegionalArticleOfferGroups
 }) {
   if (picks.length === 0) return null
   const labels = LABELS[lang] ?? LABELS.fr
@@ -83,6 +86,11 @@ export default function QuickAnswer({
             <li key={pick.model}>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex min-w-0 items-start gap-4">
+                {pick.photo && regionalOffers && (
+                  <div data-north-america-only="both" className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-24">
+                    <ProductPhotoImage photo={pick.photo} sizes="96px" className="h-full w-full object-contain" />
+                  </div>
+                )}
                 {pick.photo && (
                   // Same Amazon link as the button; kept out of the tab order and the accessibility tree.
                   <a
@@ -90,6 +98,7 @@ export default function QuickAnswer({
                     target="_blank"
                     rel="sponsored nofollow noopener noreferrer"
                     data-aff-placement={placement}
+                    data-north-america-default={regionalOffers ? true : undefined}
                     tabIndex={-1}
                     aria-hidden="true"
                     onClick={track}
@@ -110,6 +119,7 @@ export default function QuickAnswer({
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
                 data-aff-placement={placement}
+                data-north-america-default={regionalOffers ? true : undefined}
                 onClick={track}
                 className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white hover:bg-brand-700 active:bg-brand-700 transition-colors"
               >
@@ -121,6 +131,7 @@ export default function QuickAnswer({
           )
         })}
       </ol>
+      {regionalOffers && <RegionalArticleOffers groups={regionalOffers} placement={placement} surface={surface}>{null}</RegionalArticleOffers>}
       <AmazonDisclosure lang={lang} note={labels.disclosure} className="mt-4 text-xs text-slate-600" />
     </section>
   )

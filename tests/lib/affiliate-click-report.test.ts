@@ -20,7 +20,7 @@ describe('extractClicks', () => {
       JSON.stringify({ type: 'summary', recordsReturned: 2, pagination: { hasMore: false, next: null } }),
     ].join('\n')
     expect(extractClicks(text)).toEqual([
-      { at: '2026-11-02T10:00:00.000Z', path: '/de/blog/x', lang: 'de', market: 'de', placement: 'table', surface: NO_VALUE, model: 'Ninja AF300', store: 'amazon.fr', tag: DE.tag },
+      { at: '2026-11-02T10:00:00.000Z', path: '/de/blog/x', lang: 'de', market: 'de', placement: 'table', surface: NO_VALUE, model: 'Ninja AF300', store: 'amazon.fr', targetStore: NO_VALUE, country: NO_VALUE, tag: DE.tag },
     ])
   })
 
@@ -39,7 +39,7 @@ describe('extractClicks', () => {
   it('reads lines logged before placements: no placement, store under `marketplace`, market from the language', () => {
     const old = JSON.stringify({ event: 'affiliate_click', at: '2026-10-31T09:00:00.000Z', path: '/en/blog/y', lang: 'en', surface: 'verdict', model: 'Levoit', marketplace: 'amazon.fr' })
     expect(extractClicks(old)).toEqual([
-      { at: '2026-10-31T09:00:00.000Z', path: '/en/blog/y', lang: 'en', market: 'uk', placement: NO_VALUE, surface: 'verdict', model: 'Levoit', store: 'amazon.fr', tag: NO_VALUE },
+      { at: '2026-10-31T09:00:00.000Z', path: '/en/blog/y', lang: 'en', market: 'uk', placement: NO_VALUE, surface: 'verdict', model: 'Levoit', store: 'amazon.fr', targetStore: NO_VALUE, country: NO_VALUE, tag: NO_VALUE },
     ])
   })
 

@@ -20,13 +20,14 @@ import { track as trackVercel } from '@vercel/analytics'
 import { amazonMarket } from '@/lib/amazon'
 import {
   CLICK_ENDPOINT,
+  affiliateTarget,
   storeOf,
   tagOf,
   type AffiliateClickBeacon,
   type ClickPlacement,
   type ClickSurface,
 } from '@/lib/affiliate-click'
-import { resolveLang } from '@/lib/i18n'
+import { COUNTRY_COOKIE, resolveLang } from '@/lib/i18n'
 import { COOLBLUE_TAG, MERCHANT_STORES } from '@/lib/merchant-offers/types'
 
 export const EVENTS = {
@@ -190,6 +191,10 @@ export function trackAffiliateClick(input: {
   const store = linkStore ?? market.marketplace
   // A Coolblue link always carries its Awin tag; the Amazon fallback is for Amazon links only.
   const tag = tagOf(input.url) ?? (linkStore !== null && MERCHANT_STORES.includes(linkStore) ? COOLBLUE_TAG : market.tag)
+  const target = affiliateTarget(store, tag)
+  const country = typeof document === 'undefined'
+    ? undefined
+    : document.cookie.split('; ').find((part) => part.startsWith(COUNTRY_COOKIE + '='))?.split('=')[1]
   trackEvent(EVENTS.CLICK_AFFILIATE, {
     asin: input.asin,
     product_name: input.productName,
@@ -199,8 +204,10 @@ export function trackAffiliateClick(input: {
     placement: input.placement,
     surface: input.surface,
     lang: input.lang,
-    market: market.market,
+    market: target?.market ?? market.market,
     merchant: store,
+    store: target?.store ?? store,
+    country: country && /^[A-Z]{2}$/.test(country) ? country : undefined,
   })
   if (typeof window === 'undefined') return
   sendClickBeacon({

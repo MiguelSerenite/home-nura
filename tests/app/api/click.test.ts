@@ -69,9 +69,19 @@ describe('POST /api/click', () => {
     await POST(request)
     const line = loggedLine()
     expect(Object.keys(line).sort()).toEqual(
-      ['articleSlug', 'at', 'event', 'lang', 'market', 'model', 'path', 'placement', 'store', 'surface', 'tag'].sort(),
+      ['articleSlug', 'at', 'event', 'lang', 'market', 'model', 'path', 'placement', 'store', 'targetStore', 'country', 'surface', 'tag'].sort(),
     )
     expect(JSON.stringify(line)).not.toMatch(/9\.9\.9\.9|Mozilla|session/)
+  })
+
+  it('separates the link host, intended store and visitor country on a UK article', async () => {
+    const { marketplace, tag } = amazonMarket('ca')
+    const request = makeRequest({ ...valid, lang: 'en', path: '/en/blog/example', store: marketplace, tag })
+    request.headers.set('x-vercel-ip-country', 'CA')
+    expect((await POST(request)).status).toBe(204)
+    expect(loggedLine()).toMatchObject({
+      lang: 'en', market: 'ca', country: 'CA', store: 'amazon.fr', targetStore: 'amazon.ca', tag,
+    })
   })
 
   it('accepts every placement, with or without a surface', async () => {

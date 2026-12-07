@@ -31,8 +31,10 @@ Chaque clic sur un lien Amazon envoie une balise à `/api/click` (`lib/analytics
 | Champ | Contenu |
 | --- | --- |
 | `placement` | le bloc cliqué (liste fermée `CLICK_PLACEMENTS` de `lib/affiliate-click.ts`) : `quick_answer`, `picks`, `product_block`, `body_link`, `table`, `card`, `sticky_bar`, `comparator`, `quiz`, `black_friday`, `floor_care`, `market_page`, `category_catalog`, `coolblue_offer` |
-| `market` | le marché de la page : `fr`, `uk` (version anglaise), `de`, `es`, `it`, `nl`, `pl`, `se` (version suédoise), `us`, `ca` |
+| `market` | le marché du lien ou, par défaut, de la page : `fr`, `uk` (version anglaise), `de`, `es`, `it`, `nl`, `pl`, `se` (version suédoise), `us`, `ca` |
 | `store` | la boutique du lien : `amazon.fr`, ou `amazon.it` pour l'italien ; `coolblue.nl`, `coolblue.de` ou `coolblue.be` pour une offre Coolblue |
+| `targetStore` | la boutique visée par une offre US ou Canada, distincte du premier hôte Amazon FR |
+| `country` | le pays de la requête fourni par Vercel, ou `null` |
 | `tag` | l'identifiant de suivi du lien, celui des rapports Associates Central ; `awin-1255925` (compte éditeur Awin) pour Coolblue |
 | `surface` | l'ancienne dimension (`verdict`, `after-h2`, `bottom`, `sticky`…), seule présente dans les lignes d'avant le 01/11/2026 ; gardée pour comparer avant/après et pour séparer les blocs produit en milieu (`after-h2`) et en fin d'article (`bottom`) ; `null` pour les blocs qui n'en avaient pas (tableaux, cartes, comparateur, quiz) |
 
