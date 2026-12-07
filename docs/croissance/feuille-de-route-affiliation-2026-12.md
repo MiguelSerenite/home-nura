@@ -1,6 +1,6 @@
 # Feuille de route affiliation Home Nura — Noël 2026
 
-Mandat de Miguel du 7 décembre 2026. Améliorer durablement les commissions et la qualité des offres sans fragiliser les visites ni les ventes actuelles. Une seule mise en production par jour, en heure de Madrid. Titres et descriptions des pages existantes gelés jusqu’au 15 décembre. Miguel gère les connexions, codes, inscriptions et secrets. La liste des sites déclarés sur Amazon reste en lecture seule. Homavise est géré dans son propre chat.
+Mandat de Miguel du 7 décembre 2026. Améliorer durablement les commissions et la qualité des offres sans fragiliser les visites ni les ventes actuelles. Publier chaque lot dès que sa recette passe. Vérifier en production l’ascendance 90c3148, les identifiants Amazon, les liens et les données structurées après chaque déploiement. Modifier les titres et descriptions lorsqu’une raison mesurée le justifie, avec prudence sur les pages qui attirent déjà du trafic. Miguel gère les connexions, codes, inscriptions et secrets. La liste des sites déclarés sur Amazon reste en lecture seule. Homavise est géré dans son propre chat.
 
 ## Point de départ
 

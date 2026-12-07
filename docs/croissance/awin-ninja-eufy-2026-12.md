@@ -1,6 +1,6 @@
 # Offres Awin Ninja Italie et eufy France
 
-Le lot conversion du 9 décembre ajoute des liens profonds via l’éditeur Awin 1255925. L’acceptation des deux programmes et l’autorisation des liens profonds ont été confirmées par Miguel via Claude le 7 décembre. Les offres Amazon restent en première position.
+Le lot conversion prioritaire ajoute des liens profonds via l’éditeur Awin 1255925. L’acceptation des deux programmes et l’autorisation des liens profonds ont été confirmées par Miguel via Claude le 7 décembre. Les offres Amazon restent en première position.
 
 | Programme | Annonceur | Marché | Lien | Information commerciale |
 | --- | --- | --- | --- | --- |

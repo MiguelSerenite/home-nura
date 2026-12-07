@@ -1,4 +1,4 @@
-import { AIRFRYER_ARTICLE_FAQS_IT, AIRFRYER_ARTICLE_LEADS_IT } from '@/lib/editorial/airfryer-it'
+import { AIRFRYER_ARTICLE_FAQS_IT, AIRFRYER_ARTICLE_LEADS_IT, NINJA_PHILIPS_IT_PRODUCTS, NINJA_PHILIPS_IT_SECTIONS } from '@/lib/editorial/airfryer-it'
 import { AIRFRYER_ARTICLE_FAQS_EN, AIRFRYER_ARTICLE_LEADS_EN } from '@/lib/editorial/airfryer-en'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { DOMOTIQUE_ARTICLE_FAQS_FR, DOMOTIQUE_ARTICLE_LEADS_FR } from '@/lib/editorial/domotique-fr'
@@ -41,7 +41,7 @@ const BASE_URL = 'https://homenura.com'
 
 const PROSE_CLASSES = `prose md:prose-lg prose-slate max-w-none
             prose-headings:font-bold prose-headings:tracking-tight
-            prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-slate-900
+            prose-h2:text-2xl prose-h2:scroll-mt-24 prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-slate-900
             prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-slate-800
             prose-p:text-slate-600 prose-p:leading-relaxed prose-p:mb-4
             prose-li:text-slate-600
@@ -118,6 +118,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const related = getRelatedArticles(article)
   const recommendations = getArticleRecommendations(article, lang)
   const quickAnswer = getQuickAnswer(article, lang)
+  const ninjaPhilipsIt = lang === 'it' && slug === 'ninja-vs-philips-quel-choisir'
   const verdictBeforeImage = quickAnswer !== null && promotesVerdict(lang, slug)
   // Ranked verdict as an ItemList so engines and AI assistants can lift it.
   const quickAnswerSchema = quickAnswer && {
@@ -125,12 +126,24 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     '@type': 'ItemList',
     name: quickAnswer.question,
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    itemListElement: quickAnswer.picks.map((pick, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: `${pick.model} — ${pick.role}`,
-      ...(pick.photo ? { image: buildProductImageObject(pick.photo, lang) } : {}),
-    })),
+    itemListElement: quickAnswer.picks.map((pick, i) => {
+      const product = ninjaPhilipsIt ? NINJA_PHILIPS_IT_PRODUCTS[pick.model] : undefined
+      const image = pick.photo ? { image: buildProductImageObject(pick.photo, lang) } : {}
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        name: `${pick.model} — ${pick.role}`,
+        ...image,
+        ...(product ? { item: {
+          '@type': 'Product',
+          name: pick.model,
+          brand: { '@type': 'Brand', name: product.brand },
+          mpn: product.mpn,
+          description: pick.why,
+          ...image,
+        } } : {}),
+      }
+    }),
   }
   const topProducts = recommendations?.kind === 'catalog' ? recommendations.products : []
   const citedModels = recommendations?.kind === 'models' ? recommendations.models : []
@@ -249,10 +262,10 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   }
 
   const dateFormatted = new Date(article.datePublished).toLocaleDateString(
-    BCP47_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }
+    BCP47_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }
   )
   const modifiedFormatted = new Date(modifiedIso).toLocaleDateString(
-    BCP47_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }
+    BCP47_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }
   )
 
   return (
@@ -277,7 +290,12 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
 
         {/* Header */}
         <header className="mb-10">
-          <span className="inline-block px-3 py-1 mb-4 text-xs font-bold text-brand-600 bg-brand-50 rounded-full">{categoryLabel}</span>
+          <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600">{categoryLabel}</span>
+            {ninjaPhilipsIt && (
+              <span className="text-sm text-slate-600">Aggiornato il <time dateTime={modifiedIso}>{modifiedFormatted}</time></span>
+            )}
+          </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 leading-tight">{title}</h1>
           {verdictBeforeImage && verdict}
           <p className="text-lg sm:text-xl text-slate-600 leading-relaxed mb-6">{excerpt}</p>
@@ -285,9 +303,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           {/* Meta */}
           <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500 border-t border-b border-slate-100 py-4">
             <AuthorByline lang={lang} />
-            <span>{lang === 'fr' ? 'Publié le' : lang === 'de' ? 'Veröffentlicht am' : lang === 'es' ? 'Publicado el' : lang === 'it' ? 'Pubblicato il' : lang === 'nl' ? 'Gepubliceerd op' : lang === 'pl' ? 'Opublikowano' : lang === 'sv' ? 'Publicerad' : lang === 'us' ? 'Published' : lang === 'ca' ? 'Published' : 'Published'} {dateFormatted}</span>
-            {modifiedIso !== article.datePublished && (
-              <span>{lang === 'fr' ? 'Mis à jour le' : lang === 'de' ? 'Aktualisiert am' : lang === 'es' ? 'Actualizado el' : lang === 'it' ? 'Aggiornato il' : lang === 'nl' ? 'Bijgewerkt op' : lang === 'pl' ? 'Zaktualizowano' : lang === 'sv' ? 'Uppdaterad' : lang === 'us' ? 'Updated' : lang === 'ca' ? 'Updated' : 'Updated'} {modifiedFormatted}</span>
+            <span>{lang === 'fr' ? 'Publié le' : lang === 'de' ? 'Veröffentlicht am' : lang === 'es' ? 'Publicado el' : lang === 'it' ? 'Pubblicato il' : lang === 'nl' ? 'Gepubliceerd op' : lang === 'pl' ? 'Opublikowano' : lang === 'sv' ? 'Publicerad' : lang === 'us' ? 'Published' : lang === 'ca' ? 'Published' : 'Published'} <time dateTime={article.datePublished}>{dateFormatted}</time></span>
+            {!ninjaPhilipsIt && modifiedIso !== article.datePublished && (
+              <span>{lang === 'fr' ? 'Mis à jour le' : lang === 'de' ? 'Aktualisiert am' : lang === 'es' ? 'Actualizado el' : lang === 'it' ? 'Aggiornato il' : lang === 'nl' ? 'Bijgewerkt op' : lang === 'pl' ? 'Zaktualizowano' : lang === 'sv' ? 'Uppdaterad' : lang === 'us' ? 'Updated' : lang === 'ca' ? 'Updated' : 'Updated'} <time dateTime={modifiedIso}>{modifiedFormatted}</time></span>
             )}
             <span>{article.readingTime} min {lang === 'fr' ? 'de lecture' : lang === 'de' ? 'Lesezeit' : lang === 'es' ? 'de lectura' : lang === 'it' ? 'di lettura' : lang === 'nl' ? 'leestijd' : lang === 'pl' ? 'czytania' : lang === 'sv' ? 'läsning' : lang === 'us' ? 'read' : lang === 'ca' ? 'read' : 'read'}</span>
           </div>
@@ -316,6 +334,19 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         {!verdictBeforeImage && !historyFirst && verdict}
         <ArticleCapacityComparison lang={lang} products={capacityComparison} />
         {availabilityNotice && <MarketAvailabilityNotice text={availabilityNotice} />}
+        {ninjaPhilipsIt && (
+          <nav aria-label="Indice del confronto" className="mb-8 rounded-xl border border-slate-200 bg-white p-4">
+            <ol className="grid gap-x-6 text-sm sm:grid-cols-2">
+              {NINJA_PHILIPS_IT_SECTIONS.map(([anchor, label]) => (
+                <li key={anchor}>
+                  <a href={'#' + anchor} className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 underline-offset-2 hover:underline">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
 
         {/* Article Content — product block after the 2nd h2, not after the FAQ */}
         <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentBeforeCta }} />

@@ -285,3 +285,20 @@ export const AIRFRYER_ARTICLE_LEADS_IT: Record<string, string> = {
   "test-ninja-foodi-max-dual-zone": "La Double Stack XL SL400EU serve a chi vuole due cassetti separati disposti in verticale. Le griglie aggiungono livelli, non quattro regolazioni indipendenti. Controlla soprattutto profondità, apertura dei cassetti e accesso agli alimenti prima di scegliere.",
   "ninja-vs-philips-quel-choisir": "Scegli prima il formato del pasto, poi la marca. Ninja e Philips offrono entrambe modelli a due zone. FlexDrawer aggiunge un vano trasformabile; Philips HD9880/90 offre termosonda e connettività. Queste differenze non stabiliscono un vincitore per ogni cucina."
 }
+
+
+/** Anchors and exact model references shown in the Italian Ninja–Philips comparison. */
+export const NINJA_PHILIPS_IT_SECTIONS = [
+  ['differenze-tra-modelli', 'Differenze tra i modelli'],
+  ['scegliere-per-uso', 'Scegliere per uso'],
+  ['codici-philips', 'Codici Philips'],
+  ['costo-totale', 'Consumi e costo totale'],
+  ['scheda-di-scelta', 'Scheda di scelta'],
+  ['fonti-e-metodo', 'Fonti e metodo'],
+] as const
+
+export const NINJA_PHILIPS_IT_PRODUCTS: Readonly<Record<string, { brand: string; mpn: string }>> = {
+  'Ninja Foodi FlexDrawer 10,4 L Dual Zone': { brand: 'Ninja', mpn: 'AF500EU' },
+  'Philips Airfryer Serie 3000 XL - 6,2 L': { brand: 'Philips', mpn: 'HD9270/90' },
+  'Philips Airfryer Combi XXL Connected – 8,3 L': { brand: 'Philips', mpn: 'HD9880/90' },
+}
