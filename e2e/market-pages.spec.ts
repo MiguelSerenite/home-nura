@@ -107,7 +107,7 @@ for (const sample of samples) {
     test('links every pick to Amazon with the locale’s store, next to the disclosure', async ({ page }) => {
       await page.goto(href(sample))
       const picks = sample.picks ?? []
-      const links = page.locator('#picks a[rel~="sponsored"]')
+      const links = page.locator('#picks a[data-aff-placement="market_page"][rel~="sponsored"]')
       await expect(links).toHaveCount(picks.length)
       for (const url of await links.evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href))) {
         const parsed = new URL(url)

@@ -62,6 +62,7 @@ export async function POST(request: Request) {
       surface: click.surface,
       model: click.model,
       store: click.store,
+      ...(click.placement === 'brand_offer' ? { merchant: click.store } : {}),
       targetStore: affiliateTarget(click.store, click.tag)?.store ?? click.store,
       country: country && /^[A-Z]{2}$/.test(country) ? country : null,
       tag: click.tag,

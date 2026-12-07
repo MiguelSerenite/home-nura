@@ -15,6 +15,7 @@
  */
 import 'server-only'
 import type { Lang } from '@/lib/i18n'
+export { BRAND_PROGRAMMES as DIRECT_MERCHANTS } from './types'
 
 /** Who sees a merchant's offers, from the visitor's IP country (hn_country, set by proxy.ts). */
 export type Audience =

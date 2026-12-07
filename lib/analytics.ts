@@ -177,7 +177,7 @@ export function trackAffiliateClick(input: {
   productName: string
   priceNumeric?: number
   position?: number
-  location: 'comparison_table' | 'article_inline' | 'article_table' | 'article_bottom' | 'article_sticky' | 'article_models' | 'article_quick_answer' | 'category_picks' | 'comparator' | 'product_card' | 'smart_kitchen' | 'coolblue_offer'
+  location: 'comparison_table' | 'article_inline' | 'article_table' | 'article_bottom' | 'article_sticky' | 'article_models' | 'article_quick_answer' | 'category_picks' | 'comparator' | 'product_card' | 'smart_kitchen' | 'coolblue_offer' | 'brand_offer'
   lang: string
   /** Block of the page the link sits in (lib/affiliate-click.ts). */
   placement: ClickPlacement
@@ -247,7 +247,10 @@ export function sendClickBeacon(click: AffiliateClickBeacon): void {
 
 function pickVercelProps(event: EventName, props: EventProps): Record<string, string | number | boolean> {
   const out: Record<string, string | number | boolean> = {}
-  for (const key of VERCEL_PROPERTIES[event].slice(0, VERCEL_MAX_PROPERTIES)) {
+  const properties = event === EVENTS.CLICK_AFFILIATE && props.placement === 'brand_offer'
+    ? ['placement', 'merchant']
+    : VERCEL_PROPERTIES[event]
+  for (const key of properties.slice(0, VERCEL_MAX_PROPERTIES)) {
     const value = props[key]
     if (value !== undefined) out[key] = value
   }

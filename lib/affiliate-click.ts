@@ -55,6 +55,7 @@ export const CLICK_PLACEMENTS = [
   'market_page',
   'category_catalog',
   'coolblue_offer',
+  'brand_offer',
 ] as const
 export type ClickPlacement = (typeof CLICK_PLACEMENTS)[number]
 

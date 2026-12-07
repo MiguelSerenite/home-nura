@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { trackAffiliateClick } from '@/lib/analytics'
+import BrandOfferLink from './BrandOfferLink'
 import type { ClickPlacement, ClickSurface } from '@/lib/affiliate-click'
 
 type ClickLocation = Parameters<typeof trackAffiliateClick>[0]['location']
@@ -21,6 +22,7 @@ interface AffiliateLinkProps {
   className?: string
   children: ReactNode
   ariaLabel?: string
+  manufacturerUrl?: string
 }
 
 /**
@@ -49,8 +51,10 @@ export default function AffiliateLink({
   ariaLabel,
   placement,
   surface,
+  manufacturerUrl,
 }: AffiliateLinkProps) {
   return (
+    <>
     <a
       href={href}
       target="_blank"
@@ -64,5 +68,9 @@ export default function AffiliateLink({
     >
       {children}
     </a>
+    {(location === 'category_picks' || location === 'product_card') && (
+      <BrandOfferLink model={productName} lang={lang} manufacturerUrl={manufacturerUrl} position={position} />
+    )}
+    </>
   )
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { GATED_COUNTRIES, MERCHANTS, audienceIncludes, merchantById, merchantsForLang } from '@/lib/merchant-offers/merchants'
+import { DIRECT_MERCHANTS, GATED_COUNTRIES, MERCHANTS, audienceIncludes, merchantById, merchantsForLang } from '@/lib/merchant-offers/merchants'
 import { COOLBLUE_FEED_IDS, createAFeedUrl } from '@/lib/merchant-offers/feed'
 import {
   ADVERTISER_STORES,
@@ -32,10 +32,14 @@ describe('merchant table', () => {
   })
 
   it('mirrors the table in the client-safe store constants', () => {
-    expect(ADVERTISER_STORES).toEqual(Object.fromEntries(MERCHANTS.map((m) => [m.advertiserId, m.store])))
-    const langs = (store: string) => [...new Set(MERCHANTS.filter((m) => m.store === store).flatMap((m) => m.langs))]
+    const merchants = [
+      ...MERCHANTS,
+      ...Object.entries(DIRECT_MERCHANTS).map(([lang, programme]) => ({ ...programme, langs: [lang] })),
+    ]
+    expect(ADVERTISER_STORES).toEqual(Object.fromEntries(merchants.map((m) => [m.advertiserId, m.store])))
+    const langs = (store: string) => [...new Set(merchants.filter((m) => m.store === store).flatMap<string>((m) => m.langs))]
     expect(STORE_LANGS).toEqual(Object.fromEntries(MERCHANT_STORES.map((store) => [store, langs(store)])))
-    expect(new Set(MERCHANT_STORES)).toEqual(new Set(MERCHANTS.map((m) => m.store)))
+    expect(new Set(MERCHANT_STORES)).toEqual(new Set(merchants.map((m) => m.store)))
   })
 
   it('names the store of every offer before the click', () => {
@@ -67,7 +71,7 @@ describe('merchant table', () => {
   })
 
   it('maps stores and advertisers', () => {
-    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be'])
+    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'sharkninja.it', 'fr.eufy.com'])
     expect(langsOfStore('coolblue.be')).toEqual(['nl', 'fr'])
     expect(langsOfStore('coolblue.de')).toEqual(['de'])
     expect(langsOfStore('amazon.fr')).toEqual([])

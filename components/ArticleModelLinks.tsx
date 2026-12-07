@@ -4,6 +4,7 @@ import type { ClickPlacement } from '@/lib/affiliate-click'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { ProductPhoto } from '@/lib/product-photo'
 import AmazonDisclosure from './AmazonDisclosure'
+import BrandOfferLink from './BrandOfferLink'
 import PhotoCredits from './PhotoCredits'
 import ProductPhotoImage from './ProductPhotoImage'
 
@@ -60,7 +61,7 @@ export default function ArticleModelLinks({
       <h2 className="text-lg font-bold text-slate-900 mb-4">{isBottom ? labels.bottomTitle : labels.title}</h2>
       <ul className="divide-y divide-brand-100">
         {models.map((model, i) => (
-          <li key={model.name} className="flex items-center justify-between gap-3 py-3">
+          <li key={model.name} className="flex items-center justify-between flex-wrap gap-3 py-3">
             <span className="flex min-w-0 items-center gap-3">
               {model.photo ? (
                 <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-lg">
@@ -92,6 +93,7 @@ export default function ArticleModelLinks({
             >
               {labels.button} →
             </a>
+            <BrandOfferLink model={model.name} lang={lang} position={i + 1} />
           </li>
         ))}
       </ul>

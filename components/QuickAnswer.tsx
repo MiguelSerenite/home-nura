@@ -3,6 +3,7 @@
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { ProductPhoto } from '@/lib/product-photo'
 import AmazonDisclosure from './AmazonDisclosure'
+import BrandOfferLink from './BrandOfferLink'
 import RegionalArticleOffers, { type RegionalArticleOfferGroups } from './RegionalArticleOffers'
 import CoolblueOfferSlot from './CoolblueOfferSlot'
 import type { CoolblueOffers } from '@/lib/merchant-offers/types'
@@ -130,6 +131,7 @@ export default function QuickAnswer({
                 {labels.button} →
               </a>
               </div>
+              <BrandOfferLink model={pick.model} lang={lang} position={i + 1} />
               <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} className="mt-3" />
             </li>
           )
@@ -194,6 +196,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                 >
                   {labels.button} →
                 </a>
+                <BrandOfferLink model={pick.model} lang={lang} position={i + 1} />
                 <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} className="mt-2" />
               </div>
             </li>

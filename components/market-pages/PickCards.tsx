@@ -59,6 +59,7 @@ function Actions({ page, pick, position, buyLabel }: PickCardProps) {
     <div className="mt-auto flex flex-col gap-1.5 pt-3 md:gap-2 md:pt-4">
       <AffiliateLink
         href={marketPickUrl(pick, page.locale)}
+        manufacturerUrl={pick.manufacturerUrl}
         asin={pick.asin ?? ''}
         productName={name}
         position={position}

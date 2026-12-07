@@ -23,11 +23,19 @@ export const COOLBLUE_TAG = `awin-${AWIN_PUBLISHER_ID}`
 /** Hosts of Awin's tracked links (aw_deep_link). */
 export const AWIN_LINK_HOSTS: readonly string[] = ['www.awin1.com', 'awin1.com']
 
+/** Approved direct-link programmes. Their pages use exact records, independent of price feeds. */
+export const BRAND_PROGRAMMES = {
+  it: { advertiserId: '32299', store: 'sharkninja.it', host: 'www.sharkninja.it', button: 'Voir chez Ninja', note: 'Link remunerato' },
+  fr: { advertiserId: '103269', store: 'fr.eufy.com', host: 'fr.eufy.com', button: 'Voir chez eufy', note: 'Lien rémunéré' },
+} as const
+
 /** Store host of each Awin advertiser of the merchant table. */
 export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
   '85161': 'coolblue.nl',
   '85171': 'coolblue.de',
   '85165': 'coolblue.be',
+  [BRAND_PROGRAMMES.it.advertiserId]: BRAND_PROGRAMMES.it.store,
+  [BRAND_PROGRAMMES.fr.advertiserId]: BRAND_PROGRAMMES.fr.store,
 }
 
 /** Locales whose pages link to each store. */
@@ -35,6 +43,8 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   'coolblue.nl': ['nl'],
   'coolblue.de': ['de'],
   'coolblue.be': ['nl', 'fr'],
+  [BRAND_PROGRAMMES.it.store]: ['it'],
+  [BRAND_PROGRAMMES.fr.store]: ['fr'],
 }
 
 /** Store hosts of the merchant table. */
@@ -100,7 +110,7 @@ function awinAdvertiserOf(value: string): string | null {
 export function isCoolblueAwinLink(value: string, advertiserId?: string): boolean {
   const advertiser = awinAdvertiserOf(value)
   if (advertiser === null) return false
-  return advertiserId === undefined ? advertiser in ADVERTISER_STORES : advertiser === advertiserId
+  return advertiserId === undefined ? ADVERTISER_STORES[advertiser]?.startsWith('coolblue.') === true : advertiser === advertiserId
 }
 
 /** Store host of an Awin link of ours to a merchant of the table ("coolblue.de"), or null. */

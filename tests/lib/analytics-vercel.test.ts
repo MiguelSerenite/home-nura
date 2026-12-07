@@ -41,6 +41,11 @@ describe('trackEvent → Vercel Web Analytics', () => {
     expect(track).toHaveBeenCalledWith(EVENTS.CLICK_AFFILIATE, { placement: 'sticky_bar', market: 'se' })
   })
 
+  it('keeps the approved Awin merchant as a Vercel affiliate property', () => {
+    trackEvent(EVENTS.CLICK_AFFILIATE, { placement: 'brand_offer', merchant: 'sharkninja.it', market: 'it' })
+    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { placement: 'brand_offer', merchant: 'sharkninja.it' })
+  })
+
   it('records the country choice: entry page views and choices, suggestion shown / accepted / dismissed', () => {
     trackEvent(EVENTS.ENTRY_VIEW, { basis: 'country', proposed: 'us' })
     expect(track).toHaveBeenLastCalledWith('entry_view', { basis: 'country', proposed: 'us' })

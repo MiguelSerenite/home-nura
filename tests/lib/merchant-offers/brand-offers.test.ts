@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest'
+import { brandOfferFor } from '@/lib/merchant-offers/brand-offers'
+import { merchantStoreOf } from '@/lib/merchant-offers/types'
+import { parseAffiliateClick, tagOf } from '@/lib/affiliate-click'
+
+describe('brand offers', () => {
+  it('builds the verified Italian Ninja product deep link exactly once', () => {
+    const offer = brandOfferFor('Ninja Foodi FlexDrawer 10,4 L Dual Zone', 'it', '/it/blog/ninja-vs-philips-quel-choisir')!
+    const url = new URL(offer.url)
+    expect(url.origin + url.pathname).toBe('https://www.awin1.com/cread.php')
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      awinmid: '32299',
+      awinaffid: '1255925',
+      clickref: 'homenura_it_ninja-vs-philips-quel-choisir',
+      ued: 'https://www.sharkninja.it/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html',
+    })
+    expect(merchantStoreOf(offer.url)).toBe('sharkninja.it')
+  })
+
+  it('gives the exact kit the guide describes and attributes the click to eufy France', () => {
+    const path = '/fr/blog/comparatif-camera-surveillance-exterieure'
+    const offer = brandOfferFor('eufyCam S3 Pro', 'fr', path)!
+    expect(offer.destination).toBe('https://fr.eufy.com/products/t88923w1')
+    expect(parseAffiliateClick({
+      path, model: 'eufyCam S3 Pro', lang: 'fr', placement: 'brand_offer',
+      store: merchantStoreOf(offer.url), tag: tagOf(offer.url),
+    })).toMatchObject({ market: 'fr', store: 'fr.eufy.com', tag: 'awin-1255925' })
+  })
+
+  it('respects locale, the exact variant, and the known product URLs', () => {
+    expect(brandOfferFor('Ninja AF500EU', 'fr', '/fr/guides/airfryers')).toBeNull()
+    expect(brandOfferFor('Ninja AF500EU', 'it', '/fr/guides/airfryers')).toBeNull()
+    expect(brandOfferFor('Ninja Double Stack', 'it', '/it/guides/airfryers')).toBeNull()
+    expect(brandOfferFor('eufy Smart Lock', 'fr', '/fr/securite-maison/serrures-connectees')).toBeNull()
+    expect(brandOfferFor('Ninja AF180EU', 'it', '/it/guides/airfryers',
+      'https://www.sharkninja.it/friggitrice-ad-aria-ninja-max-pro-copper/AF180EUCP.html')).toBeNull()
+    expect(brandOfferFor('Ninja SL451EU', 'it', '/it/guides/airfryers')?.destination).toMatch(/\/SL451EU\.html$/)
+  })
+})
