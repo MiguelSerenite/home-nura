@@ -17,7 +17,7 @@ for (const { country, market, name } of CASES) {
     await expect(page.locator('html')).toHaveAttribute('data-hn-country', country)
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://homenura.com' + PATH)
     await expect(page.getByRole('region', { name: 'In brief' })).toBeVisible()
-    if (name) await expect(page.getByText(name, { exact: true }).first()).toBeVisible()
+    if (name) await expect(page.locator('section[aria-labelledby=quick-answer-title]').getByText(name, { exact: true })).toBeVisible()
     const { tag, baseUrl } = amazonMarket(market)
     const links = await page.locator('main a[rel~="sponsored"]:visible').evaluateAll((anchors) =>
       anchors.map((anchor) => anchor.getAttribute('href')!),

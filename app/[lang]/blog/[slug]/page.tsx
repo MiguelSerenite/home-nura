@@ -144,7 +144,12 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const regionalGroups = (names: readonly string[]) => lang === 'en'
     ? ARTICLE_OFFER_MARKETS.map((market) => ({ market, offers: regionalArticleOffers(names, market) }))
     : undefined
-  const quickAnswerOffers = quickAnswer && regionalGroups(quickAnswer.picks.map(({ model }) => model))
+  const quickAnswerOffers = quickAnswer && lang === 'en'
+    ? ARTICLE_OFFER_MARKETS.map((market) => {
+        const picks = getQuickAnswer(article, market)?.picks ?? quickAnswer.picks
+        return { market, offers: regionalArticleOffers(picks.map(({ model }) => model), market) }
+      })
+    : undefined
   const ctaNames = topProducts.length > 0
     ? topProducts.map(({ asin, title }) => affiliateModels.find((item) => item.asin === asin)?.name ?? title)
     : citedModels.map(({ name }) => name)

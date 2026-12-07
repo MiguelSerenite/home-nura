@@ -1,5 +1,5 @@
 import { amazonMarketModelUrl } from '@/lib/amazon'
-import { hasMarketDecision, marketAsinOf, marketDecision, type NorthAmericanMarket } from '@/lib/market-models'
+import { hasMarketDecision, isMarketName, marketAsinOf, marketDecision, type NorthAmericanMarket } from '@/lib/market-models'
 
 export const ARTICLE_OFFER_MARKETS = ['us', 'ca'] as const
 
@@ -12,8 +12,9 @@ export interface RegionalArticleOffer {
 export function regionalArticleOffers(models: readonly string[], market: NorthAmericanMarket): RegionalArticleOffer[] {
   const names = new Set<string>()
   for (const model of models) {
-    if (!hasMarketDecision(market, model)) continue
-    const name = marketDecision(market, model).name
+    const name = isMarketName(market, model)
+      ? model
+      : hasMarketDecision(market, model) ? marketDecision(market, model).name : null
     if (name) names.add(name)
   }
   return [...names].map((name) => ({
