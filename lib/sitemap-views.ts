@@ -14,7 +14,7 @@ const escapeXml = (text: string) => text.replace(/[<>&"']/g, (char) =>
 )
 
 function editorialGroup(path: string) {
-  if (/^\/(?:christmas-gifts|black-friday|sinterklaas|boxing-day|regalos-de-reyes)(?:\/|$)/.test(path)) return 'cadeaux'
+  if (/^\/(?:christmas-gifts|black-friday|sinterklaas|boxing-day|regalos-de-reyes|soldes-hiver|january-deals)(?:\/|$)/.test(path)) return 'cadeaux'
   const articleSlug = /^\/blog\/([^/]+)$/.exec(path)?.[1]
   if ((articleSlug && getArticleBySlug(articleSlug)?.category === 'comparatifs') ||
       /^\/(?:vs\/|comparateur(?:\/|$)|cuisine-connectee\/comparateur(?:\/|$))|(?:^|[-/])(?:vs|comparatif)(?:[-/]|$)/.test(path)) {

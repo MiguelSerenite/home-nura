@@ -1,3 +1,4 @@
+import { seasonalNavPhase } from '../seasonal-dates'
 import type { GiftGuide, GiftGuideCard } from '../types'
 import { additionalChristmasGuides } from './christmas-locales'
 
@@ -119,7 +120,7 @@ export const CHRISTMAS_GUIDES: Readonly<Record<ChristmasLocale, ChristmasGiftGui
 /** Shared static promotion window for the 2026 editorial selections. */
 export function getChristmasGuideInSeason(lang: string, now = new Date()) {
   const holiday = CHRISTMAS_GUIDES[lang as ChristmasLocale]
-  return holiday && now >= new Date('2026-12-07T00:00:00Z') && now < new Date('2026-12-26T00:00:00Z')
+  return holiday && seasonalNavPhase(now.getTime()) === 'christmas'
     ? holiday
     : undefined
 }

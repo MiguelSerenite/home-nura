@@ -10,8 +10,11 @@ const TOKENS = {
   '3.3': 'https://api.amazon.co.jp/auth/o2/token',
 } as const
 const GET_ITEMS = 'https://creatorsapi.amazon/catalog/v1/getItems'
-const RESOURCES = ['availability', 'condition', 'dealDetails', 'isBuyBoxWinner', 'price', 'type']
-  .map((field) => `offersV2.listings.${field}`)
+const RESOURCES = [
+  'itemInfo.title',
+  ...['availability', 'condition', 'dealDetails', 'isBuyBoxWinner', 'price', 'type']
+    .map((field) => `offersV2.listings.${field}`),
+]
 const BATCH_SIZE = 10
 type Prices = Record<string, AmazonPrice>
 const pendingPrices = new Map<string, Promise<Prices>>()
@@ -73,7 +76,7 @@ async function getItems(market: CreatorsMarket, itemIds: string[], bearer: strin
 }
 
 async function refreshPrices(key: string, market: CreatorsMarket, ids: string[], config: NonNullable<ReturnType<typeof credentials>>): Promise<Prices> {
-  const cache = getCache({ namespace: 'homenura-amazon-creators-gifts-v1' })
+  const cache = getCache({ namespace: 'homenura-amazon-creators-gifts-v2' })
   const existing = await cache.get(key).catch(() => undefined) as Prices | undefined
   if (existing) return freshAmazonPrices(existing)
 

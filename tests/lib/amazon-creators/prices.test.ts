@@ -27,9 +27,10 @@ it('takes only an exact direct product link in the right market with the Home Nu
 
 it('validates the exact ASIN, uses the API-formatted amount and retains every API link parameter', () => {
   const detail = `https://www.amazon.it/Ninja/dp/${ASIN}?tag=homenurait-21&linkCode=ogi&th=1&psc=1&language=it_IT`
-  const response = { itemsResult: { items: [item('B000000000', detail), item(ASIN, detail)] } }
+  const titled = { ...item(ASIN, detail), itemInfo: { title: { displayValue: 'Ninja OL750EU' } } }
+  const response = { itemsResult: { items: [item('B000000000', detail), titled] } }
   expect(parseAmazonPrices(response, 'it', [ASIN], NOW)).toEqual({
-    [ASIN]: { displayAmount: '149,23 €', href: detail, checkedAt: NOW },
+    [ASIN]: { displayAmount: '149,23 €', amount: 149.23, title: 'Ninja OL750EU', href: detail, checkedAt: NOW },
   })
 })
 
@@ -47,7 +48,7 @@ it.each([
 })
 
 it('rejects expired, malformed and future timestamps even if a cache returns them', () => {
-  const aPrice = { href: FR_LINK, displayAmount: '149,23 €', checkedAt: NOW }
+  const aPrice = { href: FR_LINK, displayAmount: '149,23 €', amount: 149.23, checkedAt: NOW }
   expect(freshAmazonPrices({ [ASIN]: aPrice }, Date.parse(NOW) + PRICE_MAX_AGE_SECONDS * 1000)).toEqual({})
   expect(freshAmazonPrices({ [ASIN]: aPrice }, Date.parse(NOW) - 1)).toEqual({})
   expect(freshAmazonPrices({ [ASIN]: { ...aPrice, checkedAt: 'bad' } }, Date.parse(NOW))).toEqual({})

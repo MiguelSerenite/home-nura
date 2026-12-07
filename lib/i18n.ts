@@ -92,6 +92,8 @@ export function resolveLang(value: string | undefined | null): Lang {
 
 const LOCALE_PREFIX = /^\/([a-z]{2})(\/.*)?$/
 
+export const JANUARY_DEALS_LOCALES = ['en', 'us', 'it', 'de', 'es', 'nl', 'pl', 'sv'] as const satisfies readonly Lang[]
+
 export const SECRET_SANTA_PATH = '/christmas-gifts/secret-santa'
 export const SECRET_SANTA_LOCALES = ['us', 'en', 'fr', 'es', 'de', 'it', 'ca'] as const satisfies readonly Lang[]
 
@@ -123,6 +125,8 @@ export const LOCALE_LIMITED_SECTIONS: ReadonlyArray<{ readonly prefix: string; r
   { prefix: '/black-friday/detecteurs-fumee-co', langs: ['pl', 'ca'], fallback: '/black-friday' },
   { prefix: '/black-friday/bornes-recharge-ve', langs: ['sv'], fallback: '/black-friday' },
   { prefix: SECRET_SANTA_PATH, langs: SECRET_SANTA_LOCALES, fallback: '/christmas-gifts' },
+  { prefix: '/soldes-hiver', langs: ['fr'], fallback: '' },
+  { prefix: '/january-deals', langs: JANUARY_DEALS_LOCALES, fallback: '' },
   { prefix: '/sinterklaas', langs: ['nl'], fallback: '/black-friday' },
   { prefix: '/boxing-day', langs: ['ca'], fallback: '/black-friday' },
   { prefix: '/regalos-de-reyes', langs: ['es'], fallback: '/black-friday' },

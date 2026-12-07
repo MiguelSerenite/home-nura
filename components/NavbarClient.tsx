@@ -2,12 +2,13 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState, useEffect, useRef, type MouseEvent as ReactMouseEvent } from 'react'
+import { useState, useEffect, useRef, useSyncExternalStore, type MouseEvent as ReactMouseEvent } from 'react'
 import { usePathname } from 'next/navigation'
 import SearchBar from './SearchBar'
 import CountrySelector from './CountrySelector'
 import { Shield, Sparkles, Trees, Wind, Zap } from 'lucide-react'
 import { isLocaleHome, resolveLang } from '@/lib/i18n'
+import { CHRISTMAS_NAV_START, JANUARY_GUIDE_START, JANUARY_NAV_END, seasonalNavPhase } from '@/lib/gift-guides/seasonal-dates'
 
 /* ── i18n labels ─────────────────────────────────────────── */
 const t: Record<string, Record<string, string>> = {
@@ -42,15 +43,46 @@ const silos = [
   { key: 'outdoor',   path: 'outdoor-connecte',   Icon: Trees },
 ]
 
+type SeasonalLink = { href: string; label: string }
+
+function subscribeToSeason(onChange: () => void) {
+  let timer: number | undefined
+  const refresh = () => {
+    onChange()
+    armTimer()
+  }
+  function armTimer() {
+    const currentTime = Date.now()
+    const boundary = [CHRISTMAS_NAV_START, JANUARY_GUIDE_START, JANUARY_NAV_END].find((date) => date > currentTime)
+    if (boundary !== undefined) timer = window.setTimeout(refresh, Math.min(boundary - currentTime, 2147483647))
+  }
+  armTimer()
+  window.addEventListener('focus', onChange)
+  return () => {
+    window.clearTimeout(timer)
+    window.removeEventListener('focus', onChange)
+  }
+}
+
+function currentSeason() {
+  return seasonalNavPhase()
+}
+
 interface NavbarProps {
   currentLang: string
   /** Market pages: their main category hub, where the country selector sends the other versions. */
   marketHub?: string | null
-  christmas?: { href: string; label: string }
+  seasonal: {
+    initialPhase: ReturnType<typeof seasonalNavPhase>
+    christmas?: SeasonalLink
+    january?: SeasonalLink
+  }
 }
 
-export default function Navbar({ currentLang, marketHub, christmas }: NavbarProps) {
+export default function Navbar({ currentLang, marketHub, seasonal }: NavbarProps) {
   const lang = currentLang
+  const phase = useSyncExternalStore(subscribeToSeason, currentSeason, () => seasonal.initialPhase)
+  const seasonalLink = phase ? seasonal[phase] : undefined
   // The language switcher keeps the reader on the same page.
   const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
@@ -176,7 +208,7 @@ export default function Navbar({ currentLang, marketHub, christmas }: NavbarProp
 
           <Link href={`/${lang}/quiz`} className={navLinkCls}>Quiz</Link>
           <Link href={`/${lang}/blog`} className={navLinkCls}>Blog</Link>
-          {christmas && <Link href={christmas.href} prefetch={false} className={navLinkCls}>{christmas.label}</Link>}
+          {seasonalLink && <Link href={seasonalLink.href} prefetch={false} className={navLinkCls}>{seasonalLink.label}</Link>}
         </div>
 
         {/* ── Right: search, country selector (every width), mobile menu ── */}
@@ -231,9 +263,9 @@ export default function Navbar({ currentLang, marketHub, christmas }: NavbarProp
                 <svg className="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m9 18 6-6-6-6"/></svg>
               </Link>
 
-              {christmas && (
-                <Link href={christmas.href} prefetch={false} onClick={close} className="flex items-center py-3.5 px-3 rounded-lg text-slate-800 font-medium hover:bg-slate-50 active:bg-slate-100 transition-colors text-base">
-                  {christmas.label}
+              {seasonalLink && (
+                <Link href={seasonalLink.href} prefetch={false} onClick={close} className="flex items-center py-3.5 px-3 rounded-lg text-slate-800 font-medium hover:bg-slate-50 active:bg-slate-100 transition-colors text-base">
+                  {seasonalLink.label}
                 </Link>
               )}
 

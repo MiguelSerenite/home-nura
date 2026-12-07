@@ -96,3 +96,24 @@ test('Seasonal navigation and Secret Santa connect to the right markets', async 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   }
 })
+
+test('desktop and mobile navigation switch to the localized guide on 26 December', async ({ page }) => {
+  for (const { lang } of LOCALES) {
+    const christmas = '/' + lang + '/christmas-gifts'
+    const january = '/' + lang + (lang === 'fr' ? '/soldes-hiver' : lang === 'ca' ? '/boxing-day' : '/january-deals')
+    const nav = page.locator('nav').first()
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.clock.setFixedTime(new Date('2026-12-25T22:59:59Z'))
+    await page.goto(christmas)
+    await expect(nav.locator('a[href="' + christmas + '"]')).toBeVisible()
+    await expect(nav.locator('a[href*="/black-friday"]')).toHaveCount(0)
+    await page.clock.setFixedTime(new Date('2026-12-25T23:00:00Z'))
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await expect(nav.locator('a[href="' + january + '"]')).toBeVisible()
+    await expect(nav.locator('a[href="' + christmas + '"]')).toHaveCount(0)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await nav.locator('button[aria-controls="mobile-menu"]').click()
+    await expect(nav.locator('a[href="' + january + '"]').last()).toBeVisible()
+    await expect(nav.locator('a[href*="/black-friday"]')).toHaveCount(0)
+  }
+})

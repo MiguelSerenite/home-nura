@@ -1,8 +1,8 @@
-import { HTML_LANG, LANGUAGES, SECRET_SANTA_LOCALES, type Lang } from '@/lib/i18n'
+import { HTML_LANG, JANUARY_DEALS_LOCALES, LANGUAGES, SECRET_SANTA_LOCALES, type Lang } from '@/lib/i18n'
 import type { MetadataRoute } from 'next'
 import { getAllArticles } from '@/lib/blog'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { GIFT_GUIDES, giftGuidePath } from '@/lib/gift-guides'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH, CHRISTMAS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-gifts'
 import { SECRET_SANTA_GUIDES, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
@@ -31,6 +31,8 @@ const PARTIAL_PATHS = [
   ...GIFT_GUIDES.map(giftGuidePath),
   CHRISTMAS_PATH,
   SECRET_SANTA_PATH,
+  '/soldes-hiver',
+  '/january-deals',
   ...getPartiallyIndexableCategories().map(categoryPath),
 ]
 const isPartialUrl = (url: string) => PARTIAL_PATHS.some((path) => LANGUAGES.some((lang) => url === `${BASE_URL}/${lang}${path}`))
@@ -130,6 +132,25 @@ describe('app/sitemap.ts', () => {
     expect(renderSitemapView('comparatifs', entries)).toContain(BASE_URL + '/it/blog/ninja-vs-philips-quel-choisir</loc>')
     expect(renderSitemapView('guides', entries)).toContain(BASE_URL + '/en/guides/airfryers</loc>')
     for (const lang of LANGUAGES) expect(renderSitemapView('langues', [])).toContain(BASE_URL + '/sitemap-' + lang + '.xml')
+  })
+
+  it('adds the localized January editorial pages from December 26 in Madrid', () => {
+    const clock = vi.spyOn(Date, 'now')
+    const isJanuaryGuide = ({ url }: { url: string }) => /\/(?:january-deals|soldes-hiver)$/.test(url)
+    try {
+      clock.mockReturnValue(Date.parse('2026-12-25T22:59:59Z'))
+      expect(sitemap().filter(isJanuaryGuide)).toEqual([])
+      clock.mockReturnValue(Date.parse('2026-12-25T23:00:00Z'))
+      const published = sitemap().filter(isJanuaryGuide)
+      expect(published.map(({ url }) => url)).toEqual([
+        BASE_URL + '/fr/soldes-hiver',
+        ...JANUARY_DEALS_LOCALES.map((lang) => BASE_URL + '/' + lang + '/january-deals'),
+      ])
+      expect(published.every(({ lastModified }) => (lastModified as Date).toISOString().startsWith('2026-12-26'))).toBe(true)
+      expect(sitemapEntriesForView(published, 'cadeaux')).toHaveLength(published.length)
+    } finally {
+      clock.mockRestore()
+    }
   })
 
   it('lists every published Secret Santa route and only its actual locale alternates', () => {

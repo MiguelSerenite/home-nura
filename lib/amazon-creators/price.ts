@@ -17,6 +17,8 @@ export const AMAZON_PRICE_COPY = {
 
 export interface AmazonPrice {
   displayAmount: string
+  amount: number
+  title?: string
   checkedAt: string
   href: string
 }
@@ -53,6 +55,7 @@ interface ItemsResponse {
 interface Item {
   asin: string
   detailPageURL: string
+  itemInfo?: { title?: { displayValue?: string } }
   offersV2?: { listings?: OfferListing[] }
 }
 
@@ -76,7 +79,11 @@ export function parseAmazonPrices(
       const money = listing.price?.money
       if (money?.currency !== 'EUR' || typeof money.amount !== 'number' || !Number.isFinite(money.amount) || money.amount <= 0 ||
         typeof money.displayAmount !== 'string' || !money.displayAmount.trim()) continue
-      prices[item.asin] = { displayAmount: money.displayAmount, checkedAt, href: item.detailPageURL }
+      const title = item.itemInfo?.title?.displayValue
+      prices[item.asin] = {
+        displayAmount: money.displayAmount, amount: money.amount, checkedAt, href: item.detailPageURL,
+        ...(typeof title === 'string' && title.trim() ? { title } : {}),
+      }
       break
     }
   }

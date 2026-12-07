@@ -2,7 +2,7 @@ import { editorialModifiedIso } from '@/lib/editorial-dates'
 import type { MetadataRoute } from 'next'
 import { getAllArticles } from '@/lib/blog'
 import { SMART_KITCHEN_CATEGORIES } from '@/lib/smart-kitchen-products'
-import { HTML_LANG, LANGUAGES, type Lang } from '@/lib/i18n'
+import { HTML_LANG, JANUARY_DEALS_LOCALES, LANGUAGES, type Lang } from '@/lib/i18n'
 import { BASE_URL, SITE_LAST_UPDATED_ISO, xDefaultUrl } from '@/lib/seo'
 import { AUTHORS_UPDATED_ISO } from '@/lib/authors'
 import { categoryModifiedIso } from '@/lib/catalog/category-faqs'
@@ -28,7 +28,11 @@ import {
 } from '@/lib/sitemap-images'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH, CHRISTMAS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-gifts'
 import { SECRET_SANTA_GUIDES, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
+import { JANUARY_FIRST_PUBLICATION } from '@/lib/gift-guides/copy/january-2027'
+import { januaryGuidesArePublished } from '@/lib/gift-guides/seasonal-dates'
 import { GIFT_GUIDES, SEASONAL_PAGES_UPDATED_ISO, giftGuidePath } from '@/lib/gift-guides'
+
+export const revalidate = 3600
 
 /** Manufacturer photos a page renders, per locale (<image:image> entries). */
 type PageImages = (lang: Lang) => string[]
@@ -249,6 +253,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push(...localized(SECRET_SANTA_PATH, SECRET_SANTA_GUIDES.map(({ lang }) => lang), {
     lastModified: new Date(CHRISTMAS_REVIEW_DATE), changeFrequency: 'weekly', priority: 0.7,
   }))
+
+  if (januaryGuidesArePublished()) {
+    const january = { lastModified: new Date(JANUARY_FIRST_PUBLICATION), changeFrequency: 'weekly' as const, priority: 0.7 }
+    entries.push(...localized('/soldes-hiver', ['fr'], january, undefined, { xDefault: false }))
+    entries.push(...localized('/january-deals', JANUARY_DEALS_LOCALES, january, undefined, { xDefault: false }))
+  }
 
   // Floor-care hub and guides: US and Canadian versions only, each listing
   // its own models. hreflang pairs en-US with en-CA, without x-default

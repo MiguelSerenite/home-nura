@@ -2,6 +2,7 @@ import sitemap from '@/app/sitemap'
 import { renderSitemapView, SITEMAP_VIEW_GROUPS } from '@/lib/sitemap-views'
 
 export const dynamic = 'force-static'
+export const revalidate = 3600
 export const dynamicParams = false
 
 export function generateStaticParams() {

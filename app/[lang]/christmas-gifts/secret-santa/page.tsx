@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { connection } from 'next/server'
+import { christmasAmazonPrices, christmasPriceMarket } from '@/lib/amazon-creators/client'
+import ChristmasProductCards from '@/components/gift-guides/ChristmasProductCards'
 import GiftGuidePage from '@/components/gift-guides/GiftGuidePage'
 import { CHRISTMAS_GUIDES, CHRISTMAS_PATH } from '@/lib/gift-guides/copy/christmas-gifts'
 import { getSecretSantaGuide, SECRET_SANTA_GUIDES, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
+import { secretSantaCandidates, verifiedSecretSantaOffers } from '@/lib/gift-guides/secret-santa-offers'
+import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { buildPageMetadata } from '@/lib/seo'
 
 const LOCALES = SECRET_SANTA_GUIDES.map(({ lang }) => lang)
@@ -29,5 +34,19 @@ export default async function SecretSantaPage({ params }: { params: Promise<{ la
   if (!guide) notFound()
   const christmas = CHRISTMAS_GUIDES[guide.lang]
   const hub = { label: christmas.label, path: CHRISTMAS_PATH }
-  return <GiftGuidePage guide={guide} parent={hub} relatedGuide={hub} />
+  const market = christmasPriceMarket(guide.lang)
+  if (!market) return <GiftGuidePage guide={guide} parent={hub} relatedGuide={hub} />
+
+  await connection()
+  const prices = await christmasAmazonPrices(market, secretSantaCandidates(market).map(({ url }) => url))
+  const picks = verifiedSecretSantaOffers(market, prices)
+  if (!picks.length) return <GiftGuidePage guide={guide} parent={hub} relatedGuide={hub} />
+
+  const offers = await coolblueOffersForPage(guide.lang, picks.map(({ model }) => model))
+  const productCards = Object.fromEntries(picks.map((pick, index) => [
+    pick.category,
+    <ChristmasProductCards key={pick.category} picks={[pick]} lang={guide.lang} offers={offers}
+      start={index} priceMarket={market} prices={Promise.resolve(prices)} />,
+  ]))
+  return <GiftGuidePage guide={guide} parent={hub} relatedGuide={hub} productCards={productCards} />
 }

@@ -1,6 +1,6 @@
 # Feuille de route affiliation Home Nura — Noël 2026
 
-Mandat de Miguel du 7 décembre 2026. Améliorer durablement les commissions et la qualité des offres sans fragiliser les visites ni les ventes actuelles. Publier chaque lot dès que sa recette passe. Vérifier en production l’ascendance 90c3148, les identifiants Amazon, les liens et les données structurées après chaque déploiement. Modifier les titres et descriptions lorsqu’une raison mesurée le justifie, avec prudence sur les pages qui attirent déjà du trafic. Miguel gère les connexions, codes, inscriptions et secrets. La liste des sites déclarés sur Amazon reste en lecture seule. Homavise est géré dans son propre chat.
+Mandat de Miguel du 7 décembre 2026. Améliorer durablement les commissions et la qualité des offres sans fragiliser les visites ni les ventes actuelles. Appliquer les créneaux et exceptions de la recette par publication ci-dessous. Vérifier en production l’ascendance 90c3148, les identifiants Amazon, les liens et les données structurées après chaque déploiement. Modifier les titres et descriptions lorsqu’une raison mesurée le justifie, avec prudence sur les pages qui attirent déjà du trafic. Miguel gère les connexions, codes, inscriptions et secrets. La liste des sites déclarés sur Amazon reste en lecture seule. Homavise est géré dans son propre chat.
 
 ## Point de départ
 
@@ -27,6 +27,10 @@ La production du 7 décembre est le commit b9c03af, parent direct 90c3148. Les i
 L’intégration Creators API s’active uniquement si les trois variables `AMAZON_CREATORS_CREDENTIAL_ID`, `AMAZON_CREATORS_CREDENTIAL_SECRET` et `AMAZON_CREATORS_CREDENTIAL_VERSION` sont configurées dans **Production du projet Vercel `home-nura`**. Dans Partenaires Amazon, ouvrir **Outils → Creators API**, créer l’application Home Nura et y générer une nouvelle paire dédiée. Saisir l’identifiant, le secret et la version affichée par Amazon, puis redéployer. Les variables de l’application Homavise restent indépendantes.
 
 Les sélections par destinataire n’affichent que les prix du produit exact sur Amazon.fr ou Amazon.it, avec date, heure et conditions. Le cache des prix expire après 15 minutes. Une offre indisponible, conditionnelle, non confirmée ou expirée laisse le bouton marchand d’origine. Les tranches budgétaires restent des repères éditoriaux sans modèle associé, et le JSON-LD ne contient aucun prix.
+
+Les guides Père Noël secret FR et IT appliquent un filtre supplémentaire : la fiche et le bouton apparaissent seulement pour un modèle exact dont le prix public relevé par Creators API est strictement inférieur à 20 €. Une fiche sans offre valide reste hors de la sélection. Les autres marchés ne réutilisent pas un prix FR ou IT pour qualifier leur propre budget.
+
+Le menu bascule le 26 décembre à minuit (Madrid) vers le guide local des soldes, ou Boxing Day pour le Canada. Les nouvelles pages de janvier s’ouvrent à la même date. Les sitemaps se régénèrent par revalidation horaire ; le contrôle programmé du 26 décembre vérifie les URL publiques avant leur soumission à IndexNow.
 
 ## Décisions Amazon à documenter
 
