@@ -28,6 +28,7 @@ export default function CoolblueOffer({
   position,
   slot = 'pick',
   className = '',
+  showPrice = true,
 }: {
   /** The model's offers for this page's locale, one per merchant (table order). */
   offers: readonly Offer[]
@@ -37,6 +38,7 @@ export default function CoolblueOffer({
   position?: number
   slot?: string
   className?: string
+  showPrice?: boolean
 }) {
   const page = usePathname()
   const placement = position ? slot + '_' + position : slot
@@ -56,9 +58,11 @@ export default function CoolblueOffer({
             data-offer-except={offer.exceptCountries}
           >
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-              <p className="text-sm text-slate-700">
-                <span className="font-semibold text-slate-900">{offer.priceText}</span> {offer.atStore}
-              </p>
+              {showPrice && (
+                <p className="text-sm text-slate-700">
+                  <span className="font-semibold text-slate-900">{offer.priceText}</span> {offer.atStore}
+                </p>
+              )}
               <a
                 href={href}
                 target="_blank"
@@ -68,7 +72,7 @@ export default function CoolblueOffer({
                   trackAffiliateClick({
                     asin: '',
                     productName: model,
-                    priceNumeric: offer.price,
+                    priceNumeric: showPrice ? offer.price : undefined,
                     position,
                     location: 'coolblue_offer',
                     lang,
@@ -81,7 +85,7 @@ export default function CoolblueOffer({
                 {offer.button} →
               </a>
             </div>
-            <p className="mt-1 text-[11px] leading-snug text-slate-500">{offer.note}</p>
+            <p className="mt-1 text-[11px] leading-snug text-slate-500">{showPrice ? offer.note : offer.disclosure}</p>
           </div>
         )
       })}

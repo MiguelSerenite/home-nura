@@ -37,6 +37,15 @@ describe('format', () => {
 describe('CoolblueOffer', () => {
   const html = renderToStaticMarkup(createElement(CoolblueOffer, { offers: [offer], model: 'Levoit Core 300S', lang: 'nl' }))
 
+  it('can show the tracked store button with a disclosure and no price', () => {
+    const linkOnly = renderToStaticMarkup(createElement(CoolblueOffer, {
+      offers: [offer], model: 'Levoit Core 300S', lang: 'nl', showPrice: false,
+    }))
+    expect(linkOnly).toContain(offer.button)
+    expect(linkOnly).toContain(offer.disclosure)
+    expect(linkOnly).not.toContain(offer.priceText)
+  })
+
   it('names Coolblue before the click, with its price and date', () => {
     expect(html).toContain('Bekijk bij Coolblue')
     expect(html).toContain('€ 139,99')

@@ -177,7 +177,7 @@ export function trackAffiliateClick(input: {
   productName: string
   priceNumeric?: number
   position?: number
-  location: 'comparison_table' | 'article_inline' | 'article_table' | 'article_bottom' | 'article_sticky' | 'article_models' | 'article_quick_answer' | 'category_picks' | 'comparator' | 'product_card' | 'smart_kitchen' | 'coolblue_offer' | 'brand_offer'
+  location: 'comparison_table' | 'article_inline' | 'article_table' | 'article_bottom' | 'article_sticky' | 'article_models' | 'article_quick_answer' | 'category_picks' | 'comparator' | 'product_card' | 'smart_kitchen' | 'coolblue_offer' | 'brand_offer' | 'gift_guide'
   lang: string
   /** Block of the page the link sits in (lib/affiliate-click.ts). */
   placement: ClickPlacement

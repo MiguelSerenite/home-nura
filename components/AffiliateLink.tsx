@@ -71,7 +71,7 @@ export default function AffiliateLink({
       {children}
     </a>
     {(location === 'category_picks' || location === 'product_card') && (
-      <BrandOfferLink model={productName} lang={lang} manufacturerUrl={manufacturerUrl} position={position} slot={location === 'category_picks' ? 'pick' : 'card'} />
+      <BrandOfferLink model={productName} lang={lang} manufacturerUrl={manufacturerUrl} position={position} slot={placement} />
     )}
     </>
   )

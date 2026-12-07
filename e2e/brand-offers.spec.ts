@@ -5,7 +5,7 @@ const CASES = [
   {
     path: '/it/blog/ninja-vs-philips-quel-choisir',
     selector: 'section[aria-labelledby=quick-answer-title]',
-    store: 'sharkninja.it', advertiser: '32299', label: 'Voir chez Ninja',
+    store: 'sharkninja.it', advertiser: '32299', label: 'Vedi su Ninja',
     code: 'AF500EU.html', note: 'Link remunerato',
   },
   {
@@ -17,7 +17,7 @@ const CASES = [
   {
     path: '/it/guides/migliore-friggitrice-ad-aria-ninja',
     selector: '#picks',
-    store: 'sharkninja.it', advertiser: '32299', label: 'Voir chez Ninja',
+    store: 'sharkninja.it', advertiser: '32299', label: 'Vedi su Ninja',
     code: 'AF500EU.html', note: 'Link remunerato',
   },
 ] as const
@@ -31,12 +31,13 @@ for (const example of CASES) {
     const brand = block.locator('[data-brand-offer="' + example.store + '"]').first()
     await expect(brand).toBeVisible()
     await expect(brand).toContainText(example.note)
+    if (!example.path.startsWith('/fr/')) await expect(page.locator('main')).not.toContainText('Voir chez')
     const button = brand.getByRole('link', { name: new RegExp(example.label) })
     const url = new URL((await button.getAttribute('href'))!)
     expect(url.searchParams.get('awinaffid')).toBe('1255925')
     expect(url.searchParams.get('awinmid')).toBe(example.advertiser)
     const slot = (await button.getAttribute('data-awin-slot'))!
-    expect(slot).toMatch(/^(verdict|pick)_\d+$/)
+    expect(slot).toMatch(example.selector === '#picks' ? /^market_page_\d+$/ : /^quick_answer_\d+$/)
     const reference = awinClickref(example.path.split('/')[1], example.path, slot)
     expect(url.searchParams.get('clickref')).toBe(reference)
     expect(reference.length).toBeLessThanOrEqual(50)

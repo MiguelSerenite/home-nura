@@ -25,8 +25,8 @@ export const AWIN_LINK_HOSTS: readonly string[] = ['www.awin1.com', 'awin1.com']
 
 /** Approved direct-link programmes. Their pages use exact records, independent of price feeds. */
 export const BRAND_PROGRAMMES = {
-  it: { advertiserId: '32299', store: 'sharkninja.it', host: 'www.sharkninja.it', button: 'Voir chez Ninja', note: 'Link remunerato' },
-  fr: { advertiserId: '103269', store: 'fr.eufy.com', host: 'fr.eufy.com', button: 'Voir chez eufy', note: 'Lien rémunéré' },
+  it: { advertiserId: '32299', store: 'sharkninja.it', host: 'www.sharkninja.it', brand: 'Ninja' },
+  fr: { advertiserId: '103269', store: 'fr.eufy.com', host: 'fr.eufy.com', brand: 'eufy' },
 } as const
 
 /** Store host of each Awin advertiser of the merchant table. */
@@ -72,6 +72,8 @@ export interface CoolblueOffer {
   button: string
   /** Price date and disclosure ("Prijs op …, prijzen kunnen wijzigen. Home Nura is geen Coolblue…"). */
   note: string
+  /** Commission disclosure for cards that display only the merchant button. */
+  disclosure: string
   /** Shown to this country's visitors only (lib/merchant-offers/audience.ts). */
   onlyCountry?: string
   /** Hidden for these countries' visitors (space-separated). */

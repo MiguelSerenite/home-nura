@@ -51,6 +51,7 @@ export const CLICK_PLACEMENTS = [
   'comparator',
   'quiz',
   'black_friday',
+  'gift_guide',
   'floor_care',
   'market_page',
   'category_catalog',

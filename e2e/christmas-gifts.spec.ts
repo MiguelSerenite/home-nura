@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { amazonMarket } from '../lib/amazon'
+import type { Lang } from '../lib/i18n'
 import { getChristmasGuideInSeason } from '../lib/gift-guides/copy/christmas-gifts'
 
 const LOCALES = [
@@ -14,7 +16,7 @@ const LOCALES = [
   { lang: 'ca', topBudget: 'Under CA$200' },
 ] as const
 
-for (const { lang, topBudget, source } of LOCALES as readonly { lang: string; topBudget: string; source?: string }[]) {
+for (const { lang, topBudget, source } of LOCALES as readonly { lang: Lang; topBudget: string; source?: string }[]) {
   test('Christmas guide renders for ' + lang, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     const path = '/' + lang + '/christmas-gifts'
@@ -27,7 +29,41 @@ for (const { lang, topBudget, source } of LOCALES as readonly { lang: string; to
     expect(await page.title()).toContain('2026')
     expect((await page.title()).length).toBeLessThanOrEqual(60)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
-    const categoryLinks = await page.locator('#gift-categories + ul a').evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href')!))
+    const recipients = page.locator('[data-gift-recipient]')
+    const buttons = recipients.locator('a[data-aff-placement="gift_guide"]')
+    await expect(recipients).toHaveCount(7)
+    for (const recipient of await recipients.all()) {
+      await expect(recipient.locator('[data-gift-products] > li')).toHaveCount(3)
+      await expect(recipient.locator('[data-amazon-disclosure]')).toBeVisible()
+    }
+    await expect(buttons).toHaveCount(21)
+    const first = await buttons.first().boundingBox()
+    expect(first && first.y >= 0 && first.y + first.height <= 844).toBe(true)
+    const market = amazonMarket(lang)
+    for (const href of await buttons.evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).href))) {
+      const url = new URL(href)
+      expect(url.origin).toBe(market.baseUrl)
+      expect(url.searchParams.get('tag')).toBe(market.tag)
+    }
+    await expect(page.locator('section[aria-labelledby="gift-budget"] a[rel~="sponsored"]')).toHaveCount(0)
+    await expect(page.locator(`main a[href="/${lang}/black-friday"]`)).toHaveCount(0)
+    if (lang !== 'fr') await expect(page.locator('main')).not.toContainText('Voir chez')
+    if (lang === 'it' || lang === 'fr') {
+      const brand = recipients.locator('a[data-aff-placement="brand_offer"]').first()
+      await expect(brand).toBeVisible()
+      const offer = new URL((await brand.getAttribute('href'))!)
+      expect(offer.searchParams.get('awinmid')).toBe(lang === 'it' ? '32299' : '103269')
+      expect(offer.searchParams.get('clickref')).toMatch(new RegExp(`^homenura_${lang}_christmas-gifts_gift_guide_\\d+$`))
+      if (lang === 'it') {
+        await expect(brand).toContainText('Vedi su Ninja')
+        await expect(buttons.first()).toHaveText('Vedi il prezzo su Amazon')
+        const smartLid = recipients.locator('[data-gift-products] > li').filter({ hasText: 'Ninja Foodi MAX SmartLid OL750EU' })
+        await expect(smartLid.locator('a[data-aff-placement="gift_guide"]')).toHaveAttribute('href', /B09N3VQBMX/)
+        const brandDestination = new URL((await smartLid.locator('a[data-aff-placement="brand_offer"]').getAttribute('href'))!)
+        expect(brandDestination.searchParams.get('ued')).toMatch(/\/OL750EU\.html$/)
+      }
+    }
+    const categoryLinks = await page.locator('[data-gift-category-link]').evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href')!))
     expect(categoryLinks).toHaveLength(7)
     for (const href of categoryLinks) expect((await page.request.get(href)).ok(), href).toBe(true)
   })
@@ -50,6 +86,7 @@ test('Seasonal navigation and Secret Santa connect to the right markets', async 
     await expect(page.locator('h1')).toHaveCount(1)
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://homenura.com' + exchange)
     await expect(page.locator('main a[href="' + hub + '"]').first()).toBeVisible()
+    await expect(page.locator(`main a[href="/${lang}/black-friday"]`)).toHaveCount(0)
     await page.setViewportSize({ width: 390, height: 844 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   }

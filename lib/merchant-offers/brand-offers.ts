@@ -1,8 +1,22 @@
+import type { Lang } from '@/lib/i18n'
 import { awinClickref } from './awin-clickref'
 import { AWIN_PUBLISHER_ID, BRAND_PROGRAMMES } from './types'
 
 type BrandLocale = keyof typeof BRAND_PROGRAMMES
 type Product = { path: string; names: readonly string[]; variant?: string }
+
+const BRAND_LABELS: Record<Lang, { button: (brand: string) => string; note: string }> = {
+  fr: { button: (brand) => `Voir chez ${brand}`, note: 'Lien rémunéré' },
+  it: { button: (brand) => `Vedi su ${brand}`, note: 'Link remunerato' },
+  de: { button: (brand) => `Bei ${brand} ansehen`, note: 'Vergüteter Link' },
+  es: { button: (brand) => `Ver en ${brand}`, note: 'Enlace remunerado' },
+  nl: { button: (brand) => `Bekijk bij ${brand}`, note: 'Betaalde link' },
+  pl: { button: (brand) => `Zobacz w sklepie ${brand}`, note: 'Link afiliacyjny' },
+  sv: { button: (brand) => `Visa hos ${brand}`, note: 'Annonslänk' },
+  en: { button: (brand) => `View at ${brand}`, note: 'Paid link' },
+  us: { button: (brand) => `View at ${brand}`, note: 'Paid link' },
+  ca: { button: (brand) => `View at ${brand}`, note: 'Paid link' },
+}
 
 // Exact model names from Home Nura's catalog and editorial picks. Variants
 // with different model numbers are kept separate, even when they share a name.
@@ -28,7 +42,7 @@ const PRODUCTS: Record<BrandLocale, readonly Product[]> = {
     { path: '/friggitrice-ad-aria-in-vetro-ninja-crispi-dualzone---blu-cyber/DD102EUBL1.html', names: [
       'Ninja Crispi DualZone (DD102EUBL1)', 'Ninja DD102EUBL1',
     ] },
-    { path: '/multicooker-ninja-da-75-l/OP500EU.html', names: ['Ninja Foodi MAX 15-in-1 SmartLid OP500EU – 7,5 L', 'Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L'] },
+    { path: '/multicooker-ninja-da-75-l/OP500EU.html', names: ['Ninja OP500EU', 'Ninja Foodi MAX OP500EU'] },
     { path: '/multicooker-ninja-smartlid-da-75-l/OL750EU.html', names: ['Ninja Foodi MAX SmartLid OL750EU'] },
     { path: '/barbecue-elettrico-e-affumicatore-ninja-woodfire-pro-connect-xl/OG901EU.html', names: ['Ninja Woodfire Pro Connect XL'] },
   ],
@@ -52,7 +66,7 @@ function brandLocale(lang: string): lang is BrandLocale {
   return lang === 'fr' || lang === 'it'
 }
 
-export function brandOfferFor(model: string, lang: string, pagePath: string | null, manufacturerUrl?: string, placement = 'pick') {
+export function brandOfferFor(model: string, lang: string, pagePath: string | null, manufacturerUrl?: string, placement = 'brand_offer') {
   if (!brandLocale(lang) || !pagePath) return null
   const prefix = '/' + lang
   if (pagePath !== prefix && !pagePath.startsWith(prefix + '/')) return null
@@ -66,5 +80,6 @@ export function brandOfferFor(model: string, lang: string, pagePath: string | nu
   const destination = 'https://' + programme.host + product.path
   const clickref = awinClickref(lang, pagePath, placement)
   const query = new URLSearchParams({ awinmid: programme.advertiserId, awinaffid: AWIN_PUBLISHER_ID, clickref, ued: destination })
-  return { ...programme, variant: product.variant, url: 'https://www.awin1.com/cread.php?' + query.toString(), destination }
+  const { button, note } = BRAND_LABELS[lang]
+  return { ...programme, button: button(programme.brand), note, variant: product.variant, url: 'https://www.awin1.com/cread.php?' + query.toString(), destination }
 }

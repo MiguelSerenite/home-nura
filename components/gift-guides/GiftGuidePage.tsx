@@ -1,8 +1,6 @@
 /**
- * A market's seasonal gift page (lib/gift-guides): gift ideas by catalog
- * category, each card linking the category hub, then a link to the Black
- * Friday hub and a short FAQ. No prices, no Amazon block: the cards lead to
- * the hubs, whose picks carry the Amazon links and the disclosure.
+ * A market’s seasonal page with recipient ideas, relevant guides and an FAQ.
+ * Christmas adds market-specific product picks to the recipient sections.
  */
 
 import Link from 'next/link'
@@ -17,11 +15,21 @@ import { UI } from '@/lib/black-friday/copy/ui'
 import { giftGuideCards, giftGuidePath, type GiftGuide } from '@/lib/gift-guides'
 import { buildBreadcrumbListSchema, buildClusterItemListSchema } from '@/lib/seo'
 
-export default function GiftGuidePage({ guide, children, parent }: { guide: GiftGuide; children?: ReactNode; parent?: { label: string; path: string } }) {
+type GuideLink = { label: string; path: string }
+
+export default function GiftGuidePage({ guide, children, parent, relatedGuide, productCards, budgetHeading }: {
+  guide: GiftGuide
+  children?: ReactNode
+  parent?: GuideLink
+  relatedGuide?: GuideLink | null
+  productCards?: Readonly<Record<string, ReactNode>>
+  budgetHeading?: string
+}) {
   const { lang } = guide
   const ui = UI[lang]
   const path = giftGuidePath(guide)
   const cards = giftGuideCards(guide)
+  const related = relatedGuide === undefined ? { label: HUB_COPY[lang].h1, path: blackFridayPath() } : relatedGuide
 
   const breadcrumbSchema = buildBreadcrumbListSchema(lang, [
     { name: ui.home, path: '' },
@@ -52,19 +60,31 @@ export default function GiftGuidePage({ guide, children, parent }: { guide: Gift
       <main id="main">
         <BlackFridayBreadcrumb items={[{ name: ui.home, href: `/${lang}` }, ...(parent ? [{ name: parent.label, href: `/${lang}${parent.path}` }] : []), { name: guide.label }]} />
 
-        <SectionHero title={guide.h1} className="[overflow-wrap:anywhere]">
+        <SectionHero title={guide.h1} padding={productCards ? "sm" : "md"} showAccent={!productCards} className="[overflow-wrap:anywhere]">
           <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-600">{guide.intro}</p>
         </SectionHero>
 
-        {children}
+        {!productCards && children}
         <section aria-labelledby="gift-categories" className="max-w-6xl mx-auto px-4 md:px-6 pb-14">
-          <h2 id="gift-categories" className="mb-6 text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
-            {guide.categoriesTitle}
-          </h2>
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
+            <h2 id="gift-categories" className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+              {guide.categoriesTitle}
+            </h2>
+            {budgetHeading && <Link href="#gift-budget" className="text-sm font-semibold text-brand-700 underline">{budgetHeading}</Link>}
+          </div>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {cards.map((card) => (
               <li key={card.category}>
-                <Link
+                {productCards ? (
+                  <section data-gift-recipient={card.category} aria-labelledby={`recipient-${card.category}`} className="h-full rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                    <h3 id={`recipient-${card.category}`} className="text-lg font-bold leading-tight text-slate-900">{card.name}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{card.line}</p>
+                    {productCards[card.category]}
+                    <Link href={`/${lang}${card.path}`} data-gift-category-link className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 underline">
+                      {ui.seeSelection} →
+                    </Link>
+                  </section>
+                ) : <Link
                   href={`/${lang}${card.path}`}
                   className="group flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-md"
                 >
@@ -73,23 +93,23 @@ export default function GiftGuidePage({ guide, children, parent }: { guide: Gift
                   </h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{card.line}</p>
                   <span className="mt-4 text-sm font-semibold text-brand-700">{ui.seeSelection} →</span>
-                </Link>
+                </Link>}
               </li>
             ))}
           </ul>
         </section>
 
-        <nav aria-label={ui.hubLabel} className="max-w-5xl mx-auto px-4 md:px-6 pb-12">
-          <Link
-            href={`/${lang}${blackFridayPath()}`}
-            className="group block rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-colors hover:border-brand-200"
-          >
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-700">{ui.hubLabel}</span>
-            <span className="mt-1 block text-base font-semibold text-slate-900 transition-colors group-hover:text-brand-700">
-              {HUB_COPY[lang].h1} →
-            </span>
-          </Link>
-        </nav>
+        {productCards && children}
+        {related && (
+          <div className="mx-auto max-w-5xl px-4 pb-12 md:px-6">
+            <Link
+              href={`/${lang}${related.path}`}
+              className="block rounded-2xl border border-slate-200 bg-slate-50 p-5 font-semibold text-slate-900 transition-colors hover:border-brand-200 hover:text-brand-700"
+            >
+              {related.label} →
+            </Link>
+          </div>
+        )}
 
         <FaqSection faqs={[...guide.faq]} title={ui.faqTitle} />
       </main>

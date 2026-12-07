@@ -12,9 +12,11 @@ describe('brand offers', () => {
     expect(Object.fromEntries(url.searchParams)).toEqual({
       awinmid: '32299',
       awinaffid: '1255925',
-      clickref: 'homenura_it_ninja-vs-philips-quel-choisir_pick',
+      clickref: awinClickref('it', '/it/blog/ninja-vs-philips-quel-choisir', 'brand_offer'),
       ued: 'https://www.sharkninja.it/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html',
     })
+    expect(url.searchParams.get('clickref')).toMatch(/_brand_offer$/)
+    expect(offer.button).toBe('Vedi su Ninja')
     expect(merchantStoreOf(offer.url)).toBe('sharkninja.it')
   })
 
@@ -45,5 +47,7 @@ describe('brand offers', () => {
     expect(brandOfferFor('Ninja AF180EU', 'it', '/it/guides/airfryers',
       'https://www.sharkninja.it/friggitrice-ad-aria-ninja-max-pro-copper/AF180EUCP.html')).toBeNull()
     expect(brandOfferFor('Ninja SL451EU', 'it', '/it/guides/airfryers')?.destination).toMatch(/\/SL451EU\.html$/)
+    expect(brandOfferFor('Ninja Foodi MAX 15-in-1 SmartLid OP500EU – 7,5 L', 'it', '/it/christmas-gifts')).toBeNull()
+    expect(brandOfferFor('Ninja Foodi MAX SmartLid OL750EU', 'it', '/it/christmas-gifts')?.destination).toMatch(/\/OL750EU\.html$/)
   })
 })

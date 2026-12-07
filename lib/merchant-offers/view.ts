@@ -35,6 +35,7 @@ export function offerView(offer: MerchantOffer): CoolblueOffer {
     priceText: formatEuro(offer.price, copy.locale),
     atStore: copy.atStore,
     button: copy.button,
+    disclosure: copy.disclosure,
     note: `${priceDate ? copy.priceDate(priceDate) : ''}${copy.disclosure}`,
     ...(audience.kind === 'only' ? { onlyCountry: audience.country } : {}),
     ...(audience.kind === 'except' ? { exceptCountries: audience.countries.join(' ') } : {}),

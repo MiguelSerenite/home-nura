@@ -129,7 +129,7 @@ export default function QuickAnswer({
                 {labels.button} →
               </a>}
               </div>
-              <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement === 'quick_answer' ? 'verdict' : 'pick'} />
+              <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} />
               <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} slot="pick" className="mt-3" />
             </li>
           )
@@ -199,7 +199,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                 >
                   {labels.button} →
                 </a>)}
-                <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement === 'quick_answer' ? 'verdict' : 'pick'} />
+                <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} />
                 <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} slot="pick" className="mt-2" />
               </div>
             </li>

@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import ChristmasProductCards from '@/components/gift-guides/ChristmasProductCards'
+import { getCategoryGuides } from '@/lib/catalog/category-guides'
+import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import GiftGuidePage from '@/components/gift-guides/GiftGuidePage'
 import { CHRISTMAS_GUIDES, CHRISTMAS_LOCALES, CHRISTMAS_PATH, type ChristmasLocale } from '@/lib/gift-guides/copy/christmas-gifts'
 import { getSecretSantaGuide, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
@@ -32,8 +35,27 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
   const guide = getGuide((await params).lang)
   if (!guide) notFound()
   const exchange = getSecretSantaGuide(guide.lang)
+  const recipients = guide.cards.map(({ category }) => ({
+    category,
+    picks: getCategoryGuides(category, guide.lang).picks.filter((pick) => pick.url).map((pick) =>
+      // The catalog verdict conflates two Ninja models. This listing is the OL750EU SmartLid.
+      new URL(pick.url).pathname === '/dp/B09N3VQBMX'
+        ? { ...pick, model: 'Ninja Foodi MAX SmartLid OL750EU' }
+        : pick,
+    ),
+  }))
+  const offers = await coolblueOffersForPage(guide.lang, recipients.flatMap(({ picks }) => picks.map(({ model }) => model)))
+  const productCards = Object.fromEntries(recipients.map(({ category, picks }, index) => {
+    const start = recipients.slice(0, index).reduce((count, recipient) => count + recipient.picks.length, 0)
+    return [category, <ChristmasProductCards key={category} picks={picks} lang={guide.lang} offers={offers} start={start} />]
+  }))
   return (
-    <GiftGuidePage guide={guide}>
+    <GiftGuidePage
+      guide={guide}
+      relatedGuide={exchange ? { label: exchange.label, path: SECRET_SANTA_PATH } : null}
+      productCards={productCards}
+      budgetHeading={guide.budgetHeading}
+    >
       <section aria-labelledby="gift-budget" className="mx-auto max-w-6xl px-4 pb-12 md:px-6">
         <h2 id="gift-budget" className="mb-5 text-2xl font-bold text-slate-900">{guide.budgetHeading}</h2>
         <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -44,11 +66,6 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
             </div>
           ))}
         </dl>
-        {exchange && (
-          <Link href={'/' + guide.lang + SECRET_SANTA_PATH} className="mt-4 flex min-h-11 items-center font-semibold text-brand-700 underline">
-            {exchange.label}
-          </Link>
-        )}
         {guide.blanketGuide && (
           <Link href={'/' + guide.lang + guide.blanketGuide.path} className="mt-4 inline-block font-semibold text-brand-700 underline">
             {guide.blanketGuide.label}
