@@ -21,7 +21,7 @@ for (const { path, country } of CASES) {
   })
 }
 
-test('Italian Ninja–Philips has an above-the-fold offer, revision date, contents and model identifiers', async ({ page }) => {
+test('Italian Ninja–Philips has an above-the-fold offer, revision date, contents and documented products', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 723 })
   await page.setExtraHTTPHeaders({ 'x-vercel-ip-country': 'IT', DNT: '1' })
   const response = await page.goto('/it/blog/ninja-vs-philips-quel-choisir')
@@ -41,9 +41,17 @@ test('Italian Ninja–Philips has an above-the-fold offer, revision date, conten
   expect(schemas.find((schema) => schema['@type'] === 'Article').dateModified).toBe('2026-12-07')
   const products = schemas.find((schema) => schema['@type'] === 'ItemList').itemListElement.map((entry: { item: unknown }) => entry.item)
   expect(products).toMatchObject([
-    { '@type': 'Product', mpn: 'AF500EU' },
-    { '@type': 'Product', mpn: 'HD9270/90' },
-    { '@type': 'Product', mpn: 'HD9880/90' },
+    { '@type': 'Product', name: expect.stringContaining('AF500EU'), brand: { name: 'Ninja' } },
+    { '@type': 'Product', name: expect.stringContaining('HD9270/90'), brand: { name: 'Philips' } },
+    { '@type': 'Product', name: expect.stringContaining('HD9880/90'), brand: { name: 'Philips' } },
   ])
-  expect(products.some((item: Record<string, unknown>) => item.offers || item.review || item.aggregateRating)).toBe(false)
+  expect(products.some((item: Record<string, unknown>) => item.offers || item.review || item.aggregateRating || item.image)).toBe(false)
+})
+
+test('English Ninja–Philips explains what to check and how the selection was made', async ({ page }) => {
+  await page.goto('/en/blog/ninja-vs-philips-quel-choisir')
+  await expect(page.getByRole('heading', { name: /what to look for/i })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /how we choose/i })).toBeVisible()
+  await expect(page.getByRole('link', { name: /how Home Nura compares/ })).toHaveAttribute('href', '/en/methodologie')
+  await expect(page.locator('header time[datetime="2026-12-07"]')).toBeInViewport()
 })

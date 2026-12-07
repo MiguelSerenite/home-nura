@@ -127,6 +127,11 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const quickAnswer = getQuickAnswer(article, lang)
   const ninjaPhilipsIt = lang === 'it' && slug === 'ninja-vs-philips-quel-choisir'
   const verdictBeforeImage = quickAnswer !== null && promotesVerdict(lang, slug)
+  const updatedLabel = ({
+    fr: 'Mis à jour le', de: 'Aktualisiert am', es: 'Actualizado el', it: 'Aggiornato il',
+    nl: 'Bijgewerkt op', pl: 'Zaktualizowano', sv: 'Uppdaterad',
+  } as Partial<Record<string, string>>)[lang] ?? 'Updated'
+  const updatedInHeader = ninjaPhilipsIt || (verdictBeforeImage && modifiedIso !== article.datePublished)
   // Ranked verdict as an ItemList so engines and AI assistants can lift it.
   const quickAnswerSchema = quickAnswer && {
     '@context': 'https://schema.org',
@@ -143,11 +148,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         ...image,
         ...(product ? { item: {
           '@type': 'Product',
-          name: pick.model,
+          name: pick.model + ' (' + product.mpn + ')',
           brand: { '@type': 'Brand', name: product.brand },
-          mpn: product.mpn,
           description: pick.why,
-          ...image,
         } } : {}),
       }
     }),
@@ -296,8 +299,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         <header className="mb-10">
           <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600">{categoryLabel}</span>
-            {ninjaPhilipsIt && (
-              <span className="text-sm text-slate-600">Aggiornato il <time dateTime={modifiedIso}>{modifiedFormatted}</time></span>
+            {updatedInHeader && (
+              <span className="text-sm text-slate-600">{updatedLabel} <time dateTime={modifiedIso}>{modifiedFormatted}</time></span>
             )}
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 leading-tight">{title}</h1>
@@ -308,8 +311,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500 border-t border-b border-slate-100 py-4">
             <AuthorByline lang={lang} />
             <span>{lang === 'fr' ? 'Publié le' : lang === 'de' ? 'Veröffentlicht am' : lang === 'es' ? 'Publicado el' : lang === 'it' ? 'Pubblicato il' : lang === 'nl' ? 'Gepubliceerd op' : lang === 'pl' ? 'Opublikowano' : lang === 'sv' ? 'Publicerad' : lang === 'us' ? 'Published' : lang === 'ca' ? 'Published' : 'Published'} <time dateTime={article.datePublished}>{dateFormatted}</time></span>
-            {!ninjaPhilipsIt && modifiedIso !== article.datePublished && (
-              <span>{lang === 'fr' ? 'Mis à jour le' : lang === 'de' ? 'Aktualisiert am' : lang === 'es' ? 'Actualizado el' : lang === 'it' ? 'Aggiornato il' : lang === 'nl' ? 'Bijgewerkt op' : lang === 'pl' ? 'Zaktualizowano' : lang === 'sv' ? 'Uppdaterad' : lang === 'us' ? 'Updated' : lang === 'ca' ? 'Updated' : 'Updated'} <time dateTime={modifiedIso}>{modifiedFormatted}</time></span>
+            {!updatedInHeader && modifiedIso !== article.datePublished && (
+              <span>{updatedLabel} <time dateTime={modifiedIso}>{modifiedFormatted}</time></span>
             )}
             <span>{article.readingTime} min {lang === 'fr' ? 'de lecture' : lang === 'de' ? 'Lesezeit' : lang === 'es' ? 'de lectura' : lang === 'it' ? 'di lettura' : lang === 'nl' ? 'leestijd' : lang === 'pl' ? 'czytania' : lang === 'sv' ? 'läsning' : lang === 'us' ? 'read' : lang === 'ca' ? 'read' : 'read'}</span>
           </div>
