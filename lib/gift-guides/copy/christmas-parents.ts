@@ -1,4 +1,4 @@
-import type { CreatorsMarket } from '@/lib/amazon-creators/price'
+import type { ChristmasPriceMarket } from '@/lib/amazon-creators/price'
 import { CHRISTMAS_PARENTS_PATH } from '@/lib/i18n'
 import type { GiftGuide } from '../types'
 
@@ -13,7 +13,7 @@ interface ParentGift {
 }
 
 interface ParentsGuide extends GiftGuide {
-  lang: CreatorsMarket
+  lang: ChristmasPriceMarket
   selectionTitle: string
   tableTitle: string
   tableHeaders: readonly [string, string, string]
@@ -23,7 +23,7 @@ interface ParentsGuide extends GiftGuide {
 
 const shared = { slug: CHRISTMAS_PARENTS_PATH.slice(1), eventDateISO: '2026-12-25' } as const
 
-const GUIDES: Record<CreatorsMarket, ParentsGuide> = {
+const GUIDES: Record<ChristmasPriceMarket, ParentsGuide> = {
   fr: {
     ...shared,
     lang: 'fr',

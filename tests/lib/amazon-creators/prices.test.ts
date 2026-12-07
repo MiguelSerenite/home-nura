@@ -227,3 +227,14 @@ describe('Creators API prices for Christmas', () => {
     expect(fetchAmazon).toHaveBeenCalledTimes(3)
   })
 })
+
+it('accepts GBP only for an API link with the UK tracking tag and UK marketplace', () => {
+  const ukLink = `https://www.amazon.co.uk/dp/${ASIN}?tag=homenurauk-21`
+  const pounds = { ...OFFER, price: { money: { ...OFFER.price.money, currency: 'GBP', displayAmount: '£149.23' } } }
+  const parse = (link: string, listing: typeof OFFER) =>
+    parseAmazonPrices({ itemsResult: { items: [item(ASIN, link, [listing])] } }, 'en', [ASIN], NOW)
+  expect(parse(ukLink, pounds)[ASIN]).toMatchObject({ href: ukLink, displayAmount: '£149.23', checkedAt: NOW })
+  expect(parse(ukLink, OFFER)).toEqual({})
+  expect(parse(ukLink.replace('homenurauk-21', 'other-21'), pounds)).toEqual({})
+  expect(parse(ukLink.replace('amazon.co.uk', 'amazon.fr'), pounds)).toEqual({})
+})

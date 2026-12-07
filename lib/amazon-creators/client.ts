@@ -1,8 +1,7 @@
 import 'server-only'
 
 import { getCache } from '@vercel/functions'
-import { amazonMarket } from '@/lib/amazon'
-import { amazonPriceAsin, freshAmazonPrices, parseAmazonPrices, PRICE_MAX_AGE_SECONDS, type AmazonPrice, type CreatorsMarket } from './price'
+import { amazonPriceAsin, creatorsStore, freshAmazonPrices, parseAmazonPrices, PRICE_MAX_AGE_SECONDS, type AmazonPrice, type ChristmasPriceMarket, type CreatorsMarket } from './price'
 
 const TOKENS = {
   '3.1': 'https://api.amazon.com/auth/o2/token',
@@ -70,7 +69,7 @@ function resolveAmazonCredentials(): CredentialResolution {
   return { status: 'configured', credentials: { id, secret, version: version as CredentialVersion } }
 }
 
-export function christmasPriceMarket(lang: string): CreatorsMarket | null {
+export function christmasPriceMarket(lang: string): ChristmasPriceMarket | null {
   return lang === 'fr' || lang === 'it' ? lang : null
 }
 
@@ -98,7 +97,7 @@ function accessToken(config: Credentials): Promise<string> {
 }
 
 async function getItems(market: CreatorsMarket, itemIds: string[], bearer: string) {
-  const { baseUrl, tag } = amazonMarket(market)
+  const { baseUrl, tag } = creatorsStore(market)
   const marketplace = new URL(baseUrl).hostname
   const hour = new Date().toISOString().slice(0, 13) + ':00Z'
   let status = 0
@@ -233,7 +232,7 @@ export async function christmasAmazonPrices(market: CreatorsMarket, links: reado
   if (resolution.status !== 'configured') return {}
   const ids = [...new Set(links.flatMap((link) => amazonPriceAsin(link, market) ?? []))].sort()
   if (!ids.length) return {}
-  const key = `${market}:${amazonMarket(market).tag}`
+  const key = `${market}:${creatorsStore(market).tag}`
   const pendingKey = `${key}:${ids.join(',')}`
   const pending = pendingPrices.get(pendingKey)
   if (pending) return pending

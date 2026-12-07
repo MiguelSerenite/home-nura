@@ -1,5 +1,5 @@
 import { amazonProductUrl } from '@/lib/amazon'
-import { freshAmazonPrices, type AmazonPrice, type CreatorsMarket } from '@/lib/amazon-creators/price'
+import { freshAmazonPrices, type AmazonPrice, type ChristmasPriceMarket } from '@/lib/amazon-creators/price'
 import { giftPriceForReference, type GiftReference } from './christmas-offers'
 
 const CAP_EUROS = 20
@@ -47,13 +47,13 @@ export function verifiedFrenchSecretSantaBudgets(prices: Record<string, AmazonPr
   ]
 }
 
-export function secretSantaCandidates(market: CreatorsMarket, includeFrenchBudget = false) {
+export function secretSantaCandidates(market: ChristmasPriceMarket, includeFrenchBudget = false) {
   const local = market === 'it' ? ITALIAN_CANDIDATES : includeFrenchBudget ? FRENCH_CANDIDATES : []
   const candidates = [...COMMON_CANDIDATES, ...local]
   return candidates.map((candidate) => ({ ...candidate, url: amazonProductUrl(candidate.asin, market) }))
 }
 
-export function verifiedSmallGiftOffers(market: CreatorsMarket, prices: Record<string, AmazonPrice>, now = Date.now()) {
+export function verifiedSmallGiftOffers(market: ChristmasPriceMarket, prices: Record<string, AmazonPrice>, now = Date.now()) {
   const fresh = freshAmazonPrices(prices, now)
   return secretSantaCandidates(market, true).flatMap((candidate) => {
     const price = giftPriceForReference(candidate, market, fresh)
@@ -62,7 +62,7 @@ export function verifiedSmallGiftOffers(market: CreatorsMarket, prices: Record<s
   })
 }
 
-export function verifiedSecretSantaOffers(market: CreatorsMarket, prices: Record<string, AmazonPrice>, now = Date.now()) {
+export function verifiedSecretSantaOffers(market: ChristmasPriceMarket, prices: Record<string, AmazonPrice>, now = Date.now()) {
   const qualified = verifiedSmallGiftOffers(market, prices, now).filter(({ price }) => price.amount < CAP_EUROS)
   const categories = new Map<string, { category: string; model: string; url: string }>()
   for (const { category, model, url } of qualified) {

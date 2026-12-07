@@ -1,3 +1,4 @@
+import { editorialAmazonOffer, editorialAmazonOffers, hubAmazonModels } from '@/lib/amazon-creators/editorial'
 import UkSearchIntent from '@/components/UkSearchIntent'
 import { getUkSearchIntent, getUkSearchRelated } from '@/lib/editorial/uk-search-intents'
 import Navbar from '@/components/Navbar'
@@ -627,10 +628,16 @@ export default async function CategoryPage({
   // visitors), DE on /de, BE on /fr for Belgian visitors. Product titles are
   // catalogue titles: the ASIN finds the model's reference code and EAN.
   const catalogExclude = [...products.map((p) => p.title), ...(answerFirst?.picks.map((p) => p.model) ?? [])]
+  const catalogEntries = getCatalogEntries(safeCat, safeLang, catalogExclude)
+  const amazonOffers = safeLang === 'en' ? await editorialAmazonOffers('/en' + editorialPath, safeLang, [
+    ...products.map(({ title, url }) => ({ name: title, url })),
+    ...hubAmazonModels(answerFirst),
+    ...catalogEntries,
+  ]) : undefined
   const offers = await coolblueOffersForPage(safeLang, [
     ...(answerFirst?.picks.map((p) => ({ name: p.model })) ?? []),
     ...products.map((p) => ({ name: p.title, asin: p.asin })),
-    ...getCatalogEntries(safeCat, safeLang, catalogExclude).map((e) => ({ name: e.name, id: e.id })),
+    ...catalogEntries.map((e) => ({ name: e.name, id: e.id })),
   ])
   const buyLabel: string = answerFirst ? (await getDictionary(safeLang)).buy_button : ''
   const h1 = head?.h1 ?? c.title
@@ -775,6 +782,7 @@ export default async function CategoryPage({
           laterItems={faqs.length > 0 ? [{ id: 'faq', label: faqTitle }] : []}
           about={<p className="text-sm leading-relaxed text-slate-600">{c.intro}</p>}
           offers={offers}
+          amazonOffers={amazonOffers}
         />
       )}
 
@@ -791,6 +799,7 @@ export default async function CategoryPage({
                 priceNumeric={p.priceNumeric}
                 visual={p.visual}
                 affiliateLink={p.url}
+                amazonOffer={amazonOffers && editorialAmazonOffer(amazonOffers, p.title, p.url)}
                 asin={p.asin}
                 badge={p.badge}
                 buyButtonText={c.buyButton}
@@ -814,6 +823,7 @@ export default async function CategoryPage({
         path={`/cuisine-connectee/${safeCat}`}
         exclude={catalogExclude}
         offers={offers}
+        amazonOffers={amazonOffers}
       />
 
       <MarketPagesHubList lang={safeLang} path={`/cuisine-connectee/${safeCat}`} />

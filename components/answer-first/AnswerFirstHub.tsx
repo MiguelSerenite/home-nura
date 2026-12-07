@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
+import AmazonDatedPrice from '@/components/AmazonDatedPrice'
+import { editorialAmazonOffer, editorialAmazonPick } from '@/lib/amazon-creators/editorial'
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import QuickAnswer from '@/components/QuickAnswer'
 import type { CoolblueOffers } from '@/lib/merchant-offers/types'
@@ -77,12 +80,13 @@ function Cell({ text }: { text: string }) {
 }
 
 /** The comparison table: the guide's columns (or the picks' on /us and /ca), an Amazon column when a row links. */
-export function HubComparisonTable({ lang, comparison, buyLabel }: { lang: Lang; comparison: HubComparison; buyLabel: string }) {
+export function HubComparisonTable({ lang, comparison, buyLabel, amazonOffers }: { lang: Lang; comparison: HubComparison; buyLabel: string; amazonOffers?: ReadonlyMap<string, DatedAmazonOffer> }) {
   const ui = ANSWER_FIRST_UI[lang]
   const withLinks = comparison.rows.some((row) => row.link)
   const rows: TableRow[] = comparison.rows.map((row, i) => {
+    const offer = row.link && amazonOffers ? editorialAmazonOffer(amazonOffers, row.link.name, row.link.url) : undefined
     const amazon = row.link ? (
-      <TableBuyButton href={row.link.url} asin={row.link.asin ?? ''} name={row.link.name} position={i + 1} lang={lang} label={buyLabel} placement="table" surface="table" />
+      <><TableBuyButton href={offer?.href ?? row.link.url} asin={offer?.asin ?? row.link.asin ?? ''} name={row.link.name} position={i + 1} lang={lang} label={buyLabel} placement="table" surface="table" /><AmazonDatedPrice offer={offer} /></>
     ) : (
       <NoLink />
     )
@@ -114,9 +118,10 @@ interface AnswerFirstTopProps {
   about?: ReactNode
   /** Coolblue offers for the picks (Dutch, German and French hubs, lib/merchant-offers). */
   offers?: CoolblueOffers
+  amazonOffers?: ReadonlyMap<string, DatedAmazonOffer>
 }
 
-export function AnswerFirstTop({ lang, hub, picksQuestion, buyLabel, laterItems = [], about, offers }: AnswerFirstTopProps) {
+export function AnswerFirstTop({ lang, hub, picksQuestion, buyLabel, laterItems = [], about, offers, amazonOffers }: AnswerFirstTopProps) {
   const ui = ANSWER_FIRST_UI[lang]
   const items: JumpItem[] = [
     ...(hub.picks.length > 0 ? [{ id: 'picks', label: ui.picksLabel(hub.picks.length) }] : []),
@@ -133,7 +138,7 @@ export function AnswerFirstTop({ lang, hub, picksQuestion, buyLabel, laterItems 
         <div id="picks" className="mx-auto max-w-3xl scroll-mt-24 px-4 md:px-6">
           <QuickAnswer
             question={hub.picksQuestion ?? picksQuestion}
-            picks={[...hub.picks]}
+            picks={hub.picks.map((pick) => amazonOffers ? editorialAmazonPick(amazonOffers, pick) : pick)}
             lang={lang}
             kicker={ui.picksLabel(hub.picks.length)}
             placement="picks"
@@ -143,7 +148,7 @@ export function AnswerFirstTop({ lang, hub, picksQuestion, buyLabel, laterItems 
           />
         </div>
       )}
-      {hub.comparison && <HubComparisonTable lang={lang} comparison={hub.comparison} buyLabel={buyLabel} />}
+      {hub.comparison && <HubComparisonTable lang={lang} comparison={hub.comparison} buyLabel={buyLabel} amazonOffers={amazonOffers} />}
       <RankingBox lang={lang} title={ui.rankingTitle} intro={ui.rankingIntro} criteria={hub.criteria.map((name) => ({ name }))} methodologyLabel={ui.methodologyLink}>
         {about}
       </RankingBox>

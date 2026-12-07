@@ -1,3 +1,5 @@
+import AmazonDatedPrice from '@/components/AmazonDatedPrice'
+import { editorialAmazonOffer, editorialAmazonOffers } from '@/lib/amazon-creators/editorial'
 import UkSearchIntent from '@/components/UkSearchIntent'
 import { getUkSearchIntent } from '@/lib/editorial/uk-search-intents'
 import { AIRFRYER_GUIDE_IT, AIRFRYER_HEAD_IT, AIRFRYER_PATHS_IT, AIRFRYER_SOURCES_IT, AIRFRYER_FAQS_IT } from '@/lib/editorial/airfryer-it'
@@ -608,7 +610,13 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
   const dict = await getDictionary(lang)
   const content = guideContent[lang] || guideContent.fr
   // Produits statiques avec liens affiliés
-  const products = getStaticProducts(lang)
+  const catalog = getStaticProducts(lang)
+  const prices = lang === 'en' ? await editorialAmazonOffers('/en/guides/airfryers', lang,
+    catalog.map(({ title, url }) => ({ name: title, url }))) : undefined
+  const products = catalog.map((product) => {
+    const amazonOffer = prices && editorialAmazonOffer(prices, product.title, product.url)
+    return { ...product, url: amazonOffer?.href ?? product.url, amazonOffer }
+  })
   // Coolblue's offers (lib/merchant-offers) for the exact models: NL on /nl
   // (BE for Belgian visitors), DE on /de, BE on /fr for Belgian visitors.
   // The titles are catalogue titles: the ASIN finds the model's reference
@@ -664,7 +672,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
     badge: p.badge,
     pros: p.pros,
     cons: p.cons,
-    asin: p.asin,
+    asin: p.amazonOffer?.asin ?? p.asin,
+    amazonOffer: p.amazonOffer,
   }))
 
   // Comparison table dictionary
@@ -832,7 +841,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
                 </div>
                 <AffiliateLink
                   href={product.url}
-                  asin={product.asin}
+                  asin={product.amazonOffer?.asin ?? product.asin}
                   productName={product.title}
                   priceNumeric={product.priceNumeric}
                   position={i + 1}
@@ -843,6 +852,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
                 >
                   {dict.buy_button}
                 </AffiliateLink>
+                <AmazonDatedPrice offer={product.amazonOffer} />
                 {offers[product.title] && (
                   <CoolblueOfferSlot offers={offers[product.title]} model={product.title} lang={lang} position={i + 1} slot="guide-card" className="mt-3" />
                 )}
@@ -979,7 +989,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
                 <div className="flex items-center justify-between">
                   <AffiliateLink
                     href={product.url}
-                    asin={product.asin}
+                    asin={product.amazonOffer?.asin ?? product.asin}
                     productName={product.title}
                     priceNumeric={product.priceNumeric}
                     position={i + 1}
@@ -991,6 +1001,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
                     Amazon
                   </AffiliateLink>
                 </div>
+                <AmazonDatedPrice offer={product.amazonOffer} />
               </div>
             </div>
           ))}
@@ -1017,7 +1028,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
                 priceNumeric={product.priceNumeric}
                 visual={product.visual}
                 affiliateLink={product.url}
-                asin={product.asin}
+                amazonOffer={product.amazonOffer}
+                asin={product.amazonOffer?.asin ?? product.asin}
                 buyButtonText={dict.buy_button}
                 badge={product.badge}
                 lang={lang}

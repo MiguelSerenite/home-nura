@@ -38,7 +38,7 @@ const ACCOUNT_TAGS = new Set([
   'homenuranl03-21', 'homenurapl-21', 'homenurase-21', 'homenuraus-21', 'homenuraca-21',
 ])
 /** Stores the site may link to: amazon.fr (Global Earning) and amazon.it (direct, verified). */
-const LINKED_STORES = ['https://www.amazon.fr', 'https://www.amazon.it']
+const LINKED_STORES = ['https://www.amazon.fr', 'https://www.amazon.it', 'https://www.amazon.co.uk']
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -85,7 +85,7 @@ describe('Amazon affiliate links in the source', () => {
     expect(wrong).toEqual([])
   })
 
-  it('link to amazon.fr and amazon.it only', () => {
+  it('link only to approved Amazon stores', () => {
     const stores = new Set([...singleSource.text.matchAll(STORE_LINK)].map((m) => m[0]))
     expect([...stores].filter((store) => !LINKED_STORES.includes(store))).toEqual([])
   })

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react'
 import CategoryHub from '@/components/CategoryHub'
@@ -10,6 +10,13 @@ import { ANSWER_FIRST_CATEGORIES, ANSWER_FIRST_UI, getAnswerFirstHub, type Answe
 import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { getUkSearchIntent, getUkSearchRelated } from '@/lib/editorial/uk-search-intents'
 import { LANGUAGES } from '@/lib/i18n'
+
+vi.mock('next/server', { spy: true })
+vi.mock('@/lib/amazon-creators/client', { spy: true })
+import { connection } from 'next/server'
+import { christmasAmazonPrices } from '@/lib/amazon-creators/client'
+vi.mocked(connection).mockResolvedValue(undefined)
+vi.mocked(christmasAmazonPrices).mockResolvedValue({})
 
 const BUY = 'View on Amazon'
 const AMAZON_LINK = /<a [^>]*href="https:\/\/www\.amazon\.(?:fr|it|com|ca)\/[^"]*"[^>]*>/g

@@ -60,7 +60,7 @@ describe('Amazon market table', () => {
   it('reports the store host of each locale for click analytics', () => {
     expect(amazonMarketplace('it')).toBe('amazon.it')
     for (const lang of LANGUAGES.filter((l) => l !== 'it')) expect(amazonMarketplace(lang), lang).toBe('amazon.fr')
-    expect([...AMAZON_MARKETPLACES].sort()).toEqual(['amazon.fr', 'amazon.it'])
+    expect([...AMAZON_MARKETPLACES].sort()).toEqual(['amazon.co.uk', 'amazon.fr', 'amazon.it'])
   })
 })
 

@@ -1,3 +1,5 @@
+import AmazonDatedPrice from './AmazonDatedPrice'
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import type { ProductVisualData } from '@/lib/product-visual'
 import type { CoolblueOffer } from '@/lib/merchant-offers/types'
 import AffiliateLink from './AffiliateLink'
@@ -10,6 +12,7 @@ interface ProductProps {
   priceNumeric?: number;
   visual: ProductVisualData;
   affiliateLink: string;
+  amazonOffer?: DatedAmazonOffer;
   asin: string;
   buyButtonText?: string;
   badge?: string;
@@ -23,7 +26,7 @@ interface ProductProps {
   offers?: readonly CoolblueOffer[];
 }
 
-export default async function ProductCard({ name, priceNumeric, visual, affiliateLink, asin, buyButtonText, badge, lang = 'fr', capacity, bestFor, position, kicker, offers }: ProductProps) {
+export default async function ProductCard({ name, priceNumeric, visual, affiliateLink, asin, buyButtonText, badge, lang = 'fr', capacity, bestFor, position, kicker, offers, amazonOffer }: ProductProps) {
   // Accessible name of the visual: brand, capacity, usage context.
   const visualLabel = [name, capacity, bestFor].filter(Boolean).join(' — ')
 
@@ -45,8 +48,8 @@ export default async function ProductCard({ name, priceNumeric, visual, affiliat
           <span className="line-clamp-2">{name}</span>
         </h3>
         <AffiliateLink
-          href={affiliateLink}
-          asin={asin}
+          href={amazonOffer?.href ?? affiliateLink}
+          asin={amazonOffer?.asin ?? asin}
           productName={name}
           priceNumeric={priceNumeric}
           position={position}
@@ -57,6 +60,7 @@ export default async function ProductCard({ name, priceNumeric, visual, affiliat
         >
           {buyButtonText || 'Voir sur Amazon'}
         </AffiliateLink>
+        <AmazonDatedPrice offer={amazonOffer} />
         {offers && offers.length > 0 && (
           <CoolblueOfferSlot offers={offers} model={name} lang={lang} position={position} slot="card" className="mt-3" />
         )}

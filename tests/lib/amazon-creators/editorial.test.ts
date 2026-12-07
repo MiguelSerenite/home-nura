@@ -69,3 +69,21 @@ it('preserves the Reolink distinction between the battery doorbell and a bundle 
   prices.mockResolvedValueOnce({ B0CYGVPLLT: { ...OFFER, href, title: 'Reolink Caméra Sonnette 2K sans Fil avec Batterie' } })
   expect(editorialAmazonOffer(await editorialAmazonOffers(PATH, 'fr', [model]), name, SEARCH)?.href).toBe(href)
 })
+
+it('uses a named UK variant and an eligible link only inside the UK cohort', async () => {
+  const name = 'Ninja Foodi FlexDrawer 10.4L Dual Zone'
+  const original = 'https://www.amazon.fr/dp/B0CFL49C1J?tag=homenurauk-21'
+  const model = { name, url: original }
+  const offer = { ...OFFER, href: 'https://www.amazon.co.uk/dp/B0C9JD2B4D?tag=homenurauk-21', displayAmount: '£99' }
+  const guide = '/en/guides/airfryers'
+  for (const title of ['Ninja AF500EU', 'Liners compatible with Ninja AF500UK', undefined]) {
+    prices.mockResolvedValueOnce({ B0C9JD2B4D: { ...offer, title } })
+    expect(editorialAmazonOffer(await editorialAmazonOffers(guide, 'en', [model]), name, original)).toBeUndefined()
+  }
+  prices.mockResolvedValueOnce({ B0C9JD2B4D: { ...offer, title: 'Ninja Foodi FlexDrawer AF500UK' } })
+  expect(editorialAmazonOffer(await editorialAmazonOffers(guide, 'en', [model]), name, original)).toMatchObject({
+    href: offer.href, market: 'en', ukModel: 'Ninja AF500UK', displayAmount: '£99',
+  })
+  expect(prices).toHaveBeenLastCalledWith('en', [offer.href])
+  expect((await editorialAmazonOffers('/en/blog/other', 'en', [model])).size).toBe(0)
+})

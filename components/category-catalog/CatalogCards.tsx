@@ -1,5 +1,7 @@
 'use client'
 
+import AmazonDatedPrice from '@/components/AmazonDatedPrice'
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { CatalogEntry } from '@/lib/category-catalog/types'
 import type { CoolblueOffers } from '@/lib/merchant-offers/types'
@@ -18,7 +20,7 @@ export default function CatalogCards({
   ui,
   offers,
 }: {
-  entries: readonly CatalogEntry[]
+  entries: readonly (CatalogEntry & { amazonOffer?: DatedAmazonOffer })[]
   lang: string
   ui: CatalogUi
   offers?: CoolblueOffers
@@ -28,7 +30,7 @@ export default function CatalogCards({
       {entries.map((entry, i) => {
         const track = () =>
           trackAffiliateClick({
-            asin: '',
+            asin: entry.amazonOffer?.asin ?? '',
             productName: entry.name,
             position: i + 1,
             location: 'category_picks',
@@ -84,6 +86,7 @@ export default function CatalogCards({
               >
                 {ui.button} →
               </a>)}
+              <AmazonDatedPrice offer={entry.amazonOffer} />
               <CoolblueOfferSlot offers={offers?.[entry.name]} model={entry.name} lang={lang} position={i + 1} slot="catalog" className="mt-3" />
             </div>
           </li>

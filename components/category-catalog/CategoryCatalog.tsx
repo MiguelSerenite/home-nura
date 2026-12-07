@@ -1,3 +1,5 @@
+import { editorialAmazonOffer } from '@/lib/amazon-creators/editorial'
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import { getCatalogEntries } from '@/lib/category-catalog/data'
 import type { Lang } from '@/lib/i18n'
@@ -17,6 +19,7 @@ export default function CategoryCatalog({
   path,
   exclude = [],
   offers,
+  amazonOffers,
 }: {
   category: string
   lang: Lang
@@ -26,6 +29,7 @@ export default function CategoryCatalog({
   exclude?: readonly string[]
   /** Coolblue offers keyed by model name (Dutch, German and French hubs, lib/merchant-offers). */
   offers?: CoolblueOffers
+  amazonOffers?: ReadonlyMap<string, DatedAmazonOffer>
 }) {
   const entries = getCatalogEntries(category, lang, exclude)
   if (entries.length === 0) return null
@@ -41,7 +45,10 @@ export default function CategoryCatalog({
       <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <h2 id="catalog-title" className="text-2xl font-bold tracking-tight text-slate-900">{ui.title}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{ui.intro}</p>
-      <CatalogCards entries={entries} lang={lang} ui={ui} offers={offers} />
+      <CatalogCards entries={entries.map((entry) => {
+        const offer = amazonOffers && editorialAmazonOffer(amazonOffers, entry.name, entry.url)
+        return offer ? { ...entry, url: offer.href, amazonOffer: offer } : entry
+      })} lang={lang} ui={ui} offers={offers} />
       <AmazonDisclosure lang={lang} note={ui.disclosure} className="mt-4 text-xs text-slate-600" />
     </section>
   )

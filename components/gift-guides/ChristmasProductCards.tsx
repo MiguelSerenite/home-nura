@@ -3,7 +3,7 @@ import AffiliateLink from '@/components/AffiliateLink'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import BrandOfferLink from '@/components/BrandOfferLink'
 import CoolblueOfferSlot from '@/components/CoolblueOfferSlot'
-import { AMAZON_PRICE_COPY, amazonPriceAsin, type AmazonPrice, type CreatorsMarket } from '@/lib/amazon-creators/price'
+import { AMAZON_PRICE_COPY, amazonPriceAsin, type AmazonPrice, type ChristmasPriceMarket } from '@/lib/amazon-creators/price'
 import type { CategoryPick } from '@/lib/catalog/category-guides'
 import { christmasRecipientPrice } from '@/lib/gift-guides/christmas-offers'
 import type { Lang } from '@/lib/i18n'
@@ -27,7 +27,7 @@ type ChristmasPrices = Promise<Record<string, AmazonPrice>>
 
 function AmazonPriceButton({ button, market, prices, lookupExact }: {
   button: AmazonButtonProps
-  market: CreatorsMarket
+  market: ChristmasPriceMarket
   prices: Record<string, AmazonPrice>
   lookupExact: boolean
 }) {
@@ -58,7 +58,7 @@ function AmazonPriceButton({ button, market, prices, lookupExact }: {
 
 async function AmazonButtonWithPrice({ button, market, prices, lookupExact }: {
   button: AmazonButtonProps
-  market: CreatorsMarket
+  market: ChristmasPriceMarket
   prices: ChristmasPrices
   lookupExact: boolean
 }) {
@@ -72,7 +72,7 @@ export default function ChristmasProductCards({
   lang: Lang
   offers: CoolblueOffers
   start: number
-  priceMarket: CreatorsMarket | null
+  priceMarket: ChristmasPriceMarket | null
   prices?: ChristmasPrices | Record<string, AmazonPrice>
   lookupExact?: boolean
   amazonOnly?: boolean

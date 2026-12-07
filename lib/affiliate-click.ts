@@ -8,7 +8,7 @@
  * data (no IP, no user agent, no identifier, no cookie): only where the
  * click happened, on what, and which store and tracking ID it went to.
  */
-import { AMAZON_MARKET_CODES, AMAZON_MARKETPLACES, AMAZON_MARKETS, AMAZON_TAGS, northAmericanTargetStore, type AmazonMarketCode } from '@/lib/amazon'
+import { AMAZON_MARKET_CODES, AMAZON_MARKETPLACES, AMAZON_MARKETS, AMAZON_TAGS, AMAZON_UK_DIRECT, northAmericanTargetStore, type AmazonMarketCode } from '@/lib/amazon'
 import { LANGUAGES, type Lang } from '@/lib/i18n'
 import { COOLBLUE_TAG, MERCHANT_STORES, langsOfStore, merchantStoreOf } from '@/lib/merchant-offers/types'
 
@@ -128,6 +128,7 @@ export interface AffiliateClick {
 
 /** The destination intended by our tracking ID, independently of the link's first host. */
 export function affiliateTarget(store: string, tag: string) {
+  if (store === AMAZON_UK_DIRECT.marketplace && tag === AMAZON_MARKETS.en.tag) return { market: 'uk', store } as const
   if (store === AMAZON_MARKETS.us.marketplace && tag === AMAZON_MARKETS.us.tag) {
     return { market: 'us', store: northAmericanTargetStore('us') } as const
   }
@@ -204,6 +205,7 @@ export function parseAffiliateClick(body: unknown): AffiliateClick | null {
   const clickSurface = surface === undefined ? null : isOneOf<ClickSurface>(surface, SURFACES) ? surface : undefined
   if (clickSurface === undefined) return null
   if (!isOneOf<string>(store, STORES) || !isOneOf<string>(tag, TAGS)) return null
+  if (store === AMAZON_UK_DIRECT.marketplace && (lang !== 'en' || tag !== AMAZON_MARKETS.en.tag)) return null
   // Merchant clicks carry the Awin account and come from a page showing that store; Amazon ones never do.
   const isMerchant = MERCHANT_STORES.includes(store)
   if (isMerchant !== (tag === COOLBLUE_TAG)) return null

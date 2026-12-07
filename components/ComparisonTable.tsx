@@ -4,6 +4,8 @@ import { useState, useMemo } from 'react'
 import type { ClickPlacement } from '@/lib/affiliate-click'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { ProductVisualData } from '@/lib/product-visual'
+import AmazonDatedPrice from './AmazonDatedPrice'
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import AmazonDisclosure from './AmazonDisclosure'
 import PhotoCredits from './PhotoCredits'
 import ProductVisual from './ProductVisual'
@@ -23,6 +25,7 @@ interface ComparisonProduct {
   pros: string[]
   cons: string[]
   asin: string
+  amazonOffer?: DatedAmazonOffer
 }
 
 interface ComparisonTableProps {
@@ -142,6 +145,7 @@ export default function ComparisonTable({ products, dict, lang = 'fr' }: Compari
                   >
                     {dict.buy_button}
                   </a>)}
+                  <AmazonDatedPrice offer={p.amazonOffer} />
                 </td>
               </tr>
             ))}
@@ -198,6 +202,7 @@ export default function ComparisonTable({ products, dict, lang = 'fr' }: Compari
                 >
                   {dict.buy_button}
                 </a>)}
+                <AmazonDatedPrice offer={p.amazonOffer} />
               </div>
             </div>
 

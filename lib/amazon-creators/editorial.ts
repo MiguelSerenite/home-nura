@@ -4,8 +4,11 @@ import { connection } from 'next/server'
 import { amazonProductUrl } from '@/lib/amazon'
 import { giftPriceForReference, recipientReference, type GiftReference } from '@/lib/gift-guides/christmas-offers'
 import { christmasAmazonPrices, christmasPriceMarket } from './client'
+import type { AnswerFirstHub } from '@/lib/catalog/answer-first'
+import { getUkSearchIntent } from '@/lib/editorial/uk-search-intents'
+import { ukEditorialReference } from './uk-references'
 import { hasEditorialAmazonPrices } from './editorial-cohort'
-import { amazonPriceAsin, type CreatorsMarket, type DatedAmazonOffer } from './price'
+import { amazonPriceAsin, creatorsProductUrl, type CreatorsMarket, type DatedAmazonOffer } from './price'
 
 interface EditorialModel {
   name: string
@@ -70,24 +73,29 @@ function offerKey({ name, url }: EditorialModel) {
 }
 
 export async function editorialAmazonOffers(path: string, lang: string, models: readonly EditorialModel[]) {
-  const market = christmasPriceMarket(lang)
+  const market = lang === 'en' && getUkSearchIntent(path.slice(3), lang) ? 'en' : christmasPriceMarket(lang)
   const offers = new Map<string, DatedAmazonOffer>()
-  if (!market || !hasEditorialAmazonPrices(path)) return offers
-  await connection()
+  if (!market || (market !== 'en' && !hasEditorialAmazonPrices(path))) return offers
 
-  const candidates = models.flatMap<{ model: EditorialModel; url: string; asin: string; reference?: GiftReference }>((model) => {
+  const candidates = models.flatMap<{ model: EditorialModel; url: string; asin: string; reference?: GiftReference; ukModel?: string }>((model) => {
     if (!model.url) return []
+    if (market === 'en') {
+      const reference = ukEditorialReference(model.name, model.url)
+      return reference ? [{ model, url: creatorsProductUrl(reference.asin, market), asin: reference.asin, reference, ukModel: reference.ukModel }] : []
+    }
     const asin = amazonPriceAsin(model.url, market)
     if (asin) return [{ model, url: model.url, asin, reference: undefined }]
     const reference = exactReference(model.name, market)
     if (!reference) return []
     return [{ model, url: amazonProductUrl(reference.asin, market), asin: reference.asin, reference }]
   })
+  if (!candidates.length) return offers
+  await connection()
   const prices = await christmasAmazonPrices(market, candidates.map(({ url }) => url))
-  for (const { model, asin, reference } of candidates) {
+  for (const { model, asin, reference, ukModel } of candidates) {
     const price = reference ? giftPriceForReference(reference, market, prices) : prices[asin]
     if (price && amazonPriceAsin(price.href, market) === asin) {
-      offers.set(offerKey(model), { href: price.href, asin, market, checkedAt: price.checkedAt, displayAmount: price.displayAmount })
+      offers.set(offerKey(model), { href: price.href, asin, market, checkedAt: price.checkedAt, displayAmount: price.displayAmount, ...(ukModel ? { ukModel } : {}) })
     }
   }
   return offers
@@ -95,4 +103,16 @@ export async function editorialAmazonOffers(path: string, lang: string, models: 
 
 export function editorialAmazonOffer(offers: ReadonlyMap<string, DatedAmazonOffer>, name: string, url: string) {
   return offers.get(offerKey({ name, url }))
+}
+
+export function editorialAmazonPick<T extends { model: string; url: string }>(offers: ReadonlyMap<string, DatedAmazonOffer>, pick: T) {
+  const offer = editorialAmazonOffer(offers, pick.model, pick.url)
+  return offer ? { ...pick, url: offer.href, amazonOffer: offer } : pick
+}
+
+export function hubAmazonModels(hub: AnswerFirstHub | null) {
+  return [
+    ...(hub?.picks ?? []).map(({ model, url }) => ({ name: model, url })),
+    ...(hub?.comparison?.rows ?? []).flatMap(({ link }) => link ?? []),
+  ]
 }

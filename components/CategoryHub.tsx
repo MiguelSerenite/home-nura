@@ -28,6 +28,7 @@
  * FaqSection emits its own FAQPage payload.
  */
 
+import { editorialAmazonOffers, editorialAmazonPick, hubAmazonModels } from '@/lib/amazon-creators/editorial'
 import UkSearchIntent from '@/components/UkSearchIntent'
 import { getUkSearchIntent, getUkSearchRelated } from '@/lib/editorial/uk-search-intents'
 import Navbar from '@/components/Navbar'
@@ -252,9 +253,15 @@ export default async function CategoryHub({
   // visitors only. Empty elsewhere, without the feed key or when the feeds
   // are down.
   const catalogExclude = picks.map((p) => p.model)
+  const entries = getCatalogEntries(category.slug, safeLang, catalogExclude)
+  const amazonOffers = safeLang === 'en' ? await editorialAmazonOffers('/en' + path, safeLang, [
+    ...picks.map(({ model, url }) => ({ name: model, url })),
+    ...hubAmazonModels(answerFirst),
+    ...entries,
+  ]) : undefined
   const offers = await coolblueOffersForPage(safeLang, [
     ...(answerFirst?.picks ?? picks).map((p) => p.model),
-    ...getCatalogEntries(category.slug, safeLang, catalogExclude).map((e) => ({ name: e.name, id: e.id })),
+    ...entries.map((e) => ({ name: e.name, id: e.id })),
   ])
 
   // Phase JJJ: Article JSON-LD for Moteur 1 category hub pages.
@@ -365,13 +372,14 @@ export default async function CategoryHub({
             ]}
             about={<p className="text-sm leading-relaxed text-slate-600">{hero.intro}</p>}
             offers={offers}
+            amazonOffers={amazonOffers}
           />
         ) : (
           picks.length > 0 && (
             <div className="max-w-3xl mx-auto px-4 md:px-6">
               <QuickAnswer
                 question={ui.picksQuestion(categoryTitle)}
-                picks={picks}
+                picks={picks.map((pick) => amazonOffers ? editorialAmazonPick(amazonOffers, pick) : pick)}
                 lang={safeLang}
                 kicker={ui.picksKicker}
                 placement="picks"
@@ -384,7 +392,7 @@ export default async function CategoryHub({
 
         <BlackFridayHubLink lang={safeLang} categorySlug={category.slug} />
 
-        <CategoryCatalog category={category.slug} lang={safeLang} path={path} exclude={catalogExclude} offers={offers} />
+        <CategoryCatalog category={category.slug} lang={safeLang} path={path} exclude={catalogExclude} offers={offers} amazonOffers={amazonOffers} />
 
         <FloorCareEntryBanner lang={safeLang} category={category.slug} />
 

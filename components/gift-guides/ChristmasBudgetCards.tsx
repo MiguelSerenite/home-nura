@@ -2,7 +2,7 @@ import { Suspense, type ReactNode } from 'react'
 import ChristmasProductCards from '@/components/gift-guides/ChristmasProductCards'
 import { CHRISTMAS_BUDGET_CAPS, christmasBudgetPicks } from '@/lib/gift-guides/christmas-offers'
 import { verifiedSmallGiftOffers } from '@/lib/gift-guides/secret-santa-offers'
-import type { AmazonPrice, CreatorsMarket } from '@/lib/amazon-creators/price'
+import type { AmazonPrice, ChristmasPriceMarket } from '@/lib/amazon-creators/price'
 import type { CategoryPick } from '@/lib/catalog/category-guides'
 import type { ChristmasGiftGuide } from '@/lib/gift-guides/copy/christmas-gifts'
 
@@ -14,7 +14,7 @@ const note = {
 
 function BudgetList({ budgets, market, cards }: {
   budgets: Budgets
-  market: CreatorsMarket | null
+  market: ChristmasPriceMarket | null
   cards?: readonly ReactNode[]
 }) {
   return (
@@ -36,7 +36,7 @@ function BudgetList({ budgets, market, cards }: {
 async function VerifiedBudgets({ budgets, picks, market, prices }: {
   budgets: Budgets
   picks: readonly CategoryPick[]
-  market: CreatorsMarket
+  market: ChristmasPriceMarket
   prices: Promise<Record<string, AmazonPrice>>
 }) {
   const verified = await prices
@@ -52,7 +52,7 @@ async function VerifiedBudgets({ budgets, picks, market, prices }: {
 export default function ChristmasBudgetCards({ budgets, picks, market, prices }: {
   budgets: Budgets
   picks: readonly CategoryPick[]
-  market: CreatorsMarket | null
+  market: ChristmasPriceMarket | null
   prices?: Promise<Record<string, AmazonPrice>>
 }) {
   if (!market || !prices) return <BudgetList budgets={budgets} market={market} />

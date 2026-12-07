@@ -64,6 +64,7 @@ export interface AmazonMarket {
 export const AMAZON_STORE_ID = 'homenuraen05-21'
 
 const AMAZON_FR = { baseUrl: 'https://www.amazon.fr', marketplace: 'amazon.fr' } as const
+export const AMAZON_UK_DIRECT = { baseUrl: 'https://www.amazon.co.uk', marketplace: 'amazon.co.uk' } as const
 const AMAZON_IT = { baseUrl: 'https://www.amazon.it', marketplace: 'amazon.it' } as const
 
 /** Store and tracking ID of every language version. */
@@ -96,7 +97,7 @@ export const AMAZON_MISSING_ASINS: Readonly<Partial<Record<Lang, Readonly<Record
 
 /** Every store host the site links to, for click validation. */
 export const AMAZON_MARKETPLACES: readonly string[] = [
-  ...new Set(Object.values(AMAZON_MARKETS).map((market) => market.marketplace)),
+  ...new Set([...Object.values(AMAZON_MARKETS).map((market) => market.marketplace), AMAZON_UK_DIRECT.marketplace]),
 ]
 
 /** Every market code, for click validation and reports. */
