@@ -28,6 +28,8 @@
  * FaqSection emits its own FAQPage payload.
  */
 
+import UkSearchIntent from '@/components/UkSearchIntent'
+import { getUkSearchIntent, getUkSearchRelated } from '@/lib/editorial/uk-search-intents'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -212,17 +214,22 @@ export default async function CategoryHub({
 
   const review = safeLang === 'fr' ? DOMOTIQUE_HUBS_FR[category.slug] : undefined
   const hero = { ...getCategoryHero(safeLang, category), ...(review ? { title: review.title, subtitle: review.subtitle, intro: review.intro } : {}) }
-  const faqEntries = review?.faqs ?? getCategoryFaq(safeLang, category)
+  const path = categoryPath(category)
+  const searchIntent = getUkSearchIntent(path, safeLang)
+  const searchFaq = searchIntent?.faq ?? []
+  const hasSearchUpdate = searchIntent || getUkSearchRelated(path, safeLang).length > 0
+  const faqEntries = [...searchFaq, ...(review?.faqs ?? getCategoryFaq(safeLang, category))]
   // The FAQ keeps its own review date; the page's date (header, Article
   // dateModified) also counts the answer-first changelog.
-  const faqModifiedIso = editorialModifiedIso(categoryPath(category), safeLang, categoryModifiedIso(category.slug, SITE_LAST_UPDATED_ISO, safeLang))
+  const categoryFaqIso = categoryModifiedIso(category.slug, SITE_LAST_UPDATED_ISO, safeLang)
+  const faqModifiedIso = searchIntent ? editorialModifiedIso(path, safeLang, categoryFaqIso) : categoryFaqIso
   const updatedText = `${lastUpdatedLabel[safeLang]} ${formatLastUpdated(safeLang, faqModifiedIso)}`
   const answerFirst = getAnswerFirstHub(category.slug, safeLang)
-  const modifiedIso = answerFirst?.modifiedIso ?? faqModifiedIso
+  const hubModifiedIso = answerFirst?.modifiedIso ?? faqModifiedIso
+  const modifiedIso = hasSearchUpdate ? editorialModifiedIso(path, safeLang, hubModifiedIso) : hubModifiedIso
   const ui = uiStrings[safeLang]
   const siloTitle = silo.title[safeLang]
   const categoryTitle = category.title[safeLang]
-  const path = categoryPath(category)
 
   const breadcrumbSchema = buildBreadcrumbListSchema(safeLang, [
     { name: ui.home, path: '' },
@@ -405,6 +412,7 @@ export default async function CategoryHub({
           </section>
         )}
 
+        <UkSearchIntent path={path} lang={safeLang} />
         <MarketPagesHubList lang={safeLang} path={path} />
 
         <IndependentSources categorySlug={category.slug} categoryTitle={categoryTitle} lang={safeLang} />

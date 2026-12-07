@@ -1,3 +1,5 @@
+import UkSearchIntent from '@/components/UkSearchIntent'
+import { getUkSearchIntent } from '@/lib/editorial/uk-search-intents'
 import { AIRFRYER_GUIDE_IT, AIRFRYER_HEAD_IT, AIRFRYER_PATHS_IT, AIRFRYER_SOURCES_IT, AIRFRYER_FAQS_IT } from '@/lib/editorial/airfryer-it'
 import { AIRFRYER_GUIDE_EN, AIRFRYER_HEAD_EN, AIRFRYER_PATHS_EN, AIRFRYER_SOURCES_EN, AIRFRYER_FAQS_EN } from '@/lib/editorial/airfryer-en'
 import { AIRFRYER_GUIDE_FR, AIRFRYER_PATHS_FR, AIRFRYER_SOURCES_FR, AIRFRYER_FAQS_FR } from '@/lib/editorial/airfryer-fr'
@@ -645,7 +647,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
   )
 
   const head = lang === 'it' ? AIRFRYER_HEAD_IT : lang === 'en' ? AIRFRYER_HEAD_EN : getCategoryHead(GUIDE_CATEGORY, lang)
-  const faqs = lang === 'it' ? AIRFRYER_FAQS_IT : lang === 'fr' ? AIRFRYER_FAQS_FR : lang === 'en' ? AIRFRYER_FAQS_EN : getCategorySpecificFaq(GUIDE_CATEGORY, lang) ?? dict.faq
+  const baseFaq = lang === 'it' ? AIRFRYER_FAQS_IT : lang === 'fr' ? AIRFRYER_FAQS_FR : lang === 'en' ? AIRFRYER_FAQS_EN : getCategorySpecificFaq(GUIDE_CATEGORY, lang) ?? dict.faq
+  const faqs = [...(getUkSearchIntent('/guides/airfryers', lang)?.faq ?? []), ...baseFaq]
   const modifiedIso = editorialModifiedIso('/guides/airfryers', lang, categoryModifiedIso(GUIDE_CATEGORY, SITE_LAST_UPDATED_ISO, lang))
   const lastUpdatedText = `${lastUpdatedLabel[lang] ?? lastUpdatedLabel.fr} ${formatLastUpdated(lang, modifiedIso)}`
 
@@ -1139,6 +1142,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
       )}
 
       {/* FAQ Section with Schema */}
+      <UkSearchIntent path="/guides/airfryers" lang={lang} />
       <FaqSection faqs={[...faqs]} title={dict.faq_title} />
       </main>
 

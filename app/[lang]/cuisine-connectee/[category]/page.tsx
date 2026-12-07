@@ -1,3 +1,5 @@
+import UkSearchIntent from '@/components/UkSearchIntent'
+import { getUkSearchIntent, getUkSearchRelated } from '@/lib/editorial/uk-search-intents'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -46,6 +48,7 @@ import { ChevronRight } from 'lucide-react'
 import { getCatalogEntries } from '@/lib/category-catalog/data'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { getCategoryHead } from '@/lib/catalog/category-heads'
+import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { categoryModifiedIso } from '@/lib/catalog/category-faqs'
 
 
@@ -605,14 +608,20 @@ export default async function CategoryPage({
   const c = (categoryContent[safeLang] || categoryContent.fr)[safeCat]
   const head = getCategoryHead(safeCat, safeLang)
   const products = getSmartKitchenProductsByCategory(safeLang, safeCat)
-  const faqs = getSmartKitchenFaqs(safeLang, safeCat)
+  const editorialPath = `/cuisine-connectee/${safeCat}`
+  const searchIntent = getUkSearchIntent(editorialPath, safeLang)
+  const faqs = [...(searchIntent?.faq ?? []), ...getSmartKitchenFaqs(safeLang, safeCat)]
   const faqTitle = faqSectionTitles[safeLang] || faqSectionTitles.fr
-  const faqModifiedIso = categoryModifiedIso(safeCat, SITE_LAST_UPDATED_ISO, safeLang)
+  const categoryFaqIso = categoryModifiedIso(safeCat, SITE_LAST_UPDATED_ISO, safeLang)
+  const faqModifiedIso = searchIntent ? editorialModifiedIso(editorialPath, safeLang, categoryFaqIso) : categoryFaqIso
   const faqUpdatedText = `${lastUpdatedLabel[safeLang]} ${formatLastUpdated(safeLang, faqModifiedIso)}`
 
   // "Answer first" (lib/catalog/answer-first): picks, table and ranking
   // above the product grid, dated header and changelog, Article dateModified.
   const answerFirst = getAnswerFirstHub(safeCat, safeLang)
+  const hubModifiedIso = answerFirst?.modifiedIso ?? faqModifiedIso
+  const hasSearchUpdate = searchIntent || getUkSearchRelated(editorialPath, safeLang).length > 0
+  const modifiedIso = hasSearchUpdate ? editorialModifiedIso(editorialPath, safeLang, hubModifiedIso) : hubModifiedIso
   // Coolblue's offers (lib/merchant-offers) under the picks, product cards and
   // catalogue cards, as on the other hubs: NL on /nl (BE for Belgian
   // visitors), DE on /de, BE on /fr for Belgian visitors. Product titles are
@@ -634,7 +643,7 @@ export default async function CategoryPage({
         image: '/og-image.png',
         imageAlt: h1,
         datePublished: '2026-02-01',
-        dateModified: answerFirst.modifiedIso,
+        dateModified: modifiedIso,
         articleType: 'Article',
         articleSection: c.breadcrumbRoot,
       })
@@ -742,7 +751,7 @@ export default async function CategoryPage({
 
       {/* Hero */}
       {answerFirst ? (
-        <HubHeader lang={safeLang} kicker={c.kicker} h1={h1} subtitle={c.subtitle} modifiedIso={answerFirst.modifiedIso} />
+        <HubHeader lang={safeLang} kicker={c.kicker} h1={h1} subtitle={c.subtitle} modifiedIso={modifiedIso} />
       ) : (
         <>
           <SectionHero
@@ -844,6 +853,7 @@ export default async function CategoryPage({
 
       {/* FAQ — category-specific, emits FAQPage JSON-LD */}
       <div id="faq" className="scroll-mt-24">
+        <UkSearchIntent path={editorialPath} lang={safeLang} />
         <FaqSection faqs={faqs} title={faqTitle} updatedText={faqUpdatedText} updatedIso={faqModifiedIso} />
       </div>
 

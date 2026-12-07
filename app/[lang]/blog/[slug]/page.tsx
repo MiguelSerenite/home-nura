@@ -1,3 +1,5 @@
+import UkSearchIntent from '@/components/UkSearchIntent'
+import { getUkSearchIntent } from '@/lib/editorial/uk-search-intents'
 import { AIRFRYER_ARTICLE_FAQS_IT, AIRFRYER_ARTICLE_LEADS_IT, NINJA_PHILIPS_IT_PRODUCTS, NINJA_PHILIPS_IT_SECTIONS } from '@/lib/editorial/airfryer-it'
 import { AIRFRYER_ARTICLE_FAQS_EN, AIRFRYER_ARTICLE_LEADS_EN } from '@/lib/editorial/airfryer-en'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
@@ -119,7 +121,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   if (!article || !isValidLang(lang) || !article.content[lang]) notFound()
 
   const modifiedIso = editorialModifiedIso(`/blog/${slug}`, lang, article.dateModified)
-  const articleFaq = lang === 'it' ? AIRFRYER_ARTICLE_FAQS_IT[slug] ?? article.faq : lang === 'fr' ? DOMOTIQUE_ARTICLE_FAQS_FR[slug] ?? AIRFRYER_ARTICLE_FAQS_FR[slug] ?? article.faq : lang === 'en' ? AIRFRYER_ARTICLE_FAQS_EN[slug] ?? article.faq : article.faq
+  const baseFaq = lang === 'it' ? AIRFRYER_ARTICLE_FAQS_IT[slug] ?? article.faq : lang === 'fr' ? DOMOTIQUE_ARTICLE_FAQS_FR[slug] ?? AIRFRYER_ARTICLE_FAQS_FR[slug] ?? article.faq : lang === 'en' ? AIRFRYER_ARTICLE_FAQS_EN[slug] ?? article.faq : article.faq
+  const editorialPath = `/blog/${slug}`
+  const searchFaq = getUkSearchIntent(editorialPath, lang)?.faq.map(({ question, answer }) => ({
+    question: { en: question },
+    answer: { en: answer },
+  })) ?? []
+  const articleFaq: FAQItem[] = [...searchFaq, ...(baseFaq ?? [])]
   const editorialLead = lang === 'it' ? AIRFRYER_ARTICLE_LEADS_IT[slug] : lang === 'fr' ? DOMOTIQUE_ARTICLE_LEADS_FR[slug] : lang === 'en' ? AIRFRYER_ARTICLE_LEADS_EN[slug] : undefined
   const historyFirst = lang === 'en' && slug === 'histoire-evolution-airfryer'
   const dict = await getDictionary(lang)
@@ -378,6 +386,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
             </ol>
           </nav>
         )}
+
+        <UkSearchIntent path={editorialPath} lang={lang} />
 
         {/* Article Content — product block after the 2nd h2, not after the FAQ */}
         <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentBeforeCta }} />

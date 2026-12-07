@@ -7,6 +7,8 @@ import { amazonAssociateDisclosure } from '@/lib/affiliate-disclosure'
 import { AUTHORS } from '@/lib/authors'
 import { getCategory, type MetaSiloSlug } from '@/lib/catalog'
 import { ANSWER_FIRST_CATEGORIES, ANSWER_FIRST_UI, getAnswerFirstHub, type AnswerFirstHub } from '@/lib/catalog/answer-first'
+import { editorialModifiedIso } from '@/lib/editorial-dates'
+import { getUkSearchIntent, getUkSearchRelated } from '@/lib/editorial/uk-search-intents'
 import { LANGUAGES } from '@/lib/i18n'
 
 const BUY = 'View on Amazon'
@@ -119,7 +121,11 @@ describe('generic hub page (components/CategoryHub.tsx)', () => {
         .map((json) => JSON.parse(json) as { dateModified: string })
       expect(article).toHaveLength(1)
       expect(article[0].dateModified.slice(0, 10)).toBe(header!.props.modifiedIso)
-      expect(header!.props.modifiedIso).toBe(getAnswerFirstHub(slug, lang)!.modifiedIso)
+      const path = `/${category.metaSilo}/${slug}`
+      const originalDate = getAnswerFirstHub(slug, lang)!.modifiedIso
+      const hasSearchUpdate = getUkSearchIntent(path, lang) || getUkSearchRelated(path, lang).length > 0
+      const expectedDate = hasSearchUpdate ? editorialModifiedIso(path, lang, originalDate) : originalDate
+      expect(header!.props.modifiedIso).toBe(expectedDate)
 
       const top = all.find((el) => el.type === AnswerFirstTop)!
       const later = (top.props.laterItems ?? []) as { id: string }[]
