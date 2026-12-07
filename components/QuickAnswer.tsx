@@ -92,18 +92,17 @@ export default function QuickAnswer({
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex min-w-0 items-start gap-4">
                 {pick.photo && regionalOffers && (
-                  <div data-north-america-only="both" className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-24">
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-24">
                     <ProductPhotoImage photo={pick.photo} sizes="96px" className="h-full w-full object-contain" />
                   </div>
                 )}
-                {pick.photo && (
+                {pick.photo && !regionalOffers && (
                   // Same Amazon link as the button; kept out of the tab order and the accessibility tree.
                   <a
                     href={pick.url}
                     target="_blank"
                     rel="sponsored nofollow noopener noreferrer"
                     data-aff-placement={placement}
-                    data-north-america-default={regionalOffers ? true : undefined}
                     tabIndex={-1}
                     aria-hidden="true"
                     onClick={track}
@@ -119,17 +118,16 @@ export default function QuickAnswer({
                   {pick.photo && <p className="mt-1 text-[11px] text-slate-500">{pick.photo.credit}</p>}
                 </div>
               </div>
-              <a
+              {!regionalOffers && <a
                 href={pick.url}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
                 data-aff-placement={placement}
-                data-north-america-default={regionalOffers ? true : undefined}
                 onClick={track}
                 className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white hover:bg-brand-700 active:bg-brand-700 transition-colors"
               >
                 {labels.button} →
-              </a>
+              </a>}
               </div>
               <BrandOfferLink model={pick.model} lang={lang} position={i + 1} />
               <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} className="mt-3" />

@@ -1,8 +1,6 @@
 import { amazonMarketModelUrl } from '@/lib/amazon'
 import { hasMarketDecision, isMarketName, marketAsinOf, marketDecision, type NorthAmericanMarket } from '@/lib/market-models'
 
-export const ARTICLE_OFFER_MARKETS = ['us', 'ca'] as const
-
 export interface RegionalArticleOffer {
   name: string
   url: string

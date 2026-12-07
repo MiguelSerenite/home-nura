@@ -14,12 +14,13 @@ for (const { country, market, name } of CASES) {
     await page.setExtraHTTPHeaders({ 'x-vercel-ip-country': country, DNT: '1' })
     const response = await page.goto(PATH)
     expect(response?.status()).toBe(200)
+    expect(response?.headers()['cache-control']).toContain('no-store')
     await expect(page.locator('html')).toHaveAttribute('data-hn-country', country)
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://homenura.com' + PATH)
     await expect(page.getByRole('region', { name: 'In brief' })).toBeVisible()
     if (name) await expect(page.locator('section[aria-labelledby=quick-answer-title]').getByText(name, { exact: true })).toBeVisible()
     const { tag, baseUrl } = amazonMarket(market)
-    const links = await page.locator('main a[rel~="sponsored"]:visible').evaluateAll((anchors) =>
+    const links = await page.locator('main a[rel~="sponsored"]').evaluateAll((anchors) =>
       anchors.map((anchor) => anchor.getAttribute('href')!),
     )
     expect(links.length).toBeGreaterThan(0)
@@ -35,3 +36,29 @@ for (const { country, market, name } of CASES) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   })
 }
+
+test.describe('server-selected offer markup', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('one public URL alternates between US, Canada and the UK without sharing offers', async ({ page }) => {
+    for (const { country, market } of CASES) {
+      await page.setExtraHTTPHeaders({ 'x-vercel-ip-country': country, DNT: '1' })
+      const response = await page.goto(PATH)
+      expect(response?.status()).toBe(200)
+      expect(new URL(page.url()).pathname).toBe(PATH)
+      const hrefs = await page.locator('main a[rel~="sponsored"]').evaluateAll((anchors) =>
+        anchors.map((anchor) => anchor.getAttribute('href')!),
+      )
+      expect(hrefs.length).toBeGreaterThan(0)
+      expect([...new Set(hrefs.map((href) => new URL(href).searchParams.get('tag')))]).toEqual([amazonMarket(market).tag])
+    }
+  })
+
+  test('internal variants are not public URLs', async ({ request }) => {
+    for (const market of ['us', 'ca']) {
+      const response = await request.get(PATH + '--hn-' + market)
+      expect(response.status()).toBe(404)
+      expect(response.headers()['x-robots-tag']).toBe('noindex')
+    }
+  })
+})

@@ -12,7 +12,7 @@ export type RegionalArticleOfferGroups = ReadonlyArray<{
   offers: readonly RegionalArticleOffer[]
 }>
 
-/** The same cached HTML reaches everyone. CSS reads the country set by the existing head script. */
+/** The prerendered route has already selected the visitor’s market. */
 export default function RegionalArticleOffers({
   groups, children, placement, surface,
 }: {
@@ -24,9 +24,8 @@ export default function RegionalArticleOffers({
   if (!groups) return children
   return (
     <>
-      {children && <div data-north-america-default>{children}</div>}
       {groups.filter(({ offers }) => offers.length > 0).map(({ market, offers }) => (
-        <div key={market} data-north-america-only={market.toUpperCase()} data-buy-block
+        <div key={market} data-buy-block
           className="not-prose my-4 rounded-xl border border-brand-100 bg-brand-50 p-4">
           <p className="mb-2 text-sm font-bold text-slate-900">Models to look for in {COUNTRY_LABEL[market]}</p>
           <ul className="space-y-2">

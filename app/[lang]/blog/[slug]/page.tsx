@@ -16,7 +16,8 @@ import { marketAvailabilityNotice } from '@/lib/blog/market-notice'
 import { assertMarketCoverage } from '@/lib/market-models/coverage'
 import ArticleModelLinks from '@/components/ArticleModelLinks'
 import RegionalArticleOffers from '@/components/RegionalArticleOffers'
-import { ARTICLE_OFFER_MARKETS, regionalArticleOffers } from '@/lib/blog/regional-article-offers'
+import { regionalArticleOffers } from '@/lib/blog/regional-article-offers'
+import { ARTICLE_OFFER_MARKETS, articleOfferVariant, parseArticleOfferVariant } from '@/lib/blog/article-market-route'
 import MarketAvailabilityNotice from '@/components/MarketAvailabilityNotice'
 import QuickAnswer from '@/components/QuickAnswer'
 import { getQuickAnswer } from '@/lib/blog/quick-answers'
@@ -68,13 +69,17 @@ export async function generateStaticParams() {
   return LANGUAGES.flatMap((lang) =>
     getAllArticles()
       .filter((article) => article.content[lang])
-      .map((article) => ({ lang, slug: article.slug })),
+      .flatMap((article) => [
+        { lang, slug: article.slug },
+        ...(lang === 'en' ? ARTICLE_OFFER_MARKETS.map((market) => ({ lang, slug: articleOfferVariant(article.slug, market) })) : []),
+      ]),
   )
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
-  const { lang, slug } = await params
-  const article = getArticleBySlug(slug)
+  const { lang, slug: routeSlug } = await params
+  const { slug, market } = parseArticleOfferVariant(routeSlug)
+  const article = lang !== 'en' && market ? undefined : getArticleBySlug(slug)
   // Untranslated article in this locale: the page 404s (see below).
   if (!article || !isValidLang(lang) || !article.content[lang]) return {}
   // SERP-sized title/description (≤58 / ≤155 chars) — the on-page H1 and
@@ -105,8 +110,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 export default async function BlogArticlePage({ params }: { params: Promise<{ lang: string; slug: string }> }) {
-  const { lang, slug } = await params
-  const article = getArticleBySlug(slug)
+  const { lang, slug: routeSlug } = await params
+  const { slug, market } = parseArticleOfferVariant(routeSlug)
+  const article = lang !== 'en' && market ? undefined : getArticleBySlug(slug)
   // Never serve the French text under another locale's URL: that would be a
   // cross-locale duplicate indexed with a self-canonical.
   if (!article || !isValidLang(lang) || !article.content[lang]) notFound()
@@ -158,14 +164,11 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   // Buy links where the text names one of the article's own models:
   // in-text CTAs after h2 sections, model names in comparison tables.
   const affiliateModels = getArticleAffiliateModels(article, lang)
-  const regionalGroups = (names: readonly string[]) => lang === 'en'
-    ? ARTICLE_OFFER_MARKETS.map((market) => ({ market, offers: regionalArticleOffers(names, market) }))
+  const regionalGroups = (names: readonly string[]) => market
+    ? [{ market, offers: regionalArticleOffers(names, market) }]
     : undefined
-  const quickAnswerOffers = quickAnswer && lang === 'en'
-    ? ARTICLE_OFFER_MARKETS.map((market) => {
-        const picks = getQuickAnswer(article, market)?.picks ?? quickAnswer.picks
-        return { market, offers: regionalArticleOffers(picks.map(({ model }) => model), market) }
-      })
+  const quickAnswerOffers = quickAnswer && market
+    ? regionalGroups((getQuickAnswer(article, market)?.picks ?? quickAnswer.picks).map(({ model }) => model))
     : undefined
   const capacityComparison = verdictBeforeImage && lang !== 'en'
     ? (quickAnswer?.picks ?? []).flatMap(({ model }) => {
@@ -185,7 +188,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     : citedModels.map(({ name }) => name)
   const inlineOffers = regionalGroups(topProducts.length > 0 ? ctaNames.slice(0, 1) : ctaNames)
   const bottomOffers = regionalGroups(ctaNames)
-  const enrichedContent = enrichArticleHtml(rawContent, affiliateModels, lang, lang === 'en')
+  const enrichedContent = enrichArticleHtml(rawContent, affiliateModels, lang, market)
   // US / Canada: some models the article discusses are sold in Europe only.
   const availabilityNotice = marketAvailabilityNotice(article, lang, {
     picksAbove: quickAnswer !== null,
@@ -400,7 +403,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           )}
           <ArticleModelLinks models={citedModels} lang={lang} surface="bottom" />
         </RegionalArticleOffers>
-        {stickyProduct && <ArticleStickyBuyBar product={stickyProduct} lang={lang} defaultMarket={lang === 'en'} />}
+        {!market && stickyProduct && <ArticleStickyBuyBar product={stickyProduct} lang={lang} />}
         {bottomOffers?.map(({ market, offers: [offer] }) => offer && (
           <ArticleStickyBuyBar key={market} market={market} lang={lang}
             product={{ asin: '', title: offer.name, url: offer.url }} />

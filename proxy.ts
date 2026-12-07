@@ -3,6 +3,7 @@ import type { NextRequest } from 'next/server'
 import { COUNTRY_COOKIE, DEFAULT_LANG, isValidLang } from './lib/i18n'
 import { isCrawlerUserAgent } from './lib/country-entry/choices'
 import { LEGACY_LOCALE_COOKIE, MARKET_COOKIE, parseMarketPreference, preferenceCookieOptions } from './lib/market-preference'
+import { articleOfferMarket, articleOfferVariant, parseArticleOfferVariant } from './lib/blog/article-market-route'
 import { NOT_FOUND_MARKDOWN, acceptsMarkdown, isCertainNotFound } from './lib/agent-markdown'
 
 /**
@@ -83,6 +84,10 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const isRead = request.method === 'GET' || request.method === 'HEAD'
   const wantsMarkdown = isRead && acceptsMarkdown(request.headers.get('accept'))
+  const englishArticle = isRead && /^\/en\/blog\/([a-z0-9-]+)\/?$/i.exec(pathname)
+  if (englishArticle && parseArticleOfferVariant(englishArticle[1]).market) {
+    return new NextResponse(null, { status: 404, headers: { 'X-Robots-Tag': 'noindex' } })
+  }
 
   // Agents asking for Markdown: the entry page as Markdown (app/index.md),
   // and a Markdown 404 body for paths that cannot exist.
@@ -166,7 +171,19 @@ export function proxy(request: NextRequest) {
     'upgrade-insecure-requests',
   ].join('; ')
 
-  const response = NextResponse.next()
+  const country = request.headers.get('x-vercel-ip-country')?.toUpperCase()
+  const market = englishArticle ? articleOfferMarket(country) : undefined
+  const destination = request.nextUrl.clone()
+  if (englishArticle && market) destination.pathname = '/en/blog/' + articleOfferVariant(englishArticle[1], market)
+  const response = market ? NextResponse.rewrite(destination) : NextResponse.next()
+
+  if (englishArticle) {
+    // All three targets prerender; a CDN must not mix a geo-specific response
+    // with the same public URL served to someone in another country.
+    response.headers.set('Cache-Control', 'private, no-store')
+    response.headers.set('Vercel-CDN-Cache-Control', 'no-store')
+    response.headers.set('CDN-Cache-Control', 'no-store')
+  }
 
   // Security headers
   response.headers.set('X-Content-Type-Options', 'nosniff')
@@ -186,7 +203,6 @@ export function proxy(request: NextRequest) {
   // Expose the visitor's country (Vercel geo) so the static pages can offer
   // the matching version client-side (components/LocaleNotices.tsx). Deep
   // links are never redirected: the visitor stays on the page they asked for.
-  const country = request.headers.get('x-vercel-ip-country')?.toUpperCase()
   if (country && /^[A-Z]{2}$/.test(country)) {
     response.cookies.set(COUNTRY_COOKIE, country, { path: '/', maxAge: 60 * 60 * 24, sameSite: 'lax' })
   }
