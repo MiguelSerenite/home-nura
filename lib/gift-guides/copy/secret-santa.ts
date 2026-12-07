@@ -71,10 +71,11 @@ export const SECRET_SANTA_GUIDES = [
     metaDescription: 'Idee per il Babbo Natale segreto con un budget di 20 €, verificando pile, attacco della lampadina e costo finale.',
     h1: 'Regali sotto i 20 € per il Babbo Natale segreto',
     intro: 'Per il Secret Santa in ufficio o tra amici, scegli un regalo che si possa usare anche senza conoscere la rete Wi-Fi di casa. Prima dell’acquisto, verifica se nel limite rientrano spedizione e pile.',
-    categoriesTitle: 'Due idee facili da usare',
+    categoriesTitle: 'Idee facili da usare',
     cards: [
       { category: 'stations-meteo', name: 'Un termometro da scrivania', line: 'Controlla se l’appoggio è stabile e se il display si legge da seduti. Per una scrivania piccola basta un sensore interno.' },
       { category: 'eclairage-connecte', name: 'Una lampadina per l’angolo lettura', line: 'Verifica l’attacco della lampada e l’eventuale dimmer. Se il regalo deve funzionare subito, evita un modello che richiede un ponte separato.' },
+      { category: 'prises-connectees', name: 'Una presa per programmare una lampada', line: 'Verifica la presa a muro e conferma che il destinatario abbia una rete Wi-Fi a 2,4 GHz. Controlla la potenza ammessa.' },
     ],
     faq: [{ question: 'Come faccio a stare nel budget di 20 €?', answer: 'Controlla il prezzo dell’articolo preciso e, se il gruppo li conta, aggiungi spedizione e accessori prima di pagare.' }],
   },

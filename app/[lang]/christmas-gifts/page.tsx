@@ -3,12 +3,15 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { connection } from 'next/server'
 import { christmasAmazonPrices, christmasPriceMarket } from '@/lib/amazon-creators/client'
+import ChristmasBudgetCards from '@/components/gift-guides/ChristmasBudgetCards'
 import ChristmasProductCards from '@/components/gift-guides/ChristmasProductCards'
 import { getCategoryGuides } from '@/lib/catalog/category-guides'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import GiftGuidePage from '@/components/gift-guides/GiftGuidePage'
 import { CHRISTMAS_GUIDES, CHRISTMAS_LOCALES, CHRISTMAS_PATH, type ChristmasLocale } from '@/lib/gift-guides/copy/christmas-gifts'
 import { getSecretSantaGuide, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
+import { christmasPriceLinks } from '@/lib/gift-guides/christmas-offers'
+import { secretSantaCandidates } from '@/lib/gift-guides/secret-santa-offers'
 import { buildPageMetadata } from '@/lib/seo'
 
 export const dynamicParams = false
@@ -50,11 +53,14 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
   const priceMarket = christmasPriceMarket(guide.lang)
   // Branch by market before reading credentials, which may only exist at request time.
   if (priceMarket) await connection()
-  const prices = priceMarket ? christmasAmazonPrices(priceMarket, picks.map(({ url }) => url)) : undefined
+  const prices = priceMarket ? christmasAmazonPrices(priceMarket, [
+    ...christmasPriceLinks(picks, priceMarket),
+    ...secretSantaCandidates(priceMarket).map(({ url }) => url),
+  ]) : undefined
   const offers = await coolblueOffersForPage(guide.lang, picks.map(({ model }) => model))
   const productCards = Object.fromEntries(recipients.map(({ category, picks }, index) => {
     const start = recipients.slice(0, index).reduce((count, recipient) => count + recipient.picks.length, 0)
-    return [category, <ChristmasProductCards key={category} picks={picks} lang={guide.lang} offers={offers} start={start} priceMarket={priceMarket} prices={prices} />]
+    return [category, <ChristmasProductCards key={category} picks={picks} lang={guide.lang} offers={offers} start={start} priceMarket={priceMarket} prices={prices} lookupExact />]
   }))
   return (
     <GiftGuidePage
@@ -65,14 +71,7 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
     >
       <section aria-labelledby="gift-budget" className="mx-auto max-w-6xl px-4 pb-12 md:px-6">
         <h2 id="gift-budget" className="mb-5 text-2xl font-bold text-slate-900">{guide.budgetHeading}</h2>
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {guide.budgets.map(({ label, idea }) => (
-            <div key={label} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <dt className="font-bold text-slate-900">{label}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-slate-700">{idea}</dd>
-            </div>
-          ))}
-        </dl>
+        <ChristmasBudgetCards budgets={guide.budgets} picks={picks} market={priceMarket} prices={prices} />
         {guide.blanketGuide && (
           <Link href={'/' + guide.lang + guide.blanketGuide.path} className="mt-4 inline-block font-semibold text-brand-700 underline">
             {guide.blanketGuide.label}

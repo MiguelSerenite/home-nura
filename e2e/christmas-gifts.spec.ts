@@ -6,8 +6,8 @@ import { getChristmasGuideInSeason } from '../lib/gift-guides/copy/christmas-gif
 const LOCALES = [
   { lang: 'us', topBudget: 'Under $200', source: 'Amazon US same-day delivery help' },
   { lang: 'en', topBudget: 'Under £200', source: 'Amazon UK help on delivery estimates when adding an item' },
-  { lang: 'fr', topBudget: 'Moins de 200 €', source: 'Amazon France, calcul et affichage du délai estimé' },
-  { lang: 'it', topBudget: 'Meno di 200 €' },
+  { lang: 'fr', topBudget: 'Moins de 100 €', source: 'Amazon France, calcul et affichage du délai estimé' },
+  { lang: 'it', topBudget: 'Meno di 100 €' },
   { lang: 'de', topBudget: 'Unter 200 €' },
   { lang: 'es', topBudget: 'Menos de 200 €' },
   { lang: 'nl', topBudget: 'Onder 200 €' },
@@ -44,6 +44,11 @@ for (const { lang, topBudget, source } of LOCALES as readonly { lang: Lang; topB
       const url = new URL(href)
       expect(url.origin).toBe(market.baseUrl)
       expect(url.searchParams.get('tag')).toBe(market.tag)
+    }
+    if (lang === 'fr' || lang === 'it') {
+      expect(await page.locator('[data-gift-budget-cap]').evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-gift-budget-cap')),
+      )).toEqual(['20', '30', '50', '100'])
     }
     await expect(page.locator('section[aria-labelledby="gift-budget"] a[rel~="sponsored"]')).toHaveCount(0)
     await expect(page.locator('section[aria-labelledby="gift-budget"] [data-gift-products]')).toHaveCount(0)

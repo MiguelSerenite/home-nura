@@ -47,7 +47,7 @@ export default async function SecretSantaPage({ params }: { params: Promise<{ la
   const productCards = Object.fromEntries(picks.map((pick, index) => [
     pick.category,
     <ChristmasProductCards key={pick.category} picks={[pick]} lang={guide.lang} offers={offers}
-      start={index} priceMarket={market} prices={Promise.resolve(prices)} />,
+      start={index} priceMarket={market} prices={prices} />,
   ]))
   return <GiftGuidePage guide={guide} parent={hub} relatedGuide={hub} productCards={productCards} />
 }

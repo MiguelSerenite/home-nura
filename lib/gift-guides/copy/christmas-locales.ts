@@ -17,7 +17,7 @@ const copy: Record<AdditionalLocale, Copy> = {
     metaDescription: 'Regali di Natale per cucina, pulizia e casa smart. Scegli in base a chi riceve il regalo, al budget e alla consegna.',
     h1: 'Regali di Natale 2026 per la casa', intro: 'Pensa a una cosa che la persona fa già ogni settimana. Prima di comprare, verifica quanto spazio ha, quali accessori possiede e come potrà pulire il dispositivo.',
     categoriesTitle: 'Idee per chi riceve il regalo', budgetHeading: 'Idee per budget', currency: '€', budgetPrefix: 'Meno di',
-    ideas: ['Una presa smart singola per una lampada che usa già.', 'Una stazione meteo di base o lampadine per un sistema già installato.', 'Una friggitrice compatta o un accessorio utile per cucinare più spesso.', 'Un multicooker o un aspirapolvere senza filo, includendo i ricambi.'],
+    ideas: ['Una presa singola o una lampadina compatibile possono bastare. Calcola anche la consegna.', 'Per una stazione meteo semplice, controlla se le pile sono incluse.', 'Prima di scegliere un kit di illuminazione, calcola il costo di un’eventuale centralina.', 'Per una friggitrice compatta o una telecamera, controlla anche ricambi e costi ricorrenti.'],
     criteria: [
       ['Per chi vuole automatizzare una lampada', 'Controlla il carico ammesso e la presenza di un interruttore manuale.'],
       ['Per chi legge la sera', 'Controlla attacco, luminosità utile e compatibilità con il bridge.'],
@@ -149,7 +149,7 @@ function guide(lang: AdditionalLocale, { currency, budgetPrefix, criteria, ideas
     const [name, line] = criteria[index]
     return { category, name, line }
   })
-  const budgets = caps.map((cap, index) => ({
+  const budgets = (lang === 'it' ? [20, 30, 50, 100] : caps).map((cap, index) => ({
     label: budgetPrefix + ' ' + (currency === 'CA$' ? currency + cap : cap + ' ' + currency),
     idea: ideas[index],
   }))

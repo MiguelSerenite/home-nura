@@ -3,8 +3,9 @@ import AffiliateLink from '@/components/AffiliateLink'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import BrandOfferLink from '@/components/BrandOfferLink'
 import CoolblueOfferSlot from '@/components/CoolblueOfferSlot'
-import { AMAZON_PRICE_COPY, type AmazonPrice, type CreatorsMarket } from '@/lib/amazon-creators/price'
+import { AMAZON_PRICE_COPY, amazonPriceAsin, type AmazonPrice, type CreatorsMarket } from '@/lib/amazon-creators/price'
 import type { CategoryPick } from '@/lib/catalog/category-guides'
+import { christmasRecipientPrice } from '@/lib/gift-guides/christmas-offers'
 import type { Lang } from '@/lib/i18n'
 import type { CoolblueOffers } from '@/lib/merchant-offers/types'
 
@@ -24,20 +25,25 @@ const AMAZON_PRICE_BUTTON: Record<Lang, string> = {
 type AmazonButtonProps = Omit<ComponentProps<typeof AffiliateLink>, 'placement'>
 type ChristmasPrices = Promise<Record<string, AmazonPrice>>
 
-async function AmazonButtonWithPrice({ button, market, prices }: {
+function AmazonPriceButton({ button, market, prices, lookupExact }: {
   button: AmazonButtonProps
   market: CreatorsMarket
-  prices: ChristmasPrices
+  prices: Record<string, AmazonPrice>
+  lookupExact: boolean
 }) {
-  const price = (await prices)[button.asin]
-  if (!price) return <AffiliateLink {...button} placement="gift_guide" />
+  const { price, status } = christmasRecipientPrice(
+    { model: button.productName, url: button.href }, market, prices, lookupExact,
+  )
+  if (!price) {
+    return <div data-gift-amazon-price-status={status}><AffiliateLink {...button} placement="gift_guide" /></div>
+  }
   const copy = AMAZON_PRICE_COPY[market]
   const checkedAt = new Intl.DateTimeFormat(market === 'fr' ? 'fr-FR' : 'it-IT', {
     timeZone: copy.zone, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
   }).format(new Date(price.checkedAt))
   return (
-    <>
-      <AffiliateLink {...button} placement="gift_guide" href={price.href} />
+    <div data-gift-amazon-price-status={status}>
+      <AffiliateLink {...button} placement="gift_guide" href={price.href} asin={amazonPriceAsin(price.href, market) ?? button.asin} />
       <div data-amazon-verified-price className="mt-2 text-sm text-slate-700">
         <p><strong>{copy.label} {price.displayAmount}</strong> · {copy.checked} <time dateTime={price.checkedAt}>{checkedAt}</time></p>
         <details className="mt-1 text-xs">
@@ -46,17 +52,30 @@ async function AmazonButtonWithPrice({ button, market, prices }: {
         </details>
         <p className="mt-1 text-xs">{copy.attribution}</p>
       </div>
-    </>
+    </div>
   )
 }
 
-export default function ChristmasProductCards({ picks, lang, offers, start, priceMarket, prices }: {
+async function AmazonButtonWithPrice({ button, market, prices, lookupExact }: {
+  button: AmazonButtonProps
+  market: CreatorsMarket
+  prices: ChristmasPrices
+  lookupExact: boolean
+}) {
+  return <AmazonPriceButton button={button} market={market} prices={await prices} lookupExact={lookupExact} />
+}
+
+export default function ChristmasProductCards({
+  picks, lang, offers, start, priceMarket, prices, lookupExact = false, amazonOnly = false,
+}: {
   picks: readonly CategoryPick[]
   lang: Lang
   offers: CoolblueOffers
   start: number
   priceMarket: CreatorsMarket | null
-  prices?: ChristmasPrices
+  prices?: ChristmasPrices | Record<string, AmazonPrice>
+  lookupExact?: boolean
+  amazonOnly?: boolean
 }) {
   if (!picks.length) return null
   const button = AMAZON_PRICE_BUTTON[lang]
@@ -65,7 +84,7 @@ export default function ChristmasProductCards({ picks, lang, offers, start, pric
       <ul className="mt-3 grid gap-2" data-gift-products>
         {picks.map(({ model, url }, index) => {
           const position = start + index + 1
-          const asin = new URL(url).pathname.match(/^\/dp\/([A-Z0-9]{10})$/)?.[1] ?? ''
+          const asin = (priceMarket ? amazonPriceAsin(url, priceMarket) : new URL(url).pathname.match(/^\/dp\/([A-Z0-9]{10})$/)?.[1]) ?? ''
           const buttonProps: AmazonButtonProps = {
             href: url, asin, productName: model, position, location: 'gift_guide', lang,
             ariaLabel: `${button}: ${model}`,
@@ -75,13 +94,19 @@ export default function ChristmasProductCards({ picks, lang, offers, start, pric
           return (
             <li key={model} className="min-w-0 rounded-xl border border-slate-200 bg-white p-3">
               <p className="mb-1.5 break-words text-sm font-semibold text-slate-900">{model}</p>
-              {priceMarket && prices && asin ? (
-                <Suspense fallback={<AffiliateLink {...buttonProps} placement="gift_guide" />}>
-                  <AmazonButtonWithPrice button={buttonProps} market={priceMarket} prices={prices} />
-                </Suspense>
+              {priceMarket && prices && (asin || lookupExact) ? (
+                prices instanceof Promise ? (
+                  <Suspense fallback={<AffiliateLink {...buttonProps} placement="gift_guide" />}>
+                    <AmazonButtonWithPrice button={buttonProps} market={priceMarket} prices={prices} lookupExact={lookupExact} />
+                  </Suspense>
+                ) : <AmazonPriceButton button={buttonProps} market={priceMarket} prices={prices} lookupExact={lookupExact} />
               ) : <AffiliateLink {...buttonProps} placement="gift_guide" />}
-              <BrandOfferLink model={model} lang={lang} position={position} slot="gift_guide" />
-              <CoolblueOfferSlot offers={offers[model]} model={model} lang={lang} position={position} slot="gift_guide" className="mt-2" showPrice={false} />
+              {!amazonOnly && (
+                <>
+                  <BrandOfferLink model={model} lang={lang} position={position} slot="gift_guide" />
+                  <CoolblueOfferSlot offers={offers[model]} model={model} lang={lang} position={position} slot="gift_guide" className="mt-2" showPrice={false} />
+                </>
+              )}
             </li>
           )
         })}

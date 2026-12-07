@@ -19,6 +19,7 @@ export interface AmazonPrice {
   displayAmount: string
   amount: number
   title?: string
+  modelNumber?: string
   checkedAt: string
   href: string
 }
@@ -38,7 +39,7 @@ export function amazonPriceAsin(href: string, market: CreatorsMarket): string | 
 }
 
 interface OfferListing {
-  availability?: { type?: string }
+  availability?: { type?: string; minOrderQuantity?: number }
   condition?: { value?: string }
   isBuyBoxWinner?: boolean
   violatesMAP?: boolean
@@ -55,7 +56,10 @@ interface ItemsResponse {
 interface Item {
   asin: string
   detailPageURL: string
-  itemInfo?: { title?: { displayValue?: string } }
+  itemInfo?: {
+    title?: { displayValue?: string }
+    manufactureInfo?: { model?: { displayValue?: string }; itemPartNumber?: { displayValue?: string } }
+  }
   offersV2?: { listings?: OfferListing[] }
 }
 
@@ -75,14 +79,19 @@ export function parseAmazonPrices(
       amazonPriceAsin(item.detailPageURL, market) !== item.asin || !Array.isArray(item.offersV2?.listings)) continue
     for (const listing of item.offersV2.listings) {
       if (!listing?.isBuyBoxWinner || listing.violatesMAP || listing.type || listing.dealDetails ||
-        listing.condition?.value !== 'New' || !['IN_STOCK', 'INSTOCK', 'INSTOCKSCARCE', 'IN_STOCK_SCARCE'].includes(listing.availability?.type ?? '')) continue
+        listing.condition?.value !== 'New' || (listing.availability?.minOrderQuantity ?? 1) > 1 || !['IN_STOCK', 'INSTOCK', 'INSTOCKSCARCE', 'IN_STOCK_SCARCE'].includes(listing.availability?.type ?? '')) continue
       const money = listing.price?.money
       if (money?.currency !== 'EUR' || typeof money.amount !== 'number' || !Number.isFinite(money.amount) || money.amount <= 0 ||
         typeof money.displayAmount !== 'string' || !money.displayAmount.trim()) continue
       const title = item.itemInfo?.title?.displayValue
+      const modelNumber = item.itemInfo?.manufactureInfo?.model?.displayValue
+      const partNumber = item.itemInfo?.manufactureInfo?.itemPartNumber?.displayValue
       prices[item.asin] = {
         displayAmount: money.displayAmount, amount: money.amount, checkedAt, href: item.detailPageURL,
         ...(typeof title === 'string' && title.trim() ? { title } : {}),
+        ...([modelNumber, partNumber].some((value) => typeof value === 'string' && value.trim())
+          ? { modelNumber: [modelNumber, partNumber].filter((value) => typeof value === 'string' && value.trim()).join(' ') }
+          : {}),
       }
       break
     }

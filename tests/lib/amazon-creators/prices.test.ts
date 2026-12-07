@@ -40,6 +40,7 @@ it.each([
   { type: 'SUBSCRIBEAND_SAVE' },
   { dealDetails: { accessType: 'PRIME_EXCLUSIVE' } },
   { availability: { type: 'OUTOFSTOCK' } },
+  { availability: { type: 'IN_STOCK', minOrderQuantity: 2 } },
   { condition: { value: 'Used' } },
   { price: { money: { amount: 149.23, currency: 'USD', displayAmount: '$149.23' } } },
 ])('never shows an ineligible offer (%j)', (override) => {

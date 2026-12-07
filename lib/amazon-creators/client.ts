@@ -12,6 +12,7 @@ const TOKENS = {
 const GET_ITEMS = 'https://creatorsapi.amazon/catalog/v1/getItems'
 const RESOURCES = [
   'itemInfo.title',
+  'itemInfo.manufactureInfo',
   ...['availability', 'condition', 'dealDetails', 'isBuyBoxWinner', 'price', 'type']
     .map((field) => `offersV2.listings.${field}`),
 ]
@@ -88,7 +89,7 @@ async function getItems(market: CreatorsMarket, itemIds: string[], bearer: strin
 }
 
 async function refreshPrices(key: string, market: CreatorsMarket, ids: string[], config: Credentials): Promise<Prices> {
-  const cache = getCache({ namespace: 'homenura-amazon-creators-gifts-v2' })
+  const cache = getCache({ namespace: 'homenura-amazon-creators-gifts-v3' })
   const existing = await cache.get(key).catch(() => undefined) as Prices | undefined
   if (existing) return freshAmazonPrices(existing)
 

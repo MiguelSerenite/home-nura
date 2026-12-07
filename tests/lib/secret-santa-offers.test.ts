@@ -21,6 +21,19 @@ describe('Secret Santa verified offers', () => {
     expect(verifiedSecretSantaOffers('it', {}, now)).toEqual([])
   })
 
+  it('can select distinct Italian gifts without replacing one unavailable model silently', () => {
+    const candidates = secretSantaCandidates('it')
+    const tp50 = candidates.find(({ model }) => model === 'TempPro TP50')!
+    const l535 = candidates.find(({ model }) => model === 'Tapo L535E (E27)')!
+    const p115 = candidates.find(({ model }) => model === 'Tapo P115')!
+    const prices = {
+      [tp50.asin]: { ...valid, title: 'TempPro TP50', href: tp50.url },
+      [l535.asin]: { ...valid, title: 'Tapo L535E', href: l535.url, amount: 20 },
+      [p115.asin]: { ...valid, title: 'Tapo P115', href: p115.url },
+    }
+    expect(verifiedSecretSantaOffers('it', prices, now).map(({ model }) => model)).toEqual(['TempPro TP50', 'Tapo P115'])
+  })
+
   it.each([
     { amount: 20 },
     { amount: 21 },
