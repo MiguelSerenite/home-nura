@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { rateLimited, getClientIp } from '@/lib/rate-limit'
-import { affiliateTarget, articleSlugOf, MAX_CLICK_BODY_LENGTH, parseAffiliateClick } from '@/lib/affiliate-click'
+import { affiliateTarget, articleSlugOf, conversionPlacement, MAX_CLICK_BODY_LENGTH, parseAffiliateClick } from '@/lib/affiliate-click'
 
 /**
  * /api/click — first-party affiliate click log.
@@ -59,6 +59,7 @@ export async function POST(request: Request) {
       lang: click.lang,
       market: click.market,
       placement: click.placement,
+      conversionPlacement: conversionPlacement(click),
       surface: click.surface,
       model: click.model,
       store: click.store,

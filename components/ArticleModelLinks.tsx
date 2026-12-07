@@ -93,7 +93,7 @@ export default function ArticleModelLinks({
             >
               {labels.button} →
             </a>
-            <BrandOfferLink model={model.name} lang={lang} position={i + 1} />
+            <BrandOfferLink model={model.name} lang={lang} position={i + 1} slot={isBottom ? 'bottom-model' : 'mid-model'} />
           </li>
         ))}
       </ul>

@@ -1,23 +1,24 @@
 import { expect, test } from '@playwright/test'
+import { awinClickref } from '../lib/merchant-offers/awin-clickref'
 
 const CASES = [
   {
     path: '/it/blog/ninja-vs-philips-quel-choisir',
     selector: 'section[aria-labelledby=quick-answer-title]',
     store: 'sharkninja.it', advertiser: '32299', label: 'Voir chez Ninja',
-    reference: 'homenura_it_ninja-vs-philips-quel-choisir', code: 'AF500EU.html', note: 'Link remunerato',
+    code: 'AF500EU.html', note: 'Link remunerato',
   },
   {
     path: '/fr/blog/comparatif-camera-surveillance-exterieure',
     selector: 'section[aria-labelledby=quick-answer-title]',
     store: 'fr.eufy.com', advertiser: '103269', label: 'Voir chez eufy',
-    reference: 'homenura_fr_comparatif-camera-surveillance-exterieure', code: 't88923w1', note: 'Lien rémunéré',
+    code: 't88923w1', note: 'Lien rémunéré',
   },
   {
     path: '/it/guides/migliore-friggitrice-ad-aria-ninja',
     selector: '#picks',
     store: 'sharkninja.it', advertiser: '32299', label: 'Voir chez Ninja',
-    reference: 'homenura_it_migliore-friggitrice-ad-aria-ninja', code: 'AF500EU.html', note: 'Link remunerato',
+    code: 'AF500EU.html', note: 'Link remunerato',
   },
 ] as const
 
@@ -34,11 +35,15 @@ for (const example of CASES) {
     const url = new URL((await button.getAttribute('href'))!)
     expect(url.searchParams.get('awinaffid')).toBe('1255925')
     expect(url.searchParams.get('awinmid')).toBe(example.advertiser)
-    expect(url.searchParams.get('clickref')).toBe(example.reference)
+    const slot = (await button.getAttribute('data-awin-slot'))!
+    expect(slot).toMatch(/^(verdict|pick)_\d+$/)
+    const reference = awinClickref(example.path.split('/')[1], example.path, slot)
+    expect(url.searchParams.get('clickref')).toBe(reference)
+    expect(reference.length).toBeLessThanOrEqual(50)
     expect(url.searchParams.get('ued')).toContain(example.code)
     await expect(button).toHaveAttribute('rel', /sponsored nofollow/)
     await expect(block.locator('a[rel~="sponsored"]:visible').first()).toHaveAttribute('href', /amazon\.(it|fr)/)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
-    expect((await response?.text()) ?? '').toContain(example.reference)
+    expect((await response?.text()) ?? '').toContain(reference)
   })
 }

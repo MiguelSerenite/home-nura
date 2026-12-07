@@ -4,14 +4,16 @@ import { usePathname } from 'next/navigation'
 import { trackAffiliateClick } from '@/lib/analytics'
 import { brandOfferFor } from '@/lib/merchant-offers/brand-offers'
 
-export default function BrandOfferLink({ model, lang, manufacturerUrl, position }: {
+export default function BrandOfferLink({ model, lang, manufacturerUrl, position, slot }: {
   model: string
   lang: string
   manufacturerUrl?: string
   position?: number
+  slot: string
 }) {
   const page = usePathname()
-  const offer = brandOfferFor(model, lang, page, manufacturerUrl)
+  const placement = position ? slot + '_' + position : slot
+  const offer = brandOfferFor(model, lang, page, manufacturerUrl, placement)
   if (!offer) return null
   return (
     <div data-brand-offer={offer.store} className="mt-2 flex flex-col items-start gap-1">
@@ -20,6 +22,7 @@ export default function BrandOfferLink({ model, lang, manufacturerUrl, position 
         target="_blank"
         rel="sponsored nofollow noopener noreferrer"
         data-aff-placement="brand_offer"
+        data-awin-slot={placement}
         aria-label={offer.button + ': ' + model + (offer.variant ? ' (' + offer.variant + ')' : '')}
         onClick={() => trackAffiliateClick({
           asin: '', productName: model, position, lang, placement: 'brand_offer', location: 'brand_offer', url: offer.url,

@@ -69,9 +69,15 @@ describe('POST /api/click', () => {
     await POST(request)
     const line = loggedLine()
     expect(Object.keys(line).sort()).toEqual(
-      ['articleSlug', 'at', 'event', 'lang', 'market', 'model', 'path', 'placement', 'store', 'targetStore', 'country', 'surface', 'tag'].sort(),
+      ['articleSlug', 'at', 'event', 'lang', 'market', 'model', 'path', 'placement', 'conversionPlacement', 'store', 'targetStore', 'country', 'surface', 'tag'].sort(),
     )
     expect(JSON.stringify(line)).not.toMatch(/9\.9\.9\.9|Mozilla|session/)
+  })
+
+  it('records a numbered verdict without changing its reporting group', async () => {
+    const res = await POST(makeRequest({ ...valid, placement: 'quick_answer', position: 2, surface: 'verdict' }))
+    expect(res.status).toBe(204)
+    expect(loggedLine()).toMatchObject({ placement: 'quick_answer', conversionPlacement: 'verdict_2', surface: 'verdict' })
   })
 
   it('separates the link host, intended store and visitor country on a UK article', async () => {

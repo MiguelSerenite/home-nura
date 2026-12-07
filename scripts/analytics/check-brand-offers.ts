@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { chromium, type Page } from '@playwright/test'
 import { AWIN_PUBLISHER_ID, BRAND_PROGRAMMES } from '@/lib/merchant-offers/types'
+import { awinClickref } from '@/lib/merchant-offers/awin-clickref'
 import { BASE_URL } from '@/lib/seo'
 
 const DIST = '.next/server/app'
@@ -28,17 +29,17 @@ function offersIn(html: string) {
   return [...html.matchAll(/<a\b[^>]*data-aff-placement="brand_offer"[^>]*>/g)]
     .map(([anchor]) => {
       const match = anchor.match(/\shref="([^"]+)"/)
-      if (!match || !/rel="[^"]*\bsponsored\b[^"]*\bnofollow\b/.test(anchor)) {
+      const slot = anchor.match(/\sdata-awin-slot="([a-z0-9_-]+)"/)?.[1]
+      if (!match || !slot || !/rel="[^"]*\bsponsored\b[^"]*\bnofollow\b/.test(anchor)) {
         throw new Error('Invalid brand offer anchor')
       }
-      return new URL(match[1].replace(/&amp;/g, '&'))
+      return { link: new URL(match[1].replace(/&amp;/g, '&')), slot }
     })
 }
 
-function checkedDestination(link: URL, path: string, lang: keyof typeof BRAND_PROGRAMMES) {
+function checkedDestination(link: URL, path: string, lang: keyof typeof BRAND_PROGRAMMES, slot: string) {
   const programme = BRAND_PROGRAMMES[lang]
-  const slug = path.split('/').filter(Boolean).slice(1).at(-1) ?? 'accueil'
-  const clickref = 'homenura_' + lang + '_' + slug.replace(/[^a-zA-Z0-9_-]/g, '-')
+  const clickref = awinClickref(lang, path, slot)
   const query = link.searchParams
   if (link.origin !== 'https://www.awin1.com' || link.pathname !== '/cread.php' ||
     query.get('awinmid') !== programme.advertiserId || query.get('awinaffid') !== AWIN_PUBLISHER_ID ||
@@ -79,8 +80,8 @@ async function main() {
       const offers = offersIn(await readFile(file, 'utf8'))
       if (!offers.length) continue
       anchors += offers.length
-      pages.set(path, offers.map((offer) => offer.href).sort())
-      for (const offer of offers) destinations.add(checkedDestination(offer, path, lang))
+      pages.set(path, offers.map(({ link }) => link.href).sort())
+      for (const { link, slot } of offers) destinations.add(checkedDestination(link, path, lang, slot))
     }
   }
   if (!anchors) throw new Error('The local build did not render any brand offers')
@@ -92,7 +93,7 @@ async function main() {
       await page.route('**/_vercel/insights/**', (route) => route.abort())
       for (const [path, expected] of pages) {
         const response = await productionResponse(page, path)
-        const live = offersIn(await response.text()).map((offer) => offer.href).sort()
+        const live = offersIn(await response.text()).map(({ link }) => link.href).sort()
         if (response.status() !== 200 || JSON.stringify(live) !== JSON.stringify(expected)) {
           throw new Error('Production incompatible pour ' + path + ' (HTTP ' + response.status() + ')')
         }

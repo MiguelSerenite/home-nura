@@ -1,5 +1,7 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
+import { awinClickref } from '@/lib/merchant-offers/awin-clickref'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { CoolblueOffer as Offer } from '@/lib/merchant-offers/types'
 
@@ -24,6 +26,7 @@ export default function CoolblueOffer({
   model,
   lang,
   position,
+  slot = 'pick',
   className = '',
 }: {
   /** The model's offers for this page's locale, one per merchant (table order). */
@@ -32,48 +35,56 @@ export default function CoolblueOffer({
   model: string
   lang: string
   position?: number
+  slot?: string
   className?: string
 }) {
+  const page = usePathname()
+  const placement = position ? slot + '_' + position : slot
   return (
     <>
-      {offers.map((offer) => (
-        <div
-          key={offer.merchant}
-          className={`rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 ${className}`}
-          data-merchant="coolblue"
-          data-store={offer.store}
-          data-offer-only={offer.onlyCountry}
-          data-offer-except={offer.exceptCountries}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <p className="text-sm text-slate-700">
-              <span className="font-semibold text-slate-900">{offer.priceText}</span> {offer.atStore}
-            </p>
-            <a
-              href={offer.url}
-              target="_blank"
-              rel="sponsored nofollow noopener noreferrer"
-              data-aff-placement="coolblue_offer"
-              onClick={() =>
-                trackAffiliateClick({
-                  asin: '',
-                  productName: model,
-                  priceNumeric: offer.price,
-                  position,
-                  location: 'coolblue_offer',
-                  lang,
-                  placement: 'coolblue_offer',
-                  url: offer.url,
-                })
-              }
-              className="inline-flex min-h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-100"
-            >
-              {offer.button} →
-            </a>
+      {offers.map((offer) => {
+        const url = new URL(offer.url)
+        if (page) url.searchParams.set('clickref', awinClickref(lang, page, placement))
+        const href = url.href
+        return (
+          <div
+            key={offer.merchant}
+            className={`rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 ${className}`}
+            data-merchant="coolblue"
+            data-store={offer.store}
+            data-offer-only={offer.onlyCountry}
+            data-offer-except={offer.exceptCountries}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <p className="text-sm text-slate-700">
+                <span className="font-semibold text-slate-900">{offer.priceText}</span> {offer.atStore}
+              </p>
+              <a
+                href={href}
+                target="_blank"
+                rel="sponsored nofollow noopener noreferrer"
+                data-aff-placement="coolblue_offer"
+                onClick={() =>
+                  trackAffiliateClick({
+                    asin: '',
+                    productName: model,
+                    priceNumeric: offer.price,
+                    position,
+                    location: 'coolblue_offer',
+                    lang,
+                    placement: 'coolblue_offer',
+                    url: href,
+                  })
+                }
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-100"
+              >
+                {offer.button} →
+              </a>
+            </div>
+            <p className="mt-1 text-[11px] leading-snug text-slate-500">{offer.note}</p>
           </div>
-          <p className="mt-1 text-[11px] leading-snug text-slate-500">{offer.note}</p>
-        </div>
-      ))}
+        )
+      })}
     </>
   )
 }

@@ -168,7 +168,7 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
         >
           {labels.button} →
         </a>
-        <BrandOfferLink model={p.title} lang={lang} position={1} />
+        <BrandOfferLink model={p.title} lang={lang} position={1} slot="model" />
         <PhotoCredits photos={[p.visual.photo]} lang={lang} className="mt-3 text-[11px] leading-snug text-slate-600" />
         <AmazonDisclosure lang={lang} note={labels.disclosure} className="mt-3 text-xs text-slate-600" />
       </div>
@@ -213,7 +213,7 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
             >
               {labels.button} →
             </a>
-            <BrandOfferLink model={p.title} lang={lang} position={i + 1} />
+            <BrandOfferLink model={p.title} lang={lang} position={i + 1} slot="bottom-card" />
           </div>
         ))}
       </div>

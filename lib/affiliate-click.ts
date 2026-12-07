@@ -104,6 +104,7 @@ export interface AffiliateClickBeacon {
   lang: string
   placement: ClickPlacement
   surface?: ClickSurface
+  position?: number
   model: string
   /** Store host the link points to ("amazon.fr", "amazon.it", "coolblue.de"…). */
   store: string
@@ -118,6 +119,7 @@ export interface AffiliateClick {
   market: AmazonMarketCode
   placement: ClickPlacement
   surface: ClickSurface | null
+  position?: number
   model: string
   store: string
   tag: string
@@ -192,7 +194,7 @@ export function tagOf(url: string): string | null {
 /** The click if `body` is a valid beacon, else null. Fields outside the beacon are ignored, never logged. */
 export function parseAffiliateClick(body: unknown): AffiliateClick | null {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) return null
-  const { path, lang, placement, surface, model, store, tag } = body as Record<string, unknown>
+  const { path, lang, placement, surface, position, model, store, tag } = body as Record<string, unknown>
 
   if (!isSitePath(path)) return null
   if (!isOneOf<Lang>(lang, LANGS)) return null
@@ -214,6 +216,7 @@ export function parseAffiliateClick(body: unknown): AffiliateClick | null {
     market: affiliateTarget(store, tag)?.market ?? AMAZON_MARKETS[lang].market,
     placement,
     surface: clickSurface,
+    ...(typeof position === 'number' && Number.isInteger(position) && position >= 1 && position <= 100 ? { position } : {}),
     model: modelName,
     store,
     tag,
@@ -224,4 +227,13 @@ export function parseAffiliateClick(body: unknown): AffiliateClick | null {
 export function articleSlugOf(path: string): string | null {
   const match = path.match(/^\/[a-z]{2}\/blog\/([a-z0-9-]+)\/?$/)
   return match ? match[1] : null
+}
+
+/** Exact conversion position while keeping historical placement and surface dimensions. */
+export function conversionPlacement(click: AffiliateClick): string {
+  const { placement, position } = click
+  if (placement === 'quick_answer' && position) return 'verdict_' + position
+  if ((placement === 'card' || placement === 'product_block') && position) return 'card_' + position
+  if (placement === 'sticky_bar') return 'sticky'
+  return placement
 }

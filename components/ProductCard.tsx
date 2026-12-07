@@ -58,7 +58,7 @@ export default async function ProductCard({ name, priceNumeric, visual, affiliat
           {buyButtonText || 'Voir sur Amazon'}
         </AffiliateLink>
         {offers && offers.length > 0 && (
-          <CoolblueOfferSlot offers={offers} model={name} lang={lang} position={position} className="mt-3" />
+          <CoolblueOfferSlot offers={offers} model={name} lang={lang} position={position} slot="card" className="mt-3" />
         )}
       </div>
     </div>

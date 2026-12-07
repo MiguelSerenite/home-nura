@@ -215,6 +215,7 @@ export function trackAffiliateClick(input: {
     lang: input.lang,
     placement: input.placement,
     surface: input.surface,
+    position: input.position,
     model: input.productName,
     store,
     tag,

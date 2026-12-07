@@ -841,7 +841,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
                   {dict.buy_button}
                 </AffiliateLink>
                 {offers[product.title] && (
-                  <CoolblueOfferSlot offers={offers[product.title]} model={product.title} lang={lang} position={i + 1} className="mt-3" />
+                  <CoolblueOfferSlot offers={offers[product.title]} model={product.title} lang={lang} position={i + 1} slot="guide-card" className="mt-3" />
                 )}
               </div>
             </div>

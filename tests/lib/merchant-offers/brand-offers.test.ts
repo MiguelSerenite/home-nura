@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { awinClickref } from '@/lib/merchant-offers/awin-clickref'
 import { brandOfferFor } from '@/lib/merchant-offers/brand-offers'
 import { merchantStoreOf } from '@/lib/merchant-offers/types'
 import { parseAffiliateClick, tagOf } from '@/lib/affiliate-click'
@@ -11,10 +12,19 @@ describe('brand offers', () => {
     expect(Object.fromEntries(url.searchParams)).toEqual({
       awinmid: '32299',
       awinaffid: '1255925',
-      clickref: 'homenura_it_ninja-vs-philips-quel-choisir',
+      clickref: 'homenura_it_ninja-vs-philips-quel-choisir_pick',
       ued: 'https://www.sharkninja.it/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html',
     })
     expect(merchantStoreOf(offer.url)).toBe('sharkninja.it')
+  })
+
+  it('keeps long pages and individual verdict rows distinct within the Awin reporting limit', () => {
+    const path = '/fr/blog/comparatif-camera-surveillance-exterieure'
+    const first = awinClickref('fr', path, 'verdict_1')
+    expect(first).toHaveLength(50)
+    expect(first).toMatch(/_verdict_1$/)
+    expect(awinClickref('fr', path, 'verdict_2')).not.toBe(first)
+    expect(awinClickref('fr', path + '-sans-abonnement', 'verdict_1')).not.toBe(first)
   })
 
   it('gives the exact kit the guide describes and attributes the click to eufy France', () => {

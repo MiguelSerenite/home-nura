@@ -9,7 +9,9 @@ Le lot conversion prioritaire ajoute des liens profonds via l’éditeur Awin 12
 
 Les correspondances exactes figurent dans lib/merchant-offers/brand-offers.ts. AF500EU, SL400EU et SL451EU sont des fiches différentes. Le kit eufyCam S3 Pro inclut la HomeBase S380. L’offre SoloCam S340 cible la version correspondant au modèle décrit, pas la révision S340 sans eMMC. Le catalogue français consulté et les recommandations actuelles ne fournissent pas de fiche de serrure eufy française correspondante. Aucun lien eufy n’a été ajouté sur la seule base d’une mention de marque.
 
-Le lien Awin contient awinmid, awinaffid, le paramètre ued de la fiche officielle et le clickref homenura_<langue>_<page>. Les événements de ces boutons portent placement=brand_offer et merchant dans Vercel Web Analytics. Les logs internes gardent le pays, la boutique et l’identifiant éditeur. Les autres emplacements conservent leurs dimensions de suivi.
+Le lien Awin contient awinmid, awinaffid et le paramètre ued de la fiche officielle. Le clickref identifie la langue, la page et l’emplacement, par exemple `homenura_it_ninja-vs-philips-quel-choisir_verdict_1`. Une empreinte du chemin distingue les slugs longs en respectant les 50 caractères du rapport Awin. Coolblue conserve le lien et la fiche transmis par le flux, avec un clickref du même format. [Documentation ClickRef d’Awin](https://success.awin.com/articles/en_US/Knowledge/What-is-click-reference-and-what-can-I-use-this-for)
+
+Les boutons Ninja et eufy gardent placement=brand_offer et merchant dans Vercel Web Analytics. Le journal interne conserve également le pays, la boutique et l’identifiant éditeur. Son champ conversionPlacement distingue les rangs du verdict (verdict_1, verdict_2…), les cartes (card_1, card_2…), table et sticky. Les dimensions des rapports existants restent disponibles.
 
 ## Contrôle local du 7 décembre
 

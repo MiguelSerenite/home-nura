@@ -1,3 +1,4 @@
+import { awinClickref } from './awin-clickref'
 import { AWIN_PUBLISHER_ID, BRAND_PROGRAMMES } from './types'
 
 type BrandLocale = keyof typeof BRAND_PROGRAMMES
@@ -51,7 +52,7 @@ function brandLocale(lang: string): lang is BrandLocale {
   return lang === 'fr' || lang === 'it'
 }
 
-export function brandOfferFor(model: string, lang: string, pagePath: string | null, manufacturerUrl?: string) {
+export function brandOfferFor(model: string, lang: string, pagePath: string | null, manufacturerUrl?: string, placement = 'pick') {
   if (!brandLocale(lang) || !pagePath) return null
   const prefix = '/' + lang
   if (pagePath !== prefix && !pagePath.startsWith(prefix + '/')) return null
@@ -63,8 +64,7 @@ export function brandOfferFor(model: string, lang: string, pagePath: string | nu
     : PRODUCTS[lang].find(({ names }) => names.some((name) => modelKey(name) === modelName))
   if (!product) return null
   const destination = 'https://' + programme.host + product.path
-  const slug = pagePath.split('/').filter(Boolean).slice(1).at(-1) ?? 'accueil'
-  const clickref = 'homenura_' + lang + '_' + slug.replace(/[^a-zA-Z0-9_-]/g, '-')
+  const clickref = awinClickref(lang, pagePath, placement)
   const query = new URLSearchParams({ awinmid: programme.advertiserId, awinaffid: AWIN_PUBLISHER_ID, clickref, ued: destination })
   return { ...programme, variant: product.variant, url: 'https://www.awin1.com/cread.php?' + query.toString(), destination }
 }

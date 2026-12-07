@@ -79,7 +79,7 @@ export default function CatalogCards({
               >
                 {ui.button} →
               </a>
-              <CoolblueOfferSlot offers={offers?.[entry.name]} model={entry.name} lang={lang} position={i + 1} className="mt-3" />
+              <CoolblueOfferSlot offers={offers?.[entry.name]} model={entry.name} lang={lang} position={i + 1} slot="catalog" className="mt-3" />
             </div>
           </li>
         )
