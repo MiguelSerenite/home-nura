@@ -35,7 +35,7 @@ describe('Christmas exact offers', () => {
     const prices = Object.fromEntries(models.map(([asin, amount], index) => [
       asin, {
         ...bulbPrice, href: picks[index].url, amount, displayAmount: amount + ' €',
-        checkedAt: index === 5 ? new Date(now - 900000).toISOString() : bulbPrice.checkedAt,
+        checkedAt: index === 5 ? new Date(now - 60 * 60 * 1000).toISOString() : bulbPrice.checkedAt,
       },
     ]))
     expect(christmasBudgetPicks(picks, [picks[0]], 'it', prices, now)

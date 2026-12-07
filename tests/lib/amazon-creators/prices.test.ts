@@ -58,8 +58,14 @@ it('rejects expired, malformed and future timestamps even if a cache returns the
 describe('Creators API prices for Christmas', () => {
   beforeEach(() => {
     vi.resetModules()
-    cache.get.mockReset().mockResolvedValue(undefined)
-    cache.set.mockReset().mockResolvedValue(undefined)
+    const values = new Map<string, { value: unknown; expires: number }>()
+    cache.get.mockReset().mockImplementation(async (key: string) => {
+      const row = values.get(key)
+      return row && row.expires > Date.now() ? row.value : undefined
+    })
+    cache.set.mockReset().mockImplementation(async (key: string, value: unknown, { ttl }: { ttl: number }) => {
+      values.set(key, { value, expires: Date.now() + ttl * 1000 })
+    })
     vi.stubEnv('AMAZON_CREATORS_CREDENTIAL_ID', 'fixture-id')
     vi.stubEnv('AMAZON_CREATORS_CREDENTIAL_SECRET', 'fixture-secret')
     vi.stubEnv('AMAZON_CREATORS_CREDENTIAL_VERSION', '3.2')
@@ -123,7 +129,7 @@ describe('Creators API prices for Christmas', () => {
     expect(request.mock.calls.slice(1).map(([, init]) => JSON.parse(String(init?.body)).itemIds.length)).toEqual([10, 1])
     expect(JSON.parse(String(request.mock.calls[1][1]?.body))).toMatchObject({ marketplace: 'www.amazon.it', partnerTag: 'homenurait-21' })
     expect(request.mock.calls[1][1]?.headers).toMatchObject({ 'x-marketplace': 'www.amazon.it' })
-    expect(cache.set).toHaveBeenCalledWith(expect.stringContaining('it:homenurait-21'), first, { ttl: PRICE_MAX_AGE_SECONDS })
+    expect(cache.set).toHaveBeenCalledWith('asin:it:homenurait-21:B000000000', first.B000000000, { ttl: 3600 })
   })
 
   it('diagnoses a failed token request without reading the raw error body', async () => {
@@ -138,7 +144,7 @@ describe('Creators API prices for Christmas', () => {
       ['[amazon-creators] token HTTP', 401],
     ])
     expect(body).not.toHaveBeenCalled()
-    expect(cache.set).toHaveBeenCalledWith(expect.stringContaining('fr:homenuraen05-21'), {}, { ttl: 60 })
+    expect(cache.set).toHaveBeenCalledWith(`miss:fr:homenuraen05-21:${ASIN}`, true, { ttl: 60 })
   })
 
   it('logs only HTTP codes for GetItems and keeps prices hidden on rejection', async () => {
@@ -153,9 +159,71 @@ describe('Creators API prices for Christmas', () => {
     expect(log.mock.calls).toEqual([
       ['[amazon-creators] configuration', 'configured'],
       ['[amazon-creators] token HTTP', 200],
-      ['[amazon-creators] getItems', 'fr', 'HTTP', 403],
+      [expect.stringMatching(/^\[amazon-creators\] getItems market=fr hour=\S+ calls=1 http200=0 http429=0 status=403$/)],
     ])
     expect(body).not.toHaveBeenCalled()
-    expect(cache.set).toHaveBeenCalledWith(expect.stringContaining('fr:homenuraen05-21'), {}, { ttl: 60 })
+    expect(cache.set).toHaveBeenCalledWith(`miss:fr:homenuraen05-21:${ASIN}`, true, { ttl: 60 })
+  })
+
+  it('shares offers across pages and skips the rest of the batch on 429', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(NOW))
+    const initial = Date.now()
+    const warmOffer = { href: FR_LINK, amount: 149.23, displayAmount: '149,23 €', checkedAt: NOW }
+    await cache.set(`asin:fr:homenuraen05-21:${ASIN}`, warmOffer, { ttl: 3600 })
+    const fetchAmazon = vi.fn(async (_url: string, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body))
+      if (body.grant_type) return Response.json({ access_token: 'fixture-token', expires_in: 3600 })
+      if (body.marketplace === 'www.amazon.it') return Response.json({ itemsResult: { items: [item(ASIN, IT_LINK)] } })
+      return new Response('private-fixture', { status: 429 })
+    })
+    vi.stubGlobal('fetch', fetchAmazon)
+    const log = vi.spyOn(console, 'info').mockImplementation(() => {})
+    const { christmasAmazonPrices } = await import('@/lib/amazon-creators/client')
+    const links = Array.from({ length: 11 }, (_, i) => FR_LINK.replace(ASIN, `B${String(i).padStart(9, '0')}`))
+    expect(await christmasAmazonPrices('fr', [FR_LINK, ...links])).toEqual({ [ASIN]: warmOffer })
+    expect(fetchAmazon).toHaveBeenCalledTimes(2)
+    expect(log).toHaveBeenCalledWith('[amazon-creators] getItems market=fr hour=2026-12-07T10:00Z calls=1 http200=0 http429=1 status=429')
+    expect(await christmasAmazonPrices('fr', [FR_LINK, links[0]])).toEqual({ [ASIN]: warmOffer })
+    expect(fetchAmazon).toHaveBeenCalledTimes(2)
+
+    const italian = christmasAmazonPrices('it', [IT_LINK])
+    await vi.advanceTimersByTimeAsync(1050)
+    expect(await italian).toHaveProperty(ASIN)
+    expect(fetchAmazon).toHaveBeenCalledTimes(3)
+
+    vi.setSystemTime(initial + 5 * 60 * 1000)
+    // A cold runtime instance honors the previous five-minute regional state.
+    vi.resetModules()
+    const coldRuntime = await import('@/lib/amazon-creators/client')
+    expect(await coldRuntime.christmasAmazonPrices('fr', [FR_LINK, links[1]])).toEqual({ [ASIN]: warmOffer })
+    expect(cache.set).toHaveBeenCalledWith('quota:fr', { delay: 600_000, until: initial + 900_000 }, { ttl: 4200 })
+    expect(fetchAmazon).toHaveBeenCalledTimes(5)
+    vi.setSystemTime(initial + 14 * 60 * 1000)
+    expect(await coldRuntime.christmasAmazonPrices('fr', [FR_LINK, links[2]])).toEqual({ [ASIN]: warmOffer })
+    expect(fetchAmazon).toHaveBeenCalledTimes(5)
+    vi.setSystemTime(initial + 3600 * 1000)
+    expect(await coldRuntime.christmasAmazonPrices('fr', [FR_LINK])).toEqual({})
+  })
+
+  it('honors a longer Retry-After and rate-limit codes returned with HTTP 200', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(NOW))
+    const initial = Date.now()
+    const fetchAmazon = vi.fn()
+      .mockResolvedValueOnce(Response.json({ access_token: 'fixture-token', expires_in: 3600 }))
+      .mockResolvedValueOnce(new Response('private-fixture', { status: 503, headers: { 'Retry-After': '480' } }))
+      .mockResolvedValueOnce(Response.json({ errors: [{ code: 'TooManyRequests', message: 'private-fixture' }] }))
+    vi.stubGlobal('fetch', fetchAmazon)
+    const { christmasAmazonPrices } = await import('@/lib/amazon-creators/client')
+    expect(await christmasAmazonPrices('fr', [FR_LINK])).toEqual({})
+    expect(cache.set).toHaveBeenCalledWith('quota:fr', { delay: 300_000, until: initial + 480_000 }, { ttl: 4080 })
+    vi.setSystemTime(initial + 479_999)
+    expect(await christmasAmazonPrices('fr', [FR_LINK])).toEqual({})
+    expect(fetchAmazon).toHaveBeenCalledTimes(2)
+    vi.setSystemTime(initial + 480_000)
+    expect(await christmasAmazonPrices('fr', [FR_LINK])).toEqual({})
+    expect(cache.set).toHaveBeenCalledWith('quota:fr', { delay: 600_000, until: initial + 1_080_000 }, { ttl: 4200 })
+    expect(fetchAmazon).toHaveBeenCalledTimes(3)
   })
 })

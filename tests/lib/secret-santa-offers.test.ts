@@ -40,7 +40,7 @@ describe('Secret Santa verified offers', () => {
     { amount: 0 },
     { title: 'TempPro TP50' },
     { title: undefined },
-    { checkedAt: '2026-12-07T09:45:00Z' },
+    { checkedAt: '2026-12-07T09:00:00Z' },
     { href: bulb.url },
     { href: secretSantaCandidates('fr')[0].url },
   ])('leaves out offers that cannot qualify for under €20 (%j)', (override) => {
