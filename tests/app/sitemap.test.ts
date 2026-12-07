@@ -4,6 +4,7 @@ import { getAllArticles } from '@/lib/blog'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { describe, it, expect, vi } from 'vitest'
 import { GIFT_GUIDES, giftGuidePath } from '@/lib/gift-guides'
+import { CHRISTMAS_PARENTS_LOCALES, CHRISTMAS_PARENTS_PATH, CHRISTMAS_PARENTS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-parents'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH, CHRISTMAS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-gifts'
 import { SECRET_SANTA_GUIDES, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
 import { renderSitemapView, sitemapEntriesForView } from '@/lib/sitemap-views'
@@ -30,6 +31,7 @@ const PARTIAL_PATHS = [
   ...BLACK_FRIDAY_CATEGORIES.filter((c) => blackFridayLocales(c).length < LANGUAGES.length).map((c) => blackFridayPath(c.slug)),
   ...GIFT_GUIDES.map(giftGuidePath),
   CHRISTMAS_PATH,
+  CHRISTMAS_PARENTS_PATH,
   SECRET_SANTA_PATH,
   '/soldes-hiver',
   '/january-deals',
@@ -152,6 +154,17 @@ describe('app/sitemap.ts', () => {
       clock.mockRestore()
     }
   }, 20_000)
+
+  it('lists the parents gift guide in French and Italian with localized alternates', () => {
+    const expected = CHRISTMAS_PARENTS_LOCALES.map((lang) => BASE_URL + '/' + lang + CHRISTMAS_PARENTS_PATH)
+    const parents = entries.filter((entry) => entry.url.endsWith(CHRISTMAS_PARENTS_PATH))
+    expect(parents.map(({ url }) => url)).toEqual(expected)
+    for (const entry of parents) {
+      expect([...new Set(Object.values(entry.alternates?.languages ?? {}))].sort()).toEqual([...expected].sort())
+      expect(entry.lastModified).toEqual(new Date(CHRISTMAS_PARENTS_REVIEW_DATE))
+    }
+    expect(sitemapEntriesForView(parents, 'cadeaux')).toHaveLength(2)
+  })
 
   it('lists every published Secret Santa route and only its actual locale alternates', () => {
     expect(SECRET_SANTA_GUIDES.map(({ lang }) => lang).sort()).toEqual([...SECRET_SANTA_LOCALES].sort())

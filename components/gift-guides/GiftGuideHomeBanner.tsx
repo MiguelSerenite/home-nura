@@ -7,12 +7,14 @@
 
 import Link from 'next/link'
 import { giftGuidePath, homeGiftGuidesFor } from '@/lib/gift-guides'
+import { getChristmasParentsGuide } from '@/lib/gift-guides/copy/christmas-parents'
 import { getChristmasGuideInSeason } from '@/lib/gift-guides/copy/christmas-gifts'
 import { resolveLang } from '@/lib/i18n'
 
 export function GiftGuideHomeBanner({ lang }: { lang: string }) {
   const safeLang = resolveLang(lang)
   const christmas = getChristmasGuideInSeason(safeLang)
+  const parents = christmas && getChristmasParentsGuide(safeLang)
   const guides = [...(christmas ? [christmas] : []), ...homeGiftGuidesFor(safeLang)]
   if (guides.length === 0) return null
   return (
@@ -27,6 +29,11 @@ export function GiftGuideHomeBanner({ lang }: { lang: string }) {
             >
               {guide.h1} →
             </Link>
+            {parents && guide.slug === christmas?.slug && (
+              <Link href={`/${safeLang}${giftGuidePath(parents)}`} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-100 underline underline-offset-4">
+                {parents.label} →
+              </Link>
+            )}
           </li>
         ))}
       </ul>

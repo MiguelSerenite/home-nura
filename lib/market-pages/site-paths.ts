@@ -11,7 +11,7 @@ import { getAllArticles } from '@/lib/blog'
 import { blackFridayPath, getBlackFridayPages } from '@/lib/black-friday'
 import { giftGuidePath, giftGuidesFor } from '@/lib/gift-guides'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH } from '@/lib/gift-guides/copy/christmas-gifts'
-import { SECRET_SANTA_LOCALES, SECRET_SANTA_PATH } from '@/lib/i18n'
+import { CHRISTMAS_PARENTS_LOCALES, CHRISTMAS_PARENTS_PATH, SECRET_SANTA_LOCALES, SECRET_SANTA_PATH } from '@/lib/i18n'
 import {
   PROBLEMS,
   categoryPath,
@@ -77,6 +77,7 @@ function sharedPages(lang: Lang): [string, string | null][] {
     // Gift guides: one locale each (Sinterklaas, Boxing Day, Reyes).
     ...giftGuidesFor(lang).map((guide): [string, string] => [giftGuidePath(guide), guide.label]),
     ...((CHRISTMAS_LOCALES as readonly Lang[]).includes(lang) ? [[CHRISTMAS_PATH, null] as [string, null]] : []),
+    ...((CHRISTMAS_PARENTS_LOCALES as readonly Lang[]).includes(lang) ? [[CHRISTMAS_PARENTS_PATH, null] as [string, null]] : []),
     ...((SECRET_SANTA_LOCALES as readonly Lang[]).includes(lang) ? [[SECRET_SANTA_PATH, null] as [string, null]] : []),
   ]
 }

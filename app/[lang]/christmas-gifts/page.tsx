@@ -9,6 +9,7 @@ import { getCategoryGuides } from '@/lib/catalog/category-guides'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import GiftGuidePage from '@/components/gift-guides/GiftGuidePage'
 import { CHRISTMAS_GUIDES, CHRISTMAS_LOCALES, CHRISTMAS_PATH, type ChristmasLocale } from '@/lib/gift-guides/copy/christmas-gifts'
+import { CHRISTMAS_PARENTS_PATH, getChristmasParentsGuide } from '@/lib/gift-guides/copy/christmas-parents'
 import { getSecretSantaGuide, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
 import { christmasPriceLinks } from '@/lib/gift-guides/christmas-offers'
 import { secretSantaCandidates } from '@/lib/gift-guides/secret-santa-offers'
@@ -40,6 +41,7 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
   const guide = getGuide((await params).lang)
   if (!guide) notFound()
   const exchange = getSecretSantaGuide(guide.lang)
+  const parents = getChristmasParentsGuide(guide.lang)
   const recipients = guide.cards.map(({ category }) => ({
     category,
     picks: getCategoryGuides(category, guide.lang).picks.filter((pick) => pick.url).map((pick) =>
@@ -78,6 +80,13 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
           </Link>
         )}
       </section>
+      {parents && (
+        <div className="mx-auto max-w-5xl px-4 pb-10 md:px-6">
+          <Link href={`/${guide.lang}${CHRISTMAS_PARENTS_PATH}`} className="block rounded-2xl border border-slate-200 bg-slate-50 p-5 font-semibold text-slate-900 hover:text-brand-700">
+            {parents.label} →
+          </Link>
+        </div>
+      )}
       <section aria-labelledby="gift-delivery" className="mx-auto max-w-6xl px-4 pb-12 md:px-6">
         <h2 id="gift-delivery" className="mb-2 text-xl font-bold text-slate-900">{guide.deliveryHeading}</h2>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-700">{guide.delivery}</p>

@@ -52,6 +52,8 @@ const HERO_EDITION: Record<Lang, string> = {
  */
 const HOME_UPDATED_ISO: Partial<Record<Lang, string>> = {
   pl: '2026-11-01',
+  fr: '2026-12-07',
+  it: '2026-12-07',
 }
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {

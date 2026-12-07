@@ -122,3 +122,21 @@ test('desktop and mobile navigation switch to the localized guide on 26 December
     await expect(nav.locator('a[href*="/black-friday"]')).toHaveCount(0)
   }
 })
+
+test('the parents guide is linked from the Christmas hub and home, with paired canonicals', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  for (const lang of ['fr', 'it']) {
+    const hub = '/' + lang + '/christmas-gifts'
+    const parents = hub + '/parents'
+    expect((await page.goto(hub))?.status()).toBe(200)
+    await expect(page.locator(`main a[href="${parents}"]`)).toHaveCount(1)
+    expect((await page.goto('/' + lang))?.status()).toBe(200)
+    if (getChristmasGuideInSeason(lang)) await expect(page.locator(`main a[href="${parents}"]`)).toHaveCount(1)
+    expect((await page.goto(parents))?.status()).toBe(200)
+    await expect(page.locator('h1')).toHaveCount(1)
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://homenura.com' + parents)
+    await expect(page.locator('main table tbody tr')).toHaveCount(9)
+    await expect(page.locator(`main a[href="${hub}"]`).first()).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  }
+})

@@ -27,6 +27,7 @@ import {
   smartKitchenCategoryImages,
 } from '@/lib/sitemap-images'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH, CHRISTMAS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-gifts'
+import { CHRISTMAS_PARENTS_LOCALES, CHRISTMAS_PARENTS_PATH, CHRISTMAS_PARENTS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-parents'
 import { SECRET_SANTA_GUIDES, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
 import { JANUARY_FIRST_PUBLICATION } from '@/lib/gift-guides/copy/january-2027'
 import { januaryGuidesArePublished } from '@/lib/gift-guides/seasonal-dates'
@@ -154,7 +155,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   }
 
-  const homes = localized('', LANGUAGES, { lastModified: new Date(today), changeFrequency: 'weekly', priority: 1.0 })
+  const homes = localized('', LANGUAGES, { lastModified: new Date(today), changeFrequency: 'weekly', priority: 1.0 }).map((entry) => (
+    CHRISTMAS_PARENTS_LOCALES.some((lang) => entry.url === `${BASE_URL}/${lang}`) && today < CHRISTMAS_PARENTS_REVIEW_DATE
+      ? { ...entry, lastModified: new Date(CHRISTMAS_PARENTS_REVIEW_DATE) }
+      : entry
+  ))
   const entries: MetadataRoute.Sitemap = [
     // The entry page (/): the country choice, x-default of the home pages,
     // in their hreflang cluster.
@@ -248,6 +253,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   entries.push(...localized(CHRISTMAS_PATH, CHRISTMAS_LOCALES, {
     lastModified: new Date(CHRISTMAS_REVIEW_DATE), changeFrequency: 'weekly', priority: 0.7,
+  }))
+
+  entries.push(...localized(CHRISTMAS_PARENTS_PATH, CHRISTMAS_PARENTS_LOCALES, {
+    lastModified: new Date(CHRISTMAS_PARENTS_REVIEW_DATE), changeFrequency: 'weekly', priority: 0.7,
   }))
 
   entries.push(...localized(SECRET_SANTA_PATH, SECRET_SANTA_GUIDES.map(({ lang }) => lang), {

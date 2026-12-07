@@ -96,6 +96,9 @@ export const JANUARY_DEALS_LOCALES = ['en', 'us', 'it', 'de', 'es', 'nl', 'pl', 
 
 export const SECRET_SANTA_PATH = '/christmas-gifts/secret-santa'
 export const SECRET_SANTA_LOCALES = ['us', 'en', 'fr', 'es', 'de', 'it', 'ca'] as const satisfies readonly Lang[]
+export const CHRISTMAS_PARENTS_PATH = '/christmas-gifts/parents'
+export const CHRISTMAS_PARENTS_LOCALES = ['fr', 'it'] as const satisfies readonly Lang[]
+
 
 /**
  * Sections that exist in some locales only, with the page every other
@@ -124,6 +127,7 @@ export const LOCALE_LIMITED_SECTIONS: ReadonlyArray<{ readonly prefix: string; r
   { prefix: '/black-friday/purificateurs-air', langs: ['pl', 'us'], fallback: '/black-friday' },
   { prefix: '/black-friday/detecteurs-fumee-co', langs: ['pl', 'ca'], fallback: '/black-friday' },
   { prefix: '/black-friday/bornes-recharge-ve', langs: ['sv'], fallback: '/black-friday' },
+  { prefix: CHRISTMAS_PARENTS_PATH, langs: CHRISTMAS_PARENTS_LOCALES, fallback: '/christmas-gifts' },
   { prefix: SECRET_SANTA_PATH, langs: SECRET_SANTA_LOCALES, fallback: '/christmas-gifts' },
   { prefix: '/soldes-hiver', langs: ['fr'], fallback: '' },
   { prefix: '/january-deals', langs: JANUARY_DEALS_LOCALES, fallback: '' },
