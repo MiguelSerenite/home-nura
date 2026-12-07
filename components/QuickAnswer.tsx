@@ -56,6 +56,7 @@ export default function QuickAnswer({
   compact = false,
   offers,
   regionalOffers,
+  priorityOffer = false,
 }: {
   question: string
   picks: QuickAnswerPick[]
@@ -70,14 +71,17 @@ export default function QuickAnswer({
   /** Coolblue offers keyed by pick model (lib/merchant-offers): /nl, /de and /fr (Belgian visitors) only. */
   offers?: CoolblueOffers
   regionalOffers?: RegionalArticleOfferGroups
+  priorityOffer?: boolean
 }) {
   if (picks.length === 0) return null
   const labels = LABELS[lang] ?? LABELS.fr
   if (compact) return <CompactQuickAnswer {...{ question, picks, lang, kicker, placement, location, surface, labels, offers }} />
+  const localOffers = regionalOffers && <RegionalArticleOffers groups={regionalOffers} placement={placement} surface={surface}>{null}</RegionalArticleOffers>
   return (
     <section aria-labelledby="quick-answer-title" className="not-prose my-8 rounded-2xl border-2 border-brand-600 bg-white p-5 md:p-6">
       <p id="quick-answer-title" className="text-xs font-bold uppercase tracking-widest text-brand-700">{kicker ?? labels.title}</p>
       <h2 className="mt-1 text-xl font-bold text-slate-900">{question}</h2>
+      {priorityOffer && localOffers}
       <ol className="mt-4 space-y-4">
         {picks.map((pick, i) => {
           const track = () =>
@@ -131,7 +135,7 @@ export default function QuickAnswer({
           )
         })}
       </ol>
-      {regionalOffers && <RegionalArticleOffers groups={regionalOffers} placement={placement} surface={surface}>{null}</RegionalArticleOffers>}
+      {!priorityOffer && localOffers}
       <AmazonDisclosure lang={lang} note={labels.disclosure} className="mt-4 text-xs text-slate-600" />
     </section>
   )

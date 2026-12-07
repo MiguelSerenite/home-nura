@@ -19,6 +19,8 @@ import { ARTICLE_OFFER_MARKETS, regionalArticleOffers } from '@/lib/blog/regiona
 import MarketAvailabilityNotice from '@/components/MarketAvailabilityNotice'
 import QuickAnswer from '@/components/QuickAnswer'
 import { getQuickAnswer } from '@/lib/blog/quick-answers'
+import { promotesVerdict } from '@/lib/blog/priority-verdicts'
+import ArticleCapacityComparison from '@/components/ArticleCapacityComparison'
 import { splitBeforeNthH2 } from '@/lib/blog/split-content'
 import { getMetaSilo } from '@/lib/catalog'
 import ArticleStickyBuyBar from '@/components/ArticleStickyBuyBar'
@@ -116,6 +118,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const related = getRelatedArticles(article)
   const recommendations = getArticleRecommendations(article, lang)
   const quickAnswer = getQuickAnswer(article, lang)
+  const verdictBeforeImage = quickAnswer !== null && promotesVerdict(lang, slug)
   // Ranked verdict as an ItemList so engines and AI assistants can lift it.
   const quickAnswerSchema = quickAnswer && {
     '@context': 'https://schema.org',
@@ -150,6 +153,19 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         return { market, offers: regionalArticleOffers(picks.map(({ model }) => model), market) }
       })
     : undefined
+  const capacityComparison = verdictBeforeImage && lang !== 'en'
+    ? (quickAnswer?.picks ?? []).flatMap(({ model }) => {
+        const product = topProducts.find(({ title, capacity }) => title === model && capacity)
+        return product ? [product] : []
+      })
+    : []
+  const verdict = quickAnswer && (
+    <>
+      <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(quickAnswerSchema) }} />
+      <QuickAnswer question={quickAnswer.question} picks={quickAnswer.picks} lang={lang} placement="quick_answer"
+        regionalOffers={quickAnswerOffers ?? undefined} priorityOffer={verdictBeforeImage} />
+    </>
+  )
   const ctaNames = topProducts.length > 0
     ? topProducts.map(({ asin, title }) => affiliateModels.find((item) => item.asin === asin)?.name ?? title)
     : citedModels.map(({ name }) => name)
@@ -263,6 +279,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         <header className="mb-10">
           <span className="inline-block px-3 py-1 mb-4 text-xs font-bold text-brand-600 bg-brand-50 rounded-full">{categoryLabel}</span>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 leading-tight">{title}</h1>
+          {verdictBeforeImage && verdict}
           <p className="text-lg sm:text-xl text-slate-600 leading-relaxed mb-6">{excerpt}</p>
 
           {/* Meta */}
@@ -291,17 +308,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 720px"
-              priority
+              priority={!verdictBeforeImage}
             />
           </div>
         )}
 
-        {quickAnswer && !historyFirst && (
-          <>
-            <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(quickAnswerSchema) }} />
-            <QuickAnswer question={quickAnswer.question} picks={quickAnswer.picks} lang={lang} placement="quick_answer" regionalOffers={quickAnswerOffers ?? undefined} />
-          </>
-        )}
+        {!verdictBeforeImage && !historyFirst && verdict}
+        <ArticleCapacityComparison lang={lang} products={capacityComparison} />
         {availabilityNotice && <MarketAvailabilityNotice text={availabilityNotice} />}
 
         {/* Article Content — product block after the 2nd h2, not after the FAQ */}
@@ -314,12 +327,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         </RegionalArticleOffers>
         {contentAfterCta && <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentAfterCta }} />}
 
-        {quickAnswer && historyFirst && (
-          <>
-            <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(quickAnswerSchema) }} />
-            <QuickAnswer question={quickAnswer.question} picks={quickAnswer.picks} lang={lang} placement="quick_answer" regionalOffers={quickAnswerOffers ?? undefined} />
-          </>
-        )}
+        {historyFirst && !verdictBeforeImage && verdict}
 
         {/* FAQ Section */}
         {articleFaq && articleFaq.length > 0 && (
