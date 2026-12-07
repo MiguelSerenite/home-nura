@@ -37,7 +37,6 @@ const PRODUCTS: Record<BrandLocale, readonly Product[]> = {
       'Ninja MAX PRO 6,2 L (AF180EU / AF180EUCP)', 'Ninja AF180EU',
     ], variant: 'AF180EU' },
     { path: '/friggitrice-ad-aria-ninja-dual-zone-max-da-95-l-nero/AF400EU.html', names: ['Ninja AF400EU', 'Ninja Dual Zone MAX 9,5 L (AF400EU)'] },
-    { path: '/friggitrice-ad-aria-ninja-dual-zone-da-76-l/AF300EU.html', names: ['Ninja AF300EU', 'Ninja Dual Zone 7,6 L (AF300EU)'] },
     { path: '/friggitrice-ad-aria-ninja-dual-zone-da-76-l/DZ300EU.html', names: ['Ninja DZ300EU', 'Ninja Dual Zone 7,6 L (DZ300EU)'] },
     { path: '/friggitrice-ad-aria-in-vetro-ninja-crispi-dualzone---blu-cyber/DD102EUBL1.html', names: [
       'Ninja Crispi DualZone (DD102EUBL1)', 'Ninja DD102EUBL1',

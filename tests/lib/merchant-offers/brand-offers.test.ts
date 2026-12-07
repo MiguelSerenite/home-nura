@@ -39,6 +39,15 @@ describe('brand offers', () => {
     })).toMatchObject({ market: 'fr', store: 'fr.eufy.com', tag: 'awin-1255925' })
   })
 
+  it('omits the retired AF300EU brand offer for either name and the former product URL', () => {
+    const path = '/it/guides/migliore-friggitrice-ad-aria-ninja'
+    const retiredUrl = 'https://www.sharkninja.it/friggitrice-ad-aria-ninja-dual-zone-da-76-l/AF300EU.html'
+    expect(brandOfferFor('Ninja AF300EU', 'it', path)).toBeNull()
+    expect(brandOfferFor('Ninja Dual Zone 7,6 L (AF300EU)', 'it', path)).toBeNull()
+    expect(brandOfferFor('Ninja AF300EU', 'it', path, retiredUrl)).toBeNull()
+    expect(brandOfferFor('Ninja DZ300EU', 'it', path)?.destination).toMatch(/\/DZ300EU\.html$/)
+  })
+
   it('respects locale, the exact variant, and the known product URLs', () => {
     expect(brandOfferFor('Ninja AF500EU', 'fr', '/fr/guides/airfryers')).toBeNull()
     expect(brandOfferFor('Ninja AF500EU', 'it', '/fr/guides/airfryers')).toBeNull()
