@@ -47,3 +47,25 @@ it.each([
   const result = await editorialAmazonOffers(PATH, 'fr', [{ name: NAME, url: SEARCH }])
   expect(editorialAmazonOffer(result, NAME, SEARCH)).toBeUndefined()
 })
+
+it('accepts the exact Aqara G4 in the French store and rejects a different generation', async () => {
+  const name = 'Aqara Video Doorbell G4'
+  const href = DETAIL.replace('B0CF8RPX5M', 'B0BPHTL7MG')
+  const model = { name, url: SEARCH }
+  prices.mockResolvedValueOnce({ B0BPHTL7MG: { ...OFFER, href, title: 'Aqara G410 avec carillon' } })
+  expect(editorialAmazonOffer(await editorialAmazonOffers(PATH, 'fr', [model]), name, SEARCH)).toBeUndefined()
+  prices.mockResolvedValueOnce({ B0BPHTL7MG: { ...OFFER, href, title: 'Aqara Sonnette Vidéo G4 avec Carillon' } })
+  expect(editorialAmazonOffer(await editorialAmazonOffers(PATH, 'fr', [model]), name, SEARCH)?.asin).toBe('B0BPHTL7MG')
+})
+
+it('preserves the Reolink distinction between the battery doorbell and a bundle or wired variant', async () => {
+  const name = 'Reolink Battery Doorbell'
+  const href = DETAIL.replace('B0CF8RPX5M', 'B0CYGVPLLT')
+  const model = { name, url: SEARCH }
+  for (const title of ['Reolink Video Doorbell WiFi, filaire', 'Reolink Battery Doorbell + Home Hub']) {
+    prices.mockResolvedValueOnce({ B0CYGVPLLT: { ...OFFER, href, title } })
+    expect(editorialAmazonOffer(await editorialAmazonOffers(PATH, 'fr', [model]), name, SEARCH)).toBeUndefined()
+  }
+  prices.mockResolvedValueOnce({ B0CYGVPLLT: { ...OFFER, href, title: 'Reolink Caméra Sonnette 2K sans Fil avec Batterie' } })
+  expect(editorialAmazonOffer(await editorialAmazonOffers(PATH, 'fr', [model]), name, SEARCH)?.href).toBe(href)
+})

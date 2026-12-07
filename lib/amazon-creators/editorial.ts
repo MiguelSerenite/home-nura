@@ -34,8 +34,35 @@ const REFERENCES: Readonly<Record<string, GiftReference>> = {
   'Cecotec Mambo Touch': { asin: 'B0BGSQZW3Q', reference: /\bMambo\s+Touch\b/i, exclude: /\bHabana\b/i },
 }
 
+// Confirmed on the local Amazon catalogue on 7 December 2026. A listing
+// alone is not evidence of an eligible Creators API price.
+const LOCAL_REFERENCES: Partial<Record<CreatorsMarket, Readonly<Record<string, GiftReference>>>> = {
+  fr: {
+    'Aqara Video Doorbell G4': {
+      asin: 'B0BPHTL7MG', reference: /\bG4\b|\bSVD[ -]?C0[12]\b/i, exclude: /kit|bundle|G410/i,
+    },
+    'Reolink Battery Doorbell': {
+      asin: 'B0CYGVPLLT', reference: /\bReolink\b/i,
+      variant: /(?=.*(?:doorbell|sonnette))(?=.*(?:batterie|battery))/i, exclude: /home\s*hub|bundle/i,
+    },
+    'Philips Hue Bridge Pro': {
+      asin: 'B0FKH9CD5C', reference: /\bHue\s+Bridge\s+Pro\b/i, exclude: /kit|bundle|starter/i,
+    },
+  },
+  it: {
+    'Moulinex i-Companion Touch XL': {
+      asin: 'B0B295THZG', reference: /\bHF938(?:E00)?\b/i,
+      variant: /\bHF938E00\b|\bTouch\s+XL\b/i, exclude: /\bHF938(?!E00\b)[A-Z0-9]+\b/i,
+    },
+    'Reolink Argus 4 Pro': {
+      asin: 'B0D1BNPRR6', reference: /\bArgus\s+4\s+Pro\b/i,
+      exclude: /home\s*hub|ricondizionato/i,
+    },
+  },
+}
+
 function exactReference(name: string, market: CreatorsMarket) {
-  return REFERENCES[name] ?? recipientReference(name, market)
+  return LOCAL_REFERENCES[market]?.[name] ?? REFERENCES[name] ?? recipientReference(name, market)
 }
 
 function offerKey({ name, url }: EditorialModel) {
