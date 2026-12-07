@@ -46,6 +46,11 @@ for (const { lang, topBudget, source } of LOCALES as readonly { lang: Lang; topB
       expect(url.searchParams.get('tag')).toBe(market.tag)
     }
     await expect(page.locator('section[aria-labelledby="gift-budget"] a[rel~="sponsored"]')).toHaveCount(0)
+    await expect(page.locator('section[aria-labelledby="gift-budget"] [data-gift-products]')).toHaveCount(0)
+    await expect(page.locator('[data-amazon-verified-price]')).toHaveCount(0)
+    for (const json of await page.locator('script[type="application/ld+json"]').allTextContents()) {
+      expect(json).not.toMatch(/"(?:price|priceCurrency|offers)"\s*:/i)
+    }
     await expect(page.locator(`main a[href="/${lang}/black-friday"]`)).toHaveCount(0)
     if (lang !== 'fr') await expect(page.locator('main')).not.toContainText('Voir chez')
     if (lang === 'it' || lang === 'fr') {

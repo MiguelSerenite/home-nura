@@ -22,6 +22,12 @@ La production du 7 décembre est le commit b9c03af, parent direct 90c3148. Les i
 | 6. Autres marchands | Coolblue en place. [Ninja IT et eufy FR](awin-ninja-eufy-2026-12.md) intègrent le lot conversion prioritaire. Autres programmes en attente. | Activer au cas par cas après validation Awin : Darty, Boulanger, Fnac, Cdiscount en FR, MediaMarkt en DE, Currys ou AO au UK, Coolblue en BE/NL, puis Walmart ou Target aux US. Vérifier vendeur, modèle, livraison et suivi. |
 | 7. Suivi | Deux contrôles en lecture seule programmés dans le chat Home Nura. | Le lundi 8 h Madrid à partir du 14 décembre : sept rapports par site, marché et famille, écarts hebdomadaires en devises d’origine. Tous les jours à 10 h : un échantillon de chaque langue, tags et disponibilité des fiches hors suivi, taux de robots si les données suffisent. |
 
+### Activation des prix de Noël FR et IT
+
+L’intégration Creators API s’active uniquement si les trois variables `AMAZON_CREATORS_CREDENTIAL_ID`, `AMAZON_CREATORS_CREDENTIAL_SECRET` et `AMAZON_CREATORS_CREDENTIAL_VERSION` sont configurées dans **Production du projet Vercel `home-nura`**. Dans Partenaires Amazon, ouvrir **Outils → Creators API**, créer l’application Home Nura et y générer une nouvelle paire dédiée. Saisir l’identifiant, le secret et la version affichée par Amazon, puis redéployer. Les variables de l’application Homavise restent indépendantes.
+
+Les sélections par destinataire n’affichent que les prix du produit exact sur Amazon.fr ou Amazon.it, avec date, heure et conditions. Le cache des prix expire après 15 minutes. Une offre indisponible, conditionnelle, non confirmée ou expirée laisse le bouton marchand d’origine. Les tranches budgétaires restent des repères éditoriaux sans modèle associé, et le JSON-LD ne contient aucun prix.
+
 ## Décisions Amazon à documenter
 
 - Creators API exige l’inscription à la boutique cible, l’acceptation, au moins 10 ventes qualifiantes sur les 30 derniers jours pour accéder aux opérations produit et une approbation par région. Vérifier dans Associates Central, Outils → Creators API. Si éligible, préparer une application Home Nura. Miguel seul génère les identifiants, puis les saisit dans les variables d’environnement Vercel. [Critères et accès](https://affiliate-program.amazon.com/creatorsapi/docs/) · [Inscription et application](https://affiliate-program.amazon.com/creatorsapi/docs/en-us/onboarding/register-for-creators-api)

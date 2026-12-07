@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { connection } from 'next/server'
+import { christmasAmazonPrices, christmasPriceMarket } from '@/lib/amazon-creators/client'
 import ChristmasProductCards from '@/components/gift-guides/ChristmasProductCards'
 import { getCategoryGuides } from '@/lib/catalog/category-guides'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
@@ -44,10 +46,15 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
         : pick,
     ),
   }))
-  const offers = await coolblueOffersForPage(guide.lang, recipients.flatMap(({ picks }) => picks.map(({ model }) => model)))
+  const picks = recipients.flatMap((recipient) => recipient.picks)
+  const priceMarket = christmasPriceMarket(guide.lang)
+  // Price-enabled pages are rendered on request; editorial pages still prerender with no credentials.
+  if (priceMarket) await connection()
+  const prices = priceMarket ? christmasAmazonPrices(priceMarket, picks.map(({ url }) => url)) : undefined
+  const offers = await coolblueOffersForPage(guide.lang, picks.map(({ model }) => model))
   const productCards = Object.fromEntries(recipients.map(({ category, picks }, index) => {
     const start = recipients.slice(0, index).reduce((count, recipient) => count + recipient.picks.length, 0)
-    return [category, <ChristmasProductCards key={category} picks={picks} lang={guide.lang} offers={offers} start={start} />]
+    return [category, <ChristmasProductCards key={category} picks={picks} lang={guide.lang} offers={offers} start={start} priceMarket={priceMarket} prices={prices} />]
   }))
   return (
     <GiftGuidePage
