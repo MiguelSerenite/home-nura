@@ -2,7 +2,7 @@ import 'server-only'
 
 import { gunzipSync } from 'node:zlib'
 import { parseCsvRecords } from './csv'
-import { createAFeedUrl, parseFeedDate, parsePrice } from './feed'
+import { createAFeedUrl, feedListUrl, parseFeedDate, parseFeedList, parsePrice } from './feed'
 import { ECOVACS_PRODUCT_PATHS } from './brand-offers'
 import { BRAND_PROGRAMMES, merchantStoreOf } from './types'
 import { freshEcovacsPrice, type EcovacsPrice } from './ecovacs-price'
@@ -27,14 +27,14 @@ function pathFromAwin(url: string) {
   return officialProductPath(new URL(url).searchParams.get('ued') ?? '')
 }
 
-export function parseEcovacsPrices(csv: string, now: number) {
+export function parseEcovacsPrices(csv: string, now: number, feedImportedAt?: string) {
   const prices: Record<string, EcovacsPrice> = {}
   const conflicts = new Set<string>()
   for (const row of parseCsvRecords(csv)) {
     const path = officialProductPath(row.merchant_deep_link ?? '') ?? pathFromAwin(row.aw_deep_link ?? '')
     if (!path || row.currency?.toUpperCase() !== 'EUR' || !/^(?:1|yes|true|in stock)$/i.test(row.in_stock?.trim() ?? '')) continue
     const amount = parsePrice(row.search_price ?? '')
-    const checkedAt = parseFeedDate(row.last_updated ?? '')
+    const checkedAt = parseFeedDate(row.last_updated ?? '') ?? (feedImportedAt ? parseFeedDate(feedImportedAt) : null)
     const price = amount && checkedAt ? freshEcovacsPrice({ amount, checkedAt }, now) : undefined
     if (!price || conflicts.has(path)) continue
     if (prices[path] && prices[path].amount !== amount) {
@@ -61,7 +61,15 @@ export async function ecovacsFeedPrices() {
     }
     const data = Buffer.from(await response.arrayBuffer())
     const csv = (data[0] === 0x1f && data[1] === 0x8b ? gunzipSync(data) : data).toString('utf8')
-    const prices = parseEcovacsPrices(csv, Date.now())
+    const now = Date.now()
+    const parsed = parseEcovacsPrices(csv, now)
+    const feedList = await fetch(feedListUrl(key), {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(3000),
+    }).then(async (source) => source.ok ? parseFeedList(await source.text()) : []).catch(() => [])
+    const importedAt = feedList.find((entry) => entry.advertiserId === BRAND_PROGRAMMES.ecovacsFr.advertiserId &&
+      entry.feedId === FEED_ID)?.lastImported
+    const prices = importedAt ? parseEcovacsPrices(csv, now, importedAt) : parsed
     console.info('[ecovacs-awin] feed HTTP', response.status, 'eligible prices', Object.keys(prices).length)
     return prices
   } catch {

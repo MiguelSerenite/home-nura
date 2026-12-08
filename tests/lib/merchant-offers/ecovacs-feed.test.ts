@@ -28,3 +28,12 @@ it('only puts ECOVACS first when a fresh comparable Amazon France price supports
   expect(favourEcovacs(price, { ...offer, market: 'it' }, now)).toBe(false)
   expect(favourEcovacs(price, offer, now + 3600000)).toBe(false)
 })
+
+it('uses the exact feed import time for undated products and respects older explicit product timestamps', () => {
+  const csv = (date: string) => [header, [url, '129.99', 'EUR', '1', date].join(',')].join('\n')
+  expect(parseEcovacsPrices(csv(''), now, '2026-12-07 10:01:16')).toEqual({
+    [path]: { amount: 129.99, checkedAt: '2026-12-07T10:01:16.000Z' },
+  })
+  expect(parseEcovacsPrices(csv(''), now, '2026-12-01 10:01:16')).toEqual({})
+  expect(parseEcovacsPrices(csv('2026-12-01 10:01:16'), now, '2026-12-07 10:01:16')).toEqual({})
+})
