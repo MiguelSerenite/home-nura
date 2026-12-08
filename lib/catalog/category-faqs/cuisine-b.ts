@@ -450,7 +450,7 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
     fr: [
       {
         question: "Quelle puissance maximale peut-on brancher sur une prise connectée ?",
-        answer: SMART_PLUG_SAFETY.fr.load,
+        answer: SMART_PLUG_SAFETY.fr.load + " " + SMART_PLUG_SAFETY.fr.uses,
       },
       {
         question: "Peut-on brancher un radiateur d'appoint sur une prise connectée ?",
@@ -516,7 +516,7 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
     es: [
       {
         question: "¿Qué potencia máxima aguanta un enchufe inteligente?",
-        answer: SMART_PLUG_SAFETY.es.load,
+        answer: SMART_PLUG_SAFETY.es.load + " " + SMART_PLUG_SAFETY.es.uses,
       },
       {
         question: "¿Puedo programar el termo eléctrico con un enchufe inteligente?",
@@ -604,7 +604,7 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
     sv: [
       {
         question: "Hur stor effekt klarar en smart plugg?",
-        answer: SMART_PLUG_SAFETY.sv.load,
+        answer: SMART_PLUG_SAFETY.sv.load + " " + SMART_PLUG_SAFETY.sv.uses,
       },
       {
         question: "Kan man koppla ett elelement till en smart plugg?",
