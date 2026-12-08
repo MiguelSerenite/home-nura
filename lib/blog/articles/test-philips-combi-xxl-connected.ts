@@ -86,7 +86,7 @@ export const article: BlogArticle = {
 <p>Côté résultats, les retours d’acheteurs décrivent des frites et des légumes bien dorés, et une cuisson homogène sur de grandes quantités grâce au fond de cuve large. Gardez en tête une limite : la température maximale est de 200 °C, là où certains concurrents montent à 230 ou 240 °C. Pour saisir une viande très fort, c’est un peu moins puissant.</p>
 
 <h2>L’application HomeID au quotidien</h2>
-<p>L’application Philips HomeID permet de lancer et de suivre une cuisson à distance, de recevoir une notification en fin de cuisson, d’enregistrer ses programmes favoris et de suivre des recettes guidées, dont beaucoup sont pensées pour la sonde. Elle est gratuite et ne demande pas d’abonnement pour ces fonctions de base.</p>
+<p>Suivez la cuisson depuis l’application et consultez les recettes. Lancez la cuisson sur place et restez à côté de l’appareil. Elle est gratuite et ne demande pas d’abonnement pour ces fonctions de base.</p>
 <p>L’appareil reste utilisable sans téléphone, avec l’écran et la molette. En revanche, plusieurs acheteurs notent que les réglages les plus fins, comme la vitesse d’air ou certains programmes, passent par l’application : si vous ne voulez pas utiliser de smartphone en cuisine, une partie de l’intérêt du modèle disparaît. Pour comparer avec les autres modèles connectés, lisez notre <a href="/fr/blog/comparatif-airfryer-connecte-2026">comparatif des airfryers connectés</a>.</p>
 
 <h2>Points forts et limites</h2>
@@ -189,7 +189,7 @@ export const article: BlogArticle = {
 <p>As for results, buyers describe well-browned chips and vegetables, and even cooking on large batches thanks to the wide base of the pan. One limitation to bear in mind: the maximum temperature is 200°C, whereas some rivals reach 230 or 240°C, so it is slightly less effective for searing meat hard.</p>
 
 <h2>The HomeID app day to day</h2>
-<p>The Philips HomeID app lets you start and monitor cooking remotely, get a notification when it is done, save your favourite programmes and follow guided recipes, many of them designed around the probe. It is free and needs no subscription for these core features.</p>
+<p>Use the app to follow cooking and browse recipes. Start cooking at the appliance and stay nearby. It is free and needs no subscription for these core features.</p>
 <p>You can still use the appliance without a phone, using the display and dial. However, several buyers point out that the most detailed settings, such as air speed and some programmes, are only in the app: if you would rather not use your phone in the kitchen, you lose part of the appeal. To compare it with other smart models, read our <a href="/en/blog/comparatif-airfryer-connecte-2026">smart air fryer comparison</a>.</p>
 
 <h2>Pros and cons</h2>
@@ -292,7 +292,7 @@ export const article: BlogArticle = {
 <p>Käufer berichten von gut gebräunten Pommes und gebräuntem Gemüse und davon, dass dank des breiten Garraums auch große Mengen gleichmäßig garen. Eine Grenze sollten Sie kennen: Die Höchsttemperatur liegt bei 200 °C, während manche Konkurrenten 230 oder 240 °C erreichen. Zum scharfen Anbraten ist er etwas schwächer.</p>
 
 <h2>Die HomeID-App im Alltag</h2>
-<p>Mit der Philips-HomeID-App starten und verfolgen Sie einen Garvorgang aus der Ferne, erhalten am Ende eine Benachrichtigung, speichern Lieblingsprogramme und folgen geführten Rezepten, von denen viele auf den Fühler ausgelegt sind. Sie ist kostenlos und erfordert für diese Grundfunktionen kein Abo.</p>
+<p>Verfolgen Sie den Garvorgang in der App und sehen Sie sich Rezepte an. Starten Sie am Gerät und bleiben Sie in der Nähe. Sie ist kostenlos und erfordert für diese Grundfunktionen kein Abo.</p>
 <p>Das Gerät lässt sich auch ohne Smartphone über Display und Drehregler bedienen. Mehrere Käufer merken jedoch an, dass die feinsten Einstellungen wie die Luftgeschwindigkeit oder einige Programme in der App stecken: Wenn Sie in der Küche kein Smartphone nutzen möchten, verlieren Sie einen Teil dessen, was dieses Modell ausmacht. Wie es sich gegen andere Modelle mit App schlägt, lesen Sie in unserem <a href="/de/blog/comparatif-airfryer-connecte-2026">Vergleich der Airfryer mit App</a>.</p>
 
 <h2>Stärken und Grenzen</h2>
@@ -395,7 +395,7 @@ export const article: BlogArticle = {
 <p>En cuanto a resultados, los compradores describen patatas y verduras bien doradas y una cocción uniforme en grandes cantidades gracias a la cubeta ancha. Eso sí, tiene una limitación: la temperatura máxima es de 200 °C, mientras que algunos rivales llegan a 230 o 240 °C. Para sellar la carne a fuego fuerte, se queda algo corta.</p>
 
 <h2>La app HomeID en el día a día</h2>
-<p>La app Philips HomeID permite iniciar y seguir una cocción a distancia, recibir un aviso al terminar, guardar tus programas favoritos y seguir recetas guiadas, muchas pensadas para la sonda. Es gratuita y no requiere suscripción para estas funciones básicas.</p>
+<p>Usa la app para seguir la cocción y consultar recetas. Inicia la cocción desde el aparato y quédate cerca. Es gratuita y no requiere suscripción para estas funciones básicas.</p>
 <p>El aparato se puede usar sin móvil, con la pantalla y la rueda. Sin embargo, varios compradores señalan que los ajustes más finos, como la velocidad del aire o algunos programas, están en la app: si prefieres no usar el móvil en la cocina, el modelo pierde buena parte de su gracia. Para compararla con otros modelos conectados, lee nuestra <a href="/es/blog/comparatif-airfryer-connecte-2026">comparativa de freidoras de aire conectadas</a>.</p>
 
 <h2>Puntos fuertes y puntos débiles</h2>
@@ -498,7 +498,7 @@ export const article: BlogArticle = {
 <p>Quanto ai risultati, gli acquirenti descrivono patatine e verdure ben dorate e una cottura uniforme anche su grandi quantità grazie al cestello ampio. Tieni presente un limite: la temperatura massima è 200 °C, mentre alcuni concorrenti arrivano a 230 o 240 °C. Per rosolare a fuoco vivo è un po’ meno potente.</p>
 
 <h2>L’app HomeID nell’uso quotidiano</h2>
-<p>L’app Philips HomeID permette di avviare e seguire una cottura a distanza, ricevere una notifica a fine cottura, salvare i programmi preferiti e seguire ricette guidate, molte pensate per la sonda. È gratuita e non richiede abbonamento per queste funzioni di base.</p>
+<p>Segui la cottura nell’app e consulta le ricette. Avvia la cottura dall’apparecchio e rimani vicino. È gratuita e non richiede abbonamento per queste funzioni di base.</p>
 <p>L’apparecchio si usa anche senza telefono, con display e manopola. Tuttavia diversi acquirenti notano che le regolazioni più fini, come la velocità dell’aria o alcuni programmi, passano dall’app: se non vuoi usare lo smartphone in cucina, rinunci a una parte di ciò che rende interessante questo modello. Per un confronto con altri modelli smart, leggi il nostro <a href="/it/blog/comparatif-airfryer-connecte-2026">confronto delle friggitrici ad aria smart</a>.</p>
 
 <h2>Punti di forza e limiti</h2>
@@ -601,7 +601,7 @@ export const article: BlogArticle = {
 <p>Kopers melden goed gebruinde friet en groenten, en grote hoeveelheden die gelijkmatig garen dankzij de brede bodem van de pan. Houd wel rekening met één beperking: de maximumtemperatuur is 200 °C, terwijl sommige concurrenten tot 230 of 240 °C gaan. Wil je vlees fel aanbraden, dan is hij iets minder krachtig.</p>
 
 <h2>De HomeID-app in de praktijk</h2>
-<p>Met de Philips HomeID-app start en volg je een bereiding op afstand, krijg je een melding als het gerecht klaar is, sla je favoriete programma’s op en volg je begeleide recepten, waarvan er veel rond de sonde zijn opgebouwd. De app is gratis en voor deze basisfuncties heb je geen abonnement nodig.</p>
+<p>Volg de bereiding in de app en bekijk de recepten. Start de bereiding op het apparaat en blijf in de buurt. De app is gratis en voor deze basisfuncties heb je geen abonnement nodig.</p>
 <p>Je kunt het apparaat ook zonder telefoon gebruiken, met het display en de draaiknop. Toch merken meerdere kopers op dat je voor de fijnste instellingen, zoals de luchtsnelheid en sommige programma’s, de app nodig hebt. Gebruik je in de keuken liever geen smartphone, dan verliest het model een deel van zijn meerwaarde. Wil je hem naast andere slimme modellen leggen, lees dan onze <a href="/nl/blog/comparatif-airfryer-connecte-2026">vergelijking van slimme airfryers</a>.</p>
 
 <h2>Sterke punten en minpunten</h2>
@@ -703,7 +703,7 @@ export const article: BlogArticle = {
 <p>Jeśli chodzi o efekty, kupujący opisują dobrze zrumienione frytki i warzywa oraz równe pieczenie dużych porcji dzięki szerokiemu dnu komory. Pamiętaj jednak o jednym ograniczeniu: maksymalna temperatura to 200 °C, podczas gdy niektóre konkurencyjne modele osiągają 230 lub 240 °C. Do bardzo mocnego obsmażenia mięsa ta frytkownica jest więc nieco słabsza.</p>
 
 <h2>Aplikacja HomeID na co dzień</h2>
-<p>Aplikacja Philips HomeID pozwala zdalnie uruchomić i śledzić pieczenie, dostać powiadomienie o jego zakończeniu, zapisać ulubione programy i gotować według przepisów krok po kroku – wiele z nich przygotowano z myślą o sondzie. Jest bezpłatna, a z tych podstawowych funkcji można korzystać bez abonamentu.</p>
+<p>W aplikacji śledź gotowanie i przeglądaj przepisy. Uruchom urządzenie na miejscu i zostań w pobliżu. Jest bezpłatna, a z tych podstawowych funkcji można korzystać bez abonamentu.</p>
 <p>Z urządzenia można korzystać bez telefonu, za pomocą ekranu i pokrętła. Kilku kupujących zauważa jednak, że najdokładniejsze ustawienia, takie jak prędkość nawiewu czy niektóre programy, są dostępne tylko w aplikacji. Jeśli nie chcesz używać smartfona w kuchni, tracisz więc część zalet tego modelu. Aby porównać go z innymi modelami z aplikacją, przeczytaj nasze <a href="/pl/blog/comparatif-airfryer-connecte-2026">porównanie frytkownic beztłuszczowych z Wi-Fi</a>.</p>
 
 <h2>Zalety i wady</h2>
@@ -805,7 +805,7 @@ export const article: BlogArticle = {
 <p>När det gäller resultatet beskriver köparna fint gyllenbruna pommes frites och grönsaker och jämn tillagning även av stora mängder, tack vare den breda lådan. Tänk på en begränsning: maxtemperaturen är 200 °C, medan vissa konkurrenter klarar 230 eller 240 °C. För riktigt kraftig bryning är den alltså något svagare.</p>
 
 <h2>Appen HomeID i vardagen</h2>
-<p>Med appen Philips HomeID kan du starta och följa en tillagning på distans, få en notis när maten är klar, spara dina favoritprogram och följa recept steg för steg, varav många är utformade för givaren. Appen är gratis och kräver inget abonnemang för de här grundfunktionerna.</p>
+<p>Följ tillagningen i appen och bläddra bland recept. Starta vid apparaten och stanna i närheten. Appen är gratis och kräver inget abonnemang för de här grundfunktionerna.</p>
 <p>Apparaten går ändå att använda utan mobil, med displayen och vredet. Flera köpare påpekar dock att de mest detaljerade inställningarna, som lufthastigheten och vissa program, finns i appen: vill du helst inte ha mobilen framme i köket försvinner en del av poängen med modellen. Jämför med andra uppkopplade modeller i vår <a href="/sv/blog/comparatif-airfryer-connecte-2026">jämförelse av uppkopplade airfryrar</a>.</p>
 
 <h2>Styrkor och svagheter</h2>
@@ -907,7 +907,7 @@ export const article: BlogArticle = {
 <p>As for results, owner feedback describes nicely browned fries and vegetables, and even cooking on big batches thanks to the wide basket. Keep one limit in mind: the max temperature is 390°F (200°C), while some rivals reach 445°F or 465°F (230°C or 240°C). For a hard sear, it’s a little less powerful.</p>
 
 <h2>The HomeID app day to day</h2>
-<p>The Philips HomeID app lets you start and follow a cook remotely, get a notification when it’s done, save your favorite programs and follow guided recipes, many of them built around the probe. It’s free and doesn’t require a subscription for these core features.</p>
+<p>Use the app to follow cooking and browse recipes. Start cooking at the appliance and stay nearby. It’s free and doesn’t require a subscription for these core features.</p>
 <p>You can still use the appliance without a phone, with the display and dial. Several owners point out, though, that the finer settings, such as air speed and some programs, live in the app: if you’d rather not use a smartphone in the kitchen, you lose part of what makes this model appealing. To compare it with other smart models, read our <a href="/us/blog/comparatif-airfryer-connecte-2026">smart air fryer comparison</a>.</p>
 
 <h2>Pros and cons</h2>
@@ -1009,7 +1009,7 @@ export const article: BlogArticle = {
 <p>As for results, buyer reviews describe well-browned fries and vegetables, and even cooking on large batches thanks to the wide basket. Keep one limitation in mind: the maximum temperature is 200°C (400°F), while some rivals reach 230 or 240°C (450 or 465°F). For hard searing, it’s slightly less powerful.</p>
 
 <h2>The HomeID app in daily use</h2>
-<p>The Philips HomeID app lets you start and follow a cook remotely, get a notification when it’s done, save your favourite programs and follow guided recipes, many of them designed around the probe. It’s free and needs no subscription for these core features.</p>
+<p>Use the app to follow cooking and browse recipes. Start cooking at the appliance and stay nearby. It’s free and needs no subscription for these core features.</p>
 <p>You can still use the appliance without a phone, through the display and dial. However, several buyers note that the finest settings, such as air speed and some programs, live in the app: if you’d rather not use a phone in the kitchen, part of the appeal goes away. To compare it with other smart models, read our <a href="/ca/blog/comparatif-airfryer-connecte-2026">smart air fryer comparison</a>.</p>
 
 <h2>Strengths and limitations</h2>

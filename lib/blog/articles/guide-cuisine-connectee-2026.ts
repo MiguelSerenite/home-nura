@@ -1,3 +1,4 @@
+import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 import type { BlogArticle } from '../types'
 
 export const article: BlogArticle = {
@@ -87,10 +88,10 @@ export const article: BlogArticle = {
 <p><strong>Pour qui :</strong> ceux qui cuisinent pour beaucoup de monde au barbecue ou au fumoir.</p>
 
 <h3>TP-Link Tapo P115 : la prise connectée qui mesure</h3>
-<p>La Tapo P115 est une mini prise Wi-Fi (2,4 GHz) avec <strong>suivi de consommation</strong> en temps réel et historique dans l'application Tapo. Elle permet d'allumer ou couper un appareil à distance, de programmer des horaires et des minuteries, et fonctionne avec Alexa et Google Assistant, sans hub. Son format compact ne masque pas la prise voisine.</p>
+<p>${SMART_PLUG_SAFETY.fr.uses}</p><p>${SMART_PLUG_SAFETY.fr.warning}</p>
 <p><strong>Points forts :</strong> l'entrée la plus simple dans la cuisine connectée, mesure précise de ce que consomment vos appareils, y compris en veille.</p>
 <p><strong>Limites :</strong> elle ne rend pas « intelligent » un appareil qui doit être relancé par un bouton après une coupure. Pour une intégration Matter native, la gamme Tapo propose une variante dédiée, la P110M.</p>
-<p><strong>Pour qui :</strong> tout le monde, pour une machine à café, une bouilloire ou un petit électroménager dont vous voulez connaître la consommation. Voir notre <a href="/fr/blog/comparatif-smart-plugs-mesure-energie">comparatif des prises avec mesure d'énergie</a> et la catégorie <a href="/fr/cuisine-connectee/prises-connectees">prises connectées</a>.</p>
+<p>À lire aussi <a href="/fr/blog/comparatif-smart-plugs-mesure-energie">comparatif des prises avec mesure d'énergie</a> et la catégorie <a href="/fr/cuisine-connectee/prises-connectees">prises connectées</a>.</p>
 
 <h3>Etekcity ESN00 : la balance nutritionnelle</h3>
 <p>La balance Etekcity Smart Nutrition Scale pèse jusqu'à <strong>5 kg au gramme près</strong> et se connecte en Bluetooth à l'application VeSync. Celle-ci s'appuie sur une large base de données alimentaire pour afficher calories et nutriments de chaque aliment pesé, et peut synchroniser les données avec Apple Santé ou Fitbit.</p>
@@ -99,7 +100,7 @@ export const article: BlogArticle = {
 <p><strong>Pour qui :</strong> les personnes qui suivent leur alimentation ou leurs macros. Pour d'autres modèles, consultez notre <a href="/fr/blog/balance-cuisine-connectee-comparatif">comparatif des balances connectées</a>.</p>
 
 <h3>De'Longhi Eletta Explore : la cafetière vraiment pilotable</h3>
-<p>Dans les versions équipées du Wi-Fi, comme l'ECAM450.86.T, l'Eletta Explore se pilote avec l'application <strong>De'Longhi Coffee Link</strong> : lancement des boissons à distance, réglage des paramètres d'extraction, plus d'une centaine de recettes et rappels d'entretien. Elle sait aussi préparer des boissons froides grâce à sa technologie d'extraction à froid.</p>
+<p>Dans les versions équipées du Wi-Fi, comme l'ECAM450.86.T, l'Eletta Explore se pilote avec l'application <strong>De'Longhi Coffee Link</strong> : réglage des paramètres d'extraction, plus d'une centaine de recettes et rappels d'entretien. Elle sait aussi préparer des boissons froides grâce à sa technologie d'extraction à froid.</p>
 <p><strong>Points forts :</strong> large choix de boissons chaudes et froides, profils personnalisés, suivi de l'entretien dans l'application.</p>
 <p><strong>Limites :</strong> machine haut de gamme et encombrante ; toutes les déclinaisons de la gamme ne sont pas connectées, vérifiez la référence exacte.</p>
 <p><strong>Pour qui :</strong> les grands buveurs de café qui veulent varier les recettes. Notre <a href="/fr/blog/cafetiere-connectee-guide">guide des cafetières connectées</a> compare les alternatives.</p>
@@ -185,10 +186,10 @@ export const article: BlogArticle = {
 <p><strong>Best for:</strong> anyone who cooks for a crowd on the barbecue or smoker.</p>
 
 <h3>TP-Link Tapo P115: the smart plug that monitors energy use</h3>
-<p>The Tapo P115 is a mini Wi-Fi smart plug (2.4 GHz) with real-time and historical <strong>energy monitoring</strong> in the Tapo app. You can switch an appliance on or off remotely and set schedules and timers, and it works with Alexa and Google Assistant without a hub. It is compact enough to leave the neighbouring socket free.</p>
+<p>${SMART_PLUG_SAFETY.en.uses}</p><p>${SMART_PLUG_SAFETY.en.warning}</p>
 <p><strong>Pros:</strong> the simplest way into the smart kitchen, with accurate readings of how much your appliances use, standby included.</p>
 <p><strong>Cons:</strong> it can't make an appliance “smart” if it has to be restarted with a button after a power cut. For native Matter support, Tapo makes a dedicated version, the P110M.</p>
-<p><strong>Best for:</strong> everyone, for a coffee machine, a kettle or any small appliance whose energy use you want to check. See our <a href="/en/blog/comparatif-smart-plugs-mesure-energie">energy-monitoring smart plug comparison</a> and the <a href="/en/cuisine-connectee/prises-connectees">smart plugs</a> category.</p>
+<p>See also <a href="/en/blog/comparatif-smart-plugs-mesure-energie">energy-monitoring smart plug comparison</a> and the <a href="/en/cuisine-connectee/prises-connectees">smart plugs</a> category.</p>
 
 <h3>Etekcity ESN00: smart nutrition scales</h3>
 <p>The Etekcity Smart Nutrition Scale weighs up to <strong>5 kg in 1 g steps</strong> and connects over Bluetooth to the VeSync app. The app draws on a large food database to show the calories and nutrients in each food you weigh, and can sync data with Apple Health or Fitbit.</p>
@@ -197,7 +198,7 @@ export const article: BlogArticle = {
 <p><strong>Best for:</strong> anyone tracking their diet or macros. For other models, see our <a href="/en/blog/balance-cuisine-connectee-comparatif">smart kitchen scales comparison</a>.</p>
 
 <h3>De'Longhi Eletta Explore: a coffee machine you can really control</h3>
-<p>In its Wi-Fi versions, such as the ECAM450.86.T, the Eletta Explore works with the <strong>De'Longhi Coffee Link</strong> app: you can start drinks remotely, adjust extraction settings, choose from more than a hundred recipes and get maintenance reminders. It can also make cold drinks thanks to its cold extraction technology.</p>
+<p>In its Wi-Fi versions, such as the ECAM450.86.T, the Eletta Explore works with the <strong>De'Longhi Coffee Link</strong> app: adjust extraction settings, choose from more than a hundred recipes and get maintenance reminders. It can also make cold drinks thanks to its cold extraction technology.</p>
 <p><strong>Pros:</strong> a wide choice of hot and cold drinks, personal profiles, maintenance tracking in the app.</p>
 <p><strong>Cons:</strong> a bulky premium machine, and not every version in the range has Wi-Fi, so check the exact model number.</p>
 <p><strong>Best for:</strong> keen coffee drinkers who like variety. Our <a href="/en/blog/cafetiere-connectee-guide">smart coffee machine guide</a> compares the alternatives.</p>
@@ -283,10 +284,10 @@ export const article: BlogArticle = {
 <p><strong>Für wen:</strong> alle, die am Grill oder Smoker für viele Gäste kochen.</p>
 
 <h3>TP-Link Tapo P115: die WLAN-Steckdose mit Strommessung</h3>
-<p>Die Tapo P115 ist eine kleine WLAN-Steckdose (2,4 GHz) mit <strong>Verbrauchsmessung</strong>: Die Tapo-App zeigt den aktuellen Verbrauch und den Verlauf. Sie schaltet Geräte aus der Ferne ein und aus, bietet Zeitpläne und Timer und arbeitet ohne Hub mit Alexa und Google Assistant zusammen. Dank kompakter Bauform bleibt die Nachbarsteckdose frei.</p>
+<p>${SMART_PLUG_SAFETY.de.uses}</p><p>${SMART_PLUG_SAFETY.de.warning}</p>
 <p><strong>Stärken:</strong> der einfachste Einstieg in die smarte Küche; sie misst genau, was Ihre Geräte verbrauchen, auch im Standby.</p>
 <p><strong>Grenzen:</strong> Sie macht kein Gerät „smart“, das nach einer Stromunterbrechung per Taste neu gestartet werden muss. Für native Matter-Unterstützung gibt es von Tapo die Variante P110M.</p>
-<p><strong>Für wen:</strong> alle, die wissen möchten, was Kaffeemaschine, Wasserkocher oder andere Kleingeräte verbrauchen. Mehr dazu in unserem <a href="/de/blog/comparatif-smart-plugs-mesure-energie">Vergleich von WLAN-Steckdosen mit Strommessung</a> und in der Kategorie <a href="/de/cuisine-connectee/prises-connectees">smarte Steckdosen</a>.</p>
+<p>Lesen Sie auch <a href="/de/blog/comparatif-smart-plugs-mesure-energie">Vergleich von WLAN-Steckdosen mit Strommessung</a> und in der Kategorie <a href="/de/cuisine-connectee/prises-connectees">smarte Steckdosen</a>.</p>
 
 <h3>Etekcity ESN00: die Ernährungswaage</h3>
 <p>Die Etekcity Smart Nutrition Scale wiegt bis <strong>5 kg auf das Gramm genau</strong> und verbindet sich per Bluetooth mit der VeSync-App. Diese greift auf eine große Lebensmitteldatenbank zurück, zeigt Kalorien und Nährwerte jedes gewogenen Lebensmittels und kann Daten mit Apple Health oder Fitbit synchronisieren.</p>
@@ -295,7 +296,7 @@ export const article: BlogArticle = {
 <p><strong>Für wen:</strong> alle, die ihre Ernährung oder ihre Makros im Blick behalten wollen. Weitere Modelle finden Sie in unserem <a href="/de/blog/balance-cuisine-connectee-comparatif">Vergleich smarter Küchenwaagen</a>.</p>
 
 <h3>De'Longhi Eletta Explore: ein Kaffeevollautomat, der sich wirklich per App steuern lässt</h3>
-<p>Die WLAN-Versionen der Eletta Explore, etwa die ECAM450.86.T, steuern Sie mit der App <strong>De'Longhi Coffee Link</strong>: Getränke aus der Ferne starten, Brühparameter anpassen, über hundert Rezepte abrufen und Pflegehinweise erhalten. Dank Kaltextraktion bereitet die Eletta Explore auch kalte Kaffeegetränke zu.</p>
+<p>Die WLAN-Versionen der Eletta Explore, etwa die ECAM450.86.T, steuern Sie mit der App <strong>De'Longhi Coffee Link</strong>: Brühparameter anpassen, über hundert Rezepte abrufen und Pflegehinweise erhalten. Dank Kaltextraktion bereitet die Eletta Explore auch kalte Kaffeegetränke zu.</p>
 <p><strong>Stärken:</strong> große Auswahl an heißen und kalten Getränken, persönliche Profile, Überblick über die Pflege in der App.</p>
 <p><strong>Grenzen:</strong> groß und im Premiumsegment angesiedelt; nicht jede Variante der Serie hat WLAN, prüfen Sie also die genaue Typennummer.</p>
 <p><strong>Für wen:</strong> alle, die viel Kaffee trinken und gern Neues ausprobieren. Unser <a href="/de/blog/cafetiere-connectee-guide">Ratgeber zu Kaffeemaschinen mit App</a> vergleicht die Alternativen.</p>
@@ -381,10 +382,10 @@ export const article: BlogArticle = {
 <p><strong>Para quién:</strong> quien cocina para mucha gente en la barbacoa o el ahumador.</p>
 
 <h3>TP-Link Tapo P115: el enchufe inteligente que mide</h3>
-<p>El Tapo P115 es un enchufe wifi compacto (2,4 GHz) con <strong>medición del consumo</strong> en tiempo real e historial en la app Tapo. Permite encender o apagar un aparato a distancia, crear horarios y temporizadores, y funciona con Alexa y Google Assistant sin hub. Su formato compacto deja libre la toma de al lado.</p>
+<p>${SMART_PLUG_SAFETY.es.uses}</p><p>${SMART_PLUG_SAFETY.es.warning}</p>
 <p><strong>Puntos fuertes:</strong> la forma más sencilla de empezar con la cocina conectada, con una medición precisa de lo que gastan tus aparatos, incluso en espera.</p>
 <p><strong>Puntos débiles:</strong> no vuelve «inteligente» un aparato que hay que volver a encender con un botón después de un corte de luz. Para compatibilidad Matter nativa, Tapo ofrece una variante específica, el P110M.</p>
-<p><strong>Para quién:</strong> todo el mundo, para una cafetera, un hervidor o cualquier pequeño electrodoméstico cuyo consumo quieras conocer. Consulta nuestra <a href="/es/blog/comparatif-smart-plugs-mesure-energie">comparativa de enchufes con medición de energía</a> y la categoría <a href="/es/cuisine-connectee/prises-connectees">enchufes inteligentes</a>.</p>
+<p>Consulta también <a href="/es/blog/comparatif-smart-plugs-mesure-energie">comparativa de enchufes con medición de energía</a> y la categoría <a href="/es/cuisine-connectee/prises-connectees">enchufes inteligentes</a>.</p>
 
 <h3>Etekcity ESN00: la báscula nutricional</h3>
 <p>La Etekcity Smart Nutrition Scale pesa hasta <strong>5 kg con precisión de 1 g</strong> y se conecta por Bluetooth a la app VeSync. La app tira de una amplia base de datos de alimentos para mostrar las calorías y los nutrientes de todo lo que pesas, y puede sincronizar los datos con Apple Salud o Fitbit.</p>
@@ -393,7 +394,7 @@ export const article: BlogArticle = {
 <p><strong>Para quién:</strong> quien controla su alimentación o sus macros. Para otros modelos, consulta nuestra <a href="/es/blog/balance-cuisine-connectee-comparatif">comparativa de básculas de cocina conectadas</a>.</p>
 
 <h3>De'Longhi Eletta Explore: la cafetera que de verdad se maneja desde el móvil</h3>
-<p>En sus versiones con wifi, como la ECAM450.86.T, la Eletta Explore se controla con la app <strong>De'Longhi Coffee Link</strong>: preparación a distancia, ajuste de los parámetros de extracción, más de cien recetas y avisos de mantenimiento. También prepara bebidas frías gracias a su tecnología de extracción en frío.</p>
+<p>En sus versiones con wifi, como la ECAM450.86.T, la Eletta Explore se controla con la app <strong>De'Longhi Coffee Link</strong>: ajuste de los parámetros de extracción, más de cien recetas y avisos de mantenimiento. También prepara bebidas frías gracias a su tecnología de extracción en frío.</p>
 <p><strong>Puntos fuertes:</strong> gran variedad de bebidas frías y calientes, perfiles personalizados, seguimiento del mantenimiento en la app.</p>
 <p><strong>Puntos débiles:</strong> es una máquina de gama alta y voluminosa, y no todas las versiones de la gama tienen conexión: comprueba la referencia exacta.</p>
 <p><strong>Para quién:</strong> grandes cafeteros a los que les gusta variar. Nuestra <a href="/es/blog/cafetiere-connectee-guide">guía de cafeteras conectadas</a> compara las alternativas.</p>
@@ -479,10 +480,10 @@ export const article: BlogArticle = {
 <p><strong>Per chi:</strong> chi cucina per tante persone al barbecue o con l'affumicatore.</p>
 
 <h3>TP-Link Tapo P115: la presa smart che misura i consumi</h3>
-<p>La Tapo P115 è una mini presa Wi-Fi (2,4 GHz) con <strong>misurazione dei consumi</strong> in tempo reale e cronologia nell'app Tapo. Ti permette di accendere o spegnere un apparecchio a distanza e di impostare orari e timer, e funziona con Alexa e Google Assistant senza bisogno di hub. Il formato compatto lascia libera la presa accanto.</p>
+<p>${SMART_PLUG_SAFETY.it.uses}</p><p>${SMART_PLUG_SAFETY.it.warning}</p>
 <p><strong>Punti di forza:</strong> il modo più semplice per iniziare con la cucina smart, misura precisa di quanto consumano i tuoi apparecchi, anche in standby.</p>
 <p><strong>Limiti:</strong> non rende «smart» un apparecchio che dopo un'interruzione di corrente va riacceso con un pulsante. Se vuoi Matter nativo, la gamma Tapo offre una variante apposita, la P110M.</p>
-<p><strong>Per chi:</strong> tutti, da usare con la macchina del caffè, il bollitore o un piccolo elettrodomestico di cui vuoi conoscere i consumi. Leggi il nostro <a href="/it/blog/comparatif-smart-plugs-mesure-energie">confronto delle prese smart con misurazione dei consumi</a> e sfoglia la categoria <a href="/it/cuisine-connectee/prises-connectees">prese smart</a>.</p>
+<p>Leggi anche <a href="/it/blog/comparatif-smart-plugs-mesure-energie">confronto delle prese smart con misurazione dei consumi</a> e sfoglia la categoria <a href="/it/cuisine-connectee/prises-connectees">prese smart</a>.</p>
 
 <h3>Etekcity ESN00: la bilancia nutrizionale</h3>
 <p>La bilancia Etekcity Smart Nutrition Scale pesa fino a <strong>5 kg con precisione di 1 g</strong> e si collega via Bluetooth all'app VeSync, che attinge a un ampio database alimentare per mostrare calorie e nutrienti di ogni alimento pesato e può sincronizzare i dati con Apple Salute o Fitbit.</p>
@@ -491,7 +492,7 @@ export const article: BlogArticle = {
 <p><strong>Per chi:</strong> chi tiene sotto controllo l'alimentazione o i macronutrienti. Per altri modelli, leggi il nostro <a href="/it/blog/balance-cuisine-connectee-comparatif">confronto delle bilance da cucina smart</a>.</p>
 
 <h3>De'Longhi Eletta Explore: la macchina da caffè che si comanda davvero dall'app</h3>
-<p>Nelle versioni con Wi-Fi, come la ECAM450.86.T, l'Eletta Explore si comanda con l'app <strong>De'Longhi Coffee Link</strong>: avvio delle bevande a distanza, regolazione dei parametri di estrazione, oltre cento ricette e promemoria per la manutenzione. Grazie alla tecnologia di estrazione a freddo prepara anche bevande fredde.</p>
+<p>Nelle versioni con Wi-Fi, come la ECAM450.86.T, l'Eletta Explore si comanda con l'app <strong>De'Longhi Coffee Link</strong>: regolazione dei parametri di estrazione, oltre cento ricette e promemoria per la manutenzione. Grazie alla tecnologia di estrazione a freddo prepara anche bevande fredde.</p>
 <p><strong>Punti di forza:</strong> ampia scelta di bevande calde e fredde, profili personalizzati, manutenzione sotto controllo nell'app.</p>
 <p><strong>Limiti:</strong> macchina di fascia alta e ingombrante; non tutte le versioni della gamma hanno il Wi-Fi, quindi verifica il codice esatto.</p>
 <p><strong>Per chi:</strong> chi beve molto caffè e ama variare le ricette. La nostra <a href="/it/blog/cafetiere-connectee-guide">guida alle macchine da caffè smart</a> mette a confronto le alternative.</p>
@@ -577,10 +578,10 @@ export const article: BlogArticle = {
 <p><strong>Voor wie:</strong> wie op de barbecue of in de smoker voor veel mensen kookt.</p>
 
 <h3>TP-Link Tapo P115: de slimme stekker die meet</h3>
-<p>De Tapo P115 is een kleine wifistekker (2,4 GHz) met <strong>verbruiksmeting</strong> in realtime; in de Tapo-app zie je ook de geschiedenis. Je zet er een apparaat op afstand mee aan of uit, je stelt schema’s en timers in, en hij werkt zonder hub met Alexa en Google Assistent. Door het compacte formaat blijft het stopcontact ernaast vrij.</p>
+<p>${SMART_PLUG_SAFETY.nl.uses}</p><p>${SMART_PLUG_SAFETY.nl.warning}</p>
 <p><strong>Sterke punten:</strong> de eenvoudigste manier om met een slimme keuken te beginnen, en een nauwkeurige meting van wat je apparaten verbruiken, ook in stand-by.</p>
 <p><strong>Minpunten:</strong> een apparaat dat je na een stroomonderbreking met een knop opnieuw moet starten, wordt er niet ‘slim’ van. Wil je Matter direct ingebouwd, dan heeft Tapo een aparte variant: de P110M.</p>
-<p><strong>Voor wie:</strong> iedereen, voor een koffiemachine, waterkoker of klein huishoudelijk apparaat waarvan je het verbruik wilt weten. Zie onze <a href="/nl/blog/comparatif-smart-plugs-mesure-energie">vergelijking van slimme stekkers met energiemeting</a> en de categorie <a href="/nl/cuisine-connectee/prises-connectees">slimme stekkers</a>.</p>
+<p>Bekijk ook <a href="/nl/blog/comparatif-smart-plugs-mesure-energie">vergelijking van slimme stekkers met energiemeting</a> en de categorie <a href="/nl/cuisine-connectee/prises-connectees">slimme stekkers</a>.</p>
 
 <h3>Etekcity ESN00: de voedingsweegschaal</h3>
 <p>De Etekcity Smart Nutrition Scale weegt tot <strong>5 kg in stappen van 1 g</strong> en maakt via Bluetooth verbinding met de VeSync-app. Die app gebruikt een uitgebreide voedingsdatabase om de calorieën en voedingsstoffen te tonen van alles wat je weegt, en kan de gegevens synchroniseren met Apple Gezondheid of Fitbit.</p>
@@ -589,7 +590,7 @@ export const article: BlogArticle = {
 <p><strong>Voor wie:</strong> wie zijn voeding of macro’s bijhoudt. Andere modellen vind je in onze <a href="/nl/blog/balance-cuisine-connectee-comparatif">vergelijking van slimme keukenweegschalen</a>.</p>
 
 <h3>De'Longhi Eletta Explore: een koffiemachine die je echt op afstand bedient</h3>
-<p>In de uitvoeringen met wifi, zoals de ECAM450.86.T, bedien je de Eletta Explore met de app <strong>De'Longhi Coffee Link</strong>: dranken op afstand starten, de extractie-instellingen aanpassen, kiezen uit meer dan honderd recepten en meldingen krijgen voor onderhoud. Dankzij koude extractie maakt hij ook koude koffiedranken.</p>
+<p>In de uitvoeringen met wifi, zoals de ECAM450.86.T, bedien je de Eletta Explore met de app <strong>De'Longhi Coffee Link</strong>: de extractie-instellingen aanpassen, kiezen uit meer dan honderd recepten en meldingen krijgen voor onderhoud. Dankzij koude extractie maakt hij ook koude koffiedranken.</p>
 <p><strong>Sterke punten:</strong> ruime keuze aan warme en koude dranken, persoonlijke profielen, onderhoud bijhouden in de app.</p>
 <p><strong>Minpunten:</strong> een groot apparaat uit het topsegment; niet elke uitvoering in de serie heeft wifi, dus controleer het exacte typenummer.</p>
 <p><strong>Voor wie:</strong> wie veel koffie drinkt en graag afwisselt. Onze <a href="/nl/blog/cafetiere-connectee-guide">gids voor slimme koffiemachines</a> vergelijkt de alternatieven.</p>
@@ -675,10 +676,10 @@ export const article: BlogArticle = {
 <p><strong>Dla kogo:</strong> osoby, które często grillują lub wędzą dla większej grupy.</p>
 
 <h3>TP-Link Tapo P115: inteligentne gniazdko z pomiarem energii</h3>
-<p>Tapo P115 to mini gniazdko Wi-Fi (2,4 GHz) z <strong>pomiarem zużycia energii</strong> w czasie rzeczywistym i historią odczytów w aplikacji Tapo. Pozwala zdalnie włączać i wyłączać urządzenia, ustawiać harmonogramy i minutniki, a do współpracy z Alexą i Asystentem Google nie potrzebuje huba. Jest na tyle kompaktowe, że nie zasłania gniazdka obok.</p>
+<p>${SMART_PLUG_SAFETY.pl.uses}</p><p>${SMART_PLUG_SAFETY.pl.warning}</p>
 <p><strong>Mocne strony:</strong> najprostszy pierwszy krok w stronę inteligentnej kuchni, dokładny pomiar tego, ile prądu pobierają Twoje urządzenia – także w trybie czuwania.</p>
 <p><strong>Ograniczenia:</strong> nie zrobi „inteligentnego” sprzętu z urządzenia, które po zaniku zasilania trzeba ponownie włączyć przyciskiem. Jeśli zależy Ci na natywnej obsłudze Matter, w ofercie Tapo jest osobny wariant – P110M.</p>
-<p><strong>Dla kogo:</strong> praktycznie dla każdego – do ekspresu do kawy, czajnika czy innego drobnego AGD, którego zużycie prądu chcesz poznać. Zajrzyj też do naszego <a href="/pl/blog/comparatif-smart-plugs-mesure-energie">porównania gniazdek z pomiarem energii</a> i do kategorii <a href="/pl/cuisine-connectee/prises-connectees">inteligentne gniazdka</a>.</p>
+<p>Zobacz też <a href="/pl/blog/comparatif-smart-plugs-mesure-energie">porównania gniazdek z pomiarem energii</a> i do kategorii <a href="/pl/cuisine-connectee/prises-connectees">inteligentne gniazdka</a>.</p>
 
 <h3>Etekcity ESN00: waga kuchenna, która liczy wartości odżywcze</h3>
 <p>Waga Etekcity Smart Nutrition Scale waży do <strong>5 kg z dokładnością do 1 g</strong> i łączy się przez Bluetooth z aplikacją VeSync. Aplikacja korzysta z obszernej bazy produktów spożywczych: pokazuje kaloryczność i składniki odżywcze wszystkiego, co zważysz, i potrafi synchronizować dane z aplikacją Zdrowie od Apple lub z Fitbit.</p>
@@ -687,7 +688,7 @@ export const article: BlogArticle = {
 <p><strong>Dla kogo:</strong> osoby, które kontrolują dietę lub liczą makroskładniki. Inne modele znajdziesz w naszym <a href="/pl/blog/balance-cuisine-connectee-comparatif">porównaniu inteligentnych wag kuchennych</a>.</p>
 
 <h3>De'Longhi Eletta Explore: ekspres naprawdę sterowany z aplikacji</h3>
-<p>Eletta Explore w wersjach z Wi-Fi, takich jak ECAM450.86.T, obsługuje się aplikacją <strong>De'Longhi Coffee Link</strong>: można w niej zdalnie zlecić przygotowanie napoju, dostosować parametry parzenia, wybierać spośród ponad stu przepisów i otrzymywać przypomnienia o konserwacji. Ekspres przygotowuje też napoje na zimno dzięki technologii zimnej ekstrakcji.</p>
+<p>Eletta Explore w wersjach z Wi-Fi, takich jak ECAM450.86.T, obsługuje się aplikacją <strong>De'Longhi Coffee Link</strong>: można w niej dostosować parametry parzenia, wybierać spośród ponad stu przepisów i otrzymywać przypomnienia o konserwacji. Ekspres przygotowuje też napoje na zimno dzięki technologii zimnej ekstrakcji.</p>
 <p><strong>Mocne strony:</strong> duży wybór napojów na ciepło i na zimno, profile użytkowników z własnymi ustawieniami, przypomnienia o konserwacji w aplikacji.</p>
 <p><strong>Ograniczenia:</strong> to ekspres z wyższej półki, który zajmuje sporo miejsca. Nie każdy wariant tej serii ma Wi-Fi, więc sprawdź dokładne oznaczenie modelu.</p>
 <p><strong>Dla kogo:</strong> osoby, które piją dużo kawy i lubią próbować różnych napojów. Alternatywy porównujemy w naszym <a href="/pl/blog/cafetiere-connectee-guide">poradniku o inteligentnych ekspresach do kawy</a>.</p>
@@ -773,10 +774,10 @@ export const article: BlogArticle = {
 <p><strong>Passar för:</strong> dig som grillar eller röker för många på en gång.</p>
 
 <h3>TP-Link Tapo P115: den smarta pluggen som mäter</h3>
-<p>Tapo P115 är en liten smart plugg med wifi (2,4 GHz) och <strong>energimätning</strong> i realtid, med historik i Tapo-appen. Du kan slå på och av en apparat på distans och ställa in scheman och timer, och pluggen fungerar med Alexa och Google Assistant utan hubb. Den kompakta formen gör att uttaget bredvid förblir fritt.</p>
+<p>${SMART_PLUG_SAFETY.sv.uses}</p><p>${SMART_PLUG_SAFETY.sv.warning}</p>
 <p><strong>Styrkor:</strong> det enklaste sättet att komma igång med ett smart kök, med noggranna mätvärden för vad dina apparater drar, även i viloläge.</p>
 <p><strong>Svagheter:</strong> den kan inte göra en apparat ”smart” om apparaten måste startas om med en knapp efter ett strömavbrott. För inbyggt stöd för Matter finns en särskild variant i Tapo-serien, P110M.</p>
-<p><strong>Passar för:</strong> alla, till en kaffemaskin, en vattenkokare eller annan småel vars förbrukning du vill känna till. Läs vår <a href="/sv/blog/comparatif-smart-plugs-mesure-energie">jämförelse av smarta pluggar med energimätning</a> och kategorin <a href="/sv/cuisine-connectee/prises-connectees">smarta pluggar</a>.</p>
+<p>Läs också <a href="/sv/blog/comparatif-smart-plugs-mesure-energie">jämförelse av smarta pluggar med energimätning</a> och kategorin <a href="/sv/cuisine-connectee/prises-connectees">smarta pluggar</a>.</p>
 
 <h3>Etekcity ESN00: köksvågen som räknar näringsvärden</h3>
 <p>Etekcity Smart Nutrition Scale väger upp till <strong>5 kg på grammet</strong> och ansluts via Bluetooth till appen VeSync. Appen hämtar uppgifter ur en stor livsmedelsdatabas och visar kalorier och näringsämnen för allt du väger, och den kan synka data med Apple Health eller Fitbit.</p>
@@ -785,7 +786,7 @@ export const article: BlogArticle = {
 <p><strong>Passar för:</strong> dig som håller koll på vad du äter eller räknar makros. Fler modeller hittar du i vår <a href="/sv/blog/balance-cuisine-connectee-comparatif">jämförelse av smarta köksvågar</a>.</p>
 
 <h3>De'Longhi Eletta Explore: en kaffemaskin du verkligen kan styra</h3>
-<p>I versionerna med wifi, som ECAM450.86.T, styrs Eletta Explore med appen <strong>De'Longhi Coffee Link</strong>: du kan starta drycker på distans, justera bryggningsinställningarna, välja bland över hundra recept och få påminnelser om skötseln. Den kan också göra kalla drycker tack vare sin teknik för kallextraktion.</p>
+<p>I versionerna med wifi, som ECAM450.86.T, styrs Eletta Explore med appen <strong>De'Longhi Coffee Link</strong>: du kan justera bryggningsinställningarna, välja bland över hundra recept och få påminnelser om skötseln. Den kan också göra kalla drycker tack vare sin teknik för kallextraktion.</p>
 <p><strong>Styrkor:</strong> stort utbud av varma och kalla drycker, personliga profiler, skötseln följs upp i appen.</p>
 <p><strong>Svagheter:</strong> en skrymmande premiummaskin; inte alla versioner i serien är uppkopplade, så kontrollera exakt modellnummer.</p>
 <p><strong>Passar för:</strong> dig som dricker mycket kaffe och gillar variation. Vår <a href="/sv/blog/cafetiere-connectee-guide">guide till smarta kaffemaskiner</a> jämför alternativen.</p>
@@ -871,10 +872,10 @@ export const article: BlogArticle = {
 <p><strong>Best for:</strong> anyone cooking for a crowd on the grill or smoker.</p>
 
 <h3>TP-Link Tapo P115: the smart plug that measures</h3>
-<p>The Tapo P115 is a mini Wi-Fi smart plug (2.4 GHz) with real-time and historical <strong>energy monitoring</strong> in the Tapo app. You can turn an appliance on or off remotely and set schedules and timers, and it works with Alexa and Google Assistant without a hub. Its compact shape leaves the other outlet free.</p>
+<p>${SMART_PLUG_SAFETY.us.uses}</p><p>${SMART_PLUG_SAFETY.us.warning}</p>
 <p><strong>Pros:</strong> the easiest way into the smart kitchen, with accurate readings of what your appliances use, standby included.</p>
 <p><strong>Cons:</strong> it can't make an appliance “smart” if it has to be restarted with a button after a power outage. For native Matter support, Tapo offers a dedicated version, the P110M.</p>
-<p><strong>Best for:</strong> everyone, for a coffee maker, an electric kettle or any small appliance whose energy use you want to know. See our <a href="/us/blog/comparatif-smart-plugs-mesure-energie">comparison of smart plugs with energy monitoring</a> and the <a href="/us/cuisine-connectee/prises-connectees">smart plugs</a> category.</p>
+<p>See also <a href="/us/blog/comparatif-smart-plugs-mesure-energie">comparison of smart plugs with energy monitoring</a> and the <a href="/us/cuisine-connectee/prises-connectees">smart plugs</a> category.</p>
 
 <h3>Etekcity ESN00: the nutrition scale</h3>
 <p>The Etekcity Smart Nutrition Scale weighs up to <strong>11 lb (5 kg) in 1 g (0.04 oz) increments</strong> and connects over Bluetooth to the VeSync app. The app taps a large food database to show calories and nutrients for each item you weigh, and it can sync data with Apple Health or Fitbit.</p>
@@ -969,10 +970,10 @@ export const article: BlogArticle = {
 <p><strong>Best for:</strong> anyone cooking for a crowd on the barbecue or smoker.</p>
 
 <h3>TP-Link Tapo P115: the smart plug that measures</h3>
-<p>The Tapo P115 is a mini Wi-Fi plug (2.4 GHz) with real-time and historical <strong>energy monitoring</strong> in the Tapo app. It lets you switch an appliance on or off remotely and set schedules and timers, and it works with Alexa and Google Assistant without a hub. Its compact shape leaves the neighbouring outlet free.</p>
+<p>${SMART_PLUG_SAFETY.ca.uses}</p><p>${SMART_PLUG_SAFETY.ca.warning}</p>
 <p><strong>Strengths:</strong> the simplest way into the smart kitchen, with accurate readings of what your appliances use, standby included.</p>
 <p><strong>Limitations:</strong> it can't make an appliance “smart” if it has to be restarted with a button after a power outage. For native Matter support, Tapo offers a dedicated variant, the P110M.</p>
-<p><strong>Best for:</strong> everyone, for a coffee maker, a kettle or any small appliance whose power use you want to know. See our <a href="/ca/blog/comparatif-smart-plugs-mesure-energie">energy-monitoring smart plug comparison</a> and the <a href="/ca/cuisine-connectee/prises-connectees">smart plugs</a> category.</p>
+<p>See also <a href="/ca/blog/comparatif-smart-plugs-mesure-energie">energy-monitoring smart plug comparison</a> and the <a href="/ca/cuisine-connectee/prises-connectees">smart plugs</a> category.</p>
 
 <h3>Etekcity ESN00: the nutrition scale</h3>
 <p>The Etekcity Smart Nutrition Scale weighs up to <strong>5 kg in 1 g steps</strong> and connects over Bluetooth to the VeSync app. The app draws on a large food database to show calories and nutrients for each item you weigh, and can sync data with Apple Health or Fitbit.</p>
@@ -1150,16 +1151,16 @@ export const article: BlogArticle = {
         ca: "Can any kitchen appliance be plugged into a smart plug?",
       },
       answer: {
-        fr: "Non. Respectez la puissance maximale indiquée par le fabricant de la prise, et n'allumez jamais à distance un appareil qui chauffe sans surveillance, comme un grille-pain ou une friteuse. Une prise connectée convient bien à une cafetière, une bouilloire ou un petit appareil dont vous voulez mesurer la consommation.",
-        en: "No. Stay within the maximum load stated by the plug's manufacturer, and never use it to switch on an appliance that heats up while nobody is there to keep an eye on it, such as a toaster or deep fat fryer. A smart plug works well for a coffee machine, a kettle or any small appliance whose energy use you want to measure.",
-        de: "Nein. Halten Sie die maximale Last ein, die der Hersteller der Steckdose angibt. Geräte, die heiß werden, etwa Toaster oder Fritteuse, sollten Sie nie unbeaufsichtigt aus der Ferne einschalten. Gut geeignet ist eine WLAN-Steckdose für Kaffeemaschine, Wasserkocher oder Kleingeräte, deren Verbrauch Sie messen möchten.",
-        es: "No. Respeta la potencia máxima indicada por el fabricante del enchufe y no enciendas nunca a distancia un aparato que calienta sin vigilancia, como una tostadora o una freidora. Un enchufe inteligente va bien para una cafetera, un hervidor o un pequeño aparato cuyo consumo quieras medir.",
-        it: "No. Rispetta il carico massimo indicato dal produttore della presa e non accendere mai a distanza un apparecchio che scalda quando nessuno può sorvegliarlo, come un tostapane o una friggitrice. Una presa smart va bene per la macchina del caffè, il bollitore o un piccolo apparecchio di cui vuoi misurare i consumi.",
-        nl: "Nee. Blijf binnen de maximale belasting die de fabrikant van de stekker opgeeft, en zet nooit op afstand een apparaat aan dat zonder toezicht heet wordt, zoals een broodrooster of frituurpan. Een slimme stekker is wel geschikt voor een koffiemachine, waterkoker of klein apparaat waarvan je het verbruik wilt meten.",
-        pl: "Nie. Nie przekraczaj maksymalnego obciążenia podanego przez producenta gniazdka i nigdy nie włączaj zdalnie urządzenia, które się nagrzewa i pracowałoby bez nadzoru, takiego jak toster czy frytkownica olejowa. Inteligentne gniazdko dobrze sprawdzi się przy ekspresie do kawy, czajniku lub innym drobnym sprzęcie, którego zużycie prądu chcesz zmierzyć.",
-        sv: "Nej. Håll dig inom den maxbelastning som pluggens tillverkare anger, och slå aldrig på en värmande apparat på distans om ingen har uppsikt över den, till exempel en brödrost eller en fritös. En smart plugg passar bra till en kaffemaskin, en vattenkokare eller en mindre apparat vars förbrukning du vill mäta.",
-        us: "No. Stay within the maximum load stated by the plug's manufacturer, and never remotely turn on an appliance that heats while no one is watching it, such as a toaster or deep fryer. A smart plug works well for a coffee maker, an electric kettle or a small appliance whose energy use you want to measure.",
-        ca: "No. Stay within the maximum load stated by the plug's manufacturer, and never remotely switch on an appliance that heats while unattended, such as a toaster or deep fryer. A smart plug suits a coffee maker, a kettle or a small appliance whose power use you want to measure.",
+        fr: SMART_PLUG_SAFETY.fr.warning,
+        en: SMART_PLUG_SAFETY.en.warning,
+        de: SMART_PLUG_SAFETY.de.warning,
+        es: SMART_PLUG_SAFETY.es.warning,
+        it: SMART_PLUG_SAFETY.it.warning,
+        nl: SMART_PLUG_SAFETY.nl.warning,
+        pl: SMART_PLUG_SAFETY.pl.warning,
+        sv: SMART_PLUG_SAFETY.sv.warning,
+        us: SMART_PLUG_SAFETY.us.warning,
+        ca: SMART_PLUG_SAFETY.ca.warning,
       },
     },
     {

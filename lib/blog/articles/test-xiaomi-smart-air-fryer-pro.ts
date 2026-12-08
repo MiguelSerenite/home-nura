@@ -1,3 +1,4 @@
+import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 import type { BlogArticle } from '../types'
 
 export const article: BlogArticle = {
@@ -64,7 +65,6 @@ export const article: BlogArticle = {
 <tr><td>Commandes</td><td>Écran OLED et molette (tourner pour régler, appuyer pour valider)</td></tr>
 <tr><td>Hublot</td><td>Fenêtre transparente à triple couche isolante, éclairage intérieur</td></tr>
 <tr><td>Connectivité</td><td>Wi-Fi, application Xiaomi Home (plus de 100 recettes), Google Assistant</td></tr>
-<tr><td>Départ différé</td><td>Oui, programmable à l’avance depuis l’application</td></tr>
 <tr><td>Dimensions</td><td>Environ 25,1 x 33,5 x 30,4 cm</td></tr>
 <tr><td>Poids</td><td>Environ 3,9 kg</td></tr>
 </tbody>
@@ -79,7 +79,7 @@ export const article: BlogArticle = {
 <p>La plage de 40 à 80 °C ouvre des usages qu’on trouve rarement sur un airfryer compact : décongélation douce, fermentation de pâte, yaourt maison, déshydratation de fruits et maintien au chaud sans dessécher les aliments. Ce n’est pas un déshydrateur dédié, et la petite capacité limite les quantités, mais pour des chips de pomme ou un yaourt occasionnel, c’est un vrai plus.</p>
 
 <h3>Une application complète et une commande simple</h3>
-<p>L’application Xiaomi Home permet de lancer et de suivre une cuisson à distance, d’ajuster le temps ou la température, de programmer un départ différé et d’accéder à plus de 100 recettes adaptées au format 4 litres. La commande vocale passe par Google Assistant. Sur l’appareil, la molette et l’écran OLED restent simples : on tourne, on appuie, et un rappel signale le moment de secouer le panier. Si vous avez déjà des appareils Xiaomi (aspirateur robot, purificateur, ampoules), l’intégration est naturelle.</p>
+<p>Suivez la cuisson depuis l’application et consultez les recettes. Lancez la cuisson sur place et restez à côté de l’appareil. La commande vocale passe par Google Assistant. Sur l’appareil, la molette et l’écran OLED restent simples : on tourne, on appuie, et un rappel signale le moment de secouer le panier. Si vous avez déjà des appareils Xiaomi (aspirateur robot, purificateur, ampoules), l’intégration est naturelle.</p>
 
 <h3>Un format compact et un design sobre</h3>
 <p>Avec environ 25 cm de large et 3,9 kg, il se range facilement et prend peu de place sur un plan de travail étroit, dans un studio ou une cuisine de location. Son design blanc et épuré tranche avec les airfryers noirs plus massifs.</p>
@@ -139,7 +139,7 @@ export const article: BlogArticle = {
 <li><strong>Négliger le préchauffage</strong> : quelques minutes de préchauffage améliorent nettement le croustillant des frites et des panures.</li>
 <li><strong>Utiliser des ustensiles métalliques</strong> : ils abîment le revêtement antiadhésif. Préférez le silicone ou le bois.</li>
 <li><strong>Coller l’appareil au mur</strong> : laissez un espace libre autour de la sortie d’air chaud, placez-le sur une surface stable et résistante à la chaleur, et ne le laissez pas fonctionner sous un placard bas.</li>
-<li><strong>Lancer un départ différé avec des aliments périssables</strong> : la programmation à distance est pratique, mais évitez de laisser de la viande crue ou du poisson à température ambiante pendant des heures.</li>
+<li>${SMART_PLUG_SAFETY.fr.warning}</li>
 </ul>
 
 <h2>Notre verdict</h2>
@@ -159,7 +159,6 @@ export const article: BlogArticle = {
 <tr><td>Controls</td><td>OLED display and dial (turn to adjust, press to confirm)</td></tr>
 <tr><td>Window</td><td>Three-layer insulated see-through window with interior light</td></tr>
 <tr><td>Connectivity</td><td>Wi-Fi, Xiaomi Home app (100+ recipes), Google Assistant</td></tr>
-<tr><td>Delayed start</td><td>Yes, can be set in advance from the app</td></tr>
 <tr><td>Dimensions</td><td>About 25.1 × 33.5 × 30.4 cm</td></tr>
 <tr><td>Weight</td><td>About 3.9 kg</td></tr>
 </tbody>
@@ -174,7 +173,7 @@ export const article: BlogArticle = {
 <p>The 40 to 80°C range opens up uses you rarely find on a compact air fryer: gentle defrosting, proving dough, homemade yoghurt, drying fruit and keeping food warm without drying it out. It isn’t a dedicated dehydrator, and the small capacity limits how much you can make, but for apple crisps or the occasional batch of yoghurt it’s a real bonus.</p>
 
 <h3>A full-featured app and simple controls</h3>
-<p>The Xiaomi Home app lets you start and monitor cooking remotely, adjust the time or temperature, schedule a delayed start and browse more than 100 recipes designed for the 4-litre basket. Voice control works through Google Assistant. On the air fryer itself, the dial and OLED screen keep things simple: you turn, you press, and a reminder tells you when to shake the basket. If you already own Xiaomi devices (robot vacuum, air purifier, smart bulbs), it fits in naturally.</p>
+<p>Use the app to follow cooking and browse recipes. Start cooking at the appliance and stay nearby. Voice control works through Google Assistant. On the air fryer itself, the dial and OLED screen keep things simple: you turn, you press, and a reminder tells you when to shake the basket. If you already own Xiaomi devices (robot vacuum, air purifier, smart bulbs), it fits in naturally.</p>
 
 <h3>Compact size and a clean design</h3>
 <p>At around 25 cm wide and 3.9 kg, it’s easy to put away and takes up little space on a narrow worktop, in a studio flat or in a rented kitchen. Its clean white design makes a change from bulkier black air fryers.</p>
@@ -234,7 +233,7 @@ export const article: BlogArticle = {
 <li><strong>Skipping the preheat</strong>: a few minutes of preheating makes chips and breaded food noticeably crispier.</li>
 <li><strong>Using metal utensils</strong>: they damage the non-stick coating. Use silicone or wooden ones instead.</li>
 <li><strong>Pushing it up against the wall</strong>: leave space around the hot-air vent, stand it on a stable, heat-resistant surface and don’t run it under low wall cupboards.</li>
-<li><strong>Setting a delayed start with perishable food</strong>: scheduling from the app is handy, but don’t leave raw meat or fish out at room temperature for hours.</li>
+<li>${SMART_PLUG_SAFETY.en.warning}</li>
 </ul>
 
 <h2>Our verdict</h2>
@@ -254,7 +253,6 @@ export const article: BlogArticle = {
 <tr><td>Bedienung</td><td>OLED-Display und Drehknopf (drehen zum Einstellen, drücken zum Bestätigen)</td></tr>
 <tr><td>Sichtfenster</td><td>Dreifach isoliertes transparentes Fenster mit Innenbeleuchtung</td></tr>
 <tr><td>Konnektivität</td><td>WLAN, Xiaomi-Home-App (über 100 Rezepte), Google Assistant</td></tr>
-<tr><td>Zeitvorwahl</td><td>Ja, per App im Voraus planbar</td></tr>
 <tr><td>Abmessungen</td><td>ca. 25,1 × 33,5 × 30,4 cm</td></tr>
 <tr><td>Gewicht</td><td>ca. 3,9 kg</td></tr>
 </tbody>
@@ -269,7 +267,7 @@ export const article: BlogArticle = {
 <p>Im Bereich von 40 bis 80 °C kann er Dinge, die kompakte Heißluftfritteusen selten beherrschen: schonend auftauen, Teig gehen lassen, Joghurt selbst machen, Obst dörren und Speisen warmhalten, ohne dass sie austrocknen. Ein echtes Dörrgerät ersetzt er nicht, und das kleine Fassungsvermögen begrenzt die Mengen. Für Apfelchips oder gelegentlich selbst gemachten Joghurt ist das aber ein echter Gewinn.</p>
 
 <h3>Eine umfangreiche App und einfache Bedienung</h3>
-<p>Mit der Xiaomi-Home-App starten und verfolgen Sie den Garvorgang aus der Ferne, passen Zeit oder Temperatur an, stellen eine Zeitvorwahl ein und greifen auf mehr als 100 Rezepte für das 4-Liter-Format zu. Die Sprachsteuerung läuft über Google Assistant. Am Gerät ist die Bedienung mit Drehknopf und OLED-Display einfach: drehen, drücken, fertig. Eine Erinnerung meldet, wann Sie den Korb schütteln sollten. Wenn Sie schon Xiaomi-Geräte nutzen (Saugroboter, Luftreiniger, smarte Glühbirnen), fügt er sich mühelos ein.</p>
+<p>Verfolgen Sie den Garvorgang in der App und sehen Sie sich Rezepte an. Starten Sie am Gerät und bleiben Sie in der Nähe. Die Sprachsteuerung läuft über Google Assistant. Am Gerät ist die Bedienung mit Drehknopf und OLED-Display einfach: drehen, drücken, fertig. Eine Erinnerung meldet, wann Sie den Korb schütteln sollten. Wenn Sie schon Xiaomi-Geräte nutzen (Saugroboter, Luftreiniger, smarte Glühbirnen), fügt er sich mühelos ein.</p>
 
 <h3>Kompakt und schlicht gestaltet</h3>
 <p>Mit rund 25 cm Breite und 3,9 kg lässt er sich leicht verstauen und braucht wenig Platz auf einer schmalen Arbeitsfläche, in einer kleinen Wohnung oder Mietküche. Das schlichte weiße Design hebt sich von den wuchtigeren schwarzen Airfryern ab.</p>
@@ -329,7 +327,7 @@ export const article: BlogArticle = {
 <li><strong>Vorheizen auslassen</strong>: Ein paar Minuten Vorheizen verbessern die Knusprigkeit von Pommes und Paniertem spürbar.</li>
 <li><strong>Küchenhelfer aus Metall verwenden</strong>: Sie beschädigen die Antihaftbeschichtung. Besser Silikon oder Holz.</li>
 <li><strong>Direkt an die Wand stellen</strong>: Lassen Sie Platz um den Heißluftauslass, stellen Sie das Gerät auf eine stabile, hitzebeständige Fläche und betreiben Sie es nicht unter einem niedrigen Hängeschrank.</li>
-<li><strong>Zeitvorwahl mit leicht verderblichen Lebensmitteln</strong>: Die Zeitvorwahl per App ist praktisch, aber rohes Fleisch oder Fisch sollten nicht stundenlang bei Raumtemperatur stehen.</li>
+<li>${SMART_PLUG_SAFETY.de.warning}</li>
 </ul>
 
 <h2>Unser Fazit</h2>
@@ -349,7 +347,6 @@ export const article: BlogArticle = {
 <tr><td>Mandos</td><td>Pantalla OLED y rueda (girar para ajustar, pulsar para confirmar)</td></tr>
 <tr><td>Ventana</td><td>Ventana transparente con triple capa aislante e iluminación interior</td></tr>
 <tr><td>Conectividad</td><td>Wifi, app Xiaomi Home (más de 100 recetas), Google Assistant</td></tr>
-<tr><td>Inicio diferido</td><td>Sí, programable con antelación desde la app</td></tr>
 <tr><td>Dimensiones</td><td>Aprox. 25,1 x 33,5 x 30,4 cm</td></tr>
 <tr><td>Peso</td><td>Aprox. 3,9 kg</td></tr>
 </tbody>
@@ -364,7 +361,7 @@ export const article: BlogArticle = {
 <p>El rango de 40 a 80 °C permite usos que rara vez se ven en una freidora compacta: descongelar con suavidad, fermentar masas, hacer yogur casero, deshidratar fruta y mantener la comida caliente sin resecarla. No sustituye a un deshidratador de verdad, y la poca capacidad limita las cantidades, pero para unos chips de manzana o un yogur de vez en cuando es un buen extra.</p>
 
 <h3>Una app completa y un manejo sencillo</h3>
-<p>La app Xiaomi Home permite iniciar y seguir la cocción a distancia, ajustar tiempo o temperatura, programar un inicio diferido y acceder a más de 100 recetas pensadas para el formato de 4 litros. El control por voz funciona con Google Assistant. En el aparato, la rueda y la pantalla OLED son sencillas: se gira, se pulsa y un aviso te indica cuándo agitar la cesta. Si ya tienes dispositivos Xiaomi (robot aspirador, purificador, bombillas), se integra sin complicaciones.</p>
+<p>Usa la app para seguir la cocción y consultar recetas. Inicia la cocción desde el aparato y quédate cerca. El control por voz funciona con Google Assistant. En el aparato, la rueda y la pantalla OLED son sencillas: se gira, se pulsa y un aviso te indica cuándo agitar la cesta. Si ya tienes dispositivos Xiaomi (robot aspirador, purificador, bombillas), se integra sin complicaciones.</p>
 
 <h3>Formato compacto y diseño sobrio</h3>
 <p>Con unos 25 cm de ancho y 3,9 kg, se guarda fácilmente y ocupa poco en una encimera estrecha, un estudio o un piso de alquiler. Su diseño blanco y limpio contrasta con las freidoras negras más voluminosas.</p>
@@ -424,7 +421,7 @@ export const article: BlogArticle = {
 <li><strong>Saltarse el precalentamiento</strong>: unos minutos de precalentamiento mejoran claramente el crujiente de las patatas y los empanados.</li>
 <li><strong>Usar utensilios metálicos</strong>: dañan el revestimiento antiadherente. Mejor silicona o madera.</li>
 <li><strong>Pegarla a la pared</strong>: deja espacio libre alrededor de la salida de aire caliente, colócala sobre una superficie estable y resistente al calor y no la uses debajo de un armario colgado demasiado bajo.</li>
-<li><strong>Programar un inicio diferido con alimentos perecederos</strong>: la programación remota es práctica, pero evita dejar carne o pescado crudos a temperatura ambiente durante horas.</li>
+<li>${SMART_PLUG_SAFETY.es.warning}</li>
 </ul>
 
 <h2>Nuestro veredicto</h2>
@@ -444,7 +441,6 @@ export const article: BlogArticle = {
 <tr><td>Comandi</td><td>Display OLED e manopola (ruotare per regolare, premere per confermare)</td></tr>
 <tr><td>Oblò</td><td>Finestra trasparente a triplo strato isolante con illuminazione interna</td></tr>
 <tr><td>Connettività</td><td>Wi-Fi, app Xiaomi Home (oltre 100 ricette), Google Assistant</td></tr>
-<tr><td>Avvio ritardato</td><td>Sì, programmabile in anticipo dall’app</td></tr>
 <tr><td>Dimensioni</td><td>Circa 25,1 x 33,5 x 30,4 cm</td></tr>
 <tr><td>Peso</td><td>Circa 3,9 kg</td></tr>
 </tbody>
@@ -459,7 +455,7 @@ export const article: BlogArticle = {
 <p>L’intervallo da 40 a 80 °C consente usi che di rado si trovano su una friggitrice compatta: scongelamento delicato, lievitazione dell’impasto, yogurt fatto in casa, essiccazione della frutta e mantenimento in caldo senza seccare gli alimenti. Non sostituisce un essiccatore dedicato e la capacità ridotta limita le quantità, ma per un po’ di chips di mela o uno yogurt ogni tanto è un vero valore aggiunto.</p>
 
 <h3>Un’app completa e comandi semplici</h3>
-<p>L’app Xiaomi Home permette di avviare e seguire la cottura a distanza, regolare tempo o temperatura, programmare un avvio ritardato e consultare oltre 100 ricette pensate per il formato da 4 litri. Il controllo vocale passa da Google Assistant. Sull’apparecchio, manopola e display OLED restano semplici: si ruota, si preme, e un promemoria segnala quando scuotere il cestello. Se hai già dispositivi Xiaomi (robot aspirapolvere, purificatore, lampadine), l’integrazione è immediata.</p>
+<p>Segui la cottura nell’app e consulta le ricette. Avvia la cottura dall’apparecchio e rimani vicino. Il controllo vocale passa da Google Assistant. Sull’apparecchio, manopola e display OLED restano semplici: si ruota, si preme, e un promemoria segnala quando scuotere il cestello. Se hai già dispositivi Xiaomi (robot aspirapolvere, purificatore, lampadine), l’integrazione è immediata.</p>
 
 <h3>Formato compatto e design sobrio</h3>
 <p>Con circa 25 cm di larghezza e 3,9 kg si ripone facilmente e occupa poco spazio su un piano di lavoro stretto, in un monolocale o in una cucina in affitto. Il design bianco e pulito si distingue dalle friggitrici nere più ingombranti.</p>
@@ -519,7 +515,7 @@ export const article: BlogArticle = {
 <li><strong>Saltare il preriscaldamento</strong>: qualche minuto di preriscaldamento migliora nettamente la croccantezza di patatine e impanati.</li>
 <li><strong>Usare utensili metallici</strong>: rovinano il rivestimento antiaderente. Meglio silicone o legno.</li>
 <li><strong>Appoggiarla al muro</strong>: lascia spazio libero attorno all’uscita dell’aria calda, posizionala su una superficie stabile e resistente al calore e non usarla sotto un pensile basso.</li>
-<li><strong>Programmare un avvio ritardato con alimenti deperibili</strong>: la programmazione a distanza è comoda, ma evita di lasciare carne o pesce crudi a temperatura ambiente per ore.</li>
+<li>${SMART_PLUG_SAFETY.it.warning}</li>
 </ul>
 
 <h2>Il nostro verdetto</h2>
@@ -539,7 +535,6 @@ export const article: BlogArticle = {
 <tr><td>Bediening</td><td>OLED-scherm en draaiknop (draaien om in te stellen, indrukken om te bevestigen)</td></tr>
 <tr><td>Kijkvenster</td><td>Transparant venster met drie isolerende lagen en binnenverlichting</td></tr>
 <tr><td>Connectiviteit</td><td>Wifi, Xiaomi Home-app (meer dan 100 recepten), Google Assistent</td></tr>
-<tr><td>Uitgestelde start</td><td>Ja, vooraf in te stellen via de app</td></tr>
 <tr><td>Afmetingen</td><td>Ca. 25,1 x 33,5 x 30,4 cm</td></tr>
 <tr><td>Gewicht</td><td>Ca. 3,9 kg</td></tr>
 </tbody>
@@ -554,7 +549,7 @@ export const article: BlogArticle = {
 <p>Met het bereik van 40 tot 80 °C kun je dingen doen die je zelden op een compacte airfryer ziet: zacht ontdooien, deeg laten rijzen, zelf yoghurt maken, fruit drogen en eten warmhouden zonder dat het uitdroogt. Een echte voedseldroger vervangt hij niet en de kleine inhoud beperkt de hoeveelheden, maar voor appelchips of af en toe een potje yoghurt is het een mooie extra.</p>
 
 <h3>Een uitgebreide app en eenvoudige bediening</h3>
-<p>Met de Xiaomi Home-app start en volg je het garen op afstand, pas je tijd of temperatuur aan, stel je een uitgestelde start in en heb je toegang tot meer dan 100 recepten voor het 4-literformaat. Spraakbediening werkt via Google Assistent. Op het apparaat zelf blijft de bediening met draaiknop en OLED-scherm eenvoudig: draaien, indrukken, en een herinnering laat weten wanneer je de mand moet schudden. Heb je al apparaten van Xiaomi (robotstofzuiger, luchtreiniger, lampen), dan past hij er moeiteloos bij.</p>
+<p>Volg de bereiding in de app en bekijk de recepten. Start de bereiding op het apparaat en blijf in de buurt. Spraakbediening werkt via Google Assistent. Op het apparaat zelf blijft de bediening met draaiknop en OLED-scherm eenvoudig: draaien, indrukken, en een herinnering laat weten wanneer je de mand moet schudden. Heb je al apparaten van Xiaomi (robotstofzuiger, luchtreiniger, lampen), dan past hij er moeiteloos bij.</p>
 
 <h3>Compact formaat en sober ontwerp</h3>
 <p>Met een breedte van ongeveer 25 cm en een gewicht van 3,9 kg berg je hem makkelijk op en neemt hij weinig ruimte in op een smal aanrecht, in een studio of in de keuken van een huurhuis. Het strakke witte ontwerp is een welkome afwisseling naast de grotere zwarte airfryers.</p>
@@ -614,7 +609,7 @@ export const article: BlogArticle = {
 <li><strong>Voorverwarmen overslaan</strong>: een paar minuten voorverwarmen maakt friet en gepaneerde gerechten merkbaar knapperiger.</li>
 <li><strong>Metalen keukengerei gebruiken</strong>: dat beschadigt de antiaanbaklaag. Kies siliconen of hout.</li>
 <li><strong>Het apparaat tegen de muur zetten</strong>: laat ruimte vrij rond de uitlaat van hete lucht, zet het apparaat op een stabiel, hittebestendig oppervlak en gebruik het niet onder een laag hangkastje.</li>
-<li><strong>Een uitgestelde start met bederfelijk voedsel</strong>: plannen op afstand is handig, maar laat rauw vlees of rauwe vis niet urenlang op kamertemperatuur staan.</li>
+<li>${SMART_PLUG_SAFETY.nl.warning}</li>
 </ul>
 
 <h2>Ons oordeel</h2>
@@ -633,7 +628,6 @@ export const article: BlogArticle = {
 <tr><td>Sterowanie</td><td>Ekran OLED i pokrętło (obrót ustawia, naciśnięcie zatwierdza)</td></tr>
 <tr><td>Okienko</td><td>Przezroczysta szyba z trzema warstwami izolacji, podświetlenie wnętrza</td></tr>
 <tr><td>Łączność</td><td>Wi-Fi, aplikacja Xiaomi Home (ponad 100 przepisów), Asystent Google</td></tr>
-<tr><td>Opóźniony start</td><td>Tak, można go zaprogramować z wyprzedzeniem w aplikacji</td></tr>
 <tr><td>Wymiary</td><td>Około 25,1 × 33,5 × 30,4 cm</td></tr>
 <tr><td>Waga</td><td>Około 3,9 kg</td></tr>
 </tbody>
@@ -648,7 +642,7 @@ export const article: BlogArticle = {
 <p>Zakres 40–80 °C pozwala na rzeczy, których zwykle nie zrobisz w kompaktowej frytkownicy: delikatne rozmrażanie, wyrastanie ciasta, domowy jogurt, suszenie owoców i podtrzymywanie ciepła bez wysuszania potraw. Nie zastąpi to osobnej suszarki do żywności, a mała pojemność ogranicza porcje, ale przy chipsach jabłkowych czy jogurcie robionym od czasu do czasu to realna zaleta.</p>
 
 <h3>Rozbudowana aplikacja i prosta obsługa</h3>
-<p>Aplikacja Xiaomi Home pozwala zdalnie uruchomić i śledzić smażenie, zmienić czas lub temperaturę, zaprogramować opóźniony start i korzystać z ponad 100 przepisów dopasowanych do kosza 4 l. Sterowanie głosowe działa przez Asystenta Google. Na samym urządzeniu obsługa pokrętłem i ekranem OLED jest prosta: obracasz, naciskasz, a frytkownica sama przypomina, kiedy potrząsnąć koszem. Jeśli masz już inne urządzenia Xiaomi (robota odkurzającego, oczyszczacz powietrza, żarówki), bez trudu dołączysz ją do reszty.</p>
+<p>W aplikacji śledź gotowanie i przeglądaj przepisy. Uruchom urządzenie na miejscu i zostań w pobliżu. Sterowanie głosowe działa przez Asystenta Google. Na samym urządzeniu obsługa pokrętłem i ekranem OLED jest prosta: obracasz, naciskasz, a frytkownica sama przypomina, kiedy potrząsnąć koszem. Jeśli masz już inne urządzenia Xiaomi (robota odkurzającego, oczyszczacz powietrza, żarówki), bez trudu dołączysz ją do reszty.</p>
 
 <h3>Kompaktowe wymiary i stonowany wygląd</h3>
 <p>Frytkownica ma około 25 cm szerokości i waży 3,9 kg, więc łatwo ją schować, a na wąskim blacie, w kawalerce czy w wynajmowanym mieszkaniu zajmuje mało miejsca. Biała, minimalistyczna obudowa wyróżnia się na tle masywniejszych czarnych frytkownic.</p>
@@ -708,7 +702,7 @@ export const article: BlogArticle = {
 <li><strong>Pomijanie nagrzewania wstępnego</strong>: kilka minut nagrzewania wyraźnie poprawia chrupkość frytek i panierowanych potraw.</li>
 <li><strong>Używanie metalowych przyborów</strong>: niszczą powłokę nieprzywierającą. Wybieraj silikonowe lub drewniane.</li>
 <li><strong>Ustawianie urządzenia tuż przy ścianie</strong>: zostaw wolną przestrzeń wokół wylotu gorącego powietrza, stawiaj frytkownicę na stabilnej, żaroodpornej powierzchni i nie włączaj jej pod niską szafką.</li>
-<li><strong>Programowanie opóźnionego startu z produktami, które szybko się psują</strong>: zdalne programowanie jest wygodne, ale nie zostawiaj surowego mięsa ani ryb na wiele godzin w temperaturze pokojowej.</li>
+<li>${SMART_PLUG_SAFETY.pl.warning}</li>
 </ul>
 
 <h2>Nasz werdykt</h2>
@@ -727,7 +721,6 @@ export const article: BlogArticle = {
 <tr><td>Reglage</td><td>OLED-skärm och vred (vrid för att ställa in, tryck för att bekräfta)</td></tr>
 <tr><td>Tittfönster</td><td>Genomskinligt fönster med tre isolerande skikt, belysning inuti</td></tr>
 <tr><td>Uppkoppling</td><td>Wifi, appen Xiaomi Home (över 100 recept), Google Assistant</td></tr>
-<tr><td>Fördröjd start</td><td>Ja, kan schemaläggas i förväg från appen</td></tr>
 <tr><td>Mått</td><td>Ca 25,1 × 33,5 × 30,4 cm</td></tr>
 <tr><td>Vikt</td><td>Ca 3,9 kg</td></tr>
 </tbody>
@@ -742,7 +735,7 @@ export const article: BlogArticle = {
 <p>Intervallet 40–80 °C öppnar för användningsområden som du sällan hittar på en kompakt airfryer: skonsam upptining, jäsning av deg, hemgjord yoghurt, torkning av frukt och varmhållning utan att maten torkar ut. Den ersätter inte en riktig livsmedelstork, och den lilla volymen begränsar mängderna, men för äppelchips eller en yoghurt då och då är det ett verkligt plus.</p>
 
 <h3>En komplett app och enkla reglage</h3>
-<p>Med appen Xiaomi Home kan du starta och följa tillagningen på distans, justera tid eller temperatur, schemalägga en fördröjd start och bläddra bland över 100 recept anpassade för 4-litersformatet. Röststyrning sker via Google Assistant. På själva apparaten är vredet och OLED-skärmen enkla att förstå: du vrider och trycker, och en påminnelse talar om när det är dags att skaka korgen. Har du redan andra Xiaomi-produkter (robotdammsugare, luftrenare, smarta lampor) blir integrationen smidig.</p>
+<p>Följ tillagningen i appen och bläddra bland recept. Starta vid apparaten och stanna i närheten. Röststyrning sker via Google Assistant. På själva apparaten är vredet och OLED-skärmen enkla att förstå: du vrider och trycker, och en påminnelse talar om när det är dags att skaka korgen. Har du redan andra Xiaomi-produkter (robotdammsugare, luftrenare, smarta lampor) blir integrationen smidig.</p>
 
 <h3>Kompakt format och stilren design</h3>
 <p>Med en bredd på runt 25 cm och en vikt på 3,9 kg är den lätt att ställa undan och tar liten plats på en smal köksbänk, i en etta eller i ett kök i en hyreslägenhet. Den vita, avskalade designen sticker ut bland de mer massiva svarta airfryrarna.</p>
@@ -802,7 +795,7 @@ export const article: BlogArticle = {
 <li><strong>Att hoppa över förvärmningen</strong>: några minuters förvärmning gör pommes frites och panerad mat tydligt krispigare.</li>
 <li><strong>Att använda redskap av metall</strong>: de skadar non-stick-beläggningen. Välj silikon eller trä.</li>
 <li><strong>Att ställa den tätt mot väggen</strong>: lämna fritt utrymme runt varmluftsutblåset, ställ den på en stabil och värmetålig yta och kör den inte under ett lågt väggskåp.</li>
-<li><strong>Att schemalägga fördröjd start med lättfördärvliga råvaror</strong>: fjärrstyrd schemaläggning är praktisk, men låt inte rått kött eller rå fisk stå i rumstemperatur i flera timmar.</li>
+<li>${SMART_PLUG_SAFETY.sv.warning}</li>
 </ul>
 
 <h2>Vårt omdöme</h2>
@@ -821,7 +814,6 @@ export const article: BlogArticle = {
 <tr><td>Controls</td><td>OLED display and dial (turn to adjust, press to confirm)</td></tr>
 <tr><td>Window</td><td>Triple-layer insulated viewing window with interior light</td></tr>
 <tr><td>Connectivity</td><td>Wi-Fi, Xiaomi Home app (100+ recipes), Google Assistant</td></tr>
-<tr><td>Delayed start</td><td>Yes, scheduled ahead of time from the app</td></tr>
 <tr><td>Dimensions</td><td>About 9.9 x 13.2 x 12 in (25.1 x 33.5 x 30.4 cm)</td></tr>
 <tr><td>Weight</td><td>About 8.6 lb (3.9 kg)</td></tr>
 </tbody>
@@ -836,7 +828,7 @@ export const article: BlogArticle = {
 <p>The 105°F to 175°F (40°C to 80°C) range opens up uses you rarely see on a compact air fryer: gentle defrosting, proofing dough, homemade yogurt, drying fruit and keeping food warm without drying it out. It’s not a dedicated dehydrator, and the small capacity limits batch size, but for apple chips or the occasional batch of yogurt, it’s a real bonus.</p>
 
 <h3>A full-featured app and simple controls</h3>
-<p>The Xiaomi Home app lets you start and monitor cooking remotely, adjust time or temperature, schedule a delayed start and browse more than 100 recipes sized for the 4.2-quart basket. Voice control works through Google Assistant. On the unit itself, the dial and OLED screen keep things simple: turn, press, and a reminder tells you when to shake the basket. If you already own Xiaomi devices (a robot vacuum, an air purifier, smart bulbs), it slots right in.</p>
+<p>Use the app to follow cooking and browse recipes. Start cooking at the appliance and stay nearby. Voice control works through Google Assistant. On the unit itself, the dial and OLED screen keep things simple: turn, press, and a reminder tells you when to shake the basket. If you already own Xiaomi devices (a robot vacuum, an air purifier, smart bulbs), it slots right in.</p>
 
 <h3>Compact and clean-looking</h3>
 <p>At about 10 in (25 cm) wide and 8.6 lb (3.9 kg), it’s easy to store and takes up little room on a narrow countertop, in a studio apartment or in a rental kitchen. Its clean white design makes a nice change from bulkier black air fryers.</p>
@@ -896,7 +888,7 @@ export const article: BlogArticle = {
 <li><strong>Skipping the preheat</strong>: a few minutes of preheating makes fries and breaded foods noticeably crispier.</li>
 <li><strong>Using metal utensils</strong>: they damage the nonstick coating. Stick with silicone or wood.</li>
 <li><strong>Pushing it against the wall</strong>: leave clear space around the hot-air vent, set it on a stable, heat-resistant surface and don’t run it under low-hanging cabinets.</li>
-<li><strong>Using delayed start with perishable food</strong>: remote scheduling is handy, but don’t leave raw meat or fish sitting at room temperature for hours.</li>
+<li>${SMART_PLUG_SAFETY.us.warning}</li>
 </ul>
 
 <h2>The bottom line</h2>
@@ -915,7 +907,6 @@ export const article: BlogArticle = {
 <tr><td>Controls</td><td>OLED display and dial (turn to adjust, press to confirm)</td></tr>
 <tr><td>Window</td><td>Three-layer insulated transparent window with interior light</td></tr>
 <tr><td>Connectivity</td><td>Wi-Fi, Xiaomi Home app (100+ recipes), Google Assistant</td></tr>
-<tr><td>Delayed start</td><td>Yes, scheduled in advance from the app</td></tr>
 <tr><td>Dimensions</td><td>About 25.1 x 33.5 x 30.4 cm (10 x 13 x 12 in.)</td></tr>
 <tr><td>Weight</td><td>About 3.9 kg</td></tr>
 </tbody>
@@ -930,7 +921,7 @@ export const article: BlogArticle = {
 <p>The 40 to 80°C (105 to 175°F) range opens up uses you rarely see on a compact air fryer: gentle defrosting, proofing dough, homemade yogurt, drying fruit and keeping food warm without drying it out. It isn’t a dedicated dehydrator, and the small capacity limits quantities, but for apple chips or the occasional batch of yogurt, it’s a real bonus.</p>
 
 <h3>A complete app and simple controls</h3>
-<p>The Xiaomi Home app lets you start and monitor cooking remotely, adjust time or temperature, schedule a delayed start and browse more than 100 recipes suited to the 4 L format. Voice control works through Google Assistant. On the unit itself, the dial and OLED screen stay simple: turn, press, and a reminder tells you when to shake the basket. If you already own Xiaomi devices (robot vacuum, air purifier, bulbs), integration is seamless.</p>
+<p>Use the app to follow cooking and browse recipes. Start cooking at the appliance and stay nearby. Voice control works through Google Assistant. On the unit itself, the dial and OLED screen stay simple: turn, press, and a reminder tells you when to shake the basket. If you already own Xiaomi devices (robot vacuum, air purifier, bulbs), integration is seamless.</p>
 
 <h3>Compact size and a clean design</h3>
 <p>At about 25 cm (10 in.) wide and 3.9 kg, it’s easy to store and takes up little room on a narrow counter, in a studio apartment or in a rental kitchen. Its clean white design is a change from bulkier black air fryers.</p>
@@ -990,7 +981,7 @@ export const article: BlogArticle = {
 <li><strong>Skipping preheating</strong>: a few minutes of preheating clearly improves the crispness of fries and breaded food.</li>
 <li><strong>Using metal utensils</strong>: they damage the non-stick coating. Use silicone or wood.</li>
 <li><strong>Pushing it against the wall</strong>: leave clear space around the hot-air outlet, place it on a stable, heat-resistant surface and don’t run it under a low cabinet.</li>
-<li><strong>Scheduling a delayed start with perishable food</strong>: remote scheduling is handy, but avoid leaving raw meat or fish at room temperature for hours.</li>
+<li>${SMART_PLUG_SAFETY.ca.warning}</li>
 </ul>
 
 <h2>Our verdict</h2>
@@ -1037,16 +1028,16 @@ export const article: BlogArticle = {
         ca: 'Can you control the Xiaomi Smart Air Fryer Pro by voice?',
       },
       answer: {
-        fr: 'Oui, Xiaomi annonce la compatibilité avec Google Assistant, une fois l’appareil associé à l’application Xiaomi Home. L’application permet aussi de lancer, suivre et programmer une cuisson à distance.',
-        en: 'Yes. Xiaomi says it works with Google Assistant once the air fryer is paired with the Xiaomi Home app. The app also lets you start, monitor and schedule cooking remotely.',
-        de: 'Ja, laut Xiaomi funktioniert er mit Google Assistant, sobald das Gerät mit der Xiaomi-Home-App gekoppelt ist. Über die App können Sie das Garen außerdem aus der Ferne starten, verfolgen und zeitlich planen.',
-        es: 'Sí: según Xiaomi, es compatible con Google Assistant una vez vinculada a la app Xiaomi Home. La app también permite iniciar, seguir y programar la cocción a distancia.',
-        it: 'Sì, Xiaomi dichiara la compatibilità con Google Assistant una volta abbinata all’app Xiaomi Home. L’app consente anche di avviare, seguire e programmare la cottura a distanza.',
-        nl: 'Ja, volgens Xiaomi werkt hij met Google Assistent zodra het apparaat aan de Xiaomi Home-app is gekoppeld. Via de app kun je het garen ook op afstand starten, volgen en plannen.',
-        pl: 'Tak. Xiaomi deklaruje, że po połączeniu urządzenia z aplikacją Xiaomi Home frytkownica współpracuje z Asystentem Google. W aplikacji można też zdalnie uruchomić, śledzić i zaprogramować smażenie.',
-        sv: 'Ja, Xiaomi anger att den fungerar med Google Assistant när apparaten är parkopplad med appen Xiaomi Home. Med appen kan du också starta, följa och schemalägga tillagningen på distans.',
-        us: 'Yes, Xiaomi lists Google Assistant compatibility once the unit is paired with the Xiaomi Home app. The app also lets you start, monitor and schedule cooking remotely.',
-        ca: 'Yes, Xiaomi lists Google Assistant compatibility once the unit is paired with the Xiaomi Home app. The app also lets you start, monitor and schedule cooking remotely.',
+        fr: 'Oui, Xiaomi annonce la compatibilité avec Google Assistant, une fois l’appareil associé à l’application Xiaomi Home. Suivez la cuisson depuis l’application et consultez les recettes. Lancez la cuisson sur place et restez à côté de l’appareil.',
+        en: 'Yes. Xiaomi says it works with Google Assistant once the air fryer is paired with the Xiaomi Home app. Use the app to follow cooking and browse recipes. Start cooking at the appliance and stay nearby.',
+        de: 'Ja, laut Xiaomi funktioniert er mit Google Assistant, sobald das Gerät mit der Xiaomi-Home-App gekoppelt ist. Verfolgen Sie den Garvorgang in der App und sehen Sie sich Rezepte an. Starten Sie am Gerät und bleiben Sie in der Nähe.',
+        es: 'Sí: según Xiaomi, es compatible con Google Assistant una vez vinculada a la app Xiaomi Home. Usa la app para seguir la cocción y consultar recetas. Inicia la cocción desde el aparato y quédate cerca.',
+        it: 'Sì, Xiaomi dichiara la compatibilità con Google Assistant una volta abbinata all’app Xiaomi Home. Segui la cottura nell’app e consulta le ricette. Avvia la cottura dall’apparecchio e rimani vicino.',
+        nl: 'Ja, volgens Xiaomi werkt hij met Google Assistent zodra het apparaat aan de Xiaomi Home-app is gekoppeld. Volg de bereiding in de app en bekijk de recepten. Start de bereiding op het apparaat en blijf in de buurt.',
+        pl: 'Tak. Xiaomi deklaruje, że po połączeniu urządzenia z aplikacją Xiaomi Home frytkownica współpracuje z Asystentem Google. W aplikacji śledź gotowanie i przeglądaj przepisy. Uruchom urządzenie na miejscu i zostań w pobliżu.',
+        sv: 'Ja, Xiaomi anger att den fungerar med Google Assistant när apparaten är parkopplad med appen Xiaomi Home. Följ tillagningen i appen och bläddra bland recept. Starta vid apparaten och stanna i närheten.',
+        us: 'Yes, Xiaomi lists Google Assistant compatibility once the unit is paired with the Xiaomi Home app. Use the app to follow cooking and browse recipes. Start cooking at the appliance and stay nearby.',
+        ca: 'Yes, Xiaomi lists Google Assistant compatibility once the unit is paired with the Xiaomi Home app. Use the app to follow cooking and browse recipes. Start cooking at the appliance and stay nearby.',
       },
     },
     {

@@ -1,3 +1,4 @@
+import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 import type { BlogArticle } from '../types'
 
 export const article: BlogArticle = {
@@ -140,7 +141,7 @@ export const article: BlogArticle = {
 
 <h2>Entretien et sécurité</h2>
 <p>Quelle que soit la machine, quelques gestes prolongent sa durée de vie : vider le bac à marc et le bac d'égouttage dès que l'écran le demande, rincer l'unité d'infusion chaque semaine lorsqu'elle est amovible, et lancer le détartrage à la fréquence indiquée par la machine, qui dépend de la dureté de votre eau. Une cartouche filtrante compatible réduit le calcaire et espace les détartrages. Utilisez uniquement les produits de détartrage recommandés par le fabricant : un produit inadapté peut abîmer les joints et faire perdre la garantie.</p>
-<p>Côté sécurité, branchez la machine directement sur une prise murale plutôt que sur une multiprise déjà chargée, car ces appareils consomment beaucoup au moment de la chauffe. Si vous lancez un café à distance, vérifiez avant de partir qu'une tasse est en place. Pour compléter votre équipement, notre <a href="/fr/blog/comparatif-multicuiseur-connecte">comparatif des multicuiseurs connectés</a> présente les appareils qui s'intègrent dans la même logique.</p>
+<p>Côté sécurité, branchez la machine directement sur une prise murale plutôt que sur une multiprise déjà chargée, car ces appareils consomment beaucoup au moment de la chauffe. ${SMART_PLUG_SAFETY.fr.warning} Pour compléter votre équipement, notre <a href="/fr/blog/comparatif-multicuiseur-connecte">comparatif des multicuiseurs connectés</a> présente les appareils qui s'intègrent dans la même logique.</p>
 
 <h2>Notre verdict</h2>
 <ul>
@@ -241,7 +242,7 @@ export const article: BlogArticle = {
 
 <h2>Maintenance and safety</h2>
 <p>Whatever the machine, a few habits extend its life: empty the grounds container and drip tray as soon as the display asks, rinse the brew unit every week if it is removable, and descale as often as the machine tells you to, which depends on how hard your water is. A compatible filter cartridge reduces limescale, so you need to descale less often. Only use the descaling products recommended by the manufacturer: an unsuitable product can damage the seals and void the warranty.</p>
-<p>On safety, plug the machine directly into a wall socket rather than an already busy extension lead, as these appliances draw a lot of power while heating. If you start a coffee remotely, make sure a cup is in place before you go. For more kitchen appliances along the same lines, see our <a href="/en/blog/comparatif-multicuiseur-connecte">smart multicooker comparison</a>.</p>
+<p>On safety, plug the machine directly into a wall socket rather than an already busy extension lead, as these appliances draw a lot of power while heating. ${SMART_PLUG_SAFETY.en.warning} For more kitchen appliances along the same lines, see our <a href="/en/blog/comparatif-multicuiseur-connecte">smart multicooker comparison</a>.</p>
 
 <h2>Our verdict</h2>
 <ul>
@@ -342,7 +343,7 @@ export const article: BlogArticle = {
 
 <h2>Pflege und Sicherheit</h2>
 <p>Unabhängig vom Modell verlängern einige Handgriffe die Lebensdauer: Tresterbehälter und Tropfschale leeren, sobald das Display dazu auffordert, die Brüheinheit wöchentlich ausspülen, wenn sie herausnehmbar ist, und so oft entkalken, wie die Maschine es anzeigt – das hängt von Ihrer Wasserhärte ab. Eine passende Filterpatrone reduziert Kalk und verlängert die Abstände zwischen den Entkalkungen. Verwenden Sie nur die vom Hersteller empfohlenen Entkalker: Ungeeignete Mittel können die Dichtungen beschädigen und Sie die Garantie kosten.</p>
-<p>Zur Sicherheit schließen Sie die Maschine direkt an eine Wandsteckdose an statt an eine bereits stark belegte Mehrfachsteckdose, denn beim Aufheizen ziehen diese Geräte viel Strom. Wenn Sie einen Kaffee aus der Ferne starten, prüfen Sie vorher, ob eine Tasse untergestellt ist. Passend dazu stellt unser <a href="/de/blog/comparatif-multicuiseur-connecte">Vergleich der Multikocher mit App</a> Geräte vor, die nach demselben Prinzip funktionieren.</p>
+<p>Zur Sicherheit schließen Sie die Maschine direkt an eine Wandsteckdose an statt an eine bereits stark belegte Mehrfachsteckdose, denn beim Aufheizen ziehen diese Geräte viel Strom. ${SMART_PLUG_SAFETY.de.warning} Passend dazu stellt unser <a href="/de/blog/comparatif-multicuiseur-connecte">Vergleich der Multikocher mit App</a> Geräte vor, die nach demselben Prinzip funktionieren.</p>
 
 <h2>Unser Fazit</h2>
 <ul>
@@ -443,7 +444,7 @@ export const article: BlogArticle = {
 
 <h2>Mantenimiento y seguridad</h2>
 <p>Sea cual sea la cafetera, unos cuantos hábitos alargan su vida: vaciar el cajón de posos y la bandeja de goteo en cuanto lo pida la pantalla, aclarar el grupo de infusión cada semana si es extraíble y descalcificar con la frecuencia que indique la máquina, que depende de la dureza del agua. Un cartucho de filtro compatible reduce la cal y te permite descalcificar menos a menudo. Usa solo los descalcificadores recomendados por el fabricante: un producto inadecuado puede dañar las juntas y anular la garantía.</p>
-<p>En cuanto a seguridad, conecta la cafetera directamente a un enchufe de pared en lugar de a una regleta ya cargada, porque estos aparatos consumen mucho al calentar. Si preparas un café a distancia, comprueba antes de salir que hay una taza colocada. Para completar tu cocina, nuestra <a href="/es/blog/comparatif-multicuiseur-connecte">comparativa de ollas programables con app</a> reúne aparatos que siguen la misma lógica.</p>
+<p>En cuanto a seguridad, conecta la cafetera directamente a un enchufe de pared en lugar de a una regleta ya cargada, porque estos aparatos consumen mucho al calentar. ${SMART_PLUG_SAFETY.es.warning} Para completar tu cocina, nuestra <a href="/es/blog/comparatif-multicuiseur-connecte">comparativa de ollas programables con app</a> reúne aparatos que siguen la misma lógica.</p>
 
 <h2>Nuestro veredicto</h2>
 <ul>
@@ -544,7 +545,7 @@ export const article: BlogArticle = {
 
 <h2>Manutenzione e sicurezza</h2>
 <p>Qualunque macchina tu scelga, qualche semplice abitudine ne allunga la vita: svuotare il cassetto dei fondi e la vaschetta raccogligocce appena il display lo chiede, sciacquare il gruppo d'infusione ogni settimana se è estraibile e decalcificare con la frequenza indicata dalla macchina, che dipende dalla durezza dell'acqua. Una cartuccia filtrante compatibile riduce il calcare e dirada le decalcificazioni. Usa solo i decalcificanti consigliati dal produttore: un prodotto inadatto può danneggiare le guarnizioni e farti perdere la garanzia.</p>
-<p>Quanto alla sicurezza, collega la macchina direttamente a una presa a muro e non a una ciabatta già carica, perché in fase di riscaldamento questi apparecchi assorbono molta potenza. Se avvii un caffè a distanza, prima di uscire controlla che la tazza sia al suo posto. Per completare la cucina, il nostro <a href="/it/blog/comparatif-multicuiseur-connecte">confronto tra multicooker smart</a> presenta apparecchi pensati con la stessa logica.</p>
+<p>Quanto alla sicurezza, collega la macchina direttamente a una presa a muro e non a una ciabatta già carica, perché in fase di riscaldamento questi apparecchi assorbono molta potenza. ${SMART_PLUG_SAFETY.it.warning} Per completare la cucina, il nostro <a href="/it/blog/comparatif-multicuiseur-connecte">confronto tra multicooker smart</a> presenta apparecchi pensati con la stessa logica.</p>
 
 <h2>Il nostro verdetto</h2>
 <ul>
@@ -645,7 +646,7 @@ export const article: BlogArticle = {
 
 <h2>Onderhoud en veiligheid</h2>
 <p>Welke machine je ook kiest, met een paar gewoontes gaat hij langer mee: leeg de koffiedikbak en de lekbak zodra het display erom vraagt, spoel de zetgroep wekelijks af als die uitneembaar is en ontkalk zo vaak als de machine aangeeft. Dat hangt af van de hardheid van je water. Een passend waterfilter vermindert kalk, zodat je minder vaak hoeft te ontkalken. Gebruik alleen ontkalkers die de fabrikant aanbeveelt: een ongeschikt middel kan de afdichtingen beschadigen, en dan kan je garantie vervallen.</p>
-<p>Sluit de machine voor de veiligheid rechtstreeks aan op een stopcontact in de muur, niet op een stekkerdoos waar al veel op zit: deze apparaten trekken veel stroom tijdens het opwarmen. Start je koffie op afstand, controleer dan vooraf of er een kopje onder staat. Wil je je keuken verder uitbreiden? In onze <a href="/nl/blog/comparatif-multicuiseur-connecte">vergelijking van slimme multicookers</a> vind je apparaten die daar goed bij passen.</p>
+<p>Sluit de machine voor de veiligheid rechtstreeks aan op een stopcontact in de muur, niet op een stekkerdoos waar al veel op zit: deze apparaten trekken veel stroom tijdens het opwarmen. ${SMART_PLUG_SAFETY.nl.warning} Wil je je keuken verder uitbreiden? In onze <a href="/nl/blog/comparatif-multicuiseur-connecte">vergelijking van slimme multicookers</a> vind je apparaten die daar goed bij passen.</p>
 
 <h2>Ons oordeel</h2>
 <ul>
@@ -745,7 +746,7 @@ export const article: BlogArticle = {
 
 <h2>Konserwacja i bezpieczeństwo</h2>
 <p>Bez względu na model kilka prostych nawyków przedłuża życie ekspresu: opróżniaj pojemnik na fusy i tackę ociekową, gdy tylko wyświetlacz o to poprosi, co tydzień płucz zaparzacz (jeśli jest wyjmowany) i odkamieniaj ekspres tak często, jak sam wskazuje – to zależy od twardości wody. Zgodny wkład filtrujący ogranicza osadzanie się kamienia, więc odkamieniać trzeba rzadziej. Używaj wyłącznie odkamieniaczy zalecanych przez producenta: niewłaściwy środek może uszkodzić uszczelki i pozbawić Cię gwarancji.</p>
-<p>Ze względów bezpieczeństwa podłączaj ekspres bezpośrednio do gniazdka w ścianie, a nie do listwy, do której podpięte są już inne urządzenia – podczas nagrzewania ekspres pobiera dużo mocy. Jeśli zamierzasz zaparzyć kawę zdalnie, przed wyjściem sprawdź, czy pod wylewką stoi filiżanka. Chcesz uzupełnić wyposażenie kuchni? Zajrzyj do naszego <a href="/pl/blog/comparatif-multicuiseur-connecte">porównania inteligentnych multicookerów</a> – to sprzęt, który równie dobrze wpisuje się w inteligentną kuchnię.</p>
+<p>Ze względów bezpieczeństwa podłączaj ekspres bezpośrednio do gniazdka w ścianie, a nie do listwy, do której podpięte są już inne urządzenia – podczas nagrzewania ekspres pobiera dużo mocy. ${SMART_PLUG_SAFETY.pl.warning} Chcesz uzupełnić wyposażenie kuchni? Zajrzyj do naszego <a href="/pl/blog/comparatif-multicuiseur-connecte">porównania inteligentnych multicookerów</a> – to sprzęt, który równie dobrze wpisuje się w inteligentną kuchnię.</p>
 
 <h2>Nasz werdykt</h2>
 <ul>
@@ -845,7 +846,7 @@ export const article: BlogArticle = {
 
 <h2>Skötsel och säkerhet</h2>
 <p>Oavsett maskin finns det några vanor som förlänger livslängden: töm sumpbehållaren och droppbrickan så fort displayen ber om det, skölj bryggenheten varje vecka om den går att ta ut och avkalka så ofta som maskinen anger – det beror på hur hårt vattnet är där du bor. En kompatibel filterpatron minskar kalkavlagringarna och gör att det dröjer längre mellan avkalkningarna. Använd bara de avkalkningsmedel som tillverkaren rekommenderar: ett olämpligt medel kan skada packningarna och göra att garantin inte längre gäller.</p>
-<p>När det gäller säkerheten: koppla in maskinen direkt i ett vägguttag i stället för i ett grenuttag där mycket annat redan är inkopplat, eftersom de här maskinerna drar mycket ström när de värms upp. Startar du kaffet på distans, kontrollera innan du går hemifrån att det står en kopp på plats. Vill du komplettera köket tar vår <a href="/sv/blog/comparatif-multicuiseur-connecte">jämförelse av smarta multikokare</a> upp apparater som bygger på samma tänk.</p>
+<p>När det gäller säkerheten: koppla in maskinen direkt i ett vägguttag i stället för i ett grenuttag där mycket annat redan är inkopplat, eftersom de här maskinerna drar mycket ström när de värms upp. ${SMART_PLUG_SAFETY.sv.warning} Vill du komplettera köket tar vår <a href="/sv/blog/comparatif-multicuiseur-connecte">jämförelse av smarta multikokare</a> upp apparater som bygger på samma tänk.</p>
 
 <h2>Vårt omdöme</h2>
 <ul>
@@ -945,7 +946,7 @@ export const article: BlogArticle = {
 
 <h2>Maintenance and safety</h2>
 <p>Whatever the machine, a few habits extend its life: empty the grounds container and drip tray as soon as the display asks, rinse the brew unit every week if it's removable, and descale as often as the machine tells you to, which depends on how hard your water is. A compatible water filter cartridge cuts scale buildup, so you'll descale less often. Only use the descaling products the manufacturer recommends: the wrong product can damage the seals and void the warranty.</p>
-<p>For safety, plug the machine directly into a wall outlet rather than a power strip that's already loaded, since these appliances draw a lot of power while heating up. Models sold in Europe are built for 230 V; check that the version on your Amazon store is rated for 120 V. If you start a coffee remotely, make sure a cup is in place before you leave. To round out your kitchen, our <a href="/us/blog/comparatif-multicuiseur-connecte">smart multicooker comparison</a> covers appliances that follow the same approach.</p>
+<p>For safety, plug the machine directly into a wall outlet rather than a power strip that's already loaded, since these appliances draw a lot of power while heating up. Models sold in Europe are built for 230 V; check that the version on your Amazon store is rated for 120 V. ${SMART_PLUG_SAFETY.us.warning} To round out your kitchen, our <a href="/us/blog/comparatif-multicuiseur-connecte">smart multicooker comparison</a> covers appliances that follow the same approach.</p>
 
 <h2>The bottom line</h2>
 <ul>
@@ -1045,7 +1046,7 @@ export const article: BlogArticle = {
 
 <h2>Maintenance and safety</h2>
 <p>Whatever the machine, a few habits extend its life: empty the grounds container and drip tray as soon as the display asks, rinse the brew unit every week if it's removable, and descale as often as the machine indicates, which depends on your water hardness. A compatible filter cartridge reduces scale buildup and spaces out descaling. Only use the descaling products recommended by the manufacturer: an unsuitable product can damage the seals and void the warranty.</p>
-<p>For safety, plug the machine directly into a wall outlet rather than a power bar or extension cord that's already in use, because these appliances draw a lot of power while heating. If you start a coffee remotely, check before you leave that a cup is in place. To round out your kitchen, our <a href="/ca/blog/comparatif-multicuiseur-connecte">smart multicooker comparison</a> covers appliances that fit the same approach.</p>
+<p>For safety, plug the machine directly into a wall outlet rather than a power bar or extension cord that's already in use, because these appliances draw a lot of power while heating. ${SMART_PLUG_SAFETY.ca.warning} To round out your kitchen, our <a href="/ca/blog/comparatif-multicuiseur-connecte">smart multicooker comparison</a> covers appliances that fit the same approach.</p>
 
 <h2>Our verdict</h2>
 <ul>

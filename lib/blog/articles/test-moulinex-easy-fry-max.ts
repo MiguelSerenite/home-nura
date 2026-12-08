@@ -72,7 +72,7 @@ export const article: BlogArticle = {
 <h3>La température maximale</h3>
 <p>La plupart des airfryers d’entrée de gamme montent à 200 °C. C’est suffisant pour les frites, les légumes rôtis, le poulet ou les nuggets. Les modèles qui montent à 230 °C, comme le Cosori Dual Blaze, apportent un avantage surtout pour saisir les viandes rouges ou obtenir une croûte plus marquée.</p>
 <h3>La simplicité d’usage</h3>
-<p>Un écran tactile avec programmes préréglés convient à la majorité des utilisateurs. Une application connectée n’est utile que si vous aimez suivre des recettes guidées ou lancer la cuisson à distance. Pour beaucoup de foyers, l’absence d’application est au contraire un atout : rien à configurer, rien à mettre à jour.</p>
+<p>Un écran tactile avec programmes préréglés convient à la majorité des utilisateurs. Une application connectée n’est utile que si vous aimez suivre des recettes guidées. Pour beaucoup de foyers, l’absence d’application est au contraire un atout : rien à configurer, rien à mettre à jour.</p>
 <h3>L’entretien et la durabilité</h3>
 <p>Un panier compatible lave-vaisselle et un revêtement antiadhésif de qualité font gagner du temps au quotidien. La disponibilité des pièces détachées compte aussi : un panier usé ou une poignée cassée ne devraient pas condamner tout l’appareil.</p>
 
@@ -120,7 +120,7 @@ export const article: BlogArticle = {
 <h3>Philips Airfryer Série 3000 XL 6,2 L</h3>
 <p>Le <a href="/fr/blog/test-philips-airfryer-3000-xl">Philips Série 3000 XL</a> offre un panier plus grand pour les familles de 4 personnes et la technologie de circulation d’air rapide de la marque. C’est l’alternative logique si 5 litres vous semblent justes.</p>
 <h3>Xiaomi Smart Air Fryer Pro 4L</h3>
-<p>Le <a href="/fr/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> est plus petit mais connecté : application, recettes guidées et lancement à distance. Il convient aux couples et aux personnes seules qui aiment les fonctions intelligentes.</p>
+<p>Le <a href="/fr/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> est plus petit mais connecté : application, recettes guidées. Il convient aux couples et aux personnes seules qui aiment les fonctions intelligentes.</p>
 <h3>Cosori Lite 3,8 L</h3>
 <p>Le Cosori Lite 3,8 L est encore plus compact, monte jusqu’à 230 °C et se pilote depuis une application. Il convient à une personne seule, à un couple ou à une petite cuisine, mais devient vite limité pour une famille.</p>
 
@@ -175,7 +175,7 @@ export const article: BlogArticle = {
 <h3>Maximum temperature</h3>
 <p>Most entry-level air fryers top out at 200°C. That’s plenty for chips, roast vegetables, chicken or nuggets. Models that reach 230°C, such as the Cosori Dual Blaze, mainly make a difference when searing red meat or getting a darker crust.</p>
 <h3>Ease of use</h3>
-<p>A touchscreen with presets suits most people. An app is only useful if you like guided recipes or starting the cooking remotely. For many households, having no app is actually a plus: nothing to set up, nothing to update.</p>
+<p>A touchscreen with presets suits most people. An app is only useful if you like guided recipes. For many households, having no app is actually a plus: nothing to set up, nothing to update.</p>
 <h3>Cleaning and durability</h3>
 <p>A dishwasher-safe basket and a good non-stick coating save time every day. Spare-parts availability matters too: a worn basket or broken handle should not mean throwing away the whole appliance.</p>
 
@@ -223,7 +223,7 @@ export const article: BlogArticle = {
 <h3>Philips Airfryer 3000 Series XL 6.2L</h3>
 <p>The <a href="/en/blog/test-philips-airfryer-3000-xl">Philips 3000 Series XL</a> offers a larger basket for families of four and the brand’s rapid air circulation technology. It’s the obvious alternative if 5 litres feels a little small.</p>
 <h3>Xiaomi Smart Air Fryer Pro 4L</h3>
-<p>The <a href="/en/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> is smaller but smart: app control, guided recipes and remote start. It suits couples and single people who enjoy smart features.</p>
+<p>The <a href="/en/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> is smaller but smart: app control, guided recipes. It suits couples and single people who enjoy smart features.</p>
 <h3>Cosori Lite 3.8L</h3>
 <p>The Cosori Lite 3.8L is even more compact, reaches 230°C and can be controlled from an app. It suits a single person, a couple or a small kitchen, but soon feels too small for a family.</p>
 
@@ -278,7 +278,7 @@ export const article: BlogArticle = {
 <h3>Die Höchsttemperatur</h3>
 <p>Die meisten Airfryer der Einstiegsklasse schaffen 200 °C. Das genügt für Pommes, Ofengemüse, Hähnchen oder Nuggets. Modelle, die 230 °C erreichen, wie die Cosori Dual Blaze, sind vor allem dann im Vorteil, wenn Sie rotes Fleisch scharf anbraten oder eine kräftigere Kruste wollen.</p>
 <h3>Einfache Bedienung</h3>
-<p>Ein Touch-Display mit voreingestellten Programmen genügt den meisten Nutzern. Eine App lohnt sich nur, wenn Sie gern nach geführten Rezepten kochen oder den Garvorgang aus der Ferne starten wollen. Für viele Haushalte ist es sogar ein Vorteil, dass es keine App gibt: nichts einzurichten, nichts zu aktualisieren.</p>
+<p>Ein Touch-Display mit voreingestellten Programmen genügt den meisten Nutzern. Eine App lohnt sich nur, wenn Sie gern nach geführten Rezepten kochen. Für viele Haushalte ist es sogar ein Vorteil, dass es keine App gibt: nichts einzurichten, nichts zu aktualisieren.</p>
 <h3>Reinigung und Langlebigkeit</h3>
 <p>Ein spülmaschinenfester Korb und eine gute Antihaftbeschichtung sparen im Alltag Zeit. Auch die Ersatzteilversorgung zählt: Ein abgenutzter Korb oder ein abgebrochener Griff sollte nicht das Aus für das ganze Gerät bedeuten.</p>
 
@@ -326,7 +326,7 @@ export const article: BlogArticle = {
 <h3>Philips Airfryer Serie 3000 XL 6,2 L</h3>
 <p>Die <a href="/de/blog/test-philips-airfryer-3000-xl">Philips Serie 3000 XL</a> bietet einen größeren Korb für vierköpfige Familien und die schnelle Heißluftzirkulation der Marke. Die naheliegende Alternative, wenn Ihnen 5 Liter zu knapp erscheinen.</p>
 <h3>Xiaomi Smart Air Fryer Pro 4L</h3>
-<p>Der <a href="/de/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> ist kleiner, dafür vernetzt: App, geführte Rezepte und Start aus der Ferne. Er passt zu Paaren und Singles, die smarte Funktionen mögen.</p>
+<p>Der <a href="/de/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> ist kleiner, dafür vernetzt: App, geführte Rezepte. Er passt zu Paaren und Singles, die smarte Funktionen mögen.</p>
 <h3>Cosori Lite 3,8 L</h3>
 <p>Die Cosori Lite 3,8 L ist noch kompakter, erreicht 230 °C und lässt sich per App steuern. Sie eignet sich für Singles, Paare oder kleine Küchen, stößt bei Familien aber schnell an Grenzen.</p>
 
@@ -484,7 +484,7 @@ export const article: BlogArticle = {
 <h3>La temperatura massima</h3>
 <p>La maggior parte delle friggitrici di fascia d’ingresso arriva a 200 °C. È sufficiente per patatine, verdure arrosto, pollo o nuggets. I modelli che raggiungono 230 °C, come la Cosori Dual Blaze, aiutano soprattutto a rosolare la carne rossa o a ottenere una crosticina più marcata.</p>
 <h3>La facilità d’uso</h3>
-<p>Un touchscreen con programmi preimpostati basta alla maggior parte delle persone. Un’app serve solo se ti piace seguire ricette guidate o avviare la cottura a distanza. Per molte famiglie, non avere un’app è anzi un vantaggio: nulla da configurare, nulla da aggiornare.</p>
+<p>Un touchscreen con programmi preimpostati basta alla maggior parte delle persone. Un’app serve solo se ti piace seguire ricette guidate. Per molte famiglie, non avere un’app è anzi un vantaggio: nulla da configurare, nulla da aggiornare.</p>
 <h3>Pulizia e durata</h3>
 <p>Un cestello lavabile in lavastoviglie e un buon antiaderente fanno risparmiare tempo ogni giorno. Conta anche la disponibilità dei ricambi: un cestello usurato o una maniglia rotta non dovrebbero costringerti a buttare l’intero apparecchio.</p>
 
@@ -532,7 +532,7 @@ export const article: BlogArticle = {
 <h3>Philips Airfryer Serie 3000 XL 6,2 L</h3>
 <p>La <a href="/it/blog/test-philips-airfryer-3000-xl">Philips Serie 3000 XL</a> offre un cestello più grande per famiglie di quattro persone e la tecnologia di circolazione rapida dell’aria del marchio. È l’alternativa logica se 5 litri ti sembrano pochi.</p>
 <h3>Xiaomi Smart Air Fryer Pro 4L</h3>
-<p>La <a href="/it/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> è più piccola ma smart: controllo da app, ricette guidate e avvio a distanza. Adatta a coppie e single che amano le funzioni smart.</p>
+<p>La <a href="/it/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> è più piccola ma smart: controllo da app, ricette guidate. Adatta a coppie e single che amano le funzioni smart.</p>
 <h3>Cosori Lite 3,8 L</h3>
 <p>La Cosori Lite 3,8 L è ancora più compatta, arriva a 230 °C e si controlla da app. Va bene per una persona sola, una coppia o una cucina piccola, ma per una famiglia diventa presto piccola.</p>
 
@@ -587,7 +587,7 @@ export const article: BlogArticle = {
 <h3>De maximale temperatuur</h3>
 <p>De meeste instapmodellen gaan tot 200 °C. Dat volstaat voor friet, geroosterde groenten, kip of nuggets. Modellen die 230 °C halen, zoals de Cosori Dual Blaze, hebben vooral voordeel als je rood vlees wilt dichtschroeien of een stevigere korst wilt.</p>
 <h3>Gebruiksgemak</h3>
-<p>Een touchscreen met voorgeprogrammeerde standen is voor de meeste mensen genoeg. Een app is alleen handig als je graag begeleide recepten volgt of de airfryer op afstand wilt starten. Voor veel huishoudens is het ontbreken van een app juist een pluspunt: niets in te stellen, niets bij te werken.</p>
+<p>Een touchscreen met voorgeprogrammeerde standen is voor de meeste mensen genoeg. Een app is alleen handig als je graag begeleide recepten volgt. Voor veel huishoudens is het ontbreken van een app juist een pluspunt: niets in te stellen, niets bij te werken.</p>
 <h3>Reiniging en duurzaamheid</h3>
 <p>Een vaatwasserbestendige mand en een goede antiaanbaklaag besparen dagelijks tijd. Ook de beschikbaarheid van onderdelen telt: een versleten mand of afgebroken handgreep zou niet het einde van het hele apparaat moeten betekenen.</p>
 
@@ -635,7 +635,7 @@ export const article: BlogArticle = {
 <h3>Philips Airfryer 3000 Series XL 6,2 L</h3>
 <p>De <a href="/nl/blog/test-philips-airfryer-3000-xl">Philips 3000 Series XL</a> heeft een grotere mand voor gezinnen van vier en de snelle luchtcirculatie van het merk. Dat is het logische alternatief als 5 liter je te krap lijkt.</p>
 <h3>Xiaomi Smart Air Fryer Pro 4L</h3>
-<p>De <a href="/nl/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> is kleiner, maar heeft wel een app: begeleide recepten en starten op afstand. Geschikt voor stellen en alleenstaanden die van slimme functies houden.</p>
+<p>De <a href="/nl/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> is kleiner, maar heeft wel een app: begeleide recepten. Geschikt voor stellen en alleenstaanden die van slimme functies houden.</p>
 <h3>Cosori Lite 3,8 L</h3>
 <p>De Cosori Lite 3,8 L is nog compacter, haalt 230 °C en is via een app te bedienen. Hij past bij een alleenstaande, een stel of een kleine keuken, maar wordt voor een gezin al snel te krap.</p>
 
@@ -737,7 +737,7 @@ export const article: BlogArticle = {
 <h3>Philips Airfryer 3000 Series XL 6,2 l</h3>
 <p><a href="/pl/blog/test-philips-airfryer-3000-xl">Philips 3000 Series XL</a> ma większy kosz, odpowiedni dla 4-osobowych rodzin, i technologię szybkiego obiegu powietrza tej marki. To naturalna alternatywa, jeśli 5 litrów wydaje Ci się za mało.</p>
 <h3>Xiaomi Smart Air Fryer Pro 4L</h3>
-<p><a href="/pl/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> jest mniejsza, ale ma Wi-Fi: aplikację, przepisy krok po kroku i zdalne uruchamianie. Sprawdzi się u par i osób mieszkających samotnie, które lubią inteligentne funkcje.</p>
+<p><a href="/pl/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> jest mniejsza, ale ma Wi-Fi: aplikację, przepisy krok po kroku. Sprawdzi się u par i osób mieszkających samotnie, które lubią inteligentne funkcje.</p>
 <h3>Cosori Lite 3.8L</h3>
 <p>Cosori Lite 3.8L jest jeszcze mniejsza, nagrzewa się do 230 °C i można nią sterować z aplikacji. Sprawdzi się u jednej osoby, pary lub w małej kuchni, ale dla rodziny szybko okaże się za mała.</p>
 
@@ -791,7 +791,7 @@ export const article: BlogArticle = {
 <h3>Maxtemperaturen</h3>
 <p>De flesta airfryrar på instegsnivå går upp till 200 °C. Det räcker gott för pommes frites, ugnsrostade grönsaker, kyckling eller nuggets. Modeller som klarar 230 °C, som Cosori Dual Blaze, gör mest skillnad när du ska bryna rött kött eller vill ha en tydligare stekyta.</p>
 <h3>Hur lätt den är att använda</h3>
-<p>En pekskärm med förinställda program räcker för de flesta. En app är bara till nytta om du gillar guidade recept eller vill starta tillagningen på distans. För många hushåll är det tvärtom en fördel att slippa app: inget att ställa in, inget att uppdatera.</p>
+<p>En pekskärm med förinställda program räcker för de flesta. En app är bara till nytta om du gillar guidade recept. För många hushåll är det tvärtom en fördel att slippa app: inget att ställa in, inget att uppdatera.</p>
 <h3>Rengöring och hållbarhet</h3>
 <p>En korg som tål diskmaskin och en bra non-stick-beläggning sparar tid varje dag. Tillgången till reservdelar spelar också roll: en sliten korg eller ett trasigt handtag ska inte behöva betyda att hela apparaten åker ut.</p>
 
@@ -839,7 +839,7 @@ export const article: BlogArticle = {
 <h3>Philips Airfryer 3000 Series XL 6.2L</h3>
 <p><a href="/sv/blog/test-philips-airfryer-3000-xl">Philips 3000 Series XL</a> har en större korg för familjer på fyra och märkets teknik för snabb luftcirkulation. Det är det självklara alternativet om 5 liter känns i snålaste laget.</p>
 <h3>Xiaomi Smart Air Fryer Pro 4L</h3>
-<p><a href="/sv/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> är mindre men uppkopplad: app, guidade recept och start på distans. Den passar par och ensamhushåll som gillar smarta funktioner.</p>
+<p><a href="/sv/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> är mindre men uppkopplad: app, guidade recept. Den passar par och ensamhushåll som gillar smarta funktioner.</p>
 <h3>Cosori Lite 3.8L</h3>
 <p>Cosori Lite 3.8L är ännu mer kompakt, går upp till 230 °C och kan styras via en app. Den passar ensamhushåll, par och små kök, men blir snabbt för liten för en familj.</p>
 
@@ -893,7 +893,7 @@ export const article: BlogArticle = {
 <h3>Maximum temperature</h3>
 <p>Most entry-level air fryers top out at 390°F (200°C). That’s plenty for fries, roasted vegetables, chicken or nuggets. Models that go to 445°F (230°C), like the Cosori Lite 3.8L, mainly help when you’re searing steak or chasing a deeper crust.</p>
 <h3>Ease of use</h3>
-<p>A touchscreen with presets suits most people. A companion app only earns its keep if you like guided recipes or starting a cook remotely. For many households, having no app is actually a plus: nothing to set up and nothing to update.</p>
+<p>A touchscreen with presets suits most people. A companion app only earns its keep if you like guided recipes. For many households, having no app is actually a plus: nothing to set up and nothing to update.</p>
 <h3>Cleaning and durability</h3>
 <p>A dishwasher-safe basket and a good nonstick coating save time every day. Spare-parts availability matters too: a worn basket or a broken handle shouldn’t mean throwing out the whole appliance.</p>
 
@@ -941,7 +941,7 @@ export const article: BlogArticle = {
 <h3>Philips Airfryer 3000 Series XL 6.2L</h3>
 <p>The <a href="/us/blog/test-philips-airfryer-3000-xl">Philips 3000 Series XL</a> offers a bigger basket for families of four and the brand’s rapid air circulation technology. It’s the logical alternative if 5.3 qt (5 L) feels tight.</p>
 <h3>Xiaomi Smart Air Fryer Pro 4L</h3>
-<p>The <a href="/us/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> is smaller but smart: app control, guided recipes and remote start. It suits couples and people living alone who enjoy smart features.</p>
+<p>The <a href="/us/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> is smaller but smart: app control, guided recipes. It suits couples and people living alone who enjoy smart features.</p>
 <h3>Cosori Lite 3.8L</h3>
 <p>The Cosori Lite 3.8L is even more compact, goes up to 445°F (230°C) and can be controlled from an app. It suits one person, a couple or a small kitchen, but quickly feels limiting for a family.</p>
 
@@ -995,7 +995,7 @@ export const article: BlogArticle = {
 <h3>Maximum temperature</h3>
 <p>Most entry-level air fryers top out at 200°C (400°F). That’s plenty for fries, roasted vegetables, chicken or nuggets. Models that reach 230°C (450°F), like the Cosori Dual Blaze, mainly help when searing red meat or chasing a deeper crust.</p>
 <h3>Ease of use</h3>
-<p>A touchscreen with presets suits most people. A companion app is only useful if you like guided recipes or starting a cook remotely. For many households, having no app is actually a plus: nothing to set up, nothing to update.</p>
+<p>A touchscreen with presets suits most people. A companion app is only useful if you like guided recipes. For many households, having no app is actually a plus: nothing to set up, nothing to update.</p>
 <h3>Cleaning and durability</h3>
 <p>A dishwasher-safe basket and a good non-stick coating save time every day. Spare-parts availability matters too: a worn basket or broken handle shouldn’t mean throwing out the whole appliance.</p>
 
@@ -1043,7 +1043,7 @@ export const article: BlogArticle = {
 <h3>Philips Airfryer 3000 Series XL 6.2L</h3>
 <p>The <a href="/ca/blog/test-philips-airfryer-3000-xl">Philips 3000 Series XL</a> offers a larger basket for families of four and the brand’s rapid air circulation technology. It’s the logical alternative if 5 L feels tight.</p>
 <h3>Xiaomi Smart Air Fryer Pro 4L</h3>
-<p>The <a href="/ca/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> is smaller but smart: app control, guided recipes and remote start. It suits couples and people living alone who enjoy smart features.</p>
+<p>The <a href="/ca/blog/test-xiaomi-smart-air-fryer-pro">Xiaomi Smart Air Fryer Pro 4L</a> is smaller but smart: app control, guided recipes. It suits couples and people living alone who enjoy smart features.</p>
 <h3>Cosori Lite 3.8L</h3>
 <p>The Cosori Lite 3.8L is even more compact, reaches 230°C (450°F) and can be controlled from an app. It suits a single person, a couple or a small kitchen, but quickly becomes limiting for a family.</p>
 

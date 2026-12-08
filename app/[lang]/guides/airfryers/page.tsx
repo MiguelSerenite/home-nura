@@ -1,3 +1,4 @@
+import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 import AmazonDatedPrice from '@/components/AmazonDatedPrice'
 import { editorialAmazonOffer, editorialAmazonOffers } from '@/lib/amazon-creators/editorial'
 import UkSearchIntent from '@/components/UkSearchIntent'
@@ -1093,8 +1094,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
             {
               href: lang === 'it' ? '/it/blog/ninja-vs-philips-quel-choisir' : lang === 'fr' ? '/fr/blog/airfryer-economies-energie' : `/${lang}/cuisine-connectee/prises-connectees`,
               num: '04',
-              title: lang === 'fr' ? 'Comprendre la consommation électrique' : lang === 'de' ? 'Heißluftfritteuse per Fernbedienung' : lang === 'es' ? 'Controla tu freidora a distancia' : lang === 'it' ? 'Confronta le funzioni connesse' : lang === 'nl' ? 'Airfryer op afstand bedienen' : lang === 'pl' ? 'Steruj frytkownicą zdalnie' : lang === 'sv' ? 'Styr airfryern på distans' : lang === 'us' ? 'Control Your Air Fryer Remotely' : lang === 'ca' ? 'Control your air fryer remotely' : 'Control your air fryer remotely',
-              desc: lang === 'fr' ? 'Calculer les kWh et comparer le coût d’un repas complet.' : lang === 'de' ? 'Smarte Steckdosen, die zu Ihrer Heißluftfritteuse passen.' : lang === 'es' ? 'Los enchufes inteligentes compatibles con tu freidora.' : lang === 'it' ? 'Distingui app di ricette, controllo connesso e riferimento esatto.' : lang === 'nl' ? 'Slimme stekkers die werken met uw airfryer.' : lang === 'pl' ? 'Inteligentne wtyczki zgodne z Twoją frytkownicą.' : lang === 'sv' ? 'Smarta pluggar som fungerar med din airfryer.' : lang === 'us' ? 'The smart plugs that work with your air fryer.' : lang === 'ca' ? 'The smart plugs that work with your air fryer.' : 'The smart plugs that work with your air fryer.',
+              title: lang === 'fr' ? 'Comprendre la consommation électrique' : lang === 'it' ? 'Confronta le funzioni connesse' : SMART_PLUG_SAFETY[resolveLang(lang)].summary,
+              desc: lang === 'fr' ? 'Calculer les kWh et comparer le coût d’un repas complet.' : lang === 'it' ? 'Distingui app di ricette, controllo connesso e riferimento esatto.' : SMART_PLUG_SAFETY[resolveLang(lang)].warning,
             },
           ].map((item) => (
             <Link
