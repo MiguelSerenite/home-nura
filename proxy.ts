@@ -177,9 +177,9 @@ export function proxy(request: NextRequest) {
   if (englishArticle && market) destination.pathname = '/en/blog/' + articleOfferVariant(englishArticle[1], market)
   const response = market ? NextResponse.rewrite(destination) : NextResponse.next()
 
-  if (englishArticle) {
-    // All three targets prerender; a CDN must not mix a geo-specific response
-    // with the same public URL served to someone in another country.
+  if (langSegment === 'en') {
+    // The same public URL can render store links for different countries.
+    // Keep HTML and RSC responses out of shared caches.
     response.headers.set('Cache-Control', 'private, no-store')
     response.headers.set('Vercel-CDN-Cache-Control', 'no-store')
     response.headers.set('CDN-Cache-Control', 'no-store')

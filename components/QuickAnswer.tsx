@@ -1,5 +1,6 @@
 'use client'
 
+import RegionalAmazonLink from '@/components/RegionalAmazonLink'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { ProductPhoto } from '@/lib/product-photo'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
@@ -100,7 +101,7 @@ export default function QuickAnswer({
                 )}
                 {pick.photo && pick.url && !regionalOffers && (
                   // Same Amazon link as the button; kept out of the tab order and the accessibility tree.
-                  <a
+                  <RegionalAmazonLink model={pick.model}
                     href={pick.url}
                     target="_blank"
                     rel="sponsored nofollow noopener noreferrer"
@@ -111,7 +112,7 @@ export default function QuickAnswer({
                     className="relative block h-20 w-20 shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-24"
                   >
                     <ProductPhotoImage photo={pick.photo} sizes="96px" className="h-full w-full object-contain" />
-                  </a>
+                  </RegionalAmazonLink>
                 )}
                 <div className="min-w-0">
                   {pick.role && <p className="text-sm font-bold text-brand-700">{pick.role}</p>}
@@ -121,7 +122,7 @@ export default function QuickAnswer({
                 </div>
               </div>
               <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} coolblue={offers?.[pick.model]}>
-              {!regionalOffers && pick.url && <a
+              {!regionalOffers && pick.url && <RegionalAmazonLink model={pick.model}
                 href={pick.url}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
@@ -130,7 +131,7 @@ export default function QuickAnswer({
                 className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white hover:bg-brand-700 active:bg-brand-700 transition-colors"
               >
                 <AmazonButtonLabel>{labels.button} →</AmazonButtonLabel>
-              </a>}
+              </RegionalAmazonLink>}
               </BrandOfferLink>
               </div>
               <AmazonDatedPrice offer={pick.amazonOffer} />
@@ -175,7 +176,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
               )}
               {pick.photo && pick.url && (
                 // Same Amazon link as the button; kept out of the tab order and the accessibility tree.
-                <a
+                <RegionalAmazonLink model={pick.model}
                   href={pick.url}
                   target="_blank"
                   rel="sponsored nofollow noopener noreferrer"
@@ -186,7 +187,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                   className="relative block h-16 w-16 shrink-0 overflow-hidden rounded-xl md:h-24 md:w-24"
                 >
                   <ProductPhotoImage photo={pick.photo} sizes="96px" className="h-full w-full object-contain" />
-                </a>
+                </RegionalAmazonLink>
               )}
               <div className="min-w-0 flex-1">
                 {pick.role && <p className="text-xs font-bold text-brand-700 md:text-sm">{pick.role}</p>}
@@ -194,7 +195,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                 {pick.why && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-700 md:line-clamp-none">{pick.why}</p>}
                 {pick.photo && <p className="mt-1 hidden text-[11px] text-slate-500 md:block">{pick.photo.credit}</p>}
                 <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} coolblue={offers?.[pick.model]}>
-                {pick.url && (<a
+                {pick.url && (<RegionalAmazonLink model={pick.model}
                   href={pick.url}
                   target="_blank"
                   rel="sponsored nofollow noopener noreferrer"
@@ -203,7 +204,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                   className="mt-2 inline-flex min-h-10 items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white transition-colors hover:bg-brand-700 active:bg-brand-700"
                 >
                   <AmazonButtonLabel>{labels.button} →</AmazonButtonLabel>
-                </a>)}
+                </RegionalAmazonLink>)}
                 </BrandOfferLink>
                 <AmazonDatedPrice offer={pick.amazonOffer} />
 

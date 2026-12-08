@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { connection } from 'next/server'
+import { requestsBritishAmazon } from '@/lib/request-country'
+import { amazonProductUrl, amazonSearchUrl } from '@/lib/amazon'
 import { christmasAmazonPrices, christmasPriceMarket } from '@/lib/amazon-creators/client'
 import ChristmasProductCards from '@/components/gift-guides/ChristmasProductCards'
 import GiftGuidePage from '@/components/gift-guides/GiftGuidePage'
@@ -35,6 +37,21 @@ export default async function SecretSantaPage({ params }: { params: Promise<{ la
   const christmas = CHRISTMAS_GUIDES[guide.lang]
   const hub = { label: christmas.label, path: CHRISTMAS_PATH }
   const market = christmasPriceMarket(guide.lang)
+  if (await requestsBritishAmazon(guide.lang)) {
+    const picks = [
+      { model: 'TP-Link Tapo L530E (E27)', url: amazonProductUrl('B08GDC99PX', 'en') },
+      { model: 'TP-Link Tapo P100 UK 3-pin smart plug', url: amazonSearchUrl('TP-Link Tapo P100 UK 3-pin smart plug', 'en') },
+    ]
+    return (
+      <GiftGuidePage guide={guide} parent={hub} relatedGuide={hub}>
+        <section aria-labelledby="uk-gift-check" className="mx-auto max-w-6xl px-4 pb-8 md:px-6">
+          <h2 id="uk-gift-check" className="mb-2 text-xl font-bold text-slate-900">Two models to check against your budget</h2>
+          <p>Check the current price and postage before buying. The offers below have no verified price for the £20 cap.</p>
+          <ChristmasProductCards picks={picks} lang="en" offers={{}} start={0} priceMarket={null} />
+        </section>
+      </GiftGuidePage>
+    )
+  }
   if (!market) return <GiftGuidePage guide={guide} parent={hub} relatedGuide={hub} />
 
   // Budget offers make their credentials and price checks at request time.

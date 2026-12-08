@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { Geist } from "next/font/google";
 import { WebVitalsReporter } from "@/components/WebVitalsReporter";
 import { Analytics } from "@vercel/analytics/next";
+import { BritishAmazonProvider } from '@/components/RegionalAmazonLink'
+import { requestsBritishAmazon } from '@/lib/request-country'
 import GeoLocaleSuggestion from "@/components/GeoLocaleSuggestion";
 import BackToTop from "@/components/BackToTop";
 import WebPageJsonLd from "@/components/WebPageJsonLd";
@@ -100,6 +102,7 @@ export default async function RootLayout({
     notFound();
   }
   const lang: Lang = rawLang;
+  const britishAmazon = await requestsBritishAmazon(lang);
 
   // Per edition: no GDPR / European wording and only their own country on
   // /us and /ca, the European markets elsewhere (lib/organization-schema.ts).
@@ -123,6 +126,7 @@ export default async function RootLayout({
       lang={HTML_LANG[lang]}
       className={`${geistSans.variable} h-full antialiased`}
       // data-hn-country is added by the script below, before hydration.
+      data-hn-country={britishAmazon ? 'GB' : undefined}
       suppressHydrationWarning
     >
       <head>
@@ -161,7 +165,7 @@ export default async function RootLayout({
         {/* Cookieless, same-origin (/_vercel/insights). Always rendered: the
             build-time VERCEL env guard turned out to be falsy on Vercel. */}
         <Analytics />
-        {children}
+        <BritishAmazonProvider enabled={britishAmazon}>{children}</BritishAmazonProvider>
         <BackToTop lang={lang} />
       </body>
     </html>

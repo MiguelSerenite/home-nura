@@ -34,10 +34,11 @@ export default async function ChristmasParentsPage({ params }: { params: Promise
   const { lang, picks } = guide
   const parent = { label: CHRISTMAS_GUIDES[lang].label, path: CHRISTMAS_PATH }
 
-  await connection()
-  const snapshots = await christmasAmazonPrices(lang, picks.map(({ asin }) => amazonProductUrl(asin, lang)))
+  if (lang !== 'en') await connection()
+  const snapshots = lang === 'en' ? {} : await christmasAmazonPrices(lang, picks.map(({ asin }) => amazonProductUrl(asin, lang)))
   const prices = freshAmazonPrices(snapshots)
   const verified = picks.flatMap(({ asin, model }) => {
+    if (lang === 'en') return [{ model, url: amazonProductUrl(asin, lang) }]
     const snapshot = prices[asin]
     return snapshot && amazonPriceAsin(snapshot.href, lang) === asin ? [{ model, url: snapshot.href }] : []
   })
@@ -46,8 +47,8 @@ export default async function ChristmasParentsPage({ params }: { params: Promise
     <GiftGuidePage guide={guide} parent={parent} relatedGuide={parent}>
       <section aria-labelledby="parents-priced-picks" className="mx-auto max-w-6xl px-4 pb-10 md:px-6">
         <h2 id="parents-priced-picks" className="text-2xl font-bold text-slate-900">{guide.selectionTitle}</h2>
-        {verified.length > 0 && <ChristmasProductCards picks={verified} lang={lang} offers={{}} start={0} priceMarket={lang} prices={prices} amazonOnly />}
-        {verified.length < 6 && <p className="mt-4 text-slate-700">{guide.unavailable}</p>}
+        {verified.length > 0 && <ChristmasProductCards picks={verified} lang={lang} offers={{}} start={0} priceMarket={lang === 'en' ? null : lang} prices={prices} amazonOnly />}
+        {(lang === 'en' || verified.length < 6) && <p className="mt-4 text-slate-700">{guide.unavailable}</p>}
       </section>
       <section aria-labelledby="parents-compare" className="mx-auto max-w-6xl px-4 pb-12 md:px-6">
         <h2 id="parents-compare" className="mb-4 text-2xl font-bold text-slate-900">{guide.tableTitle}</h2>

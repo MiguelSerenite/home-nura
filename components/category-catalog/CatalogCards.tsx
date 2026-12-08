@@ -1,5 +1,6 @@
 'use client'
 
+import RegionalAmazonLink from '@/components/RegionalAmazonLink'
 import BrandOfferLink, { AmazonButtonLabel } from '@/components/BrandOfferLink'
 import AmazonDatedPrice from '@/components/AmazonDatedPrice'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
@@ -48,7 +49,7 @@ export default function CatalogCards({
               )}
               {entry.photo && entry.url && (
                 // Same Amazon link as the button; kept out of the tab order and the accessibility tree.
-                <a
+                <RegionalAmazonLink model={entry.name}
                   href={entry.url}
                   target="_blank"
                   rel="sponsored nofollow noopener noreferrer"
@@ -59,7 +60,7 @@ export default function CatalogCards({
                   className="relative block h-20 w-20 shrink-0 overflow-hidden rounded-xl"
                 >
                   <ProductPhotoImage photo={entry.photo} sizes="80px" className="h-full w-full object-contain" />
-                </a>
+                </RegionalAmazonLink>
               )}
               <div className="min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-brand-700">{ui.segments[entry.segment]}</p>
@@ -77,7 +78,7 @@ export default function CatalogCards({
             {entry.photo && <p className="mt-2 text-[11px] text-slate-500">{entry.photo.credit}</p>}
             <div className="mt-auto pt-4">
               <BrandOfferLink model={entry.name} lang={lang} position={i + 1} slot="category_catalog" coolblue={offers?.[entry.name]}>
-              {entry.url && (<a
+              {entry.url && (<RegionalAmazonLink model={entry.name}
                 href={entry.url}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
@@ -86,7 +87,7 @@ export default function CatalogCards({
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-700 active:bg-brand-700"
               >
                 <AmazonButtonLabel>{ui.button} →</AmazonButtonLabel>
-              </a>)}
+              </RegionalAmazonLink>)}
               </BrandOfferLink>
               <AmazonDatedPrice offer={entry.amazonOffer} />
             </div>

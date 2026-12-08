@@ -97,7 +97,7 @@ export const JANUARY_DEALS_LOCALES = ['en', 'us', 'it', 'de', 'es', 'nl', 'pl', 
 export const SECRET_SANTA_PATH = '/christmas-gifts/secret-santa'
 export const SECRET_SANTA_LOCALES = ['us', 'en', 'fr', 'es', 'de', 'it', 'ca'] as const satisfies readonly Lang[]
 export const CHRISTMAS_PARENTS_PATH = '/christmas-gifts/parents'
-export const CHRISTMAS_PARENTS_LOCALES = ['fr', 'it'] as const satisfies readonly Lang[]
+export const CHRISTMAS_PARENTS_LOCALES = ['fr', 'it', 'en'] as const satisfies readonly Lang[]
 
 
 /**

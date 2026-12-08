@@ -1,5 +1,6 @@
 'use client'
 
+import RegionalAmazonLink from '@/components/RegionalAmazonLink'
 import Link from 'next/link'
 import type { ClickPlacement } from '@/lib/affiliate-click'
 import { trackAffiliateClick } from '@/lib/analytics'
@@ -130,7 +131,7 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
           </div>
         </div>
         <BrandOfferLink model={p.title} lang={lang} position={1} slot="model" coolblue={offers?.[p.title]}>
-        {p.url && (<a
+        {p.url && (<RegionalAmazonLink model={p.title}
           href={p.url}
           target="_blank"
           rel="sponsored nofollow noopener noreferrer"
@@ -151,7 +152,7 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
           className="mt-4 flex min-h-12 w-full sm:inline-flex sm:w-auto items-center justify-center px-5 bg-brand-600 text-white text-sm font-bold rounded-full active:bg-brand-700 transition-colors"
         >
           <AmazonButtonLabel>{labels.button} →</AmazonButtonLabel>
-        </a>)}
+        </RegionalAmazonLink>)}
         </BrandOfferLink>
         <AmazonDatedPrice offer={p.amazonOffer} />
         <PhotoCredits photos={[p.visual.photo]} lang={lang} className="mt-3 text-[11px] leading-snug text-slate-600" />
@@ -177,7 +178,7 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
               </span>
             </div>
             <BrandOfferLink model={p.title} lang={lang} position={i + 1} slot="bottom-card" coolblue={offers?.[p.title]}>
-            {p.url && (<a
+            {p.url && (<RegionalAmazonLink model={p.title}
               href={p.url}
               target="_blank"
               rel="sponsored nofollow noopener noreferrer"
@@ -198,7 +199,7 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
               className="w-full min-h-12 px-4 inline-flex items-center justify-center bg-brand-600 text-white text-sm font-bold rounded-full hover:bg-brand-700 active:bg-brand-700 transition-colors text-center"
             >
               <AmazonButtonLabel>{labels.button} →</AmazonButtonLabel>
-            </a>)}
+            </RegionalAmazonLink>)}
             </BrandOfferLink>
             <AmazonDatedPrice offer={p.amazonOffer} />
           </div>

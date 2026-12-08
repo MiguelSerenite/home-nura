@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test'
-import { amazonMarket } from '../lib/amazon'
+import { AMAZON_UK_DIRECT, amazonMarket } from '../lib/amazon'
 
 const PATH = '/en/blog/ninja-vs-philips-quel-choisir'
 const CASES = [
   { country: 'GB', market: 'en', name: '' },
+  { country: 'FR', market: 'en', name: '' },
   { country: 'US', market: 'us', name: 'Models to look for in the US' },
   { country: 'CA', market: 'ca', name: 'Models to look for in Canada' },
 ] as const
@@ -19,7 +20,7 @@ for (const { country, market, name } of CASES) {
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://homenura.com' + PATH)
     await expect(page.getByRole('region', { name: 'In brief' })).toBeVisible()
     if (name) await expect(page.locator('section[aria-labelledby=quick-answer-title]').getByText(name, { exact: true })).toBeVisible()
-    const { tag, baseUrl } = amazonMarket(market)
+    const { tag, baseUrl } = country === 'GB' ? AMAZON_UK_DIRECT : amazonMarket(market)
     const links = await page.locator('main a[rel~="sponsored"]').evaluateAll((anchors) =>
       anchors.map((anchor) => anchor.getAttribute('href')!),
     )
@@ -50,7 +51,7 @@ test.describe('server-selected offer markup', () => {
         anchors.map((anchor) => anchor.getAttribute('href')!),
       )
       expect(hrefs.length).toBeGreaterThan(0)
-      expect([...new Set(hrefs.map((href) => new URL(href).searchParams.get('tag')))]).toEqual([amazonMarket(market).tag])
+      expect([...new Set(hrefs.map((href) => new URL(href).searchParams.get('tag')))]).toEqual([country === 'GB' ? AMAZON_UK_DIRECT.tag : amazonMarket(market).tag])
     }
   })
 

@@ -1,5 +1,6 @@
 'use client'
 
+import RegionalAmazonLink from '@/components/RegionalAmazonLink'
 import { useState } from 'react'
 import Link from 'next/link'
 import type { SmartKitchenCategory, SmartKitchenProduct } from '@/lib/smart-kitchen-products'
@@ -469,7 +470,7 @@ export default function SmartKitchenQuiz({ productsByCategory, currentLang }: Sm
               <h3 className="text-base font-bold text-slate-900 leading-tight line-clamp-2 mb-2">
                 {p.title}
               </h3>
-              {p.url && (<a
+              {p.url && (<RegionalAmazonLink model={p.title}
                 href={p.url}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
@@ -489,7 +490,7 @@ export default function SmartKitchenQuiz({ productsByCategory, currentLang }: Sm
                 className="mt-auto block w-full rounded-full bg-brand-600 px-3 py-2.5 text-center text-xs font-bold text-white hover:bg-brand-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
               >
                 {dict.ctaBuy}
-              </a>)}
+              </RegionalAmazonLink>)}
             </div>
           ))}
         </div>

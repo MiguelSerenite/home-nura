@@ -1,6 +1,7 @@
 'use client'
 
 import type { ComponentProps, ReactNode } from 'react'
+import RegionalAmazonLink from './RegionalAmazonLink'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import BrandOfferLink, { useAmazonSecondaryLabel } from './BrandOfferLink'
@@ -31,7 +32,7 @@ interface AffiliateLinkProps {
 
 function AmazonAnchor({ model, children, ...props }: ComponentProps<'a'> & { model: string }) {
   const secondary = useAmazonSecondaryLabel()
-  return <a {...props} aria-label={secondary ? secondary + ' – ' + model : props['aria-label']}>{secondary ?? children}</a>
+  return <RegionalAmazonLink {...props} model={model} aria-label={secondary ? secondary + ' – ' + model : props['aria-label']}>{secondary ?? children}</RegionalAmazonLink>
 }
 
 /**

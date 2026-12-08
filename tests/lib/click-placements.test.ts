@@ -82,11 +82,12 @@ function placementProblems(tag: JsxTag, attrName: string): string[] {
 }
 
 const tags = SOURCE_DIRS.flatMap((dir) => tsxFiles(join(process.cwd(), dir))).flatMap(jsxTags)
-const isSponsoredAnchor = (tag: JsxTag) => tag.name === 'a' && (literal(tag.attrs.get('rel')) ?? '').includes('sponsored')
+const isAnchor = (tag: JsxTag) => ['a', 'AmazonAnchor', 'RegionalAmazonLink'].includes(tag.name)
+const isSponsoredAnchor = (tag: JsxTag) => isAnchor(tag) && (literal(tag.attrs.get('rel')) ?? '').includes('sponsored')
 
 describe('placement on every affiliate link in the source', () => {
   it('spells every link rel as a plain string, so sponsored links can be found', () => {
-    const dynamic = tags.filter((tag) => tag.name === 'a' && tag.attrs.has('rel') && literal(tag.attrs.get('rel')) === null)
+    const dynamic = tags.filter((tag) => isAnchor(tag) && tag.attrs.has('rel') && literal(tag.attrs.get('rel')) === null)
     expect(dynamic.map((tag) => tag.where)).toEqual([])
   })
 

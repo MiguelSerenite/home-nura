@@ -1,5 +1,6 @@
 'use client'
 
+import RegionalAmazonLink from '@/components/RegionalAmazonLink'
 import type { ReactNode } from 'react'
 import type { ClickPlacement } from '@/lib/affiliate-click'
 import { trackAffiliateClick } from '@/lib/analytics'
@@ -35,7 +36,7 @@ export default function BlackFridayAmazonLink({
   if (!href) return null
 
   return (
-    <a
+    <RegionalAmazonLink model={productName}
       href={href}
       target="_blank"
       rel="sponsored nofollow noopener noreferrer"
@@ -47,6 +48,6 @@ export default function BlackFridayAmazonLink({
       className={className}
     >
       {children}
-    </a>
+    </RegionalAmazonLink>
   )
 }

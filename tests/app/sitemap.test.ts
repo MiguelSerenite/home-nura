@@ -155,7 +155,7 @@ describe('app/sitemap.ts', () => {
     }
   }, 20_000)
 
-  it('lists the parents gift guide in French and Italian with localized alternates', () => {
+  it('lists the parents gift guide in its three editions with localized alternates', () => {
     const expected = CHRISTMAS_PARENTS_LOCALES.map((lang) => BASE_URL + '/' + lang + CHRISTMAS_PARENTS_PATH)
     const parents = entries.filter((entry) => entry.url.endsWith(CHRISTMAS_PARENTS_PATH))
     expect(parents.map(({ url }) => url)).toEqual(expected)
@@ -163,7 +163,7 @@ describe('app/sitemap.ts', () => {
       expect([...new Set(Object.values(entry.alternates?.languages ?? {}))].sort()).toEqual([...expected].sort())
       expect(entry.lastModified).toEqual(new Date(CHRISTMAS_PARENTS_REVIEW_DATE))
     }
-    expect(sitemapEntriesForView(parents, 'cadeaux')).toHaveLength(2)
+    expect(sitemapEntriesForView(parents, 'cadeaux')).toHaveLength(expected.length)
   })
 
   it('lists every published Secret Santa route and only its actual locale alternates', () => {

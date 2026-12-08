@@ -1,5 +1,6 @@
 'use client'
 
+import RegionalAmazonLink from '@/components/RegionalAmazonLink'
 import { useEffect, useState } from 'react'
 import type { ClickPlacement } from '@/lib/affiliate-click'
 import { trackAffiliateClick } from '@/lib/analytics'
@@ -87,7 +88,7 @@ export default function ArticleStickyBuyBar({
   if (!product.url || !pastHero || productsVisible) return null
 
   const button = (
-        <a
+        <RegionalAmazonLink model={product.title}
           href={product.url}
           target="_blank"
           rel="sponsored nofollow noopener noreferrer"
@@ -108,7 +109,7 @@ export default function ArticleStickyBuyBar({
           className="inline-flex min-h-12 flex-shrink-0 items-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white active:bg-brand-700"
         >
           <AmazonButtonLabel>{market ? 'View on Amazon' : BUTTON_LABEL[lang] ?? BUTTON_LABEL.fr} →</AmazonButtonLabel>
-        </a>
+        </RegionalAmazonLink>
   )
 
   return (

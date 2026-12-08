@@ -19,6 +19,8 @@ import { marketAvailabilityNotice } from '@/lib/blog/market-notice'
 import { assertMarketCoverage } from '@/lib/market-models/coverage'
 import ArticleModelLinks from '@/components/ArticleModelLinks'
 import RegionalArticleOffers from '@/components/RegionalArticleOffers'
+import { requestsBritishAmazon } from '@/lib/request-country'
+import { britishAmazonArticleHtml } from '@/lib/amazon-uk-routing'
 import { regionalArticleOffers } from '@/lib/blog/regional-article-offers'
 import { ARTICLE_OFFER_MARKETS, articleOfferVariant, parseArticleOfferVariant } from '@/lib/blog/article-market-route'
 import MarketAvailabilityNotice from '@/components/MarketAvailabilityNotice'
@@ -231,7 +233,10 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     : citedModels.map(({ name }) => name)
   const inlineOffers = regionalGroups(topProducts.length > 0 ? ctaNames.slice(0, 1) : ctaNames)
   const bottomOffers = regionalGroups(ctaNames)
-  const enrichedContent = enrichArticleHtml(rawContent, affiliateModels, lang, market)
+  const affiliateContent = enrichArticleHtml(rawContent, affiliateModels, lang, market)
+  const enrichedContent = await requestsBritishAmazon(lang)
+    ? britishAmazonArticleHtml(affiliateContent, affiliateModels)
+    : affiliateContent
   // US / Canada: some models the article discusses are sold in Europe only.
   const availabilityNotice = marketAvailabilityNotice(article, lang, {
     picksAbove: quickAnswer !== null,

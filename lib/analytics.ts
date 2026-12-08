@@ -17,6 +17,7 @@
  */
 
 import { track as trackVercel } from '@vercel/analytics'
+import { britishAmazonDestination } from '@/lib/amazon-uk-routing'
 import { amazonMarket } from '@/lib/amazon'
 import {
   CLICK_ENDPOINT,
@@ -188,10 +189,13 @@ export function trackAffiliateClick(input: {
   url: string
 }): void {
   const market = amazonMarket(resolveLang(input.lang))
-  const linkStore = storeOf(input.url)
+  const href = input.lang === 'en' && typeof document !== 'undefined' && document.documentElement.dataset.hnCountry === 'GB'
+    ? britishAmazonDestination(input.url, input.productName)
+    : input.url
+  const linkStore = storeOf(href)
   const store = linkStore ?? market.marketplace
   // A Coolblue link always carries its Awin tag; the Amazon fallback is for Amazon links only.
-  const tag = tagOf(input.url) ?? (linkStore !== null && MERCHANT_STORES.includes(linkStore) ? COOLBLUE_TAG : market.tag)
+  const tag = tagOf(href) ?? (linkStore !== null && MERCHANT_STORES.includes(linkStore) ? COOLBLUE_TAG : market.tag)
   const target = affiliateTarget(store, tag)
   const country = typeof document === 'undefined'
     ? undefined

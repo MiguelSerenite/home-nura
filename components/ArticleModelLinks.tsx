@@ -1,5 +1,6 @@
 'use client'
 
+import RegionalAmazonLink from '@/components/RegionalAmazonLink'
 import type { ClickPlacement } from '@/lib/affiliate-click'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { CoolblueOffers } from '@/lib/merchant-offers/types'
@@ -79,7 +80,7 @@ export default function ArticleModelLinks({
               <span className="text-sm font-semibold text-slate-900">{model.name}</span>
             </span>
             <BrandOfferLink model={model.name} lang={lang} position={i + 1} slot={isBottom ? 'bottom-model' : 'mid-model'} coolblue={offers?.[model.name]}>
-            {model.url && (<a
+            {model.url && (<RegionalAmazonLink model={model.name}
               href={model.url}
               target="_blank"
               rel="sponsored nofollow noopener noreferrer"
@@ -99,7 +100,7 @@ export default function ArticleModelLinks({
               className="inline-flex min-h-12 shrink-0 items-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white hover:bg-brand-700 active:bg-brand-700 transition-colors"
             >
               <AmazonButtonLabel>{labels.button} →</AmazonButtonLabel>
-            </a>)}
+            </RegionalAmazonLink>)}
             </BrandOfferLink>
             <AmazonDatedPrice offer={model.amazonOffer} />
           </li>

@@ -1,3 +1,4 @@
+import { AMAZON_UK_DIRECT } from '@/lib/amazon'
 import { seasonalNavPhase } from '../seasonal-dates'
 import type { GiftGuide, GiftGuideCard } from '../types'
 import { additionalChristmasGuides } from './christmas-locales'
@@ -72,7 +73,7 @@ const CORE_GUIDES: Readonly<Record<'us' | 'en' | 'fr', ChristmasGiftGuide>> = {
     ],
     deliveryHeading: 'Will it arrive before Christmas?',
     delivery: 'Enter the delivery postcode and check the estimated date for the offer you select before you pay. If you add an item to an existing eligible Prime delivery, check the arrival date on the confirmation sheet.',
-    source: { label: 'Amazon UK help on delivery estimates when adding an item', url: 'https://digprjsurvey.amazon.co.uk/csad/help/node/TkhUUEqSX3JuD08Ox9' },
+    source: { label: 'Amazon UK help on delivery options and times', url: AMAZON_UK_DIRECT.baseUrl + '/gp/help/customer/display.html?nodeId=GR4836Q7YLZ8M5QK' },
     blanketGuide: { label: 'Compare heated throws and electric blankets', path: '/guides/best-electric-blanket' },
     faq: englishFaq,
   },

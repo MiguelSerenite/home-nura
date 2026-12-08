@@ -13,7 +13,7 @@ interface ParentGift {
 }
 
 interface ParentsGuide extends GiftGuide {
-  lang: ChristmasPriceMarket
+  lang: ChristmasPriceMarket | 'en'
   selectionTitle: string
   tableTitle: string
   tableHeaders: readonly [string, string, string]
@@ -23,7 +23,34 @@ interface ParentsGuide extends GiftGuide {
 
 const shared = { slug: CHRISTMAS_PARENTS_PATH.slice(1), eventDateISO: '2026-12-25' } as const
 
-const GUIDES: Record<ChristmasPriceMarket, ParentsGuide> = {
+const GUIDES: Record<ChristmasPriceMarket | 'en', ParentsGuide> = {
+  en: {
+    ...shared,
+    lang: 'en',
+    label: 'Christmas gifts for parents',
+    metaTitle: 'Christmas gifts for parents in the UK',
+    metaDescription: 'Practical Christmas gifts for parents in the UK, with checks for lamp fittings, worktop clearance and ease of use.',
+    h1: 'What to give parents for Christmas',
+    intro: 'Start with something they already do. A readable thermometer or a better reading light is easier to use than a device they have to set up together.',
+    selectionTitle: 'Three gifts by everyday use',
+    tableTitle: 'What to check before ordering',
+    tableHeaders: ['Gift', 'Who it suits', 'What to check'],
+    unavailable: 'Check the exact product, availability and delivery postcode before ordering.',
+    categoriesTitle: 'Match the gift to their routine',
+    cards: [
+      { category: 'stations-meteo', name: 'Keeping a room comfortable', line: 'Choose a screen they can read at a glance and position it away from sunlight and heaters.' },
+      { category: 'eclairage-connecte', name: 'Reading in the evening', line: 'Check the existing bulb fitting and the shade before buying a replacement.' },
+      { category: 'airfryers', name: 'Cooking side dishes for two', line: 'Check the clearance around the appliance and that they can lift the basket comfortably.' },
+    ],
+    faq: [
+      { question: 'What is a useful gift that works without a smartphone?', answer: 'A thermometer with its own screen or an air fryer with physical controls is a practical choice. Check they have a place to use it.' },
+    ],
+    picks: [
+      { asin: 'B07TV364MZ', model: 'TempPro TP49', use: 'To check temperature and humidity at a glance.', check: 'Check the display size and whether a battery is included.' },
+      { asin: 'B08GDC99PX', model: 'TP-Link Tapo L530E (E27)', use: 'For a parent who already uses smart lighting.', check: 'Check for an E27 screw fitting. A bayonet fitting needs another bulb.' },
+      { asin: 'B0D9S9Y16Y', model: 'Philips Airfryer NA330/00', use: 'For someone who often cooks small meals and side dishes.', check: 'Check appliance clearance, basket weight and which parts can go in the dishwasher.' },
+    ],
+  },
   fr: {
     ...shared,
     lang: 'fr',
@@ -95,5 +122,5 @@ const GUIDES: Record<ChristmasPriceMarket, ParentsGuide> = {
 }
 
 export function getChristmasParentsGuide(lang: string) {
-  return lang === 'fr' || lang === 'it' ? GUIDES[lang] : undefined
+  return lang === 'fr' || lang === 'it' || lang === 'en' ? GUIDES[lang] : undefined
 }
