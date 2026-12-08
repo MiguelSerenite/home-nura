@@ -28,6 +28,8 @@
  * FaqSection emits its own FAQPage payload.
  */
 
+import ArloUkOffer from '@/components/ArloUkOffer'
+import { ARLO_UK_MODELS } from '@/lib/merchant-offers/arlo-uk'
 import { editorialAmazonOffers, editorialAmazonPick, hubAmazonModels } from '@/lib/amazon-creators/editorial'
 import UkSearchIntent from '@/components/UkSearchIntent'
 import { getUkSearchIntent, getUkSearchRelated } from '@/lib/editorial/uk-search-intents'
@@ -231,6 +233,9 @@ export default async function CategoryHub({
   const ui = uiStrings[safeLang]
   const siloTitle = silo.title[safeLang]
   const categoryTitle = category.title[safeLang]
+  const arlo = safeLang === 'en' && silo.slug === 'securite-maison'
+    ? ARLO_UK_MODELS.find((model) => model.category === category.slug)
+    : undefined
 
   const breadcrumbSchema = buildBreadcrumbListSchema(safeLang, [
     { name: ui.home, path: '' },
@@ -393,6 +398,8 @@ export default async function CategoryHub({
         <BlackFridayHubLink lang={safeLang} categorySlug={category.slug} />
 
         <CategoryCatalog category={category.slug} lang={safeLang} path={path} exclude={catalogExclude} offers={offers} amazonOffers={amazonOffers} />
+
+        {arlo && <ArloUkOffer model={arlo} />}
 
         <FloorCareEntryBanner lang={safeLang} category={category.slug} />
 
