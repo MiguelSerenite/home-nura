@@ -30,11 +30,19 @@ export const BRAND_PROGRAMMES = {
   ecovacsFr: { locale: 'fr', advertiserId: '131716', store: 'ecovacs.com', host: 'www.ecovacs.com', brand: 'ECOVACS' },
 } as const
 
+/** Joined French gift programme, independent of the product comparison programmes. */
+export const ICI_PRESENT_PROGRAMME = {
+  advertiserId: '15685',
+  store: 'icipresent.com',
+  path: '/products/coffret-cadeau-decouverte-artisanat',
+} as const
+
 /** Store host of each Awin advertiser of the merchant table. */
 export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
   '85161': 'coolblue.nl',
   '85171': 'coolblue.de',
   '85165': 'coolblue.be',
+  [ICI_PRESENT_PROGRAMME.advertiserId]: ICI_PRESENT_PROGRAMME.store,
   [BRAND_PROGRAMMES.it.advertiserId]: BRAND_PROGRAMMES.it.store,
   [BRAND_PROGRAMMES.fr.advertiserId]: BRAND_PROGRAMMES.fr.store,
   [BRAND_PROGRAMMES.ecovacsFr.advertiserId]: BRAND_PROGRAMMES.ecovacsFr.store,
@@ -45,6 +53,7 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   'coolblue.nl': ['nl'],
   'coolblue.de': ['de'],
   'coolblue.be': ['nl', 'fr'],
+  [ICI_PRESENT_PROGRAMME.store]: ['fr'],
   [BRAND_PROGRAMMES.it.store]: ['it'],
   [BRAND_PROGRAMMES.fr.store]: ['fr'],
   [BRAND_PROGRAMMES.ecovacsFr.store]: ['fr'],

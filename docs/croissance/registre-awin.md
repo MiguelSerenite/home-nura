@@ -27,3 +27,5 @@ Le rang principal exige un programme accepté, une référence exacte, un stock 
 | Navimow, Vevor, Decathlon UK | Robots tondeuses, équipement d’atelier ou extérieur et produits compatibles avec le catalogue |
 | DREO, Coway | Ventilateurs, chauffage d’appoint et purificateurs selon les gammes réelles |
 | Mibro FR | Appareils connectés, seulement sur référence et marché identiques |
+
+Le second relevé du 8 décembre ajoute 83 candidatures en attente sur dix éditions, ainsi que Mibro FR et Ici Présent FR au statut `joined`. La [correspondance par annonceur, édition et modèles](correspondances-awin-2026-12-08.md) distingue les références Home Nura à rechercher des offres confirmées.

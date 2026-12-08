@@ -1,5 +1,5 @@
 import { awinClickref } from './awin-clickref'
-import { ADVERTISER_STORES, AWIN_PUBLISHER_ID, BRAND_PROGRAMMES, langsOfStore } from './types'
+import { ADVERTISER_STORES, AWIN_PUBLISHER_ID, BRAND_PROGRAMMES, ICI_PRESENT_PROGRAMME, langsOfStore } from './types'
 
 /** Only approved advertisers can generate a link, on their configured store and locale. */
 export function awinDeepLinkFor(advertiserId: string, lang: string, pagePath: string, placement: string, destination: URL): string | null {
@@ -9,6 +9,9 @@ export function awinDeepLinkFor(advertiserId: string, lang: string, pagePath: st
   if (pagePath !== '/' + lang && !pagePath.startsWith('/' + lang + '/')) return null
   if (destination.protocol !== 'https:' || destination.username || destination.password ||
       destination.port || destination.hostname.replace(/^www\./, '') !== store) return null
+  if (advertiserId === ICI_PRESENT_PROGRAMME.advertiserId &&
+      (pagePath !== '/fr/christmas-gifts' || placement !== 'gift_secondary' ||
+       destination.pathname !== ICI_PRESENT_PROGRAMME.path || destination.search || destination.hash)) return null
   if (advertiserId === BRAND_PROGRAMMES.ecovacsFr.advertiserId &&
       (!/^\/fr\/shop\/(?:deebot-robotic-vacuum-cleaner|winbot-window-cleaning-robot|goat-robotic-lawn-mower)\/[a-z0-9-]+$/.test(destination.pathname) ||
        destination.search || destination.hash)) return null

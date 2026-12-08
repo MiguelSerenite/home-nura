@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { DIRECT_MERCHANTS, GATED_COUNTRIES, MERCHANTS, audienceIncludes, merchantById, merchantsForLang } from '@/lib/merchant-offers/merchants'
 import { AWIN_APPLICATIONS } from '@/lib/merchant-offers/awin-applications'
+import { AWIN_APPLICATIONS_DEC_08, AWIN_MARKET_LANGUAGES, sameAwinProduct } from '@/lib/merchant-offers/awin-product-scopes'
 import { awinDeepLinkFor } from '@/lib/merchant-offers/awin-deep-link'
 import { COOLBLUE_FEED_IDS, createAFeedUrl } from '@/lib/merchant-offers/feed'
 import {
@@ -9,6 +10,7 @@ import {
   COOLBLUE_STORE,
   MERCHANT_STORES,
   STORE_LANGS,
+  ICI_PRESENT_PROGRAMME,
   isCoolblueAwinLink,
   langsOfStore,
   merchantStoreOf,
@@ -36,6 +38,7 @@ describe('merchant table', () => {
   it('mirrors the table in the client-safe store constants', () => {
     const merchants = [
       ...MERCHANTS,
+      { ...ICI_PRESENT_PROGRAMME, langs: ['fr'] },
       ...Object.values(DIRECT_MERCHANTS).map((programme) => ({ ...programme, langs: [programme.locale] })),
     ]
     expect(ADVERTISER_STORES).toEqual(Object.fromEntries(merchants.map((m) => [m.advertiserId, m.store])))
@@ -73,7 +76,7 @@ describe('merchant table', () => {
   })
 
   it('maps stores and advertisers', () => {
-    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'sharkninja.it', 'fr.eufy.com', 'ecovacs.com'])
+    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'ecovacs.com'])
     expect(langsOfStore('coolblue.be')).toEqual(['nl', 'fr'])
     expect(langsOfStore('coolblue.de')).toEqual(['de'])
     expect(langsOfStore('amazon.fr')).toEqual([])
@@ -96,7 +99,7 @@ describe('merchant table', () => {
     const ids = AWIN_APPLICATIONS.map(({ advertiserId }) => advertiserId)
     expect(new Set(ids).size).toBe(ids.length)
 
-    for (const { advertiserId, name } of AWIN_APPLICATIONS.filter(({status}) => status !== 'accepted')) {
+    for (const { advertiserId, name } of AWIN_APPLICATIONS.filter(({status}) => status !== 'joined')) {
       expect(advertiserId).toMatch(/^\d+$/)
       expect(name).not.toBe('')
       expect(ADVERTISER_STORES).not.toHaveProperty(advertiserId)
@@ -117,8 +120,8 @@ describe('merchant table', () => {
       '119839': 'GB', '121790': 'FR', '122484': 'ES', '128655': 'GB',
       '119845': 'FR', '131249': 'ES', '119831': 'GB', '125148': 'ES', '16860': 'GB', '30007': 'DE', '12677': 'BE',
     })
-    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(97)
-    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '131716', '32299', '85161', '85165', '85171'])
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(180)
+    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '131716', '15685', '32299', '85161', '85165', '85171'])
   })
 
   it('binds an approved deep link to its merchant host and market', () => {
@@ -130,6 +133,29 @@ describe('merchant table', () => {
     expect(awinDeepLinkFor('32299', 'fr', page, 'card_1', destination)).toBeNull()
     expect(awinDeepLinkFor('103269', 'fr', '/it/guides/airfryers', 'card_1', destination)).toBeNull()
     expect(awinDeepLinkFor('103269', 'fr', page, 'card_1', new URL('https://example.com/products/t8410'))).toBeNull()
+  })
+
+  it('stages all ten editions and matches only complete, consistent product identifiers', () => {
+    expect(Object.values(AWIN_MARKET_LANGUAGES).sort()).toEqual([...LANGUAGES].sort())
+    expect(Object.values(AWIN_APPLICATIONS_DEC_08).flat()).toHaveLength(83)
+    const product = { brand: 'Philips', mpn: 'EP3347/90' }
+    expect(sameAwinProduct(product, { brand: 'PHILIPS', mpn: 'ep3347/90' })).toBe(true)
+    expect(sameAwinProduct(product, { brand: 'Philips', mpn: 'EP3347/91' })).toBe(false)
+    expect(sameAwinProduct(product, { brand: 'Philips', mpn: 'EP3347' })).toBe(false)
+    expect(sameAwinProduct({ ...product, gtin: '4006381333931' }, { ...product, gtin: '04006381333931' })).toBe(true)
+    expect(sameAwinProduct({ ...product, gtin: '4006381333931' }, { ...product, gtin: '9501101530003' })).toBe(false)
+  })
+
+  it('limits Ici Présent to the verified French gift, below the main picks', () => {
+    const path = '/fr/christmas-gifts'
+    const exact = new URL('https://www.icipresent.com' + ICI_PRESENT_PROGRAMME.path)
+    const link = awinDeepLinkFor('15685', 'fr', path, 'gift_secondary', exact)
+    expect(link && new URL(link).searchParams.get('ued')).toBe(exact.href)
+    expect(link && new URL(link).searchParams.get('clickref')).toBe('homenura_fr_christmas-gifts_gift_secondary')
+    expect(awinDeepLinkFor('15685', 'fr', path, 'quick_answer', exact)).toBeNull()
+    expect(awinDeepLinkFor('15685', 'fr', path, 'gift_secondary', new URL('https://www.icipresent.com/'))).toBeNull()
+    expect(awinDeepLinkFor('15685', 'fr', path, 'gift_secondary', new URL('https://example.com' + exact.pathname))).toBeNull()
+    expect(awinDeepLinkFor('15685', 'fr', path + '/secret-santa', 'gift_secondary', exact)).toBeNull()
   })
 
   it('downloads each merchant feed in its own language, with our columns only', () => {

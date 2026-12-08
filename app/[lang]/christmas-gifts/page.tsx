@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import AffiliateLink from '@/components/AffiliateLink'
+import { awinDeepLinkFor } from '@/lib/merchant-offers/awin-deep-link'
+import { ICI_PRESENT_PROGRAMME } from '@/lib/merchant-offers/types'
 import { notFound } from 'next/navigation'
 import { connection } from 'next/server'
 import { christmasAmazonPrices, christmasPriceMarket } from '@/lib/amazon-creators/client'
@@ -64,6 +67,10 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
     const start = recipients.slice(0, index).reduce((count, recipient) => count + recipient.picks.length, 0)
     return [category, <ChristmasProductCards key={category} picks={picks} lang={guide.lang} offers={offers} start={start} priceMarket={priceMarket} prices={prices} lookupExact />]
   }))
+  const artisanGift = guide.lang === 'fr'
+    ? awinDeepLinkFor(ICI_PRESENT_PROGRAMME.advertiserId, guide.lang, '/fr' + CHRISTMAS_PATH, 'gift_secondary',
+      new URL(ICI_PRESENT_PROGRAMME.path, 'https://www.' + ICI_PRESENT_PROGRAMME.store))
+    : null
   return (
     <GiftGuidePage
       guide={guide}
@@ -86,6 +93,23 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
             {parents.label} →
           </Link>
         </div>
+      )}
+      {artisanGift && (
+        <section aria-labelledby="gift-artisan" className="mx-auto max-w-6xl px-4 pb-10 md:px-6">
+          <h2 id="gift-artisan" className="text-xl font-bold text-slate-900">Un coffret à personnaliser</h2>
+          <p className="mt-2 max-w-3xl text-sm text-slate-700">
+            Le coffret Découverte d’Ici Présent laisse au destinataire le choix de produits d’artisans français.
+            Ajoutez un message au coffret. Offre destinée aux résidents de France métropolitaine.
+          </p>
+          <AffiliateLink
+            href={artisanGift} asin="" productName="Coffret Découverte d’Ici Présent" location="gift_guide"
+            placement="gift_guide" lang="fr"
+            className="mt-3 inline-flex min-h-11 items-center rounded-full border border-slate-300 px-4 text-sm font-bold text-slate-900 hover:bg-slate-100"
+          >
+            Voir le coffret chez Ici Présent
+          </AffiliateLink>
+          <p className="mt-1 text-xs text-slate-600">Lien rémunéré</p>
+        </section>
       )}
       <section aria-labelledby="gift-delivery" className="mx-auto max-w-6xl px-4 pb-12 md:px-6">
         <h2 id="gift-delivery" className="mb-2 text-xl font-bold text-slate-900">{guide.deliveryHeading}</h2>

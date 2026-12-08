@@ -1,4 +1,5 @@
 import 'server-only'
+import { AWIN_APPLICATIONS_DEC_08 } from './awin-product-scopes'
 
 type ApplicationMarket = 'FR' | 'DE' | 'GB' | 'IT' | 'ES' | 'NL' | 'BE' | 'NL/BE' | 'SE' | 'PL' | 'US' | 'CA'
 
@@ -6,7 +7,7 @@ interface AwinApplication {
   advertiserId: string
   name: string
   market: ApplicationMarket
-  status: 'pending' | 'refused' | 'accepted'
+  status: 'pending' | 'refused' | 'joined'
 }
 
 function applications(
@@ -133,8 +134,13 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['74978', 'SwitchBot'],
     ['79896', 'Proscenic'],
   ]),
+  // Awin publisher update, 8 December. Scope is independent from programme approval.
+  ...Object.entries(AWIN_APPLICATIONS_DEC_08).flatMap(([market, rows]) =>
+    applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.map(([id, name]) => [id, name])),
+  ),
+  ...applications('FR', [['131783', 'Mibro'], ['15685', 'Ici Present']], 'joined'),
   // Awin publisher report, 8 December at 09:00.
-  ...applications('FR', [['131716', 'ECOVACS'], ['119535', 'SIHOO']], 'accepted'),
+  ...applications('FR', [['131716', 'ECOVACS'], ['119535', 'SIHOO']], 'joined'),
   ...applications('FR', [['119845', 'Levoit']], 'refused'),
   ...applications('ES', [['131249', 'Levoit'], ['125148', 'Cosori']], 'refused'),
   ...applications('GB', [['119831', 'Cosori'], ['16860', 'Swan Products']], 'refused'),
