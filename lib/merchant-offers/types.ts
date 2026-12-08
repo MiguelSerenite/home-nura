@@ -1,3 +1,4 @@
+import { ARLO_UK_PROGRAMME } from './arlo-uk'
 /**
  * Client-safe part of the merchant offers: the offer props a page passes to
  * components/CoolblueOffer.tsx (plain, already-worded strings built on the
@@ -43,6 +44,7 @@ export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
   '85161': 'coolblue.nl',
   '85171': 'coolblue.de',
   '85165': 'coolblue.be',
+  [ARLO_UK_PROGRAMME.advertiserId]: ARLO_UK_PROGRAMME.store,
   [ICI_PRESENT_PROGRAMME.advertiserId]: ICI_PRESENT_PROGRAMME.store,
   [BRAND_PROGRAMMES.it.advertiserId]: BRAND_PROGRAMMES.it.store,
   [BRAND_PROGRAMMES.fr.advertiserId]: BRAND_PROGRAMMES.fr.store,
@@ -55,6 +57,7 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   'coolblue.nl': ['nl'],
   'coolblue.de': ['de'],
   'coolblue.be': ['nl', 'fr'],
+  [ARLO_UK_PROGRAMME.store]: ['en'],
   [ICI_PRESENT_PROGRAMME.store]: ['fr'],
   [BRAND_PROGRAMMES.it.store]: ['it'],
   [BRAND_PROGRAMMES.fr.store]: ['fr'],
