@@ -4,6 +4,7 @@ import { COUNTRY_COOKIE, DEFAULT_LANG, isValidLang } from './lib/i18n'
 import { isCrawlerUserAgent } from './lib/country-entry/choices'
 import { LEGACY_LOCALE_COOKIE, MARKET_COOKIE, parseMarketPreference, preferenceCookieOptions } from './lib/market-preference'
 import { articleOfferMarket, articleOfferVariant, parseArticleOfferVariant } from './lib/blog/article-market-route'
+import { ARLO_UK_IMAGE_SOURCE, ARLO_UK_MODELS } from './lib/merchant-offers/arlo-uk'
 import { NOT_FOUND_MARKDOWN, acceptsMarkdown, isCertainNotFound } from './lib/agent-markdown'
 
 /**
@@ -154,13 +155,17 @@ export function proxy(request: NextRequest) {
     .filter(Boolean)
     .join(' ')
 
+  const imageSources = ["'self'", 'data:', 'https://img.youtube.com']
+  if (ARLO_UK_MODELS.some(({ category }) => pathname === '/en/securite-maison/' + category)) {
+    imageSources.push(ARLO_UK_IMAGE_SOURCE)
+  }
   const csp = [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
     "style-src 'self' 'unsafe-inline'",
     // No Amazon image CDN: the site may not show Amazon product images
     // without Amazon's product API (Associates Operating Agreement).
-    "img-src 'self' data: https://img.youtube.com",
+    `img-src ${imageSources.join(' ')}`,
     "font-src 'self' data:",
     "connect-src 'self'",
     "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
