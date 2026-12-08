@@ -1,7 +1,7 @@
 import { ARLO_UK_PROGRAMME, type ArloUkModel } from '@/lib/merchant-offers/arlo-uk'
 import { getArloUkFeed } from '@/lib/merchant-offers/arlo-uk-feed'
 import { awinDeepLinkFor } from '@/lib/merchant-offers/awin-deep-link'
-import ArloUkLink from './ArloUkLink'
+import UkMerchantOfferLink from './UkMerchantOfferLink'
 
 const feedDate = new Intl.DateTimeFormat('en-GB', {
   dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London',
@@ -31,7 +31,7 @@ export default async function ArloUkOffer({ model }: { model: ArloUkModel }) {
         )}
         <p className="mt-2 text-sm text-slate-700">Cloud video history requires a paid Arlo Secure subscription.</p>
         <div className="mt-3 flex flex-wrap items-center gap-3">
-          <ArloUkLink href={href} model={name} />
+          <UkMerchantOfferLink href={href} model={name} label="View at Arlo UK" />
           <span className="text-sm text-slate-700">Paid link</span>
         </div>
         <p className="mt-3 text-xs text-slate-600">AI-assisted offer information.</p>

@@ -30,6 +30,7 @@ import { getAnswerFirstHub } from '@/lib/catalog/answer-first'
 import { categoryHubMetadata } from '../../category-hub-route'
 import { getDictionary } from '../../dictionaries'
 import ProductCard from '@/components/ProductCard'
+import ShellyUkOffers from '@/components/ShellyUkOffers'
 import ProductSceneBanner from '@/components/ProductSceneBanner'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import FaqSection from '@/components/FaqSection'
@@ -837,6 +838,8 @@ export default async function CategoryPage({
         offers={offers}
         amazonOffers={amazonOffers}
       />
+
+      {safeLang === 'en' && <ShellyUkOffers path={`/cuisine-connectee/${safeCat}`} />}
 
       <MarketPagesHubList lang={safeLang} path={`/cuisine-connectee/${safeCat}`} />
 

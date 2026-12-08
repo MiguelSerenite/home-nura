@@ -28,6 +28,7 @@
  * FaqSection emits its own FAQPage payload.
  */
 
+import ShellyUkOffers from '@/components/ShellyUkOffers'
 import ArloUkOffer from '@/components/ArloUkOffer'
 import { ARLO_UK_MODELS } from '@/lib/merchant-offers/arlo-uk'
 import { editorialAmazonOffers, editorialAmazonPick, hubAmazonModels } from '@/lib/amazon-creators/editorial'
@@ -400,6 +401,7 @@ export default async function CategoryHub({
         <CategoryCatalog category={category.slug} lang={safeLang} path={path} exclude={catalogExclude} offers={offers} amazonOffers={amazonOffers} />
 
         {arlo && <ArloUkOffer model={arlo} />}
+        {safeLang === 'en' && <ShellyUkOffers path={path} />}
 
         <FloorCareEntryBanner lang={safeLang} category={category.slug} />
 

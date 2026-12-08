@@ -1,3 +1,4 @@
+import ShellyUkOffers from '@/components/ShellyUkOffers'
 import UkSearchIntent from '@/components/UkSearchIntent'
 import { getUkSearchIntent } from '@/lib/editorial/uk-search-intents'
 import { AIRFRYER_ARTICLE_FAQS_IT, AIRFRYER_ARTICLE_LEADS_IT, NINJA_PHILIPS_IT_PRODUCTS, NINJA_PHILIPS_IT_SECTIONS } from '@/lib/editorial/airfryer-it'
@@ -459,6 +460,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
             product={{ asin: '', title: offer.name, url: offer.url }} />
         ))}
         <AffiliateClickTracker lang={lang} />
+
+        {lang === 'en' && <ShellyUkOffers path={editorialPath} />}
 
         {/* Related Articles */}
         {related.length > 0 && (

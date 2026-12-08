@@ -2,7 +2,7 @@
 
 import { trackAffiliateClick } from '@/lib/analytics'
 
-export default function ArloUkLink({ href, model }: { href: string; model: string }) {
+export default function UkMerchantOfferLink({ href, model, label }: { href: string; model: string; label: string }) {
   return (
     <a
       href={href}
@@ -13,7 +13,7 @@ export default function ArloUkLink({ href, model }: { href: string; model: strin
         asin: '', productName: model, lang: 'en', placement: 'brand_offer', location: 'brand_offer', url: href,
       })}
     >
-      View at Arlo UK
+      {label}
     </a>
   )
 }
