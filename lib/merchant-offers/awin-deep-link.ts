@@ -1,4 +1,5 @@
 import { ARLO_UK_MODELS, ARLO_UK_PROGRAMME } from './arlo-uk'
+import { SHELLY_UK_PROGRAMME, shellyUkProductsFor } from './shelly-uk'
 import { awinClickref } from './awin-clickref'
 import { EMMA_GUIDE_PATH, EMMA_MATTRESSES, IT_HEATED_BEDDING_PATH } from './emma-it'
 import { ADVERTISER_STORES, AWIN_PUBLISHER_ID, BRAND_PROGRAMMES, ICI_PRESENT_PROGRAMME, langsOfStore } from './types'
@@ -27,6 +28,9 @@ export function awinDeepLinkFor(advertiserId: string, lang: string, pagePath: st
       !ARLO_UK_MODELS.some((model) =>
         pagePath === '/en/securite-maison/' + model.category && destination.href === model.destination,
       )) return null
+
+  if (advertiserId === SHELLY_UK_PROGRAMME.advertiserId &&
+      !shellyUkProductsFor(pagePath.slice('/en'.length)).some((model) => destination.href === model.destination)) return null
 
   const link = new URL('https://www.awin1.com/cread.php')
   link.search = new URLSearchParams({

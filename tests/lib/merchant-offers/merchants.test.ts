@@ -17,6 +17,7 @@ import {
 } from '@/lib/merchant-offers/types'
 import { LANGUAGES } from '@/lib/i18n'
 import { ARLO_UK_PROGRAMME } from '@/lib/merchant-offers/arlo-uk'
+import { SHELLY_UK_PROGRAMME } from '@/lib/merchant-offers/shelly-uk'
 
 describe('merchant table', () => {
   it('lists Coolblue NL, DE and BE (Dutch and French feeds) with their Awin programmes', () => {
@@ -41,6 +42,7 @@ describe('merchant table', () => {
       ...MERCHANTS,
       { ...ICI_PRESENT_PROGRAMME, langs: ['fr'] },
       { ...ARLO_UK_PROGRAMME, langs: ['en'] },
+      { ...SHELLY_UK_PROGRAMME, langs: ['en'] },
       ...Object.values(DIRECT_MERCHANTS).map((programme) => ({ ...programme, langs: [programme.locale] })),
     ]
     expect(ADVERTISER_STORES).toEqual(Object.fromEntries(merchants.map((m) => [m.advertiserId, m.store])))
@@ -78,7 +80,7 @@ describe('merchant table', () => {
   })
 
   it('maps stores and advertisers', () => {
-    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com'])
+    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com'])
     expect(langsOfStore('coolblue.be')).toEqual(['nl', 'fr'])
     expect(langsOfStore('coolblue.de')).toEqual(['de'])
     expect(langsOfStore('amazon.fr')).toEqual([])
@@ -122,8 +124,8 @@ describe('merchant table', () => {
       '119839': 'GB', '121790': 'FR', '122484': 'ES', '128655': 'GB',
       '119845': 'FR', '131249': 'ES', '119831': 'GB', '125148': 'ES', '16860': 'GB', '30007': 'DE', '12677': 'BE', '11792': 'DE', '127985': 'FR',
     })
-    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(176)
-    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '122884', '131716', '15685', '21198', '32299', '85161', '85165', '85171'])
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(175)
+    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '121796', '122884', '131716', '15685', '21198', '32299', '85161', '85165', '85171'])
   })
 
   it('binds an approved deep link to its merchant host and market', () => {

@@ -4,6 +4,7 @@ import { COUNTRY_COOKIE, DEFAULT_LANG, isValidLang } from './lib/i18n'
 import { isCrawlerUserAgent } from './lib/country-entry/choices'
 import { LEGACY_LOCALE_COOKIE, MARKET_COOKIE, parseMarketPreference, preferenceCookieOptions } from './lib/market-preference'
 import { articleOfferMarket, articleOfferVariant, parseArticleOfferVariant } from './lib/blog/article-market-route'
+import { SHELLY_UK_IMAGE_SOURCES, SHELLY_UK_PAGES } from './lib/merchant-offers/shelly-uk'
 import { ARLO_UK_IMAGE_SOURCE, ARLO_UK_MODELS } from './lib/merchant-offers/arlo-uk'
 import { NOT_FOUND_MARKDOWN, acceptsMarkdown, isCertainNotFound } from './lib/agent-markdown'
 
@@ -158,6 +159,9 @@ export function proxy(request: NextRequest) {
   const imageSources = ["'self'", 'data:', 'https://img.youtube.com']
   if (ARLO_UK_MODELS.some(({ category }) => pathname === '/en/securite-maison/' + category)) {
     imageSources.push(ARLO_UK_IMAGE_SOURCE)
+  }
+  if (pathname.startsWith('/en/') && SHELLY_UK_PAGES.includes(pathname.slice('/en'.length))) {
+    imageSources.push(...SHELLY_UK_IMAGE_SOURCES)
   }
   const csp = [
     "default-src 'self'",

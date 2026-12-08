@@ -85,7 +85,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['107077', 'Meross'],
     ['110966', 'BISSELL'],
     ['115194', 'Morphy Richards'],
-    ['121796', 'Shelly'],
     ['122208', 'Blueair'],
   ]),
   ...applications('IT', [
@@ -138,7 +137,7 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.map(([id, name]) => [id, name])),
   ),
   ...applications('FR', [['131783', 'Mibro'], ['15685', 'Ici Present']], 'joined'),
-  ...applications('GB', [['122884', 'Arlo Security UK']], 'joined'),
+  ...applications('GB', [['121796', 'Shelly UK'], ['122884', 'Arlo Security UK']], 'joined'),
   // Awin publisher report, 8 December at 15:55.
   ...applications('IT', [['21198', 'Emma']], 'joined'),
   ...applications('DE', [['69786', 'Lunzo']], 'joined'),
