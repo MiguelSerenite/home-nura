@@ -21,7 +21,6 @@ import MarketPagesHubList from '@/components/market-pages/HubList'
 import { getCategory } from '@/lib/catalog'
 import AffiliateLink from '@/components/AffiliateLink'
 import CookieBanner from '@/components/CookieBanner'
-import CoolblueOfferSlot from '@/components/CoolblueOfferSlot'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { getStaticProducts } from '@/lib/products'
 import { productKicker } from '@/lib/product-types'
@@ -848,14 +847,12 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
                   location="product_card"
                   placement="picks"
                   lang={lang}
+                  coolblue={offers[product.title]}
                   className="block w-full rounded-full bg-brand-600 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-brand-700 transition-colors"
                 >
                   {dict.buy_button}
                 </AffiliateLink>
                 <AmazonDatedPrice offer={product.amazonOffer} />
-                {offers[product.title] && (
-                  <CoolblueOfferSlot offers={offers[product.title]} model={product.title} lang={lang} position={i + 1} slot="guide-card" className="mt-3" />
-                )}
               </div>
             </div>
           ))}
@@ -996,6 +993,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
                     location="article_bottom"
                     placement="card"
                     lang={lang}
+                    coolblue={offers[product.title]}
                     className="px-4 py-1.5 bg-brand-600 text-white text-xs font-bold rounded-full hover:bg-brand-700 transition-colors"
                   >
                     Amazon

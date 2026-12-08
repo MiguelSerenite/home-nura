@@ -1,45 +1,62 @@
 'use client'
 
-import { useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import { trackAffiliateClick } from '@/lib/analytics'
 import { brandOfferFor } from '@/lib/merchant-offers/brand-offers'
-import { ECOVACS_PRICE_MAX_AGE, favourEcovacs, freshEcovacsPrice, type EcovacsPrice } from '@/lib/merchant-offers/ecovacs-price'
-import { BRAND_PROGRAMMES } from '@/lib/merchant-offers/types'
-import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
+import { freshEcovacsPrice, type EcovacsPrice } from '@/lib/merchant-offers/ecovacs-price'
+import { eligibleMerchantEpc, expectedEpc, freshMerchantDate, MERCHANT_OFFER_MAX_AGE } from '@/lib/merchant-offers/priority'
+import CoolblueOfferSlot from './CoolblueOfferSlot'
+import { awinProgrammeForStore, BRAND_PROGRAMMES, type CoolblueOffer } from '@/lib/merchant-offers/types'
 
 type Offer = NonNullable<ReturnType<typeof brandOfferFor>>
 type PriceMap = Record<string, EcovacsPrice>
 
-let priceRequest: { expiresAt: number; promise: Promise<PriceMap> } | undefined
+const priceRequests = new Map<string, { expiresAt: number; promise: Promise<PriceMap> }>()
 const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
-const date = new Intl.DateTimeFormat('fr-FR', {
-  timeZone: 'Europe/Paris', dateStyle: 'short', timeStyle: 'short',
-})
+const dates = {
+  fr: new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'short', timeStyle: 'short' }),
+  it: new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', dateStyle: 'short', timeStyle: 'short' }),
+}
+const secondary: Readonly<Record<string, string>> = {
+  fr: 'Aussi chez Amazon',
+  it: 'Anche su Amazon',
+  de: 'Auch bei Amazon',
+  nl: 'Ook bij Amazon',
+}
+const AmazonSecondary = createContext<string | null>(null)
 
-function ecovacsPrices() {
-  const now = Date.now()
-  if (!priceRequest || priceRequest.expiresAt <= now) {
-    priceRequest = {
-      expiresAt: now + 5 * 60 * 1000,
-      promise: fetch('/api/merchant-offers/ecovacs').then(async (response) =>
-        response.ok ? await response.json() as PriceMap : {},
-      ).catch(() => ({})),
-    }
-  }
-  return priceRequest.promise
+export function useAmazonSecondaryLabel() {
+  return useContext(AmazonSecondary)
 }
 
-function OfferButton({ offer, model, lang, position, placement, price }: {
+export function AmazonButtonLabel({ children }: { children: ReactNode }) {
+  return useAmazonSecondaryLabel() ?? children
+}
+
+function brandPrices(advertiser: string) {
+  const now = Date.now()
+  const cached = priceRequests.get(advertiser)
+  if (cached && cached.expiresAt > now) return cached.promise
+  const path = advertiser === BRAND_PROGRAMMES.ecovacsFr.advertiserId ? '/ecovacs' : '/brand/' + advertiser
+  const promise = fetch('/api/merchant-offers' + path).then(async (response) =>
+    response.ok ? await response.json() as PriceMap : {},
+  ).catch(() => ({}))
+  priceRequests.set(advertiser, { expiresAt: now + 5 * 60 * 1000, promise })
+  return promise
+}
+
+function OfferButton({ offer, model, lang, position, placement, price, primary }: {
   offer: Offer
   model: string
   lang: string
   position?: number
   placement: string
   price?: EcovacsPrice
+  primary?: boolean
 }) {
   return (
-    <div data-brand-offer={offer.store} className="mt-2 flex flex-col items-start gap-1">
+    <div data-brand-offer={offer.store} data-merchant-primary={primary || undefined} className="mt-2 flex flex-col items-start gap-1">
       <a
         href={offer.url}
         target="_blank"
@@ -50,11 +67,14 @@ function OfferButton({ offer, model, lang, position, placement, price }: {
         onClick={() => trackAffiliateClick({
           asin: '', productName: model, position, lang, placement: 'brand_offer', location: 'brand_offer', url: offer.url,
         })}
-        className="inline-flex min-h-11 items-center rounded-full border border-slate-400 px-4 py-1 text-sm font-bold text-slate-900 hover:bg-slate-100"
+        className={primary
+          ? 'inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 py-1 text-sm font-bold text-white hover:bg-brand-700'
+          : 'inline-flex min-h-11 items-center rounded-full border border-slate-400 px-4 py-1 text-sm font-bold text-slate-900 hover:bg-slate-100'}
       >{offer.button}</a>
       {price && (
-        <p data-ecovacs-price className="text-xs text-slate-700">
-          <strong>{euros.format(price.amount)}</strong> chez ECOVACS · Relevé le <time dateTime={price.checkedAt}>{date.format(new Date(price.checkedAt))}</time>
+        <p data-merchant-verified-price data-ecovacs-price={offer.store === 'ecovacs.com' || undefined} className="text-xs text-slate-700">
+          <strong>{euros.format(price.amount)}</strong> {lang === 'it' ? '· Rilevato il' : '· Relevé le'}{' '}
+          <time dateTime={price.checkedAt}>{dates[lang === 'it' ? 'it' : 'fr'].format(new Date(price.checkedAt))}</time>
         </p>
       )}
       <span className="text-xs text-slate-700">{offer.note}{offer.variant && ' · ' + offer.variant}</span>
@@ -62,66 +82,93 @@ function OfferButton({ offer, model, lang, position, placement, price }: {
   )
 }
 
-function EcovacsOffer({ amazonOffer, children, ...props }: Parameters<typeof OfferButton>[0] & {
-  amazonOffer?: DatedAmazonOffer
+function PurchaseOptions({ offer, model, lang, position, placement, coolblue, children }: {
+  offer: Offer | null
+  model: string
+  lang: string
+  position?: number
+  placement: string
+  coolblue?: readonly CoolblueOffer[]
   children?: ReactNode
 }) {
-  const [reading, setReading] = useState<{ price: EcovacsPrice; first: boolean }>()
-  const path = new URL(props.offer.destination).pathname
-  // A named colour variant in the store may carry a different Amazon price.
-  const comparable = props.offer.variant ? undefined : amazonOffer
+  const [snapshot, setSnapshot] = useState<{ now: number; country: string | null; prices: PriceMap }>()
+  const advertiser = offer?.advertiserId
   useEffect(() => {
-    let stopped = false
-    let timeout: ReturnType<typeof setTimeout> | undefined
-    void ecovacsPrices().then((prices) => {
-      if (stopped) return
+    let active = true
+    let expiry: ReturnType<typeof setTimeout> | undefined
+    const update = (prices: PriceMap) => {
+      if (!active) return
       const now = Date.now()
-      const price = freshEcovacsPrice(prices[path], now)
-      if (!price) {
-        setReading(undefined)
-        return
+      const country = document.documentElement.getAttribute('data-hn-country')
+      setSnapshot({ now, country, prices })
+      if (expiry) clearTimeout(expiry)
+      const expiries = [...Object.values(prices).map(({ checkedAt }) => checkedAt),
+        ...(coolblue ?? []).map(({ priorityPriceAt }) => priorityPriceAt)]
+        .filter((date): date is string => typeof date === 'string' && freshMerchantDate(date, now))
+        .map((date) => Date.parse(date) + MERCHANT_OFFER_MAX_AGE)
+      if (expiries.length) expiry = setTimeout(() => update(prices), Math.min(...expiries) - now)
+    }
+    const initial = setTimeout(() => update({}), 0)
+    if (advertiser) void brandPrices(advertiser).then(update)
+    return () => { active = false; clearTimeout(initial); clearTimeout(expiry) }
+  }, [advertiser, coolblue])
+
+  const now = snapshot?.now
+  const path = offer ? new URL(offer.destination).pathname : ''
+  const brandPrice = now === undefined ? undefined : freshEcovacsPrice(snapshot?.prices[path], now)
+  let primary: string | undefined
+  if (snapshot && now !== undefined) {
+    // A named variation cannot be proved identical to a recommendation with no variation.
+    const brandEpc = offer && !offer.variant ? eligibleMerchantEpc(offer.advertiserId, brandPrice?.checkedAt, now) : 0
+    let bestEpc = expectedEpc('amazon', now)
+    if (offer && brandEpc > bestEpc) {
+      bestEpc = brandEpc
+      primary = offer.store
+    }
+    for (const candidate of coolblue ?? []) {
+      if (candidate.onlyCountry && candidate.onlyCountry !== snapshot.country) continue
+      if (snapshot.country && candidate.exceptCountries?.split(' ').includes(snapshot.country)) continue
+      const epc = eligibleMerchantEpc(awinProgrammeForStore(candidate.store) ?? '', candidate.priorityPriceAt, now)
+      if (epc > bestEpc) {
+        bestEpc = epc
+        primary = candidate.store
       }
-      const first = favourEcovacs(price, comparable, now)
-      setReading({ price, first })
-      const expiry = Date.parse(price.checkedAt) + ECOVACS_PRICE_MAX_AGE
-      const update = () => { if (!stopped) setReading(undefined) }
-      if (first && comparable) {
-        const amazonExpiry = Date.parse(comparable.checkedAt) + 60 * 60 * 1000
-        timeout = setTimeout(() => {
-          if (stopped) return
-          if (expiry <= Date.now()) update()
-          else {
-            setReading({ price, first: false })
-            timeout = setTimeout(update, expiry - Date.now())
-          }
-        }, Math.min(expiry, amazonExpiry) - now)
-      } else {
-        timeout = setTimeout(update, expiry - now)
-      }
-    })
-    return () => { stopped = true; if (timeout) clearTimeout(timeout) }
-  }, [path, comparable])
-  const button = <OfferButton {...props} price={reading?.price} />
-  return reading?.first ? <>{button}{children}</> : <>{children}{button}</>
+    }
+  }
+  const brandFirst = Boolean(offer && primary === offer.store)
+  const brandButton = offer ? <OfferButton {...{ offer, model, lang, position, placement }} primary={brandFirst} price={brandPrice} /> : null
+  const primaryCoolblue = coolblue?.filter(({ store }) => store === primary)
+  const remaining = coolblue?.filter(({ store }) => store !== primary)
+  const slot = { model, lang, position, slot: placement, className: 'mt-2', now }
+  return (
+    <div data-purchase-options>
+      {brandFirst && brandButton}
+      <CoolblueOfferSlot {...slot} offers={primaryCoolblue} primary />
+      {children && (
+        <div data-amazon-secondary={primary || undefined}>
+          <AmazonSecondary.Provider value={primary ? secondary[lang] ?? 'Also on Amazon' : null}>
+            {children}
+          </AmazonSecondary.Provider>
+        </div>
+      )}
+      {!brandFirst && brandButton}
+      <CoolblueOfferSlot {...slot} offers={remaining} />
+    </div>
+  )
 }
 
-export default function BrandOfferLink({ model, lang, manufacturerUrl, position, slot, ecovacsOnly, amazonOffer, children }: {
+export default function BrandOfferLink({ model, lang, manufacturerUrl, position, slot, coolblue, children }: {
   model: string
   lang: string
   manufacturerUrl?: string
   position?: number
   slot: string
-  ecovacsOnly?: boolean
-  amazonOffer?: DatedAmazonOffer
+  coolblue?: readonly CoolblueOffer[]
   children?: ReactNode
 }) {
   const page = usePathname()
   const placement = position ? slot + '_' + position : slot
-  const offer = brandOfferFor(model, lang, page, manufacturerUrl, placement, ecovacsOnly)
-  if (!offer) return children ?? null
-  const props = { offer, model, lang, position, placement }
-  if (offer.advertiserId === BRAND_PROGRAMMES.ecovacsFr.advertiserId) {
-    return <EcovacsOffer {...props} amazonOffer={amazonOffer}>{children}</EcovacsOffer>
-  }
-  return <>{children}<OfferButton {...props} /></>
+  const offer = brandOfferFor(model, lang, page, manufacturerUrl, placement)
+  if (!offer && !coolblue?.length) return children ?? null
+  return <PurchaseOptions {...{ offer, coolblue, model, lang, position, placement }}>{children}</PurchaseOptions>
 }

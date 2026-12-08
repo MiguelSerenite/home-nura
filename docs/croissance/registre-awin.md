@@ -7,3 +7,23 @@ Les programmes branchés sont eufy FR 103269, SharkNinja IT 32299 et Coolblue NL
 Après acceptation, relever le marché du programme et vérifier si Awin autorise les liens profonds. Confirmer le domaine et une fiche correspondant exactement au produit. Brancher uniquement l’annonceur accepté. Utiliser l’identifiant éditeur 1255925 et la référence de page et d’emplacement, dans la limite de 50 caractères du rapport Awin. Garder les liens livrés par un flux approuvé, comme pour Coolblue. [Liens profonds Awin](https://success.awin.com/articles/en_US/Knowledge/What-is-deep-linking-and-why-should-I-use-this) · [Références de clic Awin](https://success.awin.com/articles/en_US/Knowledge/What-is-click-reference-and-what-can-I-use-this-for)
 
 Un prix est affiché à partir du flux confirmé du marchand avec sa date de relevé. Une fiche directe sans prix issu du flux conserve un bouton de visite et la mention d’affiliation. Vérifier la concordance du produit, l’identifiant annonceur, le marché et le suivi avant de publier.
+
+## Priorité des offres et candidatures du 8 décembre
+
+La mesure utilise le même marché, les mêmes 30 jours et les commissions validées. Le rapport du lundi distingue les deux dernières semaines complètes et le classement sur 30 jours. L’événement `click_affiliate` porte `merchant`, `network` et `program_id` (annonceur Awin ou identifiant Amazon). Les commandes et commissions sans attribution au site restent à part. Conserver les devises locales pour les rapports. Pour alimenter le classement dans `lib/merchant-offers/priority.ts`, importer seulement des observations Home Nura comparables en EUR, avec date de fin, clics et commissions validées. À défaut, le code utilise les EPC Awin communiqués le 8 décembre, 0,38 € comme hypothèse ECOVACS et 0,15 € comme référence Amazon.
+
+Le rang principal exige un programme accepté, une référence exacte, un stock confirmé et un prix de moins de 24 heures provenant du flux. Les dates absentes, futures et expirées ne rendent pas un produit éligible. Amazon conserve son URL et ses identifiants. Coolblue Belgique reste réservé aux visiteurs belges. Sihoo et Büromöbel Experte n’ont aucun raccordement actif dans ce lot. Les correspondances ci-dessous sont des pistes par gamme. À l’acceptation, relever l’identifiant, le marché, la référence fabricant et le flux avant d’associer une fiche à un produit.
+
+| Programmes en attente | Produits ou familles à rapprocher |
+|---|---|
+| Epeda, Bultex, Emma, Camif | Literie et équipement de chambre, uniquement si un guide Home Nura couvre la référence |
+| Narwal | Robots aspirateurs et laveurs |
+| Beatbot | Robots de piscine |
+| Acer, MSI, JBL, Targus | Écrans, informatique, audio et accessoires correspondants |
+| Diablo Chairs | Sièges de bureau ou gaming si le catalogue couvre la référence |
+| UGREEN | Chargeurs, hubs et accessoires électriques compatibles |
+| Zwilling, Joseph Joseph | Appareils et accessoires de cuisine selon le catalogue |
+| RueDuCommerce, AliExpress, FNAC PRO, Conrad | Références identiques d’enseignes multimarques, vendeur et marché à contrôler |
+| Navimow, Vevor, Decathlon UK | Robots tondeuses, équipement d’atelier ou extérieur et produits compatibles avec le catalogue |
+| DREO, Coway | Ventilateurs, chauffage d’appoint et purificateurs selon les gammes réelles |
+| Mibro FR | Appareils connectés, seulement sur référence et marché identiques |

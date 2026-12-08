@@ -1,9 +1,10 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
-import BrandOfferLink from './BrandOfferLink'
+import BrandOfferLink, { useAmazonSecondaryLabel } from './BrandOfferLink'
+import type { CoolblueOffer } from '@/lib/merchant-offers/types'
 import type { ClickPlacement, ClickSurface } from '@/lib/affiliate-click'
 
 type ClickLocation = Parameters<typeof trackAffiliateClick>[0]['location']
@@ -25,6 +26,12 @@ interface AffiliateLinkProps {
   ariaLabel?: string
   manufacturerUrl?: string
   amazonOffer?: DatedAmazonOffer
+  coolblue?: readonly CoolblueOffer[]
+}
+
+function AmazonAnchor({ model, children, ...props }: ComponentProps<'a'> & { model: string }) {
+  const secondary = useAmazonSecondaryLabel()
+  return <a {...props} aria-label={secondary ? secondary + ' – ' + model : props['aria-label']}>{secondary ?? children}</a>
 }
 
 /**
@@ -54,12 +61,13 @@ export default function AffiliateLink({
   placement,
   surface,
   manufacturerUrl,
-  amazonOffer,
+  coolblue,
 }: AffiliateLinkProps) {
   if (!href) return null
 
   const link = (
-    <a
+    <AmazonAnchor
+      model={productName}
       href={href}
       target="_blank"
       rel="sponsored nofollow noopener noreferrer"
@@ -71,12 +79,12 @@ export default function AffiliateLink({
       className={className}
     >
       {children}
-    </a>
+    </AmazonAnchor>
   )
-  if (!['category_picks', 'product_card', 'comparison_table'].includes(location)) return link
+  if (!coolblue?.length && !['category_picks', 'product_card', 'comparison_table', 'article_inline', 'article_bottom'].includes(location)) return link
   return (
     <BrandOfferLink model={productName} lang={lang} manufacturerUrl={manufacturerUrl} position={position}
-      slot={placement} ecovacsOnly={location === 'comparison_table'} amazonOffer={amazonOffer}>
+      slot={placement} coolblue={coolblue}>
       {link}
     </BrandOfferLink>
   )

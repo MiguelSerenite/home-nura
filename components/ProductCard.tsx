@@ -3,7 +3,6 @@ import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import type { ProductVisualData } from '@/lib/product-visual'
 import type { CoolblueOffer } from '@/lib/merchant-offers/types'
 import AffiliateLink from './AffiliateLink'
-import CoolblueOfferSlot from './CoolblueOfferSlot'
 import ProductVisual from './ProductVisual'
 
 interface ProductProps {
@@ -22,7 +21,7 @@ interface ProductProps {
   position?: number;
   /** What the product is and who it suits ("Airfryer · Petit budget"), shown above the name. */
   kicker?: string;
-  /** Coolblue offers for this exact model (lib/merchant-offers), under the Amazon button; none, no extra JS. */
+  /** Coolblue offers for this exact model (lib/merchant-offers). */
   offers?: readonly CoolblueOffer[];
 }
 
@@ -50,6 +49,7 @@ export default async function ProductCard({ name, priceNumeric, visual, affiliat
         <AffiliateLink
           href={amazonOffer?.href ?? affiliateLink}
           amazonOffer={amazonOffer}
+          coolblue={offers}
           asin={amazonOffer?.asin ?? asin}
           productName={name}
           priceNumeric={priceNumeric}
@@ -62,9 +62,6 @@ export default async function ProductCard({ name, priceNumeric, visual, affiliat
           {buyButtonText || 'Voir sur Amazon'}
         </AffiliateLink>
         <AmazonDatedPrice offer={amazonOffer} />
-        {offers && offers.length > 0 && (
-          <CoolblueOfferSlot offers={offers} model={name} lang={lang} position={position} slot="card" className="mt-3" />
-        )}
       </div>
     </div>
   );

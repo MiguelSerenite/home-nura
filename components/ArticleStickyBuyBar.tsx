@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react'
 import type { ClickPlacement } from '@/lib/affiliate-click'
 import { trackAffiliateClick } from '@/lib/analytics'
+import type { CoolblueOffer } from '@/lib/merchant-offers/types'
+import BrandOfferLink, { AmazonButtonLabel } from './BrandOfferLink'
 
 const PLACEMENT: ClickPlacement = 'sticky_bar'
 
@@ -47,11 +49,12 @@ const SHOW_AFTER_SCROLL_PX = 600
 
 /** Mobile-only bottom bar keeping the top pick one tap away while reading. */
 export default function ArticleStickyBuyBar({
-  product, lang, market,
+  product, lang, market, offers,
 }: {
   product: StickyProduct
   lang: string
   market?: 'us' | 'ca'
+  offers?: readonly CoolblueOffer[]
 }) {
   const [pastHero, setPastHero] = useState(false)
   const [productsVisible, setProductsVisible] = useState(false)
@@ -83,15 +86,7 @@ export default function ArticleStickyBuyBar({
 
   if (!product.url || !pastHero || productsVisible) return null
 
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] lg:hidden">
-      <div className="mx-auto flex max-w-xl items-center gap-3">
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-bold text-slate-900">{product.title}</p>
-          <p className="text-xs text-slate-600">
-            {AFFILIATE_NOTE[lang] ?? AFFILIATE_NOTE.fr}
-          </p>
-        </div>
+  const button = (
         <a
           href={product.url}
           target="_blank"
@@ -112,8 +107,24 @@ export default function ArticleStickyBuyBar({
           }
           className="inline-flex min-h-12 flex-shrink-0 items-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white active:bg-brand-700"
         >
-          {market ? 'View on Amazon' : BUTTON_LABEL[lang] ?? BUTTON_LABEL.fr} →
+          <AmazonButtonLabel>{market ? 'View on Amazon' : BUTTON_LABEL[lang] ?? BUTTON_LABEL.fr} →</AmazonButtonLabel>
         </a>
+  )
+
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] lg:hidden">
+      <div className="mx-auto flex max-w-xl items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold text-slate-900">{product.title}</p>
+          <p className="text-xs text-slate-600">
+            {AFFILIATE_NOTE[lang] ?? AFFILIATE_NOTE.fr}
+          </p>
+        </div>
+        {market ? button : (
+          <BrandOfferLink model={product.title} lang={lang} position={1} slot={PLACEMENT} coolblue={offers}>
+            {button}
+          </BrandOfferLink>
+        )}
       </div>
     </div>
   )

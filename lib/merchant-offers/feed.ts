@@ -42,7 +42,7 @@ export function feedListUrl(key: string): string {
  * first: only our columns keep a full feed small (the feed list's own link,
  * read when this one fails, may carry every column).
  */
-export function createAFeedUrl(key: string, feedId: string, language: Merchant['feedLanguage'] = 'nl', columns = FEED_COLUMNS): string {
+export function createAFeedUrl(key: string, feedId: string, language: Merchant['feedLanguage'] | 'it' = 'nl', columns = FEED_COLUMNS): string {
   return [
     'https://productdata.awin.com/datafeed/download',
     `apikey/${encodeURIComponent(key)}`,
@@ -102,6 +102,7 @@ export interface FeedProduct {
   price: number
   /** When Awin last saw the product (ISO), if the feed says. */
   updatedAt: string | null
+  confirmedStock?: boolean
 }
 
 /** "199.00", "199,00" or "1.299,00" → euros, or null. */
@@ -155,6 +156,7 @@ export function parseCoolblueFeed(text: string, merchant: Merchant = COOLBLUE_NL
     const currency = (row.currency ?? 'EUR').toUpperCase()
     if (!name || !brand || price === null || (currency !== '' && currency !== 'EUR')) return []
     if (!isInStock(row.in_stock) || !isCoolblueAwinLink(url, merchant.advertiserId)) return []
-    return [{ name, brand, ean: normalizeEan(row.ean), url, price, updatedAt: parseFeedDate(row.last_updated ?? '') }]
+    return [{ name, brand, ean: normalizeEan(row.ean), url, price, updatedAt: parseFeedDate(row.last_updated ?? ''),
+      ...(IN_STOCK.has((row.in_stock ?? '').trim().toLowerCase()) ? { confirmedStock: true } : {}) }]
   })
 }

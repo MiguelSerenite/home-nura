@@ -50,6 +50,10 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   [BRAND_PROGRAMMES.ecovacsFr.store]: ['fr'],
 }
 
+export function awinProgrammeForStore(store: string): string | undefined {
+  return Object.keys(ADVERTISER_STORES).find((id) => ADVERTISER_STORES[id] === store)
+}
+
 /** Store hosts of the merchant table. */
 export function affiliateMerchantName(store: string) {
   return store === BRAND_PROGRAMMES.ecovacsFr.store ? 'ecovacs_fr' : store
@@ -69,6 +73,8 @@ export interface CoolblueOffer {
   store: string
   /** Awin tracked link, checked on the server to carry our publisher ID and the merchant's advertiser ID. */
   url: string
+  /** Freshness evidence from the feed, only with confirmed stock and reference. */
+  priorityPriceAt?: string
   /** The merchant's own price in euros (click log only; the text is `priceText`). */
   price: number
   /** "€ 139,99", "129,99 €". */
@@ -99,7 +105,7 @@ function searchParam(url: URL, ...names: string[]): string | null {
 }
 
 /** Approved advertiser ID from a Home Nura Awin link. */
-function awinAdvertiserOf(value: string): string | null {
+export function awinAdvertiserOf(value: string): string | null {
   try {
     const url = new URL(value)
     if (url.protocol !== 'https:' || !AWIN_LINK_HOSTS.includes(url.hostname)) return null

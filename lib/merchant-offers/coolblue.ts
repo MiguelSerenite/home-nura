@@ -15,6 +15,7 @@ import { createAFeedUrl, feedListUrl, parseCoolblueFeed, parseFeedList, redactKe
 import { buildOfferIndex, closestProductName, matchProduct, matchProductByName, type ModelQuery, type OfferIndex } from './match'
 import { merchantById, merchantsForLang, type Merchant, type MerchantId } from './merchants'
 import { modelReferences, type ModelRef } from './references'
+import { referenceCodes } from './reference-codes'
 import type { CoolblueOffer, CoolblueOffers } from './types'
 import { offerView, type MerchantOffer } from './view'
 import type { Lang } from '@/lib/i18n'
@@ -140,10 +141,14 @@ export function __resetCoolblueFeedsForTests(): void {
   cache.clear()
 }
 
-function toOffer(merchant: Merchant, product: FeedProduct, fetchedAt: string): MerchantOffer {
+function toOffer(merchant: Merchant, product: FeedProduct, fetchedAt: string, exactReference = false): MerchantOffer {
   // Awin's own date when it has one, never later than the download.
   const priceAt = product.updatedAt && product.updatedAt < fetchedAt ? product.updatedAt : fetchedAt
-  return { merchant: merchant.id, url: product.url, price: product.price, priceAt }
+  return {
+    merchant: merchant.id, url: product.url, price: product.price, priceAt,
+    ...(exactReference && product.confirmedStock && product.updatedAt && product.updatedAt <= fetchedAt
+      ? { priorityPriceAt: product.updatedAt } : {}),
+  }
 }
 
 /** A merchant's offer (Coolblue NL by default) for exactly this model, or null (no key, feed down, no confident match). */
@@ -192,9 +197,17 @@ export async function coolblueOffersFor(
     const byName = new Map(models.map(asRef).map((m) => [m.name, m] as const))
     const entries = [...byName.values()].flatMap((model) => {
       const name = model.name
-      const product = matchProductByName(loaded.index, name, modelReferences(model))
-      if (!product) reportMiss(merchant, loaded.index, name)
-      return product ? [[name, toOffer(merchant, product, loaded.fetchedAt)] as const] : []
+      const references = modelReferences(model)
+      const product = matchProductByName(loaded.index, name, references)
+      if (!product) {
+        reportMiss(merchant, loaded.index, name)
+        return []
+      }
+      const requestedCodes = [...referenceCodes(name, { lettersOnly: true }), ...references.codes]
+      const offeredCodes = referenceCodes(product.name, { lettersOnly: true })
+      const exactReference = Boolean(product.ean && references.eans.includes(product.ean)) ||
+        requestedCodes.some((code) => offeredCodes.includes(code))
+      return [[name, toOffer(merchant, product, loaded.fetchedAt, exactReference)] as const]
     })
     return Object.fromEntries(entries)
   } catch (error) {

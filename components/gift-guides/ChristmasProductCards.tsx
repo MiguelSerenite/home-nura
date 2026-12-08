@@ -2,12 +2,11 @@ import { Suspense, type ComponentProps } from 'react'
 import AffiliateLink from '@/components/AffiliateLink'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import BrandOfferLink from '@/components/BrandOfferLink'
-import CoolblueOfferSlot from '@/components/CoolblueOfferSlot'
 import { AMAZON_PRICE_COPY, amazonPriceAsin, type AmazonPrice, type ChristmasPriceMarket } from '@/lib/amazon-creators/price'
 import type { CategoryPick } from '@/lib/catalog/category-guides'
 import { christmasRecipientPrice } from '@/lib/gift-guides/christmas-offers'
 import type { Lang } from '@/lib/i18n'
-import type { CoolblueOffers } from '@/lib/merchant-offers/types'
+import type { CoolblueOffer, CoolblueOffers } from '@/lib/merchant-offers/types'
 
 const AMAZON_PRICE_BUTTON: Record<Lang, string> = {
   fr: 'Voir le prix sur Amazon',
@@ -25,12 +24,13 @@ const AMAZON_PRICE_BUTTON: Record<Lang, string> = {
 type AmazonButtonProps = Omit<ComponentProps<typeof AffiliateLink>, 'placement'>
 type ChristmasPrices = Promise<Record<string, AmazonPrice>>
 
-function AmazonPriceButton({ button, market, prices, lookupExact, amazonOnly }: {
+function AmazonPriceButton({ button, market, prices, lookupExact, amazonOnly, coolblue }: {
   button: AmazonButtonProps
   market: ChristmasPriceMarket
   prices: Record<string, AmazonPrice>
   lookupExact: boolean
   amazonOnly?: boolean
+  coolblue?: readonly CoolblueOffer[]
 }) {
   const { price, status } = christmasRecipientPrice(
     { model: button.productName, url: button.href }, market, prices, lookupExact,
@@ -40,7 +40,7 @@ function AmazonPriceButton({ button, market, prices, lookupExact, amazonOnly }: 
   const link = <AffiliateLink {...button} placement="gift_guide" href={href} asin={asin} />
   const purchase = amazonOnly ? link : (
     <BrandOfferLink model={button.productName} lang={button.lang} position={button.position} slot="gift_guide"
-      amazonOffer={price ? { href, asin, market, checkedAt: price.checkedAt, displayAmount: price.displayAmount } : undefined}>
+      coolblue={coolblue}>
       {link}
     </BrandOfferLink>
   )
@@ -64,14 +64,15 @@ function AmazonPriceButton({ button, market, prices, lookupExact, amazonOnly }: 
   )
 }
 
-async function AmazonButtonWithPrice({ button, market, prices, lookupExact, amazonOnly }: {
+async function AmazonButtonWithPrice({ button, market, prices, lookupExact, amazonOnly, coolblue }: {
   button: AmazonButtonProps
   market: ChristmasPriceMarket
   prices: ChristmasPrices
   lookupExact: boolean
   amazonOnly?: boolean
+  coolblue?: readonly CoolblueOffer[]
 }) {
-  return <AmazonPriceButton button={button} market={market} prices={await prices} lookupExact={lookupExact} amazonOnly={amazonOnly} />
+  return <AmazonPriceButton button={button} market={market} prices={await prices} lookupExact={lookupExact} amazonOnly={amazonOnly} coolblue={coolblue} />
 }
 
 export default function ChristmasProductCards({
@@ -100,21 +101,19 @@ export default function ChristmasProductCards({
             className: 'inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 py-2 text-sm font-bold text-white hover:bg-brand-700',
             children: button,
           }
+          const coolblue = offers[model]
           const link = <AffiliateLink {...buttonProps} placement="gift_guide" />
-          const fallback = amazonOnly ? link : <BrandOfferLink model={model} lang={lang} position={position} slot="gift_guide">{link}</BrandOfferLink>
+          const fallback = amazonOnly ? link : <BrandOfferLink model={model} lang={lang} position={position} slot="gift_guide" coolblue={coolblue}>{link}</BrandOfferLink>
           return (
             <li key={model} className="min-w-0 rounded-xl border border-slate-200 bg-white p-3">
               <p className="mb-1.5 break-words text-sm font-semibold text-slate-900">{model}</p>
               {priceMarket && prices && (asin || lookupExact) ? (
                 prices instanceof Promise ? (
                   <Suspense fallback={fallback}>
-                    <AmazonButtonWithPrice button={buttonProps} market={priceMarket} prices={prices} lookupExact={lookupExact} amazonOnly={amazonOnly} />
+                    <AmazonButtonWithPrice button={buttonProps} market={priceMarket} prices={prices} lookupExact={lookupExact} amazonOnly={amazonOnly} coolblue={coolblue} />
                   </Suspense>
-                ) : <AmazonPriceButton button={buttonProps} market={priceMarket} prices={prices} lookupExact={lookupExact} amazonOnly={amazonOnly} />
+                ) : <AmazonPriceButton button={buttonProps} market={priceMarket} prices={prices} lookupExact={lookupExact} amazonOnly={amazonOnly} coolblue={coolblue} />
               ) : fallback}
-              {!amazonOnly && (
-                <CoolblueOfferSlot offers={offers[model]} model={model} lang={lang} position={position} slot="gift_guide" className="mt-2" showPrice={false} />
-              )}
             </li>
           )
         })}

@@ -19,6 +19,7 @@ export interface MerchantOffer {
   price: number
   /** When the price was read (ISO 8601). */
   priceAt: string
+  priorityPriceAt?: string
 }
 
 /** The render props of an offer. */
@@ -32,6 +33,7 @@ export function offerView(offer: MerchantOffer): CoolblueOffer {
     store: merchant.store,
     url: offer.url,
     price: offer.price,
+    priorityPriceAt: offer.priorityPriceAt,
     priceText: formatEuro(offer.price, copy.locale),
     atStore: copy.atStore,
     button: copy.button,

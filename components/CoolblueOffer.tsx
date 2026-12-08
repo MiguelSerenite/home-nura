@@ -3,10 +3,11 @@
 import { usePathname } from 'next/navigation'
 import { awinClickref } from '@/lib/merchant-offers/awin-clickref'
 import { trackAffiliateClick } from '@/lib/analytics'
+import { freshMerchantDate } from '@/lib/merchant-offers/priority'
 import type { CoolblueOffer as Offer } from '@/lib/merchant-offers/types'
 
 /**
- * Coolblue's offers for a model, under its Amazon button: the store's own
+ * Coolblue's offers for a model: the store's own
  * price with its date, a button naming the store ("Bekijk bij Coolblue",
  * "Bei Coolblue ansehen", "Voir chez Coolblue (Belgique)") and a short
  * disclosure saying Home Nura is not Coolblue and earns a commission.
@@ -28,7 +29,8 @@ export default function CoolblueOffer({
   position,
   slot = 'pick',
   className = '',
-  showPrice = true,
+  primary = false,
+  now,
 }: {
   /** The model's offers for this page's locale, one per merchant (table order). */
   offers: readonly Offer[]
@@ -38,21 +40,24 @@ export default function CoolblueOffer({
   position?: number
   slot?: string
   className?: string
-  showPrice?: boolean
+  primary?: boolean
+  now?: number
 }) {
   const page = usePathname()
-  const placement = position ? slot + '_' + position : slot
+  const placement = slot
   return (
     <>
       {offers.map((offer) => {
         const url = new URL(offer.url)
         if (page) url.searchParams.set('clickref', awinClickref(lang, page, placement))
         const href = url.href
+        const showPrice = now !== undefined && freshMerchantDate(offer.priorityPriceAt, now)
         return (
           <div
             key={offer.merchant}
             className={`rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 ${className}`}
             data-merchant="coolblue"
+            data-merchant-primary={primary || undefined}
             data-store={offer.store}
             data-offer-only={offer.onlyCountry}
             data-offer-except={offer.exceptCountries}
@@ -80,7 +85,9 @@ export default function CoolblueOffer({
                     url: href,
                   })
                 }
-                className="inline-flex min-h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-100"
+                className={primary
+                  ? 'inline-flex min-h-11 items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white hover:bg-brand-700'
+                  : 'inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900 hover:bg-slate-100'}
               >
                 {offer.button} →
               </a>

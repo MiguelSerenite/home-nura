@@ -3,11 +3,12 @@
 import Link from 'next/link'
 import type { ClickPlacement } from '@/lib/affiliate-click'
 import { trackAffiliateClick } from '@/lib/analytics'
+import type { CoolblueOffers } from '@/lib/merchant-offers/types'
 import type { ProductVisualData } from '@/lib/product-visual'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import AmazonDatedPrice from './AmazonDatedPrice'
 import AmazonDisclosure from './AmazonDisclosure'
-import BrandOfferLink from './BrandOfferLink'
+import BrandOfferLink, { AmazonButtonLabel } from './BrandOfferLink'
 import PhotoCredits from './PhotoCredits'
 import ProductVisual from './ProductVisual'
 
@@ -29,6 +30,7 @@ interface ArticleProductCTAProps {
   variant?: 'inline' | 'bottom'
   /** Page listing the whole selection the products come from. */
   seeAllHref: string
+  offers?: CoolblueOffers
 }
 
 /** Both variants: mid-article (surface after-h2) and after the article (surface bottom). */
@@ -107,7 +109,7 @@ const ctaLabels: Record<string, { title: string; subtitle: string; button: strin
   },
 }
 
-export default function ArticleProductCTA({ products, lang, variant = 'bottom', seeAllHref }: ArticleProductCTAProps) {
+export default function ArticleProductCTA({ products, lang, variant = 'bottom', seeAllHref, offers }: ArticleProductCTAProps) {
   const labels = ctaLabels[lang] || ctaLabels.fr
   const displayProducts = variant === 'inline' ? products.slice(0, 1) : products.slice(0, 3)
 
@@ -126,29 +128,8 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
               <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800">{p.nuraScore}/10</span>
             </div>
           </div>
-          {p.url && (<a
-            href={p.url}
-            target="_blank"
-            rel="sponsored nofollow noopener noreferrer"
-            data-aff-placement={PLACEMENT}
-            onClick={() =>
-              trackAffiliateClick({
-                asin: p.asin,
-                productName: p.title,
-                priceNumeric: p.priceNumeric,
-                position: 1,
-                location: 'article_inline',
-                lang,
-                placement: PLACEMENT,
-                surface: 'after-h2',
-                url: p.url,
-              })
-            }
-            className="hidden sm:inline-flex min-h-12 items-center flex-shrink-0 px-5 bg-brand-600 text-white text-sm font-bold rounded-full hover:bg-brand-700 active:bg-brand-700 transition-colors whitespace-nowrap"
-          >
-            {labels.button} →
-          </a>)}
         </div>
+        <BrandOfferLink model={p.title} lang={lang} position={1} slot="model" coolblue={offers?.[p.title]}>
         {p.url && (<a
           href={p.url}
           target="_blank"
@@ -167,12 +148,12 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
               url: p.url,
             })
           }
-          className="sm:hidden mt-4 flex min-h-12 w-full items-center justify-center px-5 bg-brand-600 text-white text-sm font-bold rounded-full active:bg-brand-700 transition-colors"
+          className="mt-4 flex min-h-12 w-full sm:inline-flex sm:w-auto items-center justify-center px-5 bg-brand-600 text-white text-sm font-bold rounded-full active:bg-brand-700 transition-colors"
         >
-          {labels.button} →
+          <AmazonButtonLabel>{labels.button} →</AmazonButtonLabel>
         </a>)}
+        </BrandOfferLink>
         <AmazonDatedPrice offer={p.amazonOffer} />
-        <BrandOfferLink model={p.title} lang={lang} position={1} slot="model" />
         <PhotoCredits photos={[p.visual.photo]} lang={lang} className="mt-3 text-[11px] leading-snug text-slate-600" />
         <AmazonDisclosure lang={lang} note={labels.disclosure} className="mt-3 text-xs text-slate-600" />
       </div>
@@ -195,6 +176,7 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
                 {p.nuraScore}/10
               </span>
             </div>
+            <BrandOfferLink model={p.title} lang={lang} position={i + 1} slot="bottom-card" coolblue={offers?.[p.title]}>
             {p.url && (<a
               href={p.url}
               target="_blank"
@@ -215,10 +197,10 @@ export default function ArticleProductCTA({ products, lang, variant = 'bottom', 
               }
               className="w-full min-h-12 px-4 inline-flex items-center justify-center bg-brand-600 text-white text-sm font-bold rounded-full hover:bg-brand-700 active:bg-brand-700 transition-colors text-center"
             >
-              {labels.button} →
+              <AmazonButtonLabel>{labels.button} →</AmazonButtonLabel>
             </a>)}
+            </BrandOfferLink>
             <AmazonDatedPrice offer={p.amazonOffer} />
-            <BrandOfferLink model={p.title} lang={lang} position={i + 1} slot="bottom-card" />
           </div>
         ))}
       </div>

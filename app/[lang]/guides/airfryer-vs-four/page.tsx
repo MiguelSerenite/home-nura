@@ -6,6 +6,7 @@ import ProductHeroVisual from '@/components/ProductHeroVisual'
 import ProductVisual from '@/components/ProductVisual'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import AffiliateLink from '@/components/AffiliateLink'
+import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { getStaticProducts } from '@/lib/products'
 import { buildPageMetadata, buildArticleSchema, SITE_LAST_UPDATED_ISO } from '@/lib/seo'
 import Link from 'next/link'
@@ -659,6 +660,7 @@ export default async function AirfryerVsFour({ params }: { params: Promise<{ lan
   const dict = await getDictionary(lang)
   const c = pageContent[lang] || pageContent.fr
   const products = getStaticProducts(lang)
+  const offers = await coolblueOffersForPage(resolveLang(lang), products.map(({ title, asin }) => ({ name: title, asin })))
   // Editorial chapter list for the post-table deep dive
   const chapters = [
     { title: c.cooking_time_title, body: c.cooking_time },
@@ -748,6 +750,7 @@ export default async function AirfryerVsFour({ params }: { params: Promise<{ lan
                   productName={product.title}
                   priceNumeric={product.priceNumeric}
                   position={i + 1}
+                  coolblue={offers[product.title]}
                   location="article_inline"
                   placement="picks"
                   lang={lang}
@@ -917,6 +920,7 @@ export default async function AirfryerVsFour({ params }: { params: Promise<{ lan
                     productName={product.title}
                     priceNumeric={product.priceNumeric}
                     position={i + 1}
+                    coolblue={offers[product.title]}
                     location="article_bottom"
                     placement="card"
                     lang={lang}

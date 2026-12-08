@@ -39,7 +39,7 @@ const boxes = (html: string) => [...html.matchAll(/<div [^>]*data-merchant="cool
 
 const at = '2026-11-02T05:12:33.000Z'
 const offer = (merchant: MerchantOffer['merchant'], m: string, price = 139.99) =>
-  offerView({ merchant, url: `https://www.awin1.com/pclick.php?p=1&a=1255925&m=${m}`, price, priceAt: at })
+  offerView({ merchant, url: `https://www.awin1.com/pclick.php?p=1&a=1255925&m=${m}`, price, priceAt: at, priorityPriceAt: at })
 const NL = offer('coolblue-nl', '85161')
 const DE = offer('coolblue-de', '85171', 129.99)
 const BE_NL = offer('coolblue-be-nl', '85165', 144.99)
@@ -160,7 +160,7 @@ describe('format', () => {
 })
 
 describe('German offer box', () => {
-  const html = renderToStaticMarkup(createElement(CoolblueOffer, { offers: [DE], model: 'Levoit Core 300S', lang: 'de' }))
+  const html = renderToStaticMarkup(createElement(CoolblueOffer, { offers: [DE], model: 'Levoit Core 300S', lang: 'de', now: Date.parse(at) }))
 
   it('names Coolblue before the click, with its price, date and disclosure', () => {
     expect(html).toContain('Bei Coolblue ansehen →')
@@ -196,7 +196,7 @@ describe('German offer box', () => {
 
 describe('Belgian offers', () => {
   it('on /nl: Coolblue NL hidden in Belgium, Coolblue BE shown in Belgium only', () => {
-    const html = renderToStaticMarkup(createElement(CoolblueOffer, { offers: [NL, BE_NL], model: 'Levoit Core 300S', lang: 'nl' }))
+    const html = renderToStaticMarkup(createElement(CoolblueOffer, { offers: [NL, BE_NL], model: 'Levoit Core 300S', lang: 'nl', now: Date.parse(at) }))
     const [nl, be] = boxes(html)
     expect(nl).toContain('data-store="coolblue.nl"')
     expect(nl).toContain('data-offer-except="BE"')
@@ -210,7 +210,7 @@ describe('Belgian offers', () => {
   })
 
   it('on /fr: French copy, Belgian visitors only', () => {
-    const html = renderToStaticMarkup(createElement(CoolblueOffer, { offers: [BE_FR], model: 'Levoit Core 300S', lang: 'fr' }))
+    const html = renderToStaticMarkup(createElement(CoolblueOffer, { offers: [BE_FR], model: 'Levoit Core 300S', lang: 'fr', now: Date.parse(at) }))
     expect(boxes(html)).toHaveLength(1)
     expect(boxes(html)[0]).toContain('data-offer-only="BE"')
     expect(html).toContain('Voir chez Coolblue (Belgique) →')

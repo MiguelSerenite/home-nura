@@ -5,9 +5,8 @@ import type { ProductPhoto } from '@/lib/product-photo'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import AmazonDatedPrice from './AmazonDatedPrice'
 import AmazonDisclosure from './AmazonDisclosure'
-import BrandOfferLink from './BrandOfferLink'
+import BrandOfferLink, { AmazonButtonLabel } from './BrandOfferLink'
 import RegionalArticleOffers, { type RegionalArticleOfferGroups } from './RegionalArticleOffers'
-import CoolblueOfferSlot from './CoolblueOfferSlot'
 import type { CoolblueOffers } from '@/lib/merchant-offers/types'
 import PhotoCredits from './PhotoCredits'
 import ProductPhotoImage from './ProductPhotoImage'
@@ -121,7 +120,7 @@ export default function QuickAnswer({
                   {pick.photo && <p className="mt-1 text-[11px] text-slate-500">{pick.photo.credit}</p>}
                 </div>
               </div>
-              <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} amazonOffer={pick.amazonOffer}>
+              <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} coolblue={offers?.[pick.model]}>
               {!regionalOffers && pick.url && <a
                 href={pick.url}
                 target="_blank"
@@ -130,12 +129,12 @@ export default function QuickAnswer({
                 onClick={track}
                 className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white hover:bg-brand-700 active:bg-brand-700 transition-colors"
               >
-                {labels.button} →
+                <AmazonButtonLabel>{labels.button} →</AmazonButtonLabel>
               </a>}
               </BrandOfferLink>
               </div>
               <AmazonDatedPrice offer={pick.amazonOffer} />
-              <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} slot="pick" className="mt-3" />
+
             </li>
           )
         })}
@@ -194,7 +193,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                 <p className="text-[15px] font-bold leading-snug text-slate-900 md:text-base">{pick.model}</p>
                 {pick.why && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-700 md:line-clamp-none">{pick.why}</p>}
                 {pick.photo && <p className="mt-1 hidden text-[11px] text-slate-500 md:block">{pick.photo.credit}</p>}
-                <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} amazonOffer={pick.amazonOffer}>
+                <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} coolblue={offers?.[pick.model]}>
                 {pick.url && (<a
                   href={pick.url}
                   target="_blank"
@@ -203,11 +202,11 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                   onClick={track}
                   className="mt-2 inline-flex min-h-10 items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white transition-colors hover:bg-brand-700 active:bg-brand-700"
                 >
-                  {labels.button} →
+                  <AmazonButtonLabel>{labels.button} →</AmazonButtonLabel>
                 </a>)}
                 </BrandOfferLink>
                 <AmazonDatedPrice offer={pick.amazonOffer} />
-                <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} slot="pick" className="mt-2" />
+
               </div>
             </li>
           )

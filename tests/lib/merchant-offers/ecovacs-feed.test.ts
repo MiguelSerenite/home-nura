@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { parseEcovacsPrices } from '@/lib/merchant-offers/ecovacs-feed'
-import { favourEcovacs } from '@/lib/merchant-offers/ecovacs-price'
+import { eligibleMerchantEpc, expectedEpc } from '@/lib/merchant-offers/priority'
 
 const path = '/fr/shop/winbot-window-cleaning-robot/winbot-mini'
 const url = 'https://www.ecovacs.com' + path
@@ -19,14 +19,13 @@ it('only publishes dated in-stock EUR prices for the exact official French produ
   ].join('\n'), now)).toEqual({})
 })
 
-it('only puts ECOVACS first when a fresh comparable Amazon France price supports it', () => {
+it('uses measured 30-day EPC first, then network EPC, and expires priority at 24 hours', () => {
   const date = '2026-12-08T08:30:00Z'
-  const price = { amount: 129.99, checkedAt: date }
-  const offer = { displayAmount: '129,99 €', checkedAt: date, market: 'fr' }
-  expect(favourEcovacs(price, offer, now)).toBe(true)
-  expect(favourEcovacs(price, { ...offer, displayAmount: '129,50 €' }, now)).toBe(false)
-  expect(favourEcovacs(price, { ...offer, market: 'it' }, now)).toBe(false)
-  expect(favourEcovacs(price, offer, now + 3600000)).toBe(false)
+  expect(eligibleMerchantEpc('131716', date, now)).toBeGreaterThan(expectedEpc('amazon', now))
+  expect(eligibleMerchantEpc('131716', date, Date.parse(date) + 86400000)).toBe(0)
+  expect(eligibleMerchantEpc('131716', undefined, now)).toBe(0)
+  expect(eligibleMerchantEpc('unknown', date, now)).toBe(0)
+  expect(expectedEpc('131716', now, [{ programme: '131716', through: date, clicks: 20, approvedEur: 1 }])).toBe(0.05)
 })
 
 it('uses the exact feed import time for undated products and respects older explicit product timestamps', () => {

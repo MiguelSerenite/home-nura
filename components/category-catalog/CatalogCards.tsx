@@ -1,12 +1,11 @@
 'use client'
 
-import BrandOfferLink from '@/components/BrandOfferLink'
+import BrandOfferLink, { AmazonButtonLabel } from '@/components/BrandOfferLink'
 import AmazonDatedPrice from '@/components/AmazonDatedPrice'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { CatalogEntry } from '@/lib/category-catalog/types'
 import type { CoolblueOffers } from '@/lib/merchant-offers/types'
-import CoolblueOfferSlot from '../CoolblueOfferSlot'
 import ProductPhotoImage from '../ProductPhotoImage'
 import type { CatalogUi } from './ui'
 
@@ -77,6 +76,7 @@ export default function CatalogCards({
             </ul>
             {entry.photo && <p className="mt-2 text-[11px] text-slate-500">{entry.photo.credit}</p>}
             <div className="mt-auto pt-4">
+              <BrandOfferLink model={entry.name} lang={lang} position={i + 1} slot="category_catalog" coolblue={offers?.[entry.name]}>
               {entry.url && (<a
                 href={entry.url}
                 target="_blank"
@@ -85,11 +85,10 @@ export default function CatalogCards({
                 onClick={track}
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-700 active:bg-brand-700"
               >
-                {ui.button} →
+                <AmazonButtonLabel>{ui.button} →</AmazonButtonLabel>
               </a>)}
+              </BrandOfferLink>
               <AmazonDatedPrice offer={entry.amazonOffer} />
-              {entry.url && <BrandOfferLink model={entry.name} lang={lang} position={i + 1} slot="category_catalog" ecovacsOnly />}
-              <CoolblueOfferSlot offers={offers?.[entry.name]} model={entry.name} lang={lang} position={i + 1} slot="catalog" className="mt-3" />
             </div>
           </li>
         )

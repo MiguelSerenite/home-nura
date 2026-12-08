@@ -23,7 +23,8 @@ const CASES = [
 ] as const
 
 for (const example of CASES) {
-  test('Shows a direct brand offer after Amazon on ' + example.path, async ({ page }) => {
+  test('Keeps Amazon first when the brand feed has no price on ' + example.path, async ({ page }) => {
+    await page.route('/api/merchant-offers/brand/**', (route) => route.fulfill({ json: {} }))
     await page.setViewportSize({ width: 390, height: 844 })
     const response = await page.goto(example.path)
     expect(response?.ok()).toBe(true)
@@ -48,3 +49,19 @@ for (const example of CASES) {
     expect((await response?.text()) ?? '').toContain(reference)
   })
 }
+
+test('puts the same in-stock Ninja model before Amazon when its feed price is fresh', async ({ page }) => {
+  const product = '/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html'
+  await page.route('/api/merchant-offers/brand/32299', (route) =>
+    route.fulfill({ json: { [product]: { amount: 199.99, checkedAt: new Date().toISOString() } } }),
+  )
+  const response = await page.goto('/it/blog/ninja-vs-philips-quel-choisir')
+  expect(response?.ok()).toBe(true)
+  const group = page.locator('[data-purchase-options]').filter({
+    has: page.locator('[data-brand-offer="sharkninja.it"] a[href*="AF500EU.html"]'),
+  }).first()
+  await expect(group.locator('[data-merchant-primary]')).toBeVisible()
+  await expect(group.getByRole('link').first()).toHaveAttribute('href', /awinmid=32299/)
+  await expect(group.getByRole('link', { name: 'Anche su Amazon' })).toHaveAttribute('href', /tag=homenurait-21/)
+  await expect(group.locator('[data-merchant-verified-price] time')).toHaveAttribute('datetime', /\d{4}-\d{2}-\d{2}T/)
+})

@@ -96,3 +96,14 @@ html[data-hn-country="BE"] [data-offer-only="BE"] {
 html[data-hn-country="BE"] [data-offer-except~="BE"] {
   display: none;
 }
+
+/* Preserve a readable Amazon alternative when an eligible merchant is first. */
+[data-amazon-secondary] a[data-aff-placement] {
+  margin-top: 0.5rem;
+  background: white;
+  border: 1px solid #94a3b8;
+  color: #0f172a;
+}
+[data-amazon-secondary] a[data-aff-placement]:hover {
+  background: #f1f5f9;
+}

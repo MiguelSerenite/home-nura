@@ -12,7 +12,7 @@ type Props = Omit<ComponentProps<typeof CoolblueOffer>, 'offers'> & {
 }
 
 /**
- * Where a model's Coolblue offers go (under its Amazon button). Renders
+ * Where a model's Coolblue offers go. Renders
  * components/CoolblueOffer.tsx only when the model has an offer, loaded
  * lazily: static prerendering waits for it, so the offer is in the HTML,
  * and pages without offers never download its code.

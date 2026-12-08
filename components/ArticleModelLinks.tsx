@@ -2,11 +2,12 @@
 
 import type { ClickPlacement } from '@/lib/affiliate-click'
 import { trackAffiliateClick } from '@/lib/analytics'
+import type { CoolblueOffers } from '@/lib/merchant-offers/types'
 import type { ProductPhoto } from '@/lib/product-photo'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import AmazonDatedPrice from './AmazonDatedPrice'
 import AmazonDisclosure from './AmazonDisclosure'
-import BrandOfferLink from './BrandOfferLink'
+import BrandOfferLink, { AmazonButtonLabel } from './BrandOfferLink'
 import PhotoCredits from './PhotoCredits'
 import ProductPhotoImage from './ProductPhotoImage'
 
@@ -43,11 +44,13 @@ export default function ArticleModelLinks({
   models,
   lang,
   id,
+  offers,
   surface = 'after-h2',
 }: {
   models: ModelLink[]
   lang: string
   id?: string
+  offers?: CoolblueOffers
   surface?: 'after-h2' | 'bottom'
 }) {
   if (models.length === 0) return null
@@ -75,7 +78,7 @@ export default function ArticleModelLinks({
               )}
               <span className="text-sm font-semibold text-slate-900">{model.name}</span>
             </span>
-            <BrandOfferLink model={model.name} lang={lang} position={i + 1} slot={isBottom ? 'bottom-model' : 'mid-model'} amazonOffer={model.amazonOffer}>
+            <BrandOfferLink model={model.name} lang={lang} position={i + 1} slot={isBottom ? 'bottom-model' : 'mid-model'} coolblue={offers?.[model.name]}>
             {model.url && (<a
               href={model.url}
               target="_blank"
@@ -95,7 +98,7 @@ export default function ArticleModelLinks({
               }
               className="inline-flex min-h-12 shrink-0 items-center rounded-full bg-brand-600 px-5 text-sm font-bold text-white hover:bg-brand-700 active:bg-brand-700 transition-colors"
             >
-              {labels.button} →
+              <AmazonButtonLabel>{labels.button} →</AmazonButtonLabel>
             </a>)}
             </BrandOfferLink>
             <AmazonDatedPrice offer={model.amazonOffer} />

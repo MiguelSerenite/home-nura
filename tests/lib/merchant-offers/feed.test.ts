@@ -42,6 +42,7 @@ describe('parseCoolblueFeed', () => {
       url: 'https://www.awin1.com/pclick.php?p=1001&a=1255925&m=85161',
       price: 299,
       updatedAt: '2026-11-02T05:12:33.000Z',
+      confirmedStock: true,
     })
     expect(products.every((p) => isCoolblueAwinLink(p.url))).toBe(true)
   })

@@ -1,4 +1,3 @@
-import { affiliateMerchantName } from '@/lib/merchant-offers/types'
 /**
  * Provider-agnostic analytics wrapper.
  *
@@ -21,6 +20,7 @@ import { track as trackVercel } from '@vercel/analytics'
 import { amazonMarket } from '@/lib/amazon'
 import {
   CLICK_ENDPOINT,
+  affiliateProgramme,
   affiliateTarget,
   storeOf,
   tagOf,
@@ -206,7 +206,7 @@ export function trackAffiliateClick(input: {
     surface: input.surface,
     lang: input.lang,
     market: target?.market ?? market.market,
-    merchant: affiliateMerchantName(store),
+    ...affiliateProgramme(store, tag),
     store: target?.store ?? store,
     country: country && /^[A-Z]{2}$/.test(country) ? country : undefined,
   })

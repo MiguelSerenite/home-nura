@@ -70,6 +70,11 @@ const PRODUCTS: Record<BrandProgramme, readonly Product[]> = {
   ],
 }
 
+export function brandProductPaths(advertiser: string) {
+  const key = (Object.keys(BRAND_PROGRAMMES) as BrandProgramme[]).find((key) => BRAND_PROGRAMMES[key].advertiserId === advertiser)
+  return key ? { programme: BRAND_PROGRAMMES[key], paths: PRODUCTS[key].map(({ path }) => path) } : null
+}
+
 export const ECOVACS_PRODUCT_PATHS = PRODUCTS.ecovacsFr.map(({ path }) => path)
 
 function modelKey(name: string) {

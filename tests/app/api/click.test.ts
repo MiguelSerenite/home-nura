@@ -69,9 +69,16 @@ describe('POST /api/click', () => {
     await POST(request)
     const line = loggedLine()
     expect(Object.keys(line).sort()).toEqual(
-      ['articleSlug', 'at', 'event', 'lang', 'market', 'model', 'path', 'placement', 'conversionPlacement', 'store', 'targetStore', 'country', 'surface', 'tag'].sort(),
+      ['articleSlug', 'at', 'event', 'lang', 'market', 'model', 'path', 'placement', 'conversionPlacement', 'store', 'targetStore', 'country', 'surface', 'tag', 'merchant', 'network', 'program_id'].sort(),
     )
     expect(JSON.stringify(line)).not.toMatch(/9\.9\.9\.9|Mozilla|session/)
+  })
+
+  it('logs the approved merchant programme on every affiliate network', async () => {
+    await POST(makeRequest(valid))
+    expect(loggedLine()).toMatchObject({ merchant: 'amazon.fr', network: 'amazon', program_id: valid.tag })
+    await POST(makeRequest({ ...valid, lang: 'fr', path: '/fr/blog/example', placement: 'brand_offer', store: 'ecovacs.com', tag: 'awin-1255925' }))
+    expect(loggedLine(1)).toMatchObject({ merchant: 'ecovacs_fr', network: 'awin', program_id: '131716' })
   })
 
   it('records a numbered verdict without changing its reporting group', async () => {

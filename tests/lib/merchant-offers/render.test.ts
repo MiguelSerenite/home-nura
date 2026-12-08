@@ -14,6 +14,7 @@ const offer = offerView({
   url: 'https://www.awin1.com/pclick.php?p=1005&a=1255925&m=85161',
   price: 139.99,
   priceAt: '2026-11-02T05:12:33.000Z',
+  priorityPriceAt: '2026-11-02T05:12:33.000Z',
 })
 const picks = [
   { model: 'Levoit Core 300S', url: 'https://www.amazon.fr/dp/B0001?tag=homenuranl03-21' },
@@ -35,11 +36,11 @@ describe('format', () => {
 })
 
 describe('CoolblueOffer', () => {
-  const html = renderToStaticMarkup(createElement(CoolblueOffer, { offers: [offer], model: 'Levoit Core 300S', lang: 'nl' }))
+  const html = renderToStaticMarkup(createElement(CoolblueOffer, { offers: [offer], model: 'Levoit Core 300S', lang: 'nl', now: Date.parse('2026-11-02T06:00:00Z') }))
 
   it('can show the tracked store button with a disclosure and no price', () => {
     const linkOnly = renderToStaticMarkup(createElement(CoolblueOffer, {
-      offers: [offer], model: 'Levoit Core 300S', lang: 'nl', showPrice: false,
+      offers: [offer], model: 'Levoit Core 300S', lang: 'nl', now: Date.parse('2026-11-03T05:12:33.000Z'),
     }))
     expect(linkOnly).toContain(offer.button)
     expect(linkOnly).toContain(offer.disclosure)

@@ -10,7 +10,7 @@
  */
 import { AMAZON_MARKET_CODES, AMAZON_MARKETPLACES, AMAZON_MARKETS, AMAZON_TAGS, AMAZON_UK_DIRECT, northAmericanTargetStore, type AmazonMarketCode } from '@/lib/amazon'
 import { LANGUAGES, type Lang } from '@/lib/i18n'
-import { COOLBLUE_TAG, MERCHANT_STORES, langsOfStore, merchantStoreOf } from '@/lib/merchant-offers/types'
+import { COOLBLUE_TAG, MERCHANT_STORES, affiliateMerchantName, awinProgrammeForStore, langsOfStore, merchantStoreOf } from '@/lib/merchant-offers/types'
 
 /**
  * Which block of the page the affiliate link sits in: the dimension that
@@ -124,6 +124,16 @@ export interface AffiliateClick {
   model: string
   store: string
   tag: string
+}
+
+/** Derive reporting dimensions from the validated pair, including legacy beacons. */
+export function affiliateProgramme(store: string, tag: string) {
+  const programme = awinProgrammeForStore(store)
+  return {
+    merchant: affiliateMerchantName(store),
+    network: programme ? 'awin' as const : 'amazon' as const,
+    program_id: programme ?? tag,
+  }
 }
 
 /** The destination intended by our tracking ID, independently of the link's first host. */

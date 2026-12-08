@@ -24,6 +24,7 @@ import { ARTICLE_OFFER_MARKETS, articleOfferVariant, parseArticleOfferVariant } 
 import MarketAvailabilityNotice from '@/components/MarketAvailabilityNotice'
 import QuickAnswer from '@/components/QuickAnswer'
 import { getQuickAnswer } from '@/lib/blog/quick-answers'
+import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { promotesVerdict } from '@/lib/blog/priority-verdicts'
 import ArticleCapacityComparison from '@/components/ArticleCapacityComparison'
 import { splitBeforeNthH2 } from '@/lib/blog/split-content'
@@ -167,11 +168,18 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const catalog = recommendations?.kind === 'catalog' ? recommendations.products : []
   const cited = recommendations?.kind === 'models' ? recommendations.models : []
   const articleModels = getArticleAffiliateModels(article, lang)
-  const prices = await editorialAmazonOffers(`/${lang}/blog/${slug}`, lang, [
-    ...articleModels,
-    ...cited,
-    ...catalog.map((product) => ({ name: product.title, url: product.url })),
-    ...(quickAnswer?.picks ?? []).map((pick) => ({ name: pick.model, url: pick.url })),
+  const [prices, coolblue] = await Promise.all([
+    editorialAmazonOffers(`/${lang}/blog/${slug}`, lang, [
+      ...articleModels,
+      ...cited,
+      ...catalog.map((product) => ({ name: product.title, url: product.url })),
+      ...(quickAnswer?.picks ?? []).map((pick) => ({ name: pick.model, url: pick.url })),
+    ]),
+    coolblueOffersForPage(lang, [
+      ...cited.map(({ name }) => name),
+      ...catalog.map(({ title, asin }) => ({ name: title, asin })),
+      ...(quickAnswer?.picks ?? []).map(({ model }) => model),
+    ]),
   ])
   const showOffer = (name: string, url: string) => editorialAmazonOffer(prices, name, url)
   const topProducts = catalog.map((product) => {
@@ -215,7 +223,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     <>
       <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(quickAnswerSchema) }} />
       <QuickAnswer question={quickAnswer.question} picks={verdictPicks} lang={lang} placement="quick_answer"
-        regionalOffers={quickAnswerOffers ?? undefined} priorityOffer={verdictBeforeImage} />
+        offers={coolblue} regionalOffers={quickAnswerOffers ?? undefined} priorityOffer={verdictBeforeImage} />
     </>
   )
   const ctaNames = topProducts.length > 0
@@ -392,9 +400,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         {/* Article Content — product block after the 2nd h2, not after the FAQ */}
         <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentBeforeCta }} />
         <RegionalArticleOffers groups={inlineOffers} placement="product_block" surface="after-h2">
-          <ArticleModelLinks models={citedModels} lang={lang} id="article-products" />
+          <ArticleModelLinks models={citedModels} lang={lang} offers={coolblue} id="article-products" />
           {topProducts.length > 0 && (
-            <ArticleProductCTA products={topProducts.slice(0, 1)} lang={lang} variant="inline" seeAllHref={seeAllHref} />
+            <ArticleProductCTA products={topProducts.slice(0, 1)} lang={lang} variant="inline" seeAllHref={seeAllHref} offers={coolblue} />
           )}
         </RegionalArticleOffers>
         {contentAfterCta && <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentAfterCta }} />}
@@ -436,11 +444,11 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         {/* Product Recommendations CTA */}
         <RegionalArticleOffers groups={bottomOffers} placement="product_block" surface="bottom">
           {topProducts.length > 0 && (
-            <ArticleProductCTA products={topProducts} lang={lang} variant="bottom" seeAllHref={seeAllHref} />
+            <ArticleProductCTA products={topProducts} lang={lang} variant="bottom" seeAllHref={seeAllHref} offers={coolblue} />
           )}
-          <ArticleModelLinks models={citedModels} lang={lang} surface="bottom" />
+          <ArticleModelLinks models={citedModels} lang={lang} offers={coolblue} surface="bottom" />
         </RegionalArticleOffers>
-        {!market && stickyProduct && <ArticleStickyBuyBar product={stickyProduct} lang={lang} />}
+        {!market && stickyProduct && <ArticleStickyBuyBar product={stickyProduct} lang={lang} offers={coolblue[stickyProduct.title]} />}
         {bottomOffers?.map(({ market, offers: [offer] }) => offer && (
           <ArticleStickyBuyBar key={market} market={market} lang={lang}
             product={{ asin: '', title: offer.name, url: offer.url }} />
