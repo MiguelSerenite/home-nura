@@ -109,7 +109,12 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, ch
       if (expiries.length) expiry = setTimeout(() => update(prices), Math.min(...expiries) - now)
     }
     const initial = setTimeout(() => update({}), 0)
-    if (advertiser) void brandPrices(advertiser).then(update)
+    if (advertiser) {
+      void brandPrices(advertiser).then((prices) => {
+        clearTimeout(initial)
+        update(prices)
+      })
+    }
     return () => { active = false; clearTimeout(initial); clearTimeout(expiry) }
   }, [advertiser, coolblue])
 
