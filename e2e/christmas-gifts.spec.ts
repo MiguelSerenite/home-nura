@@ -5,7 +5,7 @@ import { getChristmasGuideInSeason } from '../lib/gift-guides/copy/christmas-gif
 
 const LOCALES = [
   { lang: 'us', topBudget: 'Under $200', source: 'Amazon US same-day delivery help' },
-  { lang: 'en', topBudget: 'Under £200', source: 'Amazon UK help on delivery estimates when adding an item' },
+  { lang: 'en', topBudget: 'Under £200', source: 'Amazon UK help on delivery options and times' },
   { lang: 'fr', topBudget: 'Moins de 100 €', source: 'Amazon France, calcul et affichage du délai estimé' },
   { lang: 'it', topBudget: 'Meno di 100 €' },
   { lang: 'de', topBudget: 'Unter 200 €' },
