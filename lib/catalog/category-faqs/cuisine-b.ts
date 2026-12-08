@@ -1,3 +1,4 @@
+import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 import type { CategoryFaqSets } from './types'
 
 export const CUISINE_B_FAQS: CategoryFaqSets = {
@@ -449,11 +450,11 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
     fr: [
       {
         question: "Quelle puissance maximale peut-on brancher sur une prise connectée ?",
-        answer: "Pas plus que l'intensité indiquée sur la prise, 10 ou 16 A, soit environ 2,3 ou 3,7 kW en 230 V, et nettement moins pour un appareil qui chauffe longtemps. Une bouilloire ou un airfryer passent sans difficulté, mais un appareil qui tire près du maximum pendant des heures fait chauffer la prise. Achetez aussi le bon format : en France, il faut un modèle de type E, avec le trou pour la broche de terre ; une version allemande Schuko n'entre généralement pas. N'y branchez jamais une multiprise chargée.",
+        answer: SMART_PLUG_SAFETY.fr.load + " " + SMART_PLUG_SAFETY.fr.uses,
       },
       {
         question: "Peut-on brancher un radiateur d'appoint sur une prise connectée ?",
-        answer: "C'est déconseillé : beaucoup de notices de radiateurs d'appoint interdisent de les faire démarrer par minuterie ou commande à distance, à cause du risque d'incendie s'ils sont couverts ou renversés. Un appareil de 2 000 W qui chauffe des heures sollicite aussi fortement la prise et son relais. Pour les radiateurs électriques fixes, la bonne solution est un module ou un thermostat sur fil pilote, posé par un électricien si besoin. Pour un chauffage d'appoint, utilisez son propre thermostat et sa programmation, en le lançant sur place.",
+        answer: SMART_PLUG_SAFETY.fr.warning,
       },
       {
         question: "Prise connectée ou prise programmable : laquelle fait économiser ?",
@@ -465,17 +466,17 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
       },
       {
         question: "Pourquoi mon appareil ne se rallume pas avec la prise connectée ?",
-        answer: "Parce que beaucoup d'appareils à commandes électroniques restent en veille quand le courant revient : la prise les alimente, mais ne peut pas appuyer sur leur bouton. C'est le cas de nombreuses cafetières à touches, lave-linge ou climatiseurs mobiles ; seuls les appareils à interrupteur mécanique laissé sur marche redémarrent seuls. Vérifiez aussi dans l'appli l'état choisi après une coupure de courant (allumé, éteint ou dernier état), un programme horaire oublié ou une surchauffe qui a déclenché la protection. Si la prise passe hors ligne, rapprochez-la de la box.",
+        answer: SMART_PLUG_SAFETY.fr.warning,
       },
     ],
     en: [
       {
         question: "Can I plug a heater or other high-power appliance into a smart plug?",
-        answer: "Not a heater: many portable heater manuals forbid switching them on with timers or remote controls, because a covered or knocked-over heater could start a fire. For other appliances, stay within the plug's rating, usually 13 A or 10 A, which is about 3 kW or 2.3 kW, and avoid loads that run near that limit for hours. An immersion heater can't use a plug at all, as it's hard-wired to its own switch: fit a smart immersion controller instead, installed by a registered electrician. Never run an extension lead from a smart plug.",
+        answer: SMART_PLUG_SAFETY.en.warning,
       },
       {
         question: "Why doesn't my coffee machine turn on when the smart plug does?",
-        answer: "Because many machines with electronic buttons stay in standby when power returns: the plug supplies electricity but can't press the start button. Only appliances with a mechanical switch left in the on position, such as a basic lamp, fan or filter coffee maker, start by themselves. Check the plug's power-on behaviour in the app too, since some let you choose on, off or last state after a power cut. If the plug keeps going offline instead, move the router or add a mesh point nearby, as most smart plugs only use 2.4 GHz Wi-Fi.",
+        answer: SMART_PLUG_SAFETY.en.warning,
       },
       {
         question: "Tapo vs Govee smart plug: which should I buy?",
@@ -501,7 +502,7 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
       },
       {
         question: "Darf ein Heizlüfter oder Ölradiator an eine smarte Steckdose?",
-        answer: "Besser nicht: Viele Bedienungsanleitungen von Heizlüftern und Radiatoren verbieten das automatische Einschalten per Zeitschaltuhr oder Fernsteuerung, weil ein abgedecktes oder umgekipptes Gerät einen Brand auslösen kann. Dazu kommt die Dauerlast: 2.000 W über Stunden belasten Steckdose und Relais stark. Nutzen Sie stattdessen Thermostat und Timer des Geräts und schalten Sie es vor Ort ein. Für Infrarotheizungen gibt es passende Thermostate oder Unterputz-Aktoren vom Elektriker. Ein Heizlüfter gehört ohnehin nie an eine Mehrfachsteckdose.",
+        answer: SMART_PLUG_SAFETY.de.warning,
       },
       {
         question: "Wie viel Strom verbraucht eine WLAN-Steckdose selbst – lohnt sie sich?",
@@ -515,11 +516,11 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
     es: [
       {
         question: "¿Qué potencia máxima aguanta un enchufe inteligente?",
-        answer: "Depende de su intensidad máxima: uno de 16 A admite hasta unos 3.680 W y uno de 10 A, unos 2.300 W, aunque con cargas de muchas horas conviene quedarse por debajo. Un hervidor o una freidora de aire no dan problemas, pero un aparato que funciona cerca del máximo durante horas acaba calentando el enchufe. No conectes estufas ni radiadores portátiles: muchos manuales prohíben encenderlos con temporizador o a distancia por riesgo de incendio. Un aire acondicionado portátil sí puede ir enchufado, pero tras un corte de corriente suele quedarse apagado hasta que vuelves a pulsar su botón.",
+        answer: SMART_PLUG_SAFETY.es.load + " " + SMART_PLUG_SAFETY.es.uses,
       },
       {
         question: "¿Puedo programar el termo eléctrico con un enchufe inteligente?",
-        answer: "Sí, siempre que el termo vaya enchufado a una toma de pared y su potencia, normalmente de 1.500 a 2.000 W, no supere la que admite el enchufe; mejor uno de 16 A. Así puedes calentar el agua en horas valle (de 0 a 8 h entre semana y todo el día los fines de semana y festivos nacionales), que salen más baratas con el PVPC o una tarifa con discriminación horaria. No recortes tanto las horas que el agua no llegue a calentarse, y deja que el termostato del termo siga regulando. Si el termo no tiene clavija, necesitarás un interruptor inteligente instalado por un electricista.",
+        answer: SMART_PLUG_SAFETY.es.warning,
       },
       {
         question: "¿Enchufe inteligente o regleta inteligente?",
@@ -541,7 +542,7 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
       },
       {
         question: "Si può collegare una stufetta elettrica a una presa smart?",
-        answer: "Meglio di no: i manuali di molte stufette e termoconvettori vietano l'accensione con timer o comandi a distanza, perché un apparecchio coperto o rovesciato può causare un incendio. Inoltre una stufetta da 2.000 W accesa per ore sollecita molto presa e relè. Usa piuttosto il termostato e il timer della stufetta, e accendila solo quando sei presente. Per pompe di calore e climatizzatori esistono comandi smart a infrarossi che imitano il telecomando senza togliere corrente. Non collegare mai una stufetta a una ciabatta o a un adattatore.",
+        answer: SMART_PLUG_SAFETY.it.warning,
       },
       {
         question: "Una presa smart fa risparmiare in bolletta?",
@@ -553,7 +554,7 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
       },
       {
         question: "La presa smart si scalda: è normale?",
-        answer: "Un leggero tepore con carichi elevati è normale, ma se la presa scotta, puzza di bruciato o cambia colore, staccala subito. Una causa frequente è un contatto allentato: una spina che entra male, una presa a muro usurata o un adattatore tra presa smart e muro. Conta anche un carico vicino al limite per molte ore, come un fornetto elettrico. Controlla che l'apparecchio resti ben sotto i 10 o 16 A indicati e preferisci modelli con protezione da sovraccarico e surriscaldamento. Nel dubbio, fai controllare la presa a muro da un elettricista.",
+        answer: "Un leggero tepore con carichi elevati è normale, ma se la presa scotta, puzza di bruciato o cambia colore, staccala subito. Una causa frequente è un contatto allentato: una spina che entra male, una presa a muro usurata o un adattatore tra presa smart e muro. Conta anche un carico vicino al limite per molte ore, come un carico continuo vicino al limite. Controlla che l'apparecchio resti ben sotto i 10 o 16 A indicati e preferisci modelli con protezione da sovraccarico e surriscaldamento. Nel dubbio, fai controllare la presa a muro da un elettricista.",
       },
     ],
     nl: [
@@ -567,11 +568,11 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
       },
       {
         question: "Kan een slimme stekker apparaten aanzetten als stroom het goedkoopst is?",
-        answer: "Ja, met een dynamisch energiecontract kan een domoticasysteem zoals Homey of Home Assistant de uur- of kwartierprijzen inlezen en een stekker in de goedkoopste uren aanzetten. Dat werkt alleen voor apparaten die zelf starten zodra er stroom is, zoals een eenvoudige keukenboiler of een lader voor e-bikeaccu’s. Een wasmachine of vaatwasser met elektronische knoppen blijft na het inschakelen gewoon uit; gebruik daarvoor de uitgestelde start van het apparaat zelf. Laat de stekker de koelkast of vriezer nooit urenlang uitschakelen, ook niet als de stroom op dat moment duur is.",
+        answer: SMART_PLUG_SAFETY.nl.warning,
       },
       {
         question: "Mag een elektrische kachel of mobiele airco aan een slimme stekker?",
-        answer: "Een elektrische kachel liever niet: veel handleidingen verbieden inschakelen via een timer of afstandsbediening, omdat een afgedekte of omgevallen kachel brand kan veroorzaken. Een mobiele airco mag wel aan een stekker van 16 A, maar start na het terugkomen van de stroom vaak niet vanzelf, omdat hij met elektronische knoppen werkt. Bedien hem dan liever met een slimme infraroodbediening die de afstandsbediening nabootst. Gebruik nooit een stekkerdoos of verlengsnoer achter de slimme stekker voor zulke grote verbruikers.",
+        answer: SMART_PLUG_SAFETY.nl.warning,
       },
       {
         question: "Slimme stekker koppelen werkt niet: wat nu?",
@@ -589,7 +590,7 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
       },
       {
         question: "Czy do inteligentnego gniazdka można podłączyć farelkę albo grzejnik olejowy?",
-        answer: "Lepiej nie: instrukcje wielu termowentylatorów i grzejników olejowych zabraniają włączania ich przez programator, timer lub zdalne sterowanie, bo urządzenie włączone na odległość, gdy jest przykryte lub przewrócone, może wywołać pożar. Poza tym farelka o mocy 2000 W pracująca godzinami mocno obciąża gniazdko i jego przekaźnik. Bezpieczniej korzystać z wbudowanego termostatu i timera grzejnika, włączając go na miejscu. Do stałego ogrzewania elektrycznego lepiej nadają się termostaty i sterowniki montowane przez elektryka. Grzejnika nie podłącza się też przez listwę ani przedłużacz.",
+        answer: SMART_PLUG_SAFETY.pl.warning,
       },
       {
         question: "Ile prądu zużywa samo inteligentne gniazdko i czy to się opłaca?",
@@ -597,17 +598,17 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
       },
       {
         question: "Co robi gniazdko smart po zaniku prądu?",
-        answer: "To zależy od ustawień: w wielu aplikacjach można wybrać, czy po powrocie zasilania gniazdko ma się włączyć, pozostać wyłączone, czy wrócić do ostatniego stanu. Ma to znaczenie zwłaszcza przy lodówce na działce czy pompce w akwarium, które powinny ruszyć same. Urządzenia z elektronicznymi przyciskami, takie jak ekspres do kawy czy pralka, po powrocie prądu zwykle same się nie włączą. Jeśli po awarii gniazdko nie łączy się z Wi-Fi, pomaga najczęściej ponowne uruchomienie routera; większość gniazdek obsługuje tylko pasmo 2,4 GHz.",
+        answer: SMART_PLUG_SAFETY.pl.warning,
       },
     ],
     sv: [
       {
         question: "Hur stor effekt klarar en smart plugg?",
-        answer: "Aldrig mer än den strömstyrka som står på pluggen, 10 eller 16 A, alltså ungefär 2,3 eller 3,7 kW vid 230 V – och betydligt mindre för en apparat som värmer länge. En vattenkokare eller en airfryer går bra, men en apparat som drar nära maxgränsen i flera timmar gör att pluggen blir varm. Köp också rätt utförande: en modell för jordade uttag av typ F (Schuko), som är standard i Sverige; varianter för andra länders uttag passar inte alltid. Koppla aldrig in ett fullastat grenuttag i den.",
+        answer: SMART_PLUG_SAFETY.sv.load + " " + SMART_PLUG_SAFETY.sv.uses,
       },
       {
         question: "Kan man koppla ett elelement till en smart plugg?",
-        answer: "Helst inte. Många bruksanvisningar för elelement och värmefläktar förbjuder att de startas med timer eller fjärrstyrning, eftersom det finns brandrisk om de är övertäckta eller har vält. Ett element på 2 000 W som går i timmar belastar dessutom pluggen och dess relä hårt. För fast monterade elelement är en smart termostat eller styrmodul avsedd för elementet rätt lösning, installerad av en behörig elektriker vid behov. Ett flyttbart element styr du med dess egen termostat och timer, och startar det på plats.",
+        answer: SMART_PLUG_SAFETY.sv.warning,
       },
       {
         question: "Sparar en smart plugg el?",
@@ -619,17 +620,17 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
       },
       {
         question: "Varför startar inte apparaten när den smarta pluggen slås på?",
-        answer: "För att många apparater med elektroniska knappar går i standby när strömmen kommer tillbaka: pluggen ger dem ström men kan inte trycka på startknappen. Så är det med många kaffemaskiner med knappar, tvättmaskiner och portabla AC. Bara apparater med en mekanisk strömbrytare som står i läge på startar av sig själva. Kontrollera också i appen vilket läge pluggen ska ha efter ett strömavbrott (på, av eller senaste läget), om ett schema ligger kvar eller om överhettningsskyddet har löst ut. Tappar pluggen anslutningen kan du flytta den närmare routern: de flesta smarta pluggar använder bara wifi på 2,4 GHz.",
+        answer: SMART_PLUG_SAFETY.sv.warning,
       },
     ],
     us: [
       {
         question: "Can I plug a space heater or other high-power appliance into a smart plug?",
-        answer: "Not a space heater: many heater manuals forbid starting them with timers or remote controls, because a covered or tipped-over heater could start a fire. For hardwired electric heaters, the right answer is a dedicated smart thermostat or control module, installed by a licensed electrician if needed. For other appliances, stay within the rating printed on the plug (amps × 120 V gives you watts, so 15 A works out to 1,800 W), and avoid loads that run near that limit for hours. Never plug a power strip or extension cord into a smart plug.",
+        answer: SMART_PLUG_SAFETY.us.warning,
       },
       {
         question: "Why doesn't my coffee maker turn on when the smart plug does?",
-        answer: "Because many machines with electronic buttons stay in standby when power comes back: the plug supplies electricity but can't press the start button. Only appliances with a mechanical switch left in the on position, such as a basic lamp, fan or drip coffee maker, start up on their own. Check the plug's power-on behavior in the app too, since some let you choose on, off or last state after a power outage. If the plug keeps dropping offline instead, move the router or add a mesh node nearby, because most smart plugs only use 2.4 GHz Wi-Fi.",
+        answer: SMART_PLUG_SAFETY.us.warning,
       },
       {
         question: "Tapo vs. Govee smart plug: which should I buy?",
@@ -647,11 +648,11 @@ export const CUISINE_B_FAQS: CategoryFaqSets = {
     ca: [
       {
         question: "Can I plug a heater or other high-power appliance into a smart plug?",
-        answer: "Not a heater: many space heater manuals forbid switching them on with timers or remote controls, because a covered or knocked-over heater could start a fire. For other appliances, stay within the rating printed on the plug (a standard 15 A household circuit delivers at most 1,800 W anyway) and avoid loads that run near that limit for hours. An electric water heater can't go on a plug at all, as it's hardwired: use a smart controller made for water heaters, installed by a licensed electrician. Never plug an extension cord or power bar into a smart plug.",
+        answer: SMART_PLUG_SAFETY.ca.warning,
       },
       {
         question: "Why doesn't my coffee machine turn on when the smart plug does?",
-        answer: "Because many machines with electronic buttons stay in standby when power returns: the plug supplies electricity but can't press the start button. Only appliances with a mechanical switch left in the on position, such as a basic lamp, fan or drip coffee maker, start by themselves. Check the plug's power-on behaviour in the app too, since some let you choose on, off or last state after a power outage. If the plug keeps going offline instead, move the router or add a mesh point nearby, as most smart plugs only use 2.4 GHz Wi-Fi.",
+        answer: SMART_PLUG_SAFETY.ca.warning,
       },
       {
         question: "Tapo vs Govee smart plug: which should I buy?",

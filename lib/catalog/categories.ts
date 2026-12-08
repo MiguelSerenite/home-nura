@@ -1,3 +1,4 @@
+import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 /**
  * The 62 categories of Home Nura.
  *
@@ -262,16 +263,16 @@ export const CATEGORIES: readonly Category[] = [
       ca: 'Smart Plugs',
     },
     description: {
-      fr: 'Prises connectées pour automatiser et mesurer la consommation de tous vos appareils.',
-      en: 'Smart plugs to automate your appliances and measure how much energy each one uses.',
-      de: 'WLAN-Steckdosen, mit denen Sie Geräte automatisieren und ihren Stromverbrauch messen.',
-      es: 'Enchufes inteligentes para automatizar y medir el consumo de todos tus aparatos.',
-      it: 'Prese smart per automatizzare gli apparecchi di casa e misurarne i consumi.',
-      nl: 'Slimme stekkers om al je apparaten te automatiseren en hun verbruik te meten.',
-      pl: 'Inteligentne gniazdka, dzięki którym zautomatyzujesz wszystkie swoje urządzenia i zmierzysz, ile zużywają prądu.',
-      sv: 'Solcellskit för balkongen som kopplas in i ett vägguttag: regler och lönsamhet 2026.',
-      us: 'Smart plugs that automate your appliances and track how much energy each one uses.',
-      ca: 'Smart plugs to automate every appliance and track how much energy it uses.',
+      fr: SMART_PLUG_SAFETY.fr.summary,
+      en: SMART_PLUG_SAFETY.en.summary,
+      de: SMART_PLUG_SAFETY.de.summary,
+      es: SMART_PLUG_SAFETY.es.summary,
+      it: SMART_PLUG_SAFETY.it.summary,
+      nl: SMART_PLUG_SAFETY.nl.summary,
+      pl: SMART_PLUG_SAFETY.pl.summary,
+      sv: SMART_PLUG_SAFETY.sv.summary,
+      us: SMART_PLUG_SAFETY.us.summary,
+      ca: SMART_PLUG_SAFETY.ca.summary,
     },
     primaryKeyword: {
       fr: 'meilleure prise connectée',

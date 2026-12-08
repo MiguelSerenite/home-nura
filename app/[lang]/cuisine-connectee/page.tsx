@@ -1,3 +1,4 @@
+import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -61,7 +62,7 @@ const pageContent: Record<string, PillarContent> = {
       },
       'prises-connectees': {
         name: 'Prises connectées',
-        tagline: 'Piloter n\'importe quel appareil à distance — y compris votre airfryer.',
+        tagline: SMART_PLUG_SAFETY.fr.summary,
       },
     },
   },
@@ -96,7 +97,7 @@ const pageContent: Record<string, PillarContent> = {
       },
       'prises-connectees': {
         name: 'Smart plugs',
-        tagline: 'Remote-control any appliance — your air fryer included.',
+        tagline: SMART_PLUG_SAFETY.en.summary,
       },
     },
   },
@@ -131,7 +132,7 @@ const pageContent: Record<string, PillarContent> = {
       },
       'prises-connectees': {
         name: 'Smarte Steckdosen',
-        tagline: 'Jedes Gerät aus der Ferne steuern, auch Ihren Airfryer.',
+        tagline: SMART_PLUG_SAFETY.de.summary,
       },
     },
   },
@@ -167,7 +168,7 @@ const pageContent: Record<string, PillarContent> = {
       },
       'prises-connectees': {
         name: 'Enchufes inteligentes',
-        tagline: 'Controla cualquier aparato a distancia, también tu freidora de aire.',
+        tagline: SMART_PLUG_SAFETY.es.summary,
       },
     },
   },
@@ -203,7 +204,7 @@ const pageContent: Record<string, PillarContent> = {
       },
       'prises-connectees': {
         name: 'Prese smart',
-        tagline: 'Comanda a distanza qualsiasi apparecchio, anche la friggitrice ad aria.',
+        tagline: SMART_PLUG_SAFETY.it.summary,
       },
     },
   },
@@ -238,7 +239,7 @@ const pageContent: Record<string, PillarContent> = {
       },
       'prises-connectees': {
         name: 'Slimme stekkers',
-        tagline: 'Bedien elk apparaat op afstand, ook je airfryer.',
+        tagline: SMART_PLUG_SAFETY.nl.summary,
       },
     },
   },
@@ -273,7 +274,7 @@ const pageContent: Record<string, PillarContent> = {
       },
       'prises-connectees': {
         name: 'Inteligentne gniazdka',
-        tagline: 'Steruj dowolnym urządzeniem zdalnie — także swoją frytkownicą beztłuszczową.',
+        tagline: SMART_PLUG_SAFETY.pl.summary,
       },
     },
   },
@@ -308,7 +309,7 @@ const pageContent: Record<string, PillarContent> = {
       },
       'prises-connectees': {
         name: 'Smarta pluggar',
-        tagline: 'Styr vilken apparat som helst på distans – även din airfryer.',
+        tagline: SMART_PLUG_SAFETY.sv.summary,
       },
     },
   },
@@ -343,7 +344,7 @@ const pageContent: Record<string, PillarContent> = {
       },
       'prises-connectees': {
         name: 'Smart plugs',
-        tagline: 'Control any appliance remotely — your air fryer included.',
+        tagline: SMART_PLUG_SAFETY.us.summary,
       },
     },
   },
@@ -378,7 +379,7 @@ const pageContent: Record<string, PillarContent> = {
       },
       'prises-connectees': {
         name: 'Smart plugs',
-        tagline: 'Remote-control any appliance — your air fryer included.',
+        tagline: SMART_PLUG_SAFETY.ca.summary,
       },
     },
   },

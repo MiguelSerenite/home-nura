@@ -1,3 +1,4 @@
+import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 // Per-category, per-language FAQ data for the Smart Kitchen silo.
 // Each category gets 5 Q/A designed around real long-tail search intent.
 // Schema.org FAQPage rendering happens in FaqSection.
@@ -108,15 +109,15 @@ export const smartKitchenFaqs: FaqData = {
     'prises-connectees': [
       {
         question: 'Pourquoi une prise connectée dans la cuisine plutôt qu\'ailleurs ?',
-        answer: 'Trois usages clés : allumer la cafetière ou la bouilloire à distance au réveil, couper un fer à repasser ou un appareil oublié depuis le bureau, et surveiller la consommation réelle d\'un four, d\'un airfryer ou d\'un micro-ondes pour identifier les gros postes de facture.',
+        answer: SMART_PLUG_SAFETY.fr.uses,
       },
       {
         question: 'Une prise connectée fonctionne-t-elle avec n\'importe quel appareil ?',
-        answer: 'Oui pour tout appareil à interrupteur mécanique ON/OFF qui redémarre automatiquement à la mise sous tension. Incompatible avec les appareils à écran tactile nécessitant un appui manuel pour démarrer (certains fours, micro-ondes récents). Vérifiez ce point avant achat.',
+        answer: SMART_PLUG_SAFETY.fr.warning,
       },
       {
         question: 'Quelle puissance maximale une prise connectée peut-elle supporter ?',
-        answer: 'Les modèles grand public acceptent 10 à 16 ampères, soit 2 200 à 3 500 watts. Un four ou une plaque à induction 3 000 W passe à la limite — privilégiez un modèle 16 A et une prise murale dédiée. Les airfryers (1 500 à 2 000 W) passent sans problème.',
+        answer: SMART_PLUG_SAFETY.fr.load,
       },
       {
         question: 'Les prises connectées exposent-elles mon réseau Wi-Fi à des failles de sécurité ?',
@@ -220,15 +221,15 @@ export const smartKitchenFaqs: FaqData = {
     'prises-connectees': [
       {
         question: 'Why use a smart plug in the kitchen in particular?',
-        answer: 'Three main uses: switching on the coffee machine or kettle from your phone when you wake up, turning off an iron or an appliance you\'ve left on while you\'re at work, and measuring how much electricity an oven, air fryer or microwave really uses, so you can see what\'s pushing up your bill.',
+        answer: SMART_PLUG_SAFETY.en.uses,
       },
       {
         question: 'Will a smart plug work with any appliance?',
-        answer: 'Yes, as long as the appliance has a mechanical on/off switch and comes back on by itself when the power is restored. It won\'t work with touch-control appliances that need a button pressing to start (some ovens and recent microwaves). Check this before you buy.',
+        answer: SMART_PLUG_SAFETY.en.warning,
       },
       {
         question: 'What\'s the maximum load a smart plug can handle?',
-        answer: 'Consumer models are rated at 10 to 16 amps, or roughly 2,200 to 3,500 watts. A 3,000 W oven or induction hob pushes it to the limit, so use the highest-rated model your sockets allow (16 A where available) on a wall socket of its own. Air fryers (1,500 to 2,000 W) are no problem.',
+        answer: SMART_PLUG_SAFETY.en.load,
       },
       {
         question: 'Do smart plugs put my Wi-Fi network at risk?',
@@ -332,15 +333,15 @@ export const smartKitchenFaqs: FaqData = {
     'prises-connectees': [
       {
         question: 'Warum gerade in der Küche eine WLAN-Steckdose?',
-        answer: 'Für drei Dinge: Kaffeemaschine oder Wasserkocher morgens aus der Ferne einschalten, ein vergessenes Bügeleisen oder Gerät vom Büro aus abschalten und den tatsächlichen Verbrauch von Backofen, Airfryer oder Mikrowelle messen, um die großen Stromfresser zu finden.',
+        answer: SMART_PLUG_SAFETY.de.uses,
       },
       {
         question: 'Funktioniert eine WLAN-Steckdose mit jedem Gerät?',
-        answer: 'Mit jedem Gerät, das einen mechanischen Ein/Aus-Schalter hat und von selbst startet, sobald Strom anliegt. Nicht geeignet sind Geräte mit Touch-Bedienung, die zum Starten einen Tastendruck brauchen (einige Backöfen, neuere Mikrowellen). Prüfen Sie das vor dem Kauf.',
+        answer: SMART_PLUG_SAFETY.de.warning,
       },
       {
         question: 'Wie viel Leistung verträgt eine WLAN-Steckdose?',
-        answer: 'Gängige Modelle sind für 10 bis 16 Ampere ausgelegt, also 2.200 bis 3.500 Watt. Ein Backofen oder Induktionskochfeld mit 3.000 W liegt an der Grenze – nehmen Sie dafür ein 16-A-Modell und eine eigene Wandsteckdose. Airfryer (1.500 bis 2.000 W) sind kein Problem.',
+        answer: SMART_PLUG_SAFETY.de.load,
       },
       {
         question: 'Machen WLAN-Steckdosen mein Heimnetz angreifbar?',
@@ -444,15 +445,15 @@ export const smartKitchenFaqs: FaqData = {
     'prises-connectees': [
       {
         question: '¿Por qué un enchufe inteligente en la cocina y no en otra parte?',
-        answer: 'Por tres usos clave: encender la cafetera o el hervidor a distancia al despertarte, apagar desde la oficina una plancha o un aparato que te has dejado encendido, y vigilar el consumo real del horno, la freidora de aire o el microondas para saber qué es lo que más pesa en la factura de la luz.',
+        answer: SMART_PLUG_SAFETY.es.uses,
       },
       {
         question: '¿Un enchufe inteligente funciona con cualquier aparato?',
-        answer: 'Sí, con cualquier aparato con interruptor mecánico de encendido y apagado que se ponga en marcha solo al recibir corriente. No sirve para los aparatos con pantalla táctil que hay que pulsar a mano para arrancar (algunos hornos y microondas recientes). Compruébalo antes de comprar.',
+        answer: SMART_PLUG_SAFETY.es.warning,
       },
       {
         question: '¿Qué potencia máxima aguanta un enchufe inteligente?',
-        answer: 'Los modelos domésticos admiten de 10 a 16 amperios, es decir, de 2.200 a 3.500 vatios. Un horno o una placa de inducción de 3.000 W va muy al límite: mejor un modelo de 16 A y una toma de pared solo para ese aparato. Las freidoras de aire (de 1.500 a 2.000 W) no dan ningún problema.',
+        answer: SMART_PLUG_SAFETY.es.load,
       },
       {
         question: '¿Los enchufes inteligentes ponen en riesgo la seguridad de mi red wifi?',
@@ -556,15 +557,15 @@ export const smartKitchenFaqs: FaqData = {
     'prises-connectees': [
       {
         question: 'Perché proprio in cucina una presa smart?',
-        answer: 'Per tre motivi: accendere a distanza la macchina del caffè o il bollitore appena sveglio, spegnere dall\'ufficio un ferro da stiro o un apparecchio rimasto acceso, e misurare quanto consumano davvero il forno, la friggitrice ad aria o il microonde per capire quali apparecchi pesano di più in bolletta.',
+        answer: SMART_PLUG_SAFETY.it.uses,
       },
       {
         question: 'Una presa smart funziona con qualsiasi apparecchio?',
-        answer: 'Sì, con tutti gli apparecchi dotati di interruttore meccanico ON/OFF, che si riaccendono da soli quando torna la corrente. Non funziona invece con gli apparecchi a comandi touch che vanno avviati premendo un tasto (alcuni forni e i microonde più recenti). Controlla questo punto prima di comprare.',
+        answer: SMART_PLUG_SAFETY.it.warning,
       },
       {
         question: 'Quanta potenza può reggere al massimo una presa smart?',
-        answer: 'I modelli per uso domestico reggono da 10 a 16 ampere, cioè da 2.200 a 3.500 watt. Un forno o un piano a induzione da 3.000 W è al limite: scegli un modello da 16 A e una presa a muro dedicata. Le friggitrici ad aria (1.500-2.000 W) non danno problemi.',
+        answer: SMART_PLUG_SAFETY.it.load,
       },
       {
         question: 'Le prese smart rendono vulnerabile la mia rete Wi-Fi?',
@@ -668,15 +669,15 @@ export const smartKitchenFaqs: FaqData = {
     'prises-connectees': [
       {
         question: 'Waarom een slimme stekker juist in de keuken?',
-        answer: 'Voor drie dingen: bij het opstaan de koffiemachine of waterkoker op afstand aanzetten, een vergeten strijkijzer of ander apparaat vanaf je werk uitschakelen, en het werkelijke verbruik van een oven, airfryer of magnetron bijhouden om te zien wat het zwaarst op je energierekening drukt.',
+        answer: SMART_PLUG_SAFETY.nl.uses,
       },
       {
         question: 'Werkt een slimme stekker met elk apparaat?',
-        answer: 'Ja, met elk apparaat met een mechanische aan-uitschakelaar dat vanzelf weer aangaat zodra er stroom op komt. Niet met apparaten met een aanraakscherm waarop je eerst moet drukken om ze te starten (sommige ovens en nieuwere magnetrons). Controleer dit vóór aankoop.',
+        answer: SMART_PLUG_SAFETY.nl.warning,
       },
       {
         question: 'Hoeveel vermogen kan een slimme stekker aan?',
-        answer: 'Gangbare modellen kunnen 10 tot 16 ampère aan, oftewel 2.200 tot 3.500 watt. Een oven of inductiekookplaat van 3.000 W zit op de grens: kies dan een model van 16 A en een eigen stopcontact. Airfryers (1.500 tot 2.000 W) zijn geen probleem.',
+        answer: SMART_PLUG_SAFETY.nl.load,
       },
       {
         question: 'Maken slimme stekkers mijn wifinetwerk kwetsbaar?',
@@ -780,15 +781,15 @@ export const smartKitchenFaqs: FaqData = {
     'prises-connectees': [
       {
         question: 'Po co inteligentne gniazdko akurat w kuchni?',
-        answer: 'Są trzy główne zastosowania: zdalne włączanie ekspresu lub czajnika zaraz po przebudzeniu, wyłączanie z pracy zapomnianego żelazka lub innego urządzenia oraz sprawdzanie rzeczywistego zużycia prądu przez piekarnik, frytkownicę beztłuszczową czy mikrofalówkę, by wiedzieć, które urządzenia najbardziej podbijają rachunek.',
+        answer: SMART_PLUG_SAFETY.pl.uses,
       },
       {
         question: 'Czy inteligentne gniazdko działa z każdym urządzeniem?',
-        answer: 'Tak, z każdym urządzeniem z mechanicznym włącznikiem, które samo rusza po podłączeniu do prądu. Nie zadziała z urządzeniami z panelem dotykowym, które trzeba uruchomić ręcznie (niektóre piekarniki, nowsze mikrofalówki). Sprawdź to przed zakupem.',
+        answer: SMART_PLUG_SAFETY.pl.warning,
       },
       {
         question: 'Jakie maksymalne obciążenie wytrzyma inteligentne gniazdko?',
-        answer: 'Modele do użytku domowego obsługują 10–16 A, czyli 2200–3500 W. Piekarnik lub płyta indukcyjna o mocy 3000 W to już granica możliwości – wybierz model 16 A i osobne gniazdo ścienne. Frytkownice beztłuszczowe (1500–2000 W) działają bez problemu.',
+        answer: SMART_PLUG_SAFETY.pl.load,
       },
       {
         question: 'Czy inteligentne gniazdka osłabiają bezpieczeństwo mojej sieci Wi-Fi?',
@@ -892,15 +893,15 @@ export const smartKitchenFaqs: FaqData = {
     'prises-connectees': [
       {
         question: 'Varför en smart plugg just i köket?',
-        answer: 'Den har tre viktiga användningsområden: att sätta på kaffebryggaren eller vattenkokaren på distans när du vaknar, att från jobbet stänga av ett strykjärn eller en apparat du har glömt på, och att följa den faktiska förbrukningen hos ugnen, airfryern eller mikron för att se vad som drar mest på elräkningen.',
+        answer: SMART_PLUG_SAFETY.sv.uses,
       },
       {
         question: 'Fungerar en smart plugg med alla apparater?',
-        answer: 'Ja, med alla apparater som har en mekanisk av/på-knapp och som startar igen av sig själva när strömmen slås på. Den fungerar inte med apparater med pekskärm som måste startas med ett knapptryck (vissa ugnar och nyare mikrovågsugnar). Kontrollera det innan du köper.',
+        answer: SMART_PLUG_SAFETY.sv.warning,
       },
       {
         question: 'Hur hög effekt klarar en smart plugg?',
-        answer: 'Modeller för hemmabruk klarar 10–16 ampere, alltså 2 200–3 500 watt. En ugn eller induktionshäll på 3 000 W ligger på gränsen: välj då en modell för 16 A och ett eget vägguttag. Airfryrar (1 500–2 000 W) klarar den utan problem.',
+        answer: SMART_PLUG_SAFETY.sv.load,
       },
       {
         question: 'Gör smarta pluggar mitt wifi sårbart för säkerhetshål?',
@@ -1004,15 +1005,15 @@ export const smartKitchenFaqs: FaqData = {
     'prises-connectees': [
       {
         question: 'Why use a smart plug in the kitchen?',
-        answer: 'Three key uses: switching on the coffee maker or electric kettle remotely when you wake up, cutting power to a forgotten iron or appliance from the office, and tracking the real energy use of an oven, air fryer or microwave to find the biggest items on your electric bill.',
+        answer: SMART_PLUG_SAFETY.us.uses,
       },
       {
         question: 'Does a smart plug work with any appliance?',
-        answer: 'It works with any appliance that has a mechanical on/off switch and turns back on by itself when power is restored. It won\'t work with touch-control appliances that need a button press to start (some ovens and newer microwaves). Check this before you buy.',
+        answer: SMART_PLUG_SAFETY.us.warning,
       },
       {
         question: 'What\'s the maximum load a smart plug can handle?',
-        answer: 'In the US, most smart plugs are rated for 15 A, or 1,800 W on a standard 120 V outlet: the TP-Link Tapo P115 and Tapo P110M, for example, are both 15 A models. That covers most air fryers, which are built to stay at or under 1,800 W, but check the plug\'s maximum wattage against the appliance\'s label. Built-in ovens, ranges and induction cooktops run on dedicated 240 V circuits and should never go through a smart plug.',
+        answer: SMART_PLUG_SAFETY.us.load,
       },
       {
         question: 'Do smart plugs open my Wi-Fi network to security flaws?',
@@ -1116,15 +1117,15 @@ export const smartKitchenFaqs: FaqData = {
     'prises-connectees': [
       {
         question: 'Why use a smart plug in the kitchen rather than elsewhere?',
-        answer: 'Three key uses: turning on the coffee maker or kettle remotely when you wake up, cutting power to a forgotten iron or appliance from the office, and monitoring the actual consumption of a countertop oven, air fryer or microwave to see what\'s driving up your electricity bill.',
+        answer: SMART_PLUG_SAFETY.ca.uses,
       },
       {
         question: 'Does a smart plug work with any appliance?',
-        answer: 'Yes, with any device that has a mechanical on/off switch and restarts automatically when the power comes back. It won\'t work with touch-control appliances that need a button press to start (some recent ovens and microwaves). Check this before you buy.',
+        answer: SMART_PLUG_SAFETY.ca.warning,
       },
       {
         question: 'What maximum power can a smart plug handle?',
-        answer: 'In Canada, a standard 120 V outlet on a 15 A circuit delivers up to 1,800 W, so look for a plug rated for 15 A and compare its wattage with the appliance\'s label. A wall oven, a range or a built-in induction cooktop runs on a dedicated 240 V circuit, so it can\'t go on a smart plug. Countertop appliances such as air fryers are designed for a standard outlet, so a 15 A plug can handle them.',
+        answer: SMART_PLUG_SAFETY.ca.load,
       },
       {
         question: 'Do smart plugs expose my Wi-Fi network to security flaws?',

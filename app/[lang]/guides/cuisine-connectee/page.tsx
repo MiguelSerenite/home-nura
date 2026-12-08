@@ -83,7 +83,7 @@ const pageContent: Record<string, PillarContent> = {
       {
         num: 'III',
         title: 'Bluetooth ou Wi-Fi : le bon choix',
-        body: 'Bluetooth suffit dans 95 % des cas : portée de 10 mètres, pas de compte cloud, batteries qui tiennent 6 à 12 mois, zéro exposition de données. Wi-Fi uniquement si vous avez un usage à distance (démarrer la cafetière depuis le bureau) ou si vous centralisez dans Home Assistant, Matter/Thread, ou Alexa Routines. Le Wi-Fi ajoute de la complexité, des failles potentielles et une dépendance au routeur — à choisir en conscience.',
+        body: 'Bluetooth suffit dans 95 % des cas : portée de 10 mètres, pas de compte cloud, batteries qui tiennent 6 à 12 mois, zéro exposition de données. Wi-Fi uniquement si vous avez un usage à distance (éteindre une lampe oubliée depuis le bureau) ou si vous centralisez dans Home Assistant, Matter/Thread, ou Alexa Routines. Le Wi-Fi ajoute de la complexité, des failles potentielles et une dépendance au routeur — à choisir en conscience.',
         href: '/cuisine-connectee/prises-connectees',
         cta: 'Nos prises Matter/Thread validées',
       },
@@ -128,7 +128,7 @@ const pageContent: Record<string, PillarContent> = {
       {
         num: 'III',
         title: 'Bluetooth or Wi-Fi: the right choice',
-        body: 'Bluetooth is enough in 95% of cases: a 10-metre range, no cloud account, batteries that last 6 to 12 months and no data exposed online. Only go for Wi-Fi if you need remote control (starting the coffee machine from the office) or if you run everything through Home Assistant, Matter/Thread or Alexa Routines. Wi-Fi adds complexity, potential security holes and reliance on your router, so choose it with your eyes open.',
+        body: 'Bluetooth is enough in 95% of cases: a 10-metre range, no cloud account, batteries that last 6 to 12 months and no data exposed online. Only go for Wi-Fi if you need remote control (switching off a lamp you left on) or if you run everything through Home Assistant, Matter/Thread or Alexa Routines. Wi-Fi adds complexity, potential security holes and reliance on your router, so choose it with your eyes open.',
         href: '/cuisine-connectee/prises-connectees',
         cta: 'Our recommended Matter/Thread plugs',
       },
@@ -173,7 +173,7 @@ const pageContent: Record<string, PillarContent> = {
       {
         num: 'III',
         title: 'Bluetooth oder WLAN: die richtige Wahl',
-        body: 'Bluetooth reicht in 95 % der Fälle: 10 Meter Reichweite, kein Cloud-Konto, Batterien, die 6 bis 12 Monate halten, und Ihre Daten bleiben bei Ihnen. WLAN brauchen Sie nur, wenn Sie Geräte aus der Ferne steuern wollen (die Kaffeemaschine vom Büro aus starten) oder alles in Home Assistant, Matter/Thread oder Alexa-Routinen bündeln. WLAN bringt mehr Komplexität, mögliche Sicherheitslücken und eine Abhängigkeit vom Router mit: Entscheiden Sie bewusst.',
+        body: 'Bluetooth reicht in 95 % der Fälle: 10 Meter Reichweite, kein Cloud-Konto, Batterien, die 6 bis 12 Monate halten, und Ihre Daten bleiben bei Ihnen. WLAN brauchen Sie nur, wenn Sie Geräte aus der Ferne steuern wollen (eine vergessene Lampe vom Büro aus ausschalten) oder alles in Home Assistant, Matter/Thread oder Alexa-Routinen bündeln. WLAN bringt mehr Komplexität, mögliche Sicherheitslücken und eine Abhängigkeit vom Router mit: Entscheiden Sie bewusst.',
         href: '/cuisine-connectee/prises-connectees',
         cta: 'Empfohlene Matter/Thread-Steckdosen',
       },
@@ -218,7 +218,7 @@ const pageContent: Record<string, PillarContent> = {
       {
         num: 'III',
         title: '¿Bluetooth o wifi? Cómo acertar',
-        body: 'El Bluetooth basta en el 95 % de los casos: 10 metros de alcance, sin cuenta en la nube, baterías que duran de 6 a 12 meses y ningún dato expuesto. El wifi solo compensa si lo vas a usar a distancia (encender la cafetera desde la oficina) o si lo centralizas todo en Home Assistant, Matter/Thread o las rutinas de Alexa. El wifi añade complejidad, posibles fallos de seguridad y dependencia del router: elígelo sabiendo lo que implica.',
+        body: 'El Bluetooth basta en el 95 % de los casos: 10 metros de alcance, sin cuenta en la nube, baterías que duran de 6 a 12 meses y ningún dato expuesto. El wifi solo compensa si lo vas a usar a distancia (apagar una lámpara que dejaste encendida) o si lo centralizas todo en Home Assistant, Matter/Thread o las rutinas de Alexa. El wifi añade complejidad, posibles fallos de seguridad y dependencia del router: elígelo sabiendo lo que implica.',
         href: '/cuisine-connectee/prises-connectees',
         cta: 'Nuestros enchufes Matter/Thread recomendados',
       },
@@ -263,7 +263,7 @@ const pageContent: Record<string, PillarContent> = {
       {
         num: 'III',
         title: 'Bluetooth o Wi-Fi: quale scegliere',
-        body: 'Nel 95% dei casi basta il Bluetooth: 10 metri di portata, nessun account cloud, batterie che durano 6-12 mesi e nessun dato esposto. Il Wi-Fi serve solo se vuoi comandare l\'apparecchio da fuori casa (accendere la macchina del caffè dall\'ufficio) o gestirlo da Home Assistant, Matter/Thread o dalle routine di Alexa. Il Wi-Fi aggiunge complessità, possibili falle di sicurezza e la dipendenza dal router: sceglilo a ragion veduta.',
+        body: 'Nel 95% dei casi basta il Bluetooth: 10 metri di portata, nessun account cloud, batterie che durano 6-12 mesi e nessun dato esposto. Il Wi-Fi serve solo se vuoi comandare l\'apparecchio da fuori casa (spegnere una lampada rimasta accesa) o gestirlo da Home Assistant, Matter/Thread o dalle routine di Alexa. Il Wi-Fi aggiunge complessità, possibili falle di sicurezza e la dipendenza dal router: sceglilo a ragion veduta.',
         href: '/cuisine-connectee/prises-connectees',
         cta: 'Le prese Matter/Thread che consigliamo',
       },
@@ -308,7 +308,7 @@ const pageContent: Record<string, PillarContent> = {
       {
         num: 'III',
         title: 'Bluetooth of wifi: wat kies je?',
-        body: 'Bluetooth volstaat in 95% van de gevallen: 10 meter bereik, geen cloudaccount, batterijen die 6 tot 12 maanden meegaan en geen gegevens die je huis verlaten. Kies alleen voor wifi als je het apparaat op afstand wilt bedienen (de koffiemachine aanzetten vanaf kantoor) of als je alles centraal regelt in Home Assistant, Matter/Thread of Alexa Routines. Wifi brengt meer complexiteit, mogelijke beveiligingslekken en afhankelijkheid van je router met zich mee: kies er bewust voor.',
+        body: 'Bluetooth volstaat in 95% van de gevallen: 10 meter bereik, geen cloudaccount, batterijen die 6 tot 12 maanden meegaan en geen gegevens die je huis verlaten. Kies alleen voor wifi als je het apparaat op afstand wilt bedienen (een vergeten lamp uitschakelen) of als je alles centraal regelt in Home Assistant, Matter/Thread of Alexa Routines. Wifi brengt meer complexiteit, mogelijke beveiligingslekken en afhankelijkheid van je router met zich mee: kies er bewust voor.',
         href: '/cuisine-connectee/prises-connectees',
         cta: 'Bekijk onze Matter/Thread-stekkers',
       },
@@ -353,7 +353,7 @@ const pageContent: Record<string, PillarContent> = {
       {
         num: 'III',
         title: 'Bluetooth czy Wi-Fi: co wybrać?',
-        body: 'W 95% przypadków wystarczy Bluetooth: zasięg 10 m, brak konta w chmurze, baterie na 6–12 miesięcy, a Twoje dane nie wychodzą poza dom. Wi-Fi wybierz tylko wtedy, gdy potrzebujesz zdalnego sterowania (np. chcesz włączyć ekspres z biura) albo zarządzasz urządzeniami z jednego miejsca: w Home Assistant, przez Matter/Thread lub w Alexa Routines. Wi-Fi oznacza większą złożoność, potencjalne luki w zabezpieczeniach i zależność od routera – to musi być świadoma decyzja.',
+        body: 'W 95% przypadków wystarczy Bluetooth: zasięg 10 m, brak konta w chmurze, baterie na 6–12 miesięcy, a Twoje dane nie wychodzą poza dom. Wi-Fi wybierz tylko wtedy, gdy potrzebujesz zdalnego sterowania (np. chcesz wyłączyć zostawioną lampę) albo zarządzasz urządzeniami z jednego miejsca: w Home Assistant, przez Matter/Thread lub w Alexa Routines. Wi-Fi oznacza większą złożoność, potencjalne luki w zabezpieczeniach i zależność od routera – to musi być świadoma decyzja.',
         href: '/cuisine-connectee/prises-connectees',
         cta: 'Polecane gniazdka Matter/Thread',
       },
@@ -398,7 +398,7 @@ const pageContent: Record<string, PillarContent> = {
       {
         num: 'III',
         title: 'Bluetooth eller wifi: så väljer du rätt',
-        body: 'Bluetooth räcker i 95 % av fallen: 10 meters räckvidd, inget molnkonto, batterier som håller 6–12 månader och inga data som exponeras. Välj wifi bara om du vill styra på distans (starta kaffemaskinen från kontoret) eller om du samlar allt i Home Assistant, Matter/Thread eller rutiner i Alexa. Wifi gör allt mer komplext, öppnar för möjliga säkerhetsluckor och gör dig beroende av routern – ett val att göra med öppna ögon.',
+        body: 'Bluetooth räcker i 95 % av fallen: 10 meters räckvidd, inget molnkonto, batterier som håller 6–12 månader och inga data som exponeras. Välj wifi bara om du vill styra på distans (släcka en glömd lampa) eller om du samlar allt i Home Assistant, Matter/Thread eller rutiner i Alexa. Wifi gör allt mer komplext, öppnar för möjliga säkerhetsluckor och gör dig beroende av routern – ett val att göra med öppna ögon.',
         href: '/cuisine-connectee/prises-connectees',
         cta: 'Våra utvalda pluggar för Matter/Thread',
       },
@@ -443,7 +443,7 @@ const pageContent: Record<string, PillarContent> = {
       {
         num: 'III',
         title: 'Bluetooth or Wi-Fi: making the right call',
-        body: 'Bluetooth is enough 95% of the time: about 33 feet (10 m) of range, no cloud account, batteries that last 6 to 12 months and zero data exposure. Go with Wi-Fi only if you need remote control (starting the coffee maker from the office) or you run everything through Home Assistant, Matter/Thread or Alexa routines. Wi-Fi adds complexity, potential security holes and a dependence on your router, so choose it with your eyes open.',
+        body: 'Bluetooth is enough 95% of the time: about 33 feet (10 m) of range, no cloud account, batteries that last 6 to 12 months and zero data exposure. Go with Wi-Fi only if you need remote control (switching off a lamp you left on) or you run everything through Home Assistant, Matter/Thread or Alexa routines. Wi-Fi adds complexity, potential security holes and a dependence on your router, so choose it with your eyes open.',
         href: '/cuisine-connectee/prises-connectees',
         cta: 'Our vetted Matter/Thread plugs',
       },
@@ -488,7 +488,7 @@ const pageContent: Record<string, PillarContent> = {
       {
         num: 'III',
         title: 'Bluetooth or Wi-Fi: the right choice',
-        body: 'Bluetooth is enough 95% of the time: 10-metre range, no cloud account, batteries that last 6 to 12 months and zero data exposure. Choose Wi-Fi only if you need remote control (starting the coffee maker from the office) or if you run everything through Home Assistant, Matter/Thread or Alexa Routines. Wi-Fi adds complexity, potential security holes and a dependency on your router — choose it knowingly.',
+        body: 'Bluetooth is enough 95% of the time: 10-metre range, no cloud account, batteries that last 6 to 12 months and zero data exposure. Choose Wi-Fi only if you need remote control (switching off a lamp you left on) or if you run everything through Home Assistant, Matter/Thread or Alexa Routines. Wi-Fi adds complexity, potential security holes and a dependency on your router — choose it knowingly.',
         href: '/cuisine-connectee/prises-connectees',
         cta: 'Our Matter/Thread plugs',
       },

@@ -1,3 +1,4 @@
+import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 /**
  * Hub-level FAQ for each meta-silo hub page (6 locales x 5 Q&A).
  *
@@ -18,42 +19,42 @@ const SILO_FAQS: Record<string, Record<Lang, readonly SiloFaqItem[]>> = {
       { question: "Un airfryer consomme-t-il moins qu'un four ?", answer: "Oui, pour les petites et moyennes portions, un airfryer consomme généralement moins qu'un four classique, car sa petite cuve chauffe vite et demande peu de préchauffage. Pour une grande quantité ou un plat volumineux, le four reste plus adapté. Vérifiez la puissance en watts sur la fiche produit et comparez-la à la durée de cuisson réelle." },
       { question: "Quelle capacité d'airfryer choisir pour une famille ?", answer: "Comptez environ 3 à 4 litres pour une à deux personnes et 5 à 6 litres pour une famille de trois ou quatre. Au-delà, un modèle à double tiroir permet de cuire deux aliments en parallèle. Une cuve trop petite oblige à cuire en plusieurs fois, ce qui annule le gain de temps et d'énergie." },
       { question: "Un appareil de cuisine connecté a-t-il besoin du Wi-Fi pour fonctionner ?", answer: "Non, la plupart des appareils de cuisine connectés se pilotent aussi manuellement ; le Wi-Fi sert surtout aux recettes guidées, aux notifications et aux mises à jour. Avant d'acheter, vérifiez ce qui reste utilisable hors ligne et consultez la politique de confidentialité de l'application, car les données transmises relèvent du RGPD." },
-      { question: "Peut-on brancher un appareil de cuisine sur une prise connectée ?", answer: "Oui, à condition que la prise connectée supporte une puissance supérieure à celle de l'appareil, indiquée en watts sur sa plaque. Les appareils très gourmands comme les bouilloires ou les airfryers exigent souvent une prise de 16 A. Évitez de laisser un appareil chauffant fonctionner sans surveillance, même pilotée à distance." },
+      { question: "Peut-on brancher un appareil de cuisine sur une prise connectée ?", answer: SMART_PLUG_SAFETY.fr.warning },
       { question: "Multicuiseur ou mijoteuse : lequel choisir ?", answer: "Le multicuiseur est plus polyvalent : il combine généralement cuisson sous pression, mijotage, sauté et vapeur dans une seule cuve, alors que la mijoteuse ne fait que de la cuisson lente. Si vous cuisinez vite et varié, optez pour le multicuiseur ; si vous ne voulez que des plats mijotés, la mijoteuse suffit et coûte moins cher." },
     ],
     en: [
       { question: "Does an air fryer use less electricity than an oven?", answer: "Yes, for small and medium portions an air fryer usually uses less electricity than a conventional oven, because its compact chamber heats up quickly and needs little preheating. For large batches or big dishes, the oven is still the better choice. Check the wattage on the spec sheet and compare it with the actual cooking time." },
       { question: "What size air fryer do I need for a family?", answer: "Aim for roughly 3 to 4 litres for one or two people and 5 to 6 litres for a family of three or four. For a larger household, a dual-drawer model lets you cook two dishes at once. A basket that is too small means cooking in batches, which cancels out the time and energy savings." },
       { question: "Do smart kitchen appliances need Wi-Fi to work?", answer: "No, most smart kitchen appliances can also be used manually; Wi-Fi is mainly there for guided recipes, notifications and updates. Before buying, check which functions still work offline and read the app's privacy policy, since the data it sends is covered by GDPR." },
-      { question: "Can I plug a kitchen appliance into a smart plug?", answer: "Yes, as long as the smart plug is rated for more power than the appliance draws, which is shown in watts on its rating plate. Power-hungry appliances such as kettles and air fryers often need a plug rated for the socket's full current (16 A on continental European sockets). Don't leave a heating appliance running unattended, even if you can control it remotely." },
+      { question: "Can I plug a kitchen appliance into a smart plug?", answer: SMART_PLUG_SAFETY.en.warning },
       { question: "Multicooker or slow cooker: which should I buy?", answer: "A multicooker is more versatile: it typically combines pressure cooking, slow cooking, sautéing and steaming in one pot, whereas a slow cooker only does slow cooking. Choose a multicooker if you want quick, varied meals; if all you want is stews and casseroles, a slow cooker will do the job and costs less." },
     ],
     de: [
       { question: "Verbraucht ein Airfryer weniger Strom als ein Backofen?", answer: "Ja, bei kleinen und mittleren Portionen verbraucht eine Heißluftfritteuse in der Regel weniger Strom als ein Backofen, weil der kleine Garraum schnell heiß wird und kaum vorgeheizt werden muss. Für große Mengen oder sperrige Gerichte bleibt der Backofen die bessere Wahl. Prüfen Sie die Leistung in Watt im Datenblatt und vergleichen Sie sie mit der tatsächlichen Garzeit." },
       { question: "Welche Größe sollte ein Airfryer für eine Familie haben?", answer: "Rechnen Sie mit etwa 3 bis 4 Litern für ein bis zwei Personen und 5 bis 6 Litern für drei bis vier Personen. Für mehr Personen gart ein Airfryer mit 2 Kammern zwei Speisen gleichzeitig. Ist der Korb zu klein, müssen Sie in mehreren Durchgängen garen, und die Zeit- und Stromersparnis ist dahin." },
       { question: "Brauchen smarte Küchengeräte WLAN, um zu funktionieren?", answer: "Nein, die meisten smarten Küchengeräte lassen sich auch direkt am Gerät bedienen; das WLAN dient vor allem für geführte Rezepte, Benachrichtigungen und Updates. Prüfen Sie vor dem Kauf, was ohne Internet nutzbar bleibt, und lesen Sie die Datenschutzerklärung der App, denn die übertragenen Daten fallen unter die DSGVO." },
-      { question: "Kann ich ein Küchengerät an eine WLAN-Steckdose anschließen?", answer: "Ja, sofern die WLAN-Steckdose für mehr Leistung ausgelegt ist, als das Gerät aufnimmt; diese Angabe in Watt steht auf dem Typenschild. Starke Verbraucher wie Wasserkocher oder Airfryer brauchen oft eine Steckdose für 16 A. Lassen Sie ein Gerät, das heizt, nie unbeaufsichtigt laufen, auch wenn Sie es aus der Ferne steuern." },
+      { question: "Kann ich ein Küchengerät an eine WLAN-Steckdose anschließen?", answer: SMART_PLUG_SAFETY.de.warning },
       { question: "Multikocher oder Slow Cooker: Welcher passt besser?", answer: "Ein Multikocher ist vielseitiger: Er vereint meist Druckgaren, Schmoren, Anbraten und Dampfgaren in einem Topf, während ein Slow Cooker (Schongarer) nur langsam gart. Wenn Sie schnell und abwechslungsreich kochen, wählen Sie den Multikocher; wenn Sie nur Schmorgerichte zubereiten, reicht der günstigere Slow Cooker." },
     ],
     es: [
       { question: "¿Consume menos una freidora de aire que un horno?", answer: "Sí: con raciones pequeñas o medianas, la freidora de aire suele consumir menos que un horno convencional, porque su cubeta pequeña se calienta enseguida y apenas necesita precalentado. Para grandes cantidades o una fuente grande, el horno sigue siendo más práctico. Mira la potencia en vatios en la ficha del producto y compárala con el tiempo real de cocción." },
       { question: "¿Qué capacidad de freidora de aire necesito para una familia?", answer: "Calcula de 3 a 4 litros para una o dos personas y de 5 a 6 litros para una familia de tres o cuatro. Si sois más, un modelo de doble cajón permite cocinar dos alimentos a la vez. Con una cesta demasiado pequeña tendrás que cocinar por tandas y perderás el ahorro de tiempo y de energía." },
       { question: "¿Un electrodoméstico de cocina inteligente necesita wifi para funcionar?", answer: "No: la mayoría de los electrodomésticos de cocina inteligentes también se manejan a mano; el wifi sirve sobre todo para las recetas guiadas, las notificaciones y las actualizaciones. Antes de comprar, comprueba qué sigue funcionando sin conexión y lee la política de privacidad de la app, porque los datos que envía están sujetos al RGPD." },
-      { question: "¿Se puede conectar un electrodoméstico de cocina a un enchufe inteligente?", answer: "Sí, siempre que el enchufe inteligente admita más potencia que la del aparato, que viene indicada en vatios en su placa de características. Los aparatos que más consumen, como los hervidores o las freidoras de aire, suelen necesitar un enchufe de 16 A. No dejes funcionando sin vigilancia un aparato que calienta, aunque lo controles a distancia." },
+      { question: "¿Se puede conectar un electrodoméstico de cocina a un enchufe inteligente?", answer: SMART_PLUG_SAFETY.es.warning },
       { question: "¿Olla programable u olla de cocción lenta: cuál elegir?", answer: "La olla programable es más versátil: suele combinar cocción a presión, cocción lenta, salteado y vapor en un solo recipiente, mientras que la olla de cocción lenta solo cocina a fuego lento. Si cocinas rápido y variado, elige la olla programable; si solo haces guisos y estofados, la olla de cocción lenta te basta y es más barata." },
     ],
     it: [
       { question: "Una friggitrice ad aria consuma meno di un forno?", answer: "Sì, per porzioni piccole e medie una friggitrice ad aria di solito consuma meno di un forno tradizionale, perché la camera di cottura è piccola, si scalda in fretta e richiede poco preriscaldamento. Per grandi quantità o piatti voluminosi il forno resta più adatto. Controlla la potenza in watt nella scheda tecnica e confrontala con il tempo di cottura reale." },
       { question: "Che capacità deve avere una friggitrice ad aria per una famiglia?", answer: "Per una o due persone bastano circa 3-4 litri, per una famiglia di tre o quattro ne servono 5-6. Se siete di più, un modello a doppio cestello permette di cuocere due alimenti contemporaneamente. Un cestello troppo piccolo costringe a cuocere in più riprese, e il risparmio di tempo e di energia svanisce." },
       { question: "Un elettrodomestico da cucina smart ha bisogno del Wi-Fi per funzionare?", answer: "No, la maggior parte degli elettrodomestici da cucina smart si può usare anche manualmente; il Wi-Fi serve soprattutto per ricette guidate, notifiche e aggiornamenti. Prima di comprare verifica quali funzioni restano disponibili senza connessione e leggi l'informativa sulla privacy dell'app, perché i dati trasmessi rientrano nel GDPR." },
-      { question: "Si può collegare un elettrodomestico da cucina a una presa smart?", answer: "Sì, purché la presa smart regga una potenza superiore a quella dell'apparecchio, indicata in watt sulla targhetta. Gli apparecchi che assorbono molto, come bollitori e friggitrici ad aria, richiedono spesso una presa da 16 A. Non lasciare mai acceso senza controllo un apparecchio che scalda, anche se puoi comandarlo a distanza." },
+      { question: "Si può collegare un elettrodomestico da cucina a una presa smart?", answer: SMART_PLUG_SAFETY.it.warning },
       { question: "Multicooker o slow cooker: quale scegliere?", answer: "Il multicooker è più versatile: di solito unisce in un'unica pentola cottura a pressione, cottura lenta, rosolatura e vapore, mentre lo slow cooker fa solo cotture lente. Se cucini in fretta e vuoi variare, scegli il multicooker; se ti interessano solo stufati e piatti a lunga cottura, basta uno slow cooker, che costa anche meno." },
     ],
     nl: [
       { question: "Gebruikt een airfryer minder stroom dan een oven?", answer: "Ja, voor kleine en middelgrote porties gebruikt een airfryer meestal minder stroom dan een gewone oven: de kleine mand warmt snel op en hoeft nauwelijks voorverwarmd te worden. Voor grote hoeveelheden of een grote ovenschotel blijft de oven geschikter. Kijk naar het vermogen in watt in de productspecificaties en zet dat af tegen de werkelijke bereidingstijd." },
       { question: "Welke maat airfryer heb ik nodig voor een gezin?", answer: "Reken op ongeveer 3 tot 4 liter voor één of twee personen en 5 tot 6 liter voor een gezin van drie of vier. Voor grotere gezinnen kun je met een airfryer met twee manden twee gerechten tegelijk bereiden. Met een te kleine mand moet je in meerdere rondes bakken, en dan ben je de winst in tijd en energie kwijt." },
       { question: "Hebben slimme keukenapparaten wifi nodig om te werken?", answer: "Nee, de meeste slimme keukenapparaten kun je ook gewoon met de knoppen bedienen; wifi is vooral handig voor begeleide recepten, meldingen en updates. Controleer vóór aankoop welke functies zonder internet blijven werken en lees het privacybeleid van de app, want de gegevens die worden verstuurd vallen onder de AVG." },
-      { question: "Kan ik een keukenapparaat op een slimme stekker aansluiten?", answer: "Ja, als de slimme stekker meer vermogen aankan dan het apparaat nodig heeft; dat vermogen staat in watt op het typeplaatje. Grootverbruikers zoals waterkokers en airfryers vragen vaak om een stekker van 16 A. Laat een apparaat dat warmte maakt nooit zonder toezicht aanstaan, ook niet als je het op afstand bedient." },
+      { question: "Kan ik een keukenapparaat op een slimme stekker aansluiten?", answer: SMART_PLUG_SAFETY.nl.warning },
       { question: "Multicooker of slowcooker: welke kies ik?", answer: "Een multicooker is veelzijdiger: hij kan meestal snelkoken onder druk, sudderen, aanbraden en stomen in één pan, terwijl een slowcooker alleen langzaam gaart. Kook je snel en gevarieerd, kies dan een multicooker. Maak je vooral stoofgerechten, dan volstaat een slowcooker en ben je goedkoper uit." },
     ],
     pl: [
@@ -71,7 +72,7 @@ const SILO_FAQS: Record<string, Record<Lang, readonly SiloFaqItem[]>> = {
       },
       {
         question: "Czy można podłączyć urządzenie kuchenne do inteligentnego gniazdka?",
-        answer: "Tak, pod warunkiem że inteligentne gniazdko wytrzymuje większą moc niż urządzenie – znajdziesz ją w watach na jego tabliczce znamionowej. Urządzenia o dużym poborze mocy, takie jak czajniki czy frytkownice beztłuszczowe, często wymagają gniazdka 16 A. Nie zostawiaj urządzenia grzewczego bez nadzoru, nawet jeśli możesz sterować nim zdalnie.",
+        answer: SMART_PLUG_SAFETY.pl.warning,
       },
       {
         question: "Multicooker czy wolnowar: co wybrać?",
@@ -93,7 +94,7 @@ const SILO_FAQS: Record<string, Record<Lang, readonly SiloFaqItem[]>> = {
       },
       {
         question: "Kan jag koppla en köksapparat till en smart plugg?",
-        answer: "Ja, så länge den smarta pluggen klarar en högre effekt än apparaten drar. Effekten står i watt på apparatens typskylt. Apparater som drar mycket, som vattenkokare och airfryrar, kräver ofta en plugg för 16 A. Undvik att låta en apparat som blir varm stå på utan uppsikt, även om du kan styra den på distans.",
+        answer: SMART_PLUG_SAFETY.sv.warning,
       },
       {
         question: "Multikokare eller slowcooker: vilken ska jag välja?",
@@ -115,7 +116,7 @@ const SILO_FAQS: Record<string, Record<Lang, readonly SiloFaqItem[]>> = {
       },
       {
         question: "Can I plug a kitchen appliance into a smart plug?",
-        answer: "Yes, as long as the smart plug is rated for more power than the appliance draws (the wattage is printed on its label). High-draw appliances such as electric kettles and air fryers often need a smart plug rated for the full 15 A (1,800 W) of a standard 120 V outlet, so compare the plug's maximum load with the appliance's wattage. Don't leave a heating appliance running unattended, even if you can control it remotely.",
+        answer: SMART_PLUG_SAFETY.us.warning,
       },
       {
         question: "Multicooker or slow cooker: which should I buy?",
@@ -137,7 +138,7 @@ const SILO_FAQS: Record<string, Record<Lang, readonly SiloFaqItem[]>> = {
       },
       {
         question: "Can I plug a kitchen appliance into a smart plug?",
-        answer: "Yes, as long as the smart plug is rated for more power than the appliance draws, which is printed in watts on its label. High-draw items such as kettles and air fryers often need a plug rated for the full 15 A (1,800 W) that a standard 120 V outlet provides. Avoid leaving a heating appliance running unattended, even when you control it remotely.",
+        answer: SMART_PLUG_SAFETY.ca.warning,
       },
       {
         question: "Multicooker or slow cooker: which should I buy?",

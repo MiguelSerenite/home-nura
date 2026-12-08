@@ -1,3 +1,4 @@
+import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 import { editorialAmazonOffer, editorialAmazonOffers, hubAmazonModels } from '@/lib/amazon-creators/editorial'
 import UkSearchIntent from '@/components/UkSearchIntent'
 import { getUkSearchIntent, getUkSearchRelated } from '@/lib/editorial/uk-search-intents'
@@ -101,8 +102,8 @@ const categoryContent: Record<string, CategoryDict> = {
     'prises-connectees': {
       kicker: 'Prises connectées',
       title: 'Les meilleures prises connectées 2026',
-      subtitle: 'Piloter n\'importe quel appareil — y compris votre airfryer',
-      intro: 'La prise connectée est l\'entrée la plus économique vers la cuisine pilotée. Bien choisie, elle permet de rendre n\'importe quel appareil programmable — airfryer inclus. Critères : ampérage supporté, qualité de l\'app, compatibilité assistants vocaux.',
+      subtitle: SMART_PLUG_SAFETY.fr.summary,
+      intro: SMART_PLUG_SAFETY.fr.uses,
       breadcrumbRoot: 'Cuisine connectée',
       buyButton: 'Vérifier le prix sur Amazon',
     },
@@ -143,8 +144,8 @@ const categoryContent: Record<string, CategoryDict> = {
     'prises-connectees': {
       kicker: 'Smart plugs',
       title: 'Best smart plugs 2026',
-      subtitle: 'Control any appliance — your air fryer included',
-      intro: 'A smart plug is the cheapest way into a smart kitchen. Choose well and you can put any appliance on a schedule, air fryer included. Criteria: maximum current rating, app quality and voice assistant compatibility.',
+      subtitle: SMART_PLUG_SAFETY.en.summary,
+      intro: SMART_PLUG_SAFETY.en.uses,
       breadcrumbRoot: 'Smart kitchen',
       buyButton: 'Check price on Amazon',
     },
@@ -185,8 +186,8 @@ const categoryContent: Record<string, CategoryDict> = {
     'prises-connectees': {
       kicker: 'Smarte Steckdosen',
       title: 'Die besten WLAN-Steckdosen 2026',
-      subtitle: 'Jedes Gerät steuern, auch Ihren Airfryer',
-      intro: 'Eine WLAN-Steckdose ist der günstigste Einstieg in die smarte Küche. Richtig ausgewählt, macht sie jedes Gerät per Zeitplan schaltbar, auch den Airfryer. Unsere Kriterien: maximale Stromstärke, App-Qualität und Kompatibilität mit Sprachassistenten.',
+      subtitle: SMART_PLUG_SAFETY.de.summary,
+      intro: SMART_PLUG_SAFETY.de.uses,
       breadcrumbRoot: 'Smarte Küche',
       buyButton: 'Preis bei Amazon prüfen',
     },
@@ -227,8 +228,8 @@ const categoryContent: Record<string, CategoryDict> = {
     'prises-connectees': {
       kicker: 'Enchufes inteligentes',
       title: 'Los mejores enchufes inteligentes de 2026',
-      subtitle: 'Controla cualquier aparato, también tu freidora de aire',
-      intro: 'El enchufe inteligente es la forma más barata de empezar a controlar la cocina a distancia. Bien elegido, vuelve programable cualquier aparato, freidora de aire incluida. Criterios: amperaje que admite, calidad de la app y compatibilidad con asistentes de voz.',
+      subtitle: SMART_PLUG_SAFETY.es.summary,
+      intro: SMART_PLUG_SAFETY.es.uses,
       breadcrumbRoot: 'Cocina conectada',
       buyButton: 'Ver precio en Amazon',
     },
@@ -269,8 +270,8 @@ const categoryContent: Record<string, CategoryDict> = {
     'prises-connectees': {
       kicker: 'Prese smart',
       title: 'Le migliori prese smart 2026',
-      subtitle: 'Comanda qualsiasi apparecchio, anche la friggitrice ad aria',
-      intro: 'La presa smart è il modo più economico per rendere smart la cucina. Se la scegli bene, rende programmabile qualsiasi apparecchio, friggitrice ad aria compresa. I criteri: amperaggio supportato, qualità dell\'app, compatibilità con gli assistenti vocali.',
+      subtitle: SMART_PLUG_SAFETY.it.summary,
+      intro: SMART_PLUG_SAFETY.it.uses,
       breadcrumbRoot: 'Cucina smart',
       buyButton: 'Vedi il prezzo su Amazon',
     },
@@ -311,8 +312,8 @@ const categoryContent: Record<string, CategoryDict> = {
     'prises-connectees': {
       kicker: 'Slimme stekkers',
       title: 'Beste slimme stekkers 2026',
-      subtitle: 'Bedien elk apparaat op afstand, ook je airfryer',
-      intro: 'Een slimme stekker is de goedkoopste manier om je keuken slim te maken. Kies je de juiste, dan maak je er elk apparaat mee programmeerbaar, ook je airfryer. Criteria: maximale stroomsterkte, kwaliteit van de app en samenwerking met spraakassistenten.',
+      subtitle: SMART_PLUG_SAFETY.nl.summary,
+      intro: SMART_PLUG_SAFETY.nl.uses,
       breadcrumbRoot: 'Slimme keuken',
       buyButton: 'Bekijk de prijs op Amazon',
     },
@@ -353,8 +354,8 @@ const categoryContent: Record<string, CategoryDict> = {
     'prises-connectees': {
       kicker: 'Inteligentne gniazdka',
       title: 'Najlepsze inteligentne gniazdka 2026',
-      subtitle: 'Steruj dowolnym urządzeniem – także frytkownicą beztłuszczową',
-      intro: 'Inteligentne gniazdko to najtańszy pierwszy krok w stronę inteligentnej kuchni. Jeśli dobrze je dobierzesz, pozwoli zaprogramować dowolne urządzenie, także frytkownicę. Kryteria: maksymalne obciążenie, jakość aplikacji, zgodność z asystentami głosowymi.',
+      subtitle: SMART_PLUG_SAFETY.pl.summary,
+      intro: SMART_PLUG_SAFETY.pl.uses,
       breadcrumbRoot: 'Inteligentna kuchnia',
       buyButton: 'Sprawdź cenę na Amazon',
     },
@@ -395,8 +396,8 @@ const categoryContent: Record<string, CategoryDict> = {
     'prises-connectees': {
       kicker: 'Smarta pluggar',
       title: 'De bästa smarta pluggarna 2026',
-      subtitle: 'Styr vilken apparat som helst – även din airfryer',
-      intro: 'En smart plugg är det billigaste sättet att komma igång med ett uppkopplat kök. Väljer du rätt kan du schemalägga vilken apparat som helst, airfryern inräknad. Kriterier: hur många ampere den klarar, hur bra appen är och om den fungerar med röstassistenter.',
+      subtitle: SMART_PLUG_SAFETY.sv.summary,
+      intro: SMART_PLUG_SAFETY.sv.uses,
       breadcrumbRoot: 'Smart kök',
       buyButton: 'Se priset på Amazon',
     },
@@ -437,8 +438,8 @@ const categoryContent: Record<string, CategoryDict> = {
     'prises-connectees': {
       kicker: 'Smart plugs',
       title: 'The Best Smart Plugs of 2026',
-      subtitle: 'Control any appliance — your air fryer included',
-      intro: 'A smart plug is the cheapest way into a smart kitchen. Choose well and you can put almost any appliance on a schedule, air fryer included. Criteria: maximum current rating (amps), app quality and voice assistant compatibility.',
+      subtitle: SMART_PLUG_SAFETY.us.summary,
+      intro: SMART_PLUG_SAFETY.us.uses,
       breadcrumbRoot: 'Smart kitchen',
       buyButton: 'Check price on Amazon',
     },
@@ -479,8 +480,8 @@ const categoryContent: Record<string, CategoryDict> = {
     'prises-connectees': {
       kicker: 'Smart plugs',
       title: 'Best smart plugs 2026',
-      subtitle: 'Control any appliance — your air fryer included',
-      intro: 'A smart plug is the cheapest way into a smart kitchen. Pick the right one and you can make almost any appliance programmable — your air fryer included. Criteria: amperage, app quality and voice-assistant compatibility.',
+      subtitle: SMART_PLUG_SAFETY.ca.summary,
+      intro: SMART_PLUG_SAFETY.ca.uses,
       breadcrumbRoot: 'Smart kitchen',
       buyButton: 'Check price on Amazon',
     },
@@ -769,6 +770,17 @@ export default async function CategoryPage({
           />
           <AuthorByline lang={safeLang} className="justify-center max-w-3xl mx-auto px-4 md:px-6 -mt-6 mb-8 text-sm" />
         </>
+      )}
+
+      {safeCat === 'prises-connectees' && (
+        <aside aria-labelledby="plug-safety" className="mx-auto mb-8 max-w-5xl rounded-lg border border-amber-400 bg-amber-50 p-4 text-slate-900">
+          <h2 id="plug-safety" className="font-bold">{SMART_PLUG_SAFETY[safeLang].heading}</h2>
+          <p className="mt-2">{SMART_PLUG_SAFETY[safeLang].warning}</p>
+          <div className="mt-2 flex flex-wrap gap-x-4 text-sm">
+            <a className="underline" href="https://www.canada.ca/en/health-canada/services/home-safety/electrical-products.html#safety">Health Canada</a>
+            <a className="underline" href="https://www.documents.philips.com/assets/20210426/700053f8ff2c4c9c8aa8ad16015be522.pdf#page=2">Philips Airfryer</a>
+          </div>
+        </aside>
       )}
 
       <ProductSceneBanner photo={products[0]?.visual.photo} />
