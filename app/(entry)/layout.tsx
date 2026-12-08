@@ -62,6 +62,7 @@ export default async function EntryLayout({ children }: Readonly<{ children: Rea
   return (
     <html lang={copyLang ? HTML_LANG[copyLang] : 'en'} className={`${geistSans.variable} h-full antialiased`}>
       <head>
+        <meta name="impact-site-verification" {...{ value: "e50a7f59-993d-4628-9922-637e24613408" }} />
         {ENTRY_SCHEMAS.map((schema) => (
           <script
             key={schema['@type']}
