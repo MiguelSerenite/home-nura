@@ -7,6 +7,7 @@ import { GIFT_GUIDES, giftGuidePath } from '@/lib/gift-guides'
 import { CHRISTMAS_PARENTS_LOCALES, CHRISTMAS_PARENTS_PATH, CHRISTMAS_PARENTS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-parents'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH, CHRISTMAS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-gifts'
 import { SECRET_SANTA_GUIDES, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
+import { EMMA_GUIDE_PATH } from '@/lib/merchant-offers/emma-it'
 import { renderSitemapView, sitemapEntriesForView } from '@/lib/sitemap-views'
 import sitemap from '@/app/sitemap'
 import { BASE_URL, SITE_LAST_UPDATED_ISO } from '@/lib/seo'
@@ -33,6 +34,7 @@ const PARTIAL_PATHS = [
   CHRISTMAS_PATH,
   CHRISTMAS_PARENTS_PATH,
   SECRET_SANTA_PATH,
+  EMMA_GUIDE_PATH,
   '/soldes-hiver',
   '/january-deals',
   ...getPartiallyIndexableCategories().map(categoryPath),
