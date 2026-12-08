@@ -2,7 +2,7 @@ import type { Lang } from '@/lib/i18n'
 import { awinDeepLinkFor } from './awin-deep-link'
 import { BRAND_PROGRAMMES } from './types'
 
-type BrandLocale = keyof typeof BRAND_PROGRAMMES
+type BrandProgramme = keyof typeof BRAND_PROGRAMMES
 type Product = { path: string; names: readonly string[]; variant?: string }
 
 const BRAND_LABELS: Record<Lang, { button: (brand: string) => string; note: string }> = {
@@ -20,7 +20,7 @@ const BRAND_LABELS: Record<Lang, { button: (brand: string) => string; note: stri
 
 // Exact model names from Home Nura's catalog and editorial picks. Variants
 // with different model numbers are kept separate, even when they share a name.
-const PRODUCTS: Record<BrandLocale, readonly Product[]> = {
+const PRODUCTS: Record<BrandProgramme, readonly Product[]> = {
   it: [
     { path: '/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html', names: [
       'Ninja Foodi FlexDrawer 10.4L Double Zone', 'Ninja Foodi FlexDrawer 10,4 L Dual Zone',
@@ -55,28 +55,43 @@ const PRODUCTS: Record<BrandLocale, readonly Product[]> = {
     { path: '/products/t81703w1', names: ['eufy SoloCam S340'] },
     { path: '/products/t88923w1', names: ['eufyCam S3 Pro'], variant: 'kit de 2 caméras avec HomeBase' },
   ],
+  // Official French product pages checked on 8 December 2026.
+  ecovacsFr: [
+    { path: '/fr/shop/deebot-robotic-vacuum-cleaner/deebot-x8-pro-omni', names: ['Ecovacs Deebot X8 Pro Omni', 'Ecovacs X8 Pro Omni', 'Deebot X8 Pro Omni'] },
+    { path: '/fr/shop/deebot-robotic-vacuum-cleaner/deebot-t50-omni', names: ['Ecovacs Deebot T50 Omni', 'Deebot T50 Omni'] },
+    { path: '/fr/shop/deebot-robotic-vacuum-cleaner/deebot-t30-pro-omni-silver', names: ['Ecovacs Deebot T30 Pro Omni', 'Deebot T30 Pro Omni', 'Ecovacs Deebot T30 Pro'], variant: 'argenté' },
+    { path: '/fr/shop/deebot-robotic-vacuum-cleaner/deebot-t90-pro-omni', names: ['Ecovacs Deebot T90 Pro Omni', 'Deebot T90 Pro Omni'] },
+    { path: '/fr/shop/winbot-window-cleaning-robot/winbot-w1-pro', names: ['Ecovacs Winbot W1 Pro', 'Winbot W1 Pro'] },
+    { path: '/fr/shop/winbot-window-cleaning-robot/winbot-w2-omni', names: ['Ecovacs Winbot W2 Omni', 'Winbot W2 Omni'] },
+    { path: '/fr/shop/winbot-window-cleaning-robot/winbot-w2s-omni', names: ['Ecovacs Winbot W2S Omni', 'Winbot W2S Omni'] },
+    { path: '/fr/shop/winbot-window-cleaning-robot/winbot-mini', names: ['Ecovacs Winbot Mini', 'Winbot Mini'] },
+    { path: '/fr/shop/goat-robotic-lawn-mower/goat-a1600-rtk', names: ['Ecovacs GOAT A1600 RTK', 'GOAT A1600 RTK'] },
+    { path: '/fr/shop/goat-robotic-lawn-mower/goat-o600-rtk', names: ['Ecovacs GOAT O600 RTK', 'GOAT O600 RTK'] },
+  ],
 }
+
+export const ECOVACS_PRODUCT_PATHS = PRODUCTS.ecovacsFr.map(({ path }) => path)
 
 function modelKey(name: string) {
   return name.normalize('NFKC').toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim()
 }
 
-function brandLocale(lang: string): lang is BrandLocale {
-  return lang === 'fr' || lang === 'it'
-}
-
-export function brandOfferFor(model: string, lang: string, pagePath: string | null, manufacturerUrl?: string, placement = 'brand_offer') {
-  if (!brandLocale(lang) || !pagePath) return null
-  const programme = BRAND_PROGRAMMES[lang]
+export function brandOfferFor(model: string, lang: string, pagePath: string | null, manufacturerUrl?: string, placement = 'brand_offer', ecovacsOnly = false) {
+  if ((lang !== 'fr' && lang !== 'it') || !pagePath) return null
   const modelName = modelKey(model)
-  const origin = 'https://' + programme.host
-  const product = manufacturerUrl?.startsWith(origin + '/')
-    ? PRODUCTS[lang].find(({ path }) => manufacturerUrl === origin + path)
-    : PRODUCTS[lang].find(({ names }) => names.some((name) => modelKey(name) === modelName))
-  if (!product) return null
-  const destination = 'https://' + programme.host + product.path
-  const url = awinDeepLinkFor(programme.advertiserId, lang, pagePath, placement, new URL(destination))
-  if (!url) return null
-  const { button, note } = BRAND_LABELS[lang]
-  return { ...programme, button: button(programme.brand), note, variant: product.variant, url, destination }
+  for (const key of Object.keys(BRAND_PROGRAMMES) as BrandProgramme[]) {
+    const programme = BRAND_PROGRAMMES[key]
+    if (programme.locale !== lang || (ecovacsOnly && key !== 'ecovacsFr')) continue
+    const origin = 'https://' + programme.host
+    const product = key !== 'ecovacsFr' && manufacturerUrl?.startsWith(origin + '/')
+      ? PRODUCTS[key].find(({ path }) => manufacturerUrl === origin + path)
+      : PRODUCTS[key].find(({ names }) => names.some((name) => modelKey(name) === modelName))
+    if (!product) continue
+    const destination = origin + product.path
+    const url = awinDeepLinkFor(programme.advertiserId, lang, pagePath, placement, new URL(destination))
+    if (!url) return null
+    const { button, note } = BRAND_LABELS[lang]
+    return { ...programme, button: button(programme.brand), note, variant: product.variant, url, destination }
+  }
+  return null
 }

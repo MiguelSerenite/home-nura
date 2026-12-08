@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { trackAffiliateClick } from '@/lib/analytics'
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import BrandOfferLink from './BrandOfferLink'
 import type { ClickPlacement, ClickSurface } from '@/lib/affiliate-click'
 
@@ -23,6 +24,7 @@ interface AffiliateLinkProps {
   children: ReactNode
   ariaLabel?: string
   manufacturerUrl?: string
+  amazonOffer?: DatedAmazonOffer
 }
 
 /**
@@ -52,11 +54,11 @@ export default function AffiliateLink({
   placement,
   surface,
   manufacturerUrl,
+  amazonOffer,
 }: AffiliateLinkProps) {
   if (!href) return null
 
-  return (
-    <>
+  const link = (
     <a
       href={href}
       target="_blank"
@@ -70,9 +72,12 @@ export default function AffiliateLink({
     >
       {children}
     </a>
-    {(location === 'category_picks' || location === 'product_card') && (
-      <BrandOfferLink model={productName} lang={lang} manufacturerUrl={manufacturerUrl} position={position} slot={placement} />
-    )}
-    </>
+  )
+  if (!['category_picks', 'product_card', 'comparison_table'].includes(location)) return link
+  return (
+    <BrandOfferLink model={productName} lang={lang} manufacturerUrl={manufacturerUrl} position={position}
+      slot={placement} ecovacsOnly={location === 'comparison_table'} amazonOffer={amazonOffer}>
+      {link}
+    </BrandOfferLink>
   )
 }

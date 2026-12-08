@@ -25,8 +25,9 @@ export const AWIN_LINK_HOSTS: readonly string[] = ['www.awin1.com', 'awin1.com']
 
 /** Approved direct-link programmes. Their pages use exact records, independent of price feeds. */
 export const BRAND_PROGRAMMES = {
-  it: { advertiserId: '32299', store: 'sharkninja.it', host: 'www.sharkninja.it', brand: 'Ninja' },
-  fr: { advertiserId: '103269', store: 'fr.eufy.com', host: 'fr.eufy.com', brand: 'eufy' },
+  it: { locale: 'it', advertiserId: '32299', store: 'sharkninja.it', host: 'www.sharkninja.it', brand: 'Ninja' },
+  fr: { locale: 'fr', advertiserId: '103269', store: 'fr.eufy.com', host: 'fr.eufy.com', brand: 'eufy' },
+  ecovacsFr: { locale: 'fr', advertiserId: '131716', store: 'ecovacs.com', host: 'www.ecovacs.com', brand: 'ECOVACS' },
 } as const
 
 /** Store host of each Awin advertiser of the merchant table. */
@@ -36,6 +37,7 @@ export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
   '85165': 'coolblue.be',
   [BRAND_PROGRAMMES.it.advertiserId]: BRAND_PROGRAMMES.it.store,
   [BRAND_PROGRAMMES.fr.advertiserId]: BRAND_PROGRAMMES.fr.store,
+  [BRAND_PROGRAMMES.ecovacsFr.advertiserId]: BRAND_PROGRAMMES.ecovacsFr.store,
 }
 
 /** Locales whose pages link to each store. */
@@ -45,9 +47,14 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   'coolblue.be': ['nl', 'fr'],
   [BRAND_PROGRAMMES.it.store]: ['it'],
   [BRAND_PROGRAMMES.fr.store]: ['fr'],
+  [BRAND_PROGRAMMES.ecovacsFr.store]: ['fr'],
 }
 
 /** Store hosts of the merchant table. */
+export function affiliateMerchantName(store: string) {
+  return store === BRAND_PROGRAMMES.ecovacsFr.store ? 'ecovacs_fr' : store
+}
+
 export const MERCHANT_STORES: readonly string[] = Object.keys(STORE_LANGS)
 
 /**

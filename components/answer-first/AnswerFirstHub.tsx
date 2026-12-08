@@ -86,7 +86,7 @@ export function HubComparisonTable({ lang, comparison, buyLabel, amazonOffers }:
   const rows: TableRow[] = comparison.rows.map((row, i) => {
     const offer = row.link && amazonOffers ? editorialAmazonOffer(amazonOffers, row.link.name, row.link.url) : undefined
     const amazon = row.link ? (
-      <><TableBuyButton href={offer?.href ?? row.link.url} asin={offer?.asin ?? row.link.asin ?? ''} name={row.link.name} position={i + 1} lang={lang} label={buyLabel} placement="table" surface="table" /><AmazonDatedPrice offer={offer} /></>
+      <><TableBuyButton amazonOffer={offer} href={offer?.href ?? row.link.url} asin={offer?.asin ?? row.link.asin ?? ''} name={row.link.name} position={i + 1} lang={lang} label={buyLabel} placement="table" surface="table" /><AmazonDatedPrice offer={offer} /></>
     ) : (
       <NoLink />
     )

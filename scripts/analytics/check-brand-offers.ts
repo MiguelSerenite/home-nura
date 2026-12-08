@@ -37,11 +37,11 @@ function offersIn(html: string) {
     })
 }
 
-function checkedDestination(link: URL, path: string, lang: keyof typeof BRAND_PROGRAMMES, slot: string) {
-  const programme = BRAND_PROGRAMMES[lang]
+function checkedDestination(link: URL, path: string, lang: 'fr' | 'it', slot: string) {
+  const programme = Object.values(BRAND_PROGRAMMES).find(p => p.locale === lang && p.advertiserId === link.searchParams.get('awinmid'))
   const clickref = awinClickref(lang, path, slot)
   const query = link.searchParams
-  if (link.origin !== 'https://www.awin1.com' || link.pathname !== '/cread.php' ||
+  if (!programme || link.origin !== 'https://www.awin1.com' || link.pathname !== '/cread.php' ||
     query.get('awinmid') !== programme.advertiserId || query.get('awinaffid') !== AWIN_PUBLISHER_ID ||
     query.get('clickref') !== clickref) throw new Error('Unexpected tracking on ' + path + ' → ' + link)
   const destination = new URL(query.get('ued') ?? '')

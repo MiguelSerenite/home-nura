@@ -42,13 +42,13 @@ export function feedListUrl(key: string): string {
  * first: only our columns keep a full feed small (the feed list's own link,
  * read when this one fails, may carry every column).
  */
-export function createAFeedUrl(key: string, feedId: string, language: Merchant['feedLanguage'] = 'nl'): string {
+export function createAFeedUrl(key: string, feedId: string, language: Merchant['feedLanguage'] = 'nl', columns = FEED_COLUMNS): string {
   return [
     'https://productdata.awin.com/datafeed/download',
     `apikey/${encodeURIComponent(key)}`,
     `language/${language}`,
     `fid/${encodeURIComponent(feedId)}`,
-    `columns/${FEED_COLUMNS.join(',')}`,
+    `columns/${columns.join(',')}`,
     'format/csv',
     'delimiter/%2C',
     'compression/gzip',

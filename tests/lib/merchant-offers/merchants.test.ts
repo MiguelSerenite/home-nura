@@ -36,7 +36,7 @@ describe('merchant table', () => {
   it('mirrors the table in the client-safe store constants', () => {
     const merchants = [
       ...MERCHANTS,
-      ...Object.entries(DIRECT_MERCHANTS).map(([lang, programme]) => ({ ...programme, langs: [lang] })),
+      ...Object.values(DIRECT_MERCHANTS).map((programme) => ({ ...programme, langs: [programme.locale] })),
     ]
     expect(ADVERTISER_STORES).toEqual(Object.fromEntries(merchants.map((m) => [m.advertiserId, m.store])))
     const langs = (store: string) => [...new Set(merchants.filter((m) => m.store === store).flatMap<string>((m) => m.langs))]
@@ -73,7 +73,7 @@ describe('merchant table', () => {
   })
 
   it('maps stores and advertisers', () => {
-    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'sharkninja.it', 'fr.eufy.com'])
+    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'sharkninja.it', 'fr.eufy.com', 'ecovacs.com'])
     expect(langsOfStore('coolblue.be')).toEqual(['nl', 'fr'])
     expect(langsOfStore('coolblue.de')).toEqual(['de'])
     expect(langsOfStore('amazon.fr')).toEqual([])
@@ -96,7 +96,7 @@ describe('merchant table', () => {
     const ids = AWIN_APPLICATIONS.map(({ advertiserId }) => advertiserId)
     expect(new Set(ids).size).toBe(ids.length)
 
-    for (const { advertiserId, name } of AWIN_APPLICATIONS) {
+    for (const { advertiserId, name } of AWIN_APPLICATIONS.filter(({status}) => status !== 'accepted')) {
       expect(advertiserId).toMatch(/^\d+$/)
       expect(name).not.toBe('')
       expect(ADVERTISER_STORES).not.toHaveProperty(advertiserId)
@@ -115,9 +115,10 @@ describe('merchant table', () => {
       '17547': 'FR', '19810': 'DE', '22916': 'FR', '23309': 'IT', '25781': 'GB',
       '32297': 'ES', '33739': 'US', '33741': 'CA', '81679': 'SE', '103189': 'PL',
       '119839': 'GB', '121790': 'FR', '122484': 'ES', '128655': 'GB',
+      '119845': 'FR', '131249': 'ES', '119831': 'GB', '125148': 'ES', '16860': 'GB', '30007': 'DE', '12677': 'BE',
     })
-    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(105)
-    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '32299', '85161', '85165', '85171'])
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(97)
+    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '131716', '32299', '85161', '85165', '85171'])
   })
 
   it('binds an approved deep link to its merchant host and market', () => {

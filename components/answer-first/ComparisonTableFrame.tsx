@@ -1,3 +1,4 @@
+import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import type { ReactNode } from 'react'
 import AffiliateLink from '@/components/AffiliateLink'
 import type { ClickPlacement, ClickSurface } from '@/lib/affiliate-click'
@@ -81,13 +82,15 @@ interface TableBuyButtonProps {
   label: string
   placement: ClickPlacement
   surface: ClickSurface
+  amazonOffer?: DatedAmazonOffer
 }
 
 /** The Amazon button of a table row (or column, on a duel). */
-export function TableBuyButton({ href, asin, name, position, lang, label, placement, surface }: TableBuyButtonProps) {
+export function TableBuyButton({ href, asin, name, position, lang, label, placement, surface, amazonOffer }: TableBuyButtonProps) {
   return (
     <AffiliateLink
       href={href}
+      amazonOffer={amazonOffer}
       asin={asin}
       productName={name}
       position={position}

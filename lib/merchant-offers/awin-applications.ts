@@ -6,7 +6,7 @@ interface AwinApplication {
   advertiserId: string
   name: string
   market: ApplicationMarket
-  status: 'pending' | 'refused'
+  status: 'pending' | 'refused' | 'accepted'
 }
 
 function applications(
@@ -33,9 +33,7 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['41324', 'Braun'],
     ['62745', 'Lidl'],
     ['108890', 'Arlo'],
-    ['119845', 'Levoit'],
     ['128137', 'Yale'],
-    ['131716', 'Ecovacs'],
   ]),
   ...applications('DE', [
     ['12802', 'Dyson'],
@@ -47,7 +45,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['23675', 'Xiaomi'],
     ['23861', 'AEG'],
     ['25714', 'smaart.haus'],
-    ['30007', 'expert'],
     ['30691', 'Anker'],
     ['30763', 'Ecovacs'],
     ['31107', 'Tefal'],
@@ -66,7 +63,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ]),
   ...applications('GB', [
     ['3090', 'very.co.uk'],
-    ['16860', 'Swan'],
     ['18546', 'Hoover'],
     ['19526', 'AO.com'],
     ['19571', 'Yale'],
@@ -88,7 +84,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['107077', 'Meross'],
     ['110966', 'BISSELL'],
     ['115194', 'Morphy Richards'],
-    ['119831', 'Cosori'],
     ['121796', 'Shelly'],
     ['122208', 'Blueair'],
     ['122884', 'Arlo'],
@@ -113,10 +108,8 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['23677', 'Xiaomi'],
     ['51549', 'KitchenAid'],
     ['77630', 'Fnac'],
-    ['125148', 'Cosori'],
     ['128235', 'Miele'],
     ['128973', 'Shelly'],
-    ['131249', 'Levoit'],
   ]),
   ...applications('NL', [
     ['12484', 'Dyson'],
@@ -131,7 +124,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['12909', 'Dyson'],
     ['81675', 'SharkNinja'],
     ['12648', 'Fnac'],
-    ['12677', 'Vanden Borre'],
     ['31173', 'Electro Depot'],
   ]),
   // Awin lists a single Tado programme for the Netherlands and Belgium.
@@ -141,6 +133,13 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['74978', 'SwitchBot'],
     ['79896', 'Proscenic'],
   ]),
+  // Awin publisher report, 8 December at 09:00.
+  ...applications('FR', [['131716', 'ECOVACS'], ['119535', 'SIHOO']], 'accepted'),
+  ...applications('FR', [['119845', 'Levoit']], 'refused'),
+  ...applications('ES', [['131249', 'Levoit'], ['125148', 'Cosori']], 'refused'),
+  ...applications('GB', [['119831', 'Cosori'], ['16860', 'Swan Products']], 'refused'),
+  ...applications('DE', [['30007', 'expert']], 'refused'),
+  ...applications('BE', [['12677', 'Vanden Borre']], 'refused'),
   // Home Nura's 12:10 Awin report on 7 December.
   ...applications('FR', [
     ['7735', 'Darty'],

@@ -91,6 +91,7 @@ const CORE_GUIDES: Readonly<Record<'us' | 'en' | 'fr', ChristmasGiftGuide>> = {
       { category: 'airfryers', name: 'Pour cuisiner à une ou deux personnes', line: 'Un panier simple est plus compact. Comparez surtout la surface du panier, les dégagements de la notice et le nettoyage.' },
       { category: 'multicuiseurs', name: 'Pour préparer plusieurs repas à la fois', line: 'Regardez la capacité utile de la cuve, l’espace nécessaire pour ouvrir le couvercle et le coût des joints de rechange.' },
       { category: 'aspirateurs-balais', name: 'Pour une maison avec des animaux', line: 'Cherchez une brosse démontable et des filtres faciles à trouver. Comparez l’autonomie avec la brosse motorisée.' },
+      { category: 'laveurs-vitres', name: 'Pour les grandes surfaces vitrées', line: 'Vérifiez les dimensions minimales de la vitre, la longueur du câble et la possibilité de fixer la sécurité selon la notice.' },
       { category: 'cameras-exterieur', name: 'Pour surveiller une entrée', line: 'Confirmez l’autorisation d’installer la caméra et la portée du Wi-Fi. Comptez le stockage ou l’abonnement dans le budget.' },
     ],
     budgetHeading: 'Choisir un plafond de dépense',

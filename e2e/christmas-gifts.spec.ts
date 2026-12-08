@@ -31,12 +31,13 @@ for (const { lang, topBudget, source } of LOCALES as readonly { lang: Lang; topB
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
     const recipients = page.locator('[data-gift-recipient]')
     const buttons = recipients.locator('a[data-aff-placement="gift_guide"]')
-    await expect(recipients).toHaveCount(7)
+    const recipientCount = lang === 'fr' ? 8 : 7
+    await expect(recipients).toHaveCount(recipientCount)
     for (const recipient of await recipients.all()) {
       await expect(recipient.locator('[data-gift-products] > li')).toHaveCount(3)
       await expect(recipient.locator('[data-amazon-disclosure]')).toBeVisible()
     }
-    await expect(buttons).toHaveCount(21)
+    await expect(buttons).toHaveCount(recipientCount * 3)
     const first = await buttons.first().boundingBox()
     expect(first && first.y >= 0 && first.y + first.height <= 844).toBe(true)
     const market = amazonMarket(lang)
@@ -59,10 +60,11 @@ for (const { lang, topBudget, source } of LOCALES as readonly { lang: Lang; topB
     await expect(page.locator(`main a[href="/${lang}/black-friday"]`)).toHaveCount(0)
     if (lang !== 'fr') await expect(page.locator('main')).not.toContainText('Voir chez')
     if (lang === 'it' || lang === 'fr') {
-      const brand = recipients.locator('a[data-aff-placement="brand_offer"]').first()
+      const advertiser = lang === 'it' ? '32299' : '103269'
+      const brand = recipients.locator(`a[data-aff-placement="brand_offer"][href*="awinmid=${advertiser}"]`).first()
       await expect(brand).toBeVisible()
       const offer = new URL((await brand.getAttribute('href'))!)
-      expect(offer.searchParams.get('awinmid')).toBe(lang === 'it' ? '32299' : '103269')
+      expect(offer.searchParams.get('awinmid')).toBe(advertiser)
       expect(offer.searchParams.get('clickref')).toMatch(new RegExp(`^homenura_${lang}_christmas-gifts_gift_guide_\\d+$`))
       if (lang === 'it') {
         await expect(brand).toContainText('Vedi su Ninja')
@@ -74,7 +76,14 @@ for (const { lang, topBudget, source } of LOCALES as readonly { lang: Lang; topB
       }
     }
     const categoryLinks = await page.locator('[data-gift-category-link]').evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href')!))
-    expect(categoryLinks).toHaveLength(7)
+    expect(categoryLinks).toHaveLength(recipientCount)
+    if (lang === 'fr') {
+      const winbot = recipients.locator('[data-gift-products] > li').filter({ hasText: 'Ecovacs Winbot W2 Omni' })
+      await expect(winbot.locator('a[data-aff-placement="gift_guide"]')).toHaveCount(1)
+      const offer = winbot.getByRole('link', { name: /Voir chez ECOVACS/ })
+      await expect(offer).toHaveAttribute('href', /awinmid=131716/)
+      await expect(offer).toHaveAttribute('rel', /sponsored nofollow/)
+    }
     for (const href of categoryLinks) expect((await page.request.get(href)).ok(), href).toBe(true)
   })
 }

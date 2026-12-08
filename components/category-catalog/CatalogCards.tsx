@@ -1,5 +1,6 @@
 'use client'
 
+import BrandOfferLink from '@/components/BrandOfferLink'
 import AmazonDatedPrice from '@/components/AmazonDatedPrice'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import { trackAffiliateClick } from '@/lib/analytics'
@@ -87,6 +88,7 @@ export default function CatalogCards({
                 {ui.button} →
               </a>)}
               <AmazonDatedPrice offer={entry.amazonOffer} />
+              {entry.url && <BrandOfferLink model={entry.name} lang={lang} position={i + 1} slot="category_catalog" ecovacsOnly />}
               <CoolblueOfferSlot offers={offers?.[entry.name]} model={entry.name} lang={lang} position={i + 1} slot="catalog" className="mt-3" />
             </div>
           </li>

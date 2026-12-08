@@ -63,6 +63,7 @@ function Actions({ page, pick, position, buyLabel, amazonOffer }: PickCardProps)
       <AmazonDatedPrice offer={amazonOffer} />
       <AffiliateLink
         href={amazonOffer?.href ?? marketPickUrl(pick, page.locale)}
+        amazonOffer={amazonOffer}
         manufacturerUrl={pick.manufacturerUrl}
         asin={amazonOffer?.asin ?? pick.asin ?? ''}
         productName={name}

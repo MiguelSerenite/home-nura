@@ -121,6 +121,7 @@ export default function QuickAnswer({
                   {pick.photo && <p className="mt-1 text-[11px] text-slate-500">{pick.photo.credit}</p>}
                 </div>
               </div>
+              <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} amazonOffer={pick.amazonOffer}>
               {!regionalOffers && pick.url && <a
                 href={pick.url}
                 target="_blank"
@@ -131,9 +132,9 @@ export default function QuickAnswer({
               >
                 {labels.button} →
               </a>}
+              </BrandOfferLink>
               </div>
               <AmazonDatedPrice offer={pick.amazonOffer} />
-              <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} />
               <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} slot="pick" className="mt-3" />
             </li>
           )
@@ -193,6 +194,7 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                 <p className="text-[15px] font-bold leading-snug text-slate-900 md:text-base">{pick.model}</p>
                 {pick.why && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-700 md:line-clamp-none">{pick.why}</p>}
                 {pick.photo && <p className="mt-1 hidden text-[11px] text-slate-500 md:block">{pick.photo.credit}</p>}
+                <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} amazonOffer={pick.amazonOffer}>
                 {pick.url && (<a
                   href={pick.url}
                   target="_blank"
@@ -203,8 +205,8 @@ function CompactQuickAnswer({ question, picks, lang, kicker, placement, location
                 >
                   {labels.button} →
                 </a>)}
+                </BrandOfferLink>
                 <AmazonDatedPrice offer={pick.amazonOffer} />
-                <BrandOfferLink model={pick.model} lang={lang} position={i + 1} slot={placement} />
                 <CoolblueOfferSlot offers={offers?.[pick.model]} model={pick.model} lang={lang} position={i + 1} slot="pick" className="mt-2" />
               </div>
             </li>

@@ -1,3 +1,4 @@
+import { affiliateMerchantName } from '@/lib/merchant-offers/types'
 import { NextResponse } from 'next/server'
 import { rateLimited, getClientIp } from '@/lib/rate-limit'
 import { affiliateTarget, articleSlugOf, conversionPlacement, MAX_CLICK_BODY_LENGTH, parseAffiliateClick } from '@/lib/affiliate-click'
@@ -63,7 +64,7 @@ export async function POST(request: Request) {
       surface: click.surface,
       model: click.model,
       store: click.store,
-      ...(click.placement === 'brand_offer' ? { merchant: click.store } : {}),
+      ...(click.placement === 'brand_offer' ? { merchant: affiliateMerchantName(click.store) } : {}),
       targetStore: affiliateTarget(click.store, click.tag)?.store ?? click.store,
       country: country && /^[A-Z]{2}$/.test(country) ? country : null,
       tag: click.tag,

@@ -49,6 +49,7 @@ export default async function ProductCard({ name, priceNumeric, visual, affiliat
         </h3>
         <AffiliateLink
           href={amazonOffer?.href ?? affiliateLink}
+          amazonOffer={amazonOffer}
           asin={amazonOffer?.asin ?? asin}
           productName={name}
           priceNumeric={priceNumeric}

@@ -1,3 +1,4 @@
+import { affiliateMerchantName } from '@/lib/merchant-offers/types'
 /**
  * Provider-agnostic analytics wrapper.
  *
@@ -205,7 +206,7 @@ export function trackAffiliateClick(input: {
     surface: input.surface,
     lang: input.lang,
     market: target?.market ?? market.market,
-    merchant: store,
+    merchant: affiliateMerchantName(store),
     store: target?.store ?? store,
     country: country && /^[A-Z]{2}$/.test(country) ? country : undefined,
   })

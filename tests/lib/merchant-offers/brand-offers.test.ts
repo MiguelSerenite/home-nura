@@ -60,3 +60,20 @@ describe('brand offers', () => {
     expect(brandOfferFor('Ninja Foodi MAX SmartLid OL750EU', 'it', '/it/christmas-gifts')?.destination).toMatch(/\/OL750EU\.html$/)
   })
 })
+
+it('links the exact ECOVACS French model and keeps the advertiser and placement in the brand click', () => {
+  const path = '/fr/blog/comparatif-robot-aspirateur-laveur'
+  const model = 'Ecovacs Deebot X8 Pro Omni'
+  const offer = brandOfferFor(model, 'fr', path, undefined, 'bottom-model_2')!
+  expect(offer.button).toBe('Voir chez ECOVACS')
+  expect(offer.destination).toBe('https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-x8-pro-omni')
+  expect(Object.fromEntries(new URL(offer.url).searchParams)).toEqual({
+    awinmid: '131716', awinaffid: '1255925', clickref: awinClickref('fr', path, 'bottom-model_2'), ued: offer.destination,
+  })
+  expect(parseAffiliateClick({
+    path, model, lang: 'fr', placement: 'brand_offer', store: merchantStoreOf(offer.url), tag: tagOf(offer.url),
+  })).toMatchObject({ market: 'fr', store: 'ecovacs.com', tag: 'awin-1255925' })
+  expect(brandOfferFor('Ecovacs T50 Pro Omni Gen3', 'fr', path)).toBeNull()
+  expect(brandOfferFor('Ecovacs Deebot X2 Omni', 'fr', path)).toBeNull()
+  expect(brandOfferFor(model, 'it', '/it/blog/robots')).toBeNull()
+})

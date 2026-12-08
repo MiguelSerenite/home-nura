@@ -75,6 +75,7 @@ export default function ArticleModelLinks({
               )}
               <span className="text-sm font-semibold text-slate-900">{model.name}</span>
             </span>
+            <BrandOfferLink model={model.name} lang={lang} position={i + 1} slot={isBottom ? 'bottom-model' : 'mid-model'} amazonOffer={model.amazonOffer}>
             {model.url && (<a
               href={model.url}
               target="_blank"
@@ -96,8 +97,8 @@ export default function ArticleModelLinks({
             >
               {labels.button} →
             </a>)}
+            </BrandOfferLink>
             <AmazonDatedPrice offer={model.amazonOffer} />
-            <BrandOfferLink model={model.name} lang={lang} position={i + 1} slot={isBottom ? 'bottom-model' : 'mid-model'} />
           </li>
         ))}
       </ul>

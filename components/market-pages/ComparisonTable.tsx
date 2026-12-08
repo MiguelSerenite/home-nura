@@ -9,6 +9,7 @@ import { findPick, pickId, pickName } from '@/lib/pick-names'
 function BuyButton({ page, pick, position, buyLabel, offer }: { page: MarketPage; pick: MarketPagePick; position: number; buyLabel: string; offer?: DatedAmazonOffer }) {
   return (
     <TableBuyButton
+      amazonOffer={offer}
       href={offer?.href ?? marketPickUrl(pick, page.locale)}
       asin={offer?.asin ?? pick.asin ?? ''}
       name={pickName(pick)}
