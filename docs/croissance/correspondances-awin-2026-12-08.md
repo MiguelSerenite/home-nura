@@ -1,6 +1,6 @@
 # Correspondance Awin par édition du 8 décembre 2026
 
-Les 83 candidatures ci-dessous sont en attente. L’édition `en` correspond au Royaume-Uni et `sv` à la Suède. Les modèles repérés viennent du catalogue ou des sélections de la langue concernée. Ils servent de requêtes de rapprochement dans le futur flux de l’annonceur. Leur présence chez ce marchand reste à confirmer.
+Les 80 candidatures ci-dessous sont en attente. L’édition `en` correspond au Royaume-Uni et `sv` à la Suède. Les modèles repérés viennent du catalogue ou des sélections de la langue concernée. Ils servent de requêtes de rapprochement dans le futur flux de l’annonceur. Leur présence chez ce marchand reste à confirmer.
 
 Après le passage à `joined`, relever les identifiants des flux de cet annonceur et du marché considéré dans la liste Create-a-Feed, puis rechercher le GTIN ou la référence fabricant complète avec la marque. Utiliser `sameAwinProduct` dans `lib/merchant-offers/awin-product-scopes.ts` pour comparer les identifiants. Conserver les suffixes de région et les variantes. Rejeter les identifiants contradictoires. Pour une enseigne multimarque, traiter les références existantes de l’édition par GTIN ou référence fabricant. Les familles seules servent à réduire la recherche. Un lien exige ensuite un domaine et une fiche produit vérifiés. [Documentation des flux Awin](https://help.awin.com/developers/docs/downloading-a-list-of-your-product-feeds)
 
@@ -28,7 +28,6 @@ Après le passage à `joined`, relever les identifiants des flux de cet annonceu
 | 72227 | JBL | Hors catalogue actuel | — |
 | 129491 | DREO | chauffages-appoint, ventilateurs, purificateurs-air, humidificateurs | Dreo Atom 316 · Dreo Smart Humidificateur Top Fill 4 L |
 | 131754 | Coway | purificateurs-air | — |
-| 127985 | Conrad | catalogue local multimarque | De’Longhi Magnifica S · Roborock Qrevo S Pro · Dreo Atom 316 |
 
 ## Édition en
 
@@ -63,7 +62,6 @@ Après le passage à `joined`, relever les identifiants des flux de cet annonceu
 | 80048 | Narwal | aspirateurs-robots, aspirateurs-laveurs | — |
 | 13633 | Nespresso | cafetieres | — |
 | 14815 | Samsung | frigos-connectes, lave-linge-connectes, aspirateurs-balais, aspirateurs-robots, hubs-domotique | — |
-| 11792 | Tchibo | catalogue local multimarque | De’Longhi Magnifica S · Roborock Qrevo S Pro · Dreo Atom 316 |
 | 42784 | WMF | cafetieres, blenders, balances, robots-multifonctions | — |
 | 14525 | Zwilling | blenders, balances, sous-vide | — |
 | 11657 | cyberport | catalogue local multimarque | De’Longhi Magnifica S · Roborock Qrevo S Pro · Dreo Atom 316 |
@@ -89,7 +87,6 @@ Après le passage à `joined`, relever les identifiants des flux de cet annonceu
 
 | ID | Marchand | Périmètre du rapprochement | Modèles Home Nura à rechercher |
 |---:|---|---|---|
-| 21198 | Emma | Hors catalogue actuel | — |
 | 116027 | LG | frigos-connectes, lave-linge-connectes, aspirateurs-balais, climatiseurs-mobiles | — |
 | 82873 | Narwal | aspirateurs-robots, aspirateurs-laveurs | — |
 | 24941 | Nespresso | cafetieres | — |

@@ -28,4 +28,8 @@ Le rang principal exige un programme accepté, une référence exacte, un stock 
 | DREO, Coway | Ventilateurs, chauffage d’appoint et purificateurs selon les gammes réelles |
 | Mibro FR | Appareils connectés, seulement sur référence et marché identiques |
 
-Le second relevé du 8 décembre ajoute 83 candidatures en attente sur dix éditions, ainsi que Mibro FR et Ici Présent FR au statut `joined`. La [correspondance par annonceur, édition et modèles](correspondances-awin-2026-12-08.md) distingue les références Home Nura à rechercher des offres confirmées.
+Le second relevé du 8 décembre laisse 80 candidatures de ce lot en attente sur dix éditions, ainsi que Mibro FR et Ici Présent FR au statut `joined`. La [correspondance par annonceur, édition et modèles](correspondances-awin-2026-12-08.md) distingue les références Home Nura à rechercher des offres confirmées.
+
+Le relevé du 8 décembre à 15 h 55 confirme Emma IT (21198, EPC réseau 0,23 €) et Lunzo DE (69786, EPC réseau 0,02 €). Les fiches Emma One (EMAON160190CAC) et Emma Original (EMAHE160190AAE), toutes deux en 160 × 190 cm, ont été ouvertes sur le site Emma et permettaient de sélectionner l'achat. Le prix et la priorité du bouton dépendent du flux Awin, du stock et d'un relevé de moins de 24 h. Une offre Amazon exige une preuve pour la même référence.
+Lunzo est accepté. Un bouton secondaire reste soumis à la correspondance exacte du produit et à une absence vérifiée de ce produit sur Amazon.de. Aucun produit du catalogue allemand ne remplit ces conditions dans ce relevé.
+Tchibo DE (11792) et Conrad FR (127985) sont refusés.

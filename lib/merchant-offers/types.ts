@@ -27,6 +27,7 @@ export const AWIN_LINK_HOSTS: readonly string[] = ['www.awin1.com', 'awin1.com']
 export const BRAND_PROGRAMMES = {
   it: { locale: 'it', advertiserId: '32299', store: 'sharkninja.it', host: 'www.sharkninja.it', brand: 'Ninja' },
   fr: { locale: 'fr', advertiserId: '103269', store: 'fr.eufy.com', host: 'fr.eufy.com', brand: 'eufy' },
+  emmaIt: { locale: 'it', advertiserId: '21198', store: 'emma-materasso.it', host: 'www.emma-materasso.it', brand: 'Emma' },
   ecovacsFr: { locale: 'fr', advertiserId: '131716', store: 'ecovacs.com', host: 'www.ecovacs.com', brand: 'ECOVACS' },
 } as const
 
@@ -45,6 +46,7 @@ export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
   [ICI_PRESENT_PROGRAMME.advertiserId]: ICI_PRESENT_PROGRAMME.store,
   [BRAND_PROGRAMMES.it.advertiserId]: BRAND_PROGRAMMES.it.store,
   [BRAND_PROGRAMMES.fr.advertiserId]: BRAND_PROGRAMMES.fr.store,
+  [BRAND_PROGRAMMES.emmaIt.advertiserId]: BRAND_PROGRAMMES.emmaIt.store,
   [BRAND_PROGRAMMES.ecovacsFr.advertiserId]: BRAND_PROGRAMMES.ecovacsFr.store,
 }
 
@@ -56,6 +58,7 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   [ICI_PRESENT_PROGRAMME.store]: ['fr'],
   [BRAND_PROGRAMMES.it.store]: ['it'],
   [BRAND_PROGRAMMES.fr.store]: ['fr'],
+  [BRAND_PROGRAMMES.emmaIt.store]: ['it'],
   [BRAND_PROGRAMMES.ecovacsFr.store]: ['fr'],
 }
 

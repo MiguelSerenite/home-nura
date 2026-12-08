@@ -17,6 +17,7 @@ import {
 import { hubModifiedIso } from '@/lib/catalog/answer-first'
 import { BLACK_FRIDAY_CATEGORIES, blackFridayLocales, blackFridayPath } from '@/lib/black-friday'
 import { FLOOR_CARE_HUB_PATH, FLOOR_CARE_MARKETS, FLOOR_CARE_PATHS, FLOOR_CARE_UPDATED_ISO } from '@/lib/floor-care/config'
+import { EMMA_GUIDE_PATH, EMMA_REVIEW_DATE } from '@/lib/merchant-offers/emma-it'
 import { getMarketPages } from '@/lib/market-pages/data'
 import {
   airfryerCatalogImages,
@@ -250,6 +251,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ),
     )
   }
+
+  entries.push(...localized(EMMA_GUIDE_PATH, ['it'], {
+    lastModified: new Date(EMMA_REVIEW_DATE), changeFrequency: 'monthly', priority: 0.6,
+  }, undefined, { xDefault: false }))
 
   entries.push(...localized(CHRISTMAS_PATH, CHRISTMAS_LOCALES, {
     lastModified: new Date(CHRISTMAS_REVIEW_DATE), changeFrequency: 'weekly', priority: 0.7,

@@ -15,7 +15,10 @@ function officialProductPath(value: string, host: string, paths: ReadonlySet<str
   try {
     const url = new URL(value)
     if (url.protocol !== 'https:' || url.username || url.password || url.port) return null
-    if (url.hostname.replace(/^www\./, '') === host.replace(/^www\./, '') && paths.has(url.pathname)) return url.pathname
+    if (url.hostname.replace(/^www\./, '') === host.replace(/^www\./, '')) {
+      if (paths.has(url.pathname)) return url.pathname
+      if (host === BRAND_PROGRAMMES.emmaIt.host && paths.has(url.pathname + '/')) return url.pathname + '/'
+    }
     // eufy's French store moved to /eu-fr; its product reference is still in the path.
     if (host === 'fr.eufy.com' && url.hostname === 'www.eufy.com' && url.pathname.startsWith('/eu-fr/')) {
       const path = url.pathname.slice('/eu-fr'.length)

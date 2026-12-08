@@ -139,6 +139,11 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.map(([id, name]) => [id, name])),
   ),
   ...applications('FR', [['131783', 'Mibro'], ['15685', 'Ici Present']], 'joined'),
+  // Awin publisher report, 8 December at 15:55.
+  ...applications('IT', [['21198', 'Emma']], 'joined'),
+  ...applications('DE', [['69786', 'Lunzo']], 'joined'),
+  ...applications('DE', [['11792', 'Tchibo']], 'refused'),
+  ...applications('FR', [['127985', 'Conrad']], 'refused'),
   // Awin publisher report, 8 December at 09:00.
   ...applications('FR', [['131716', 'ECOVACS'], ['119535', 'SIHOO']], 'joined'),
   ...applications('FR', [['119845', 'Levoit']], 'refused'),

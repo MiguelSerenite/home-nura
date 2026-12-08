@@ -1,5 +1,6 @@
 import type { Lang } from '@/lib/i18n'
 import { awinDeepLinkFor } from './awin-deep-link'
+import { EMMA_MATTRESSES } from './emma-it'
 import { BRAND_PROGRAMMES } from './types'
 
 type BrandProgramme = keyof typeof BRAND_PROGRAMMES
@@ -55,6 +56,7 @@ const PRODUCTS: Record<BrandProgramme, readonly Product[]> = {
     { path: '/products/t81703w1', names: ['eufy SoloCam S340'] },
     { path: '/products/t88923w1', names: ['eufyCam S3 Pro'], variant: 'kit de 2 caméras avec HomeBase' },
   ],
+  emmaIt: EMMA_MATTRESSES.map(({ name, path }) => ({ path, names: [name] })),
   // Official French product pages checked on 8 December 2026.
   ecovacsFr: [
     { path: '/fr/shop/deebot-robotic-vacuum-cleaner/deebot-x8-pro-omni', names: ['Ecovacs Deebot X8 Pro Omni', 'Ecovacs X8 Pro Omni', 'Deebot X8 Pro Omni'] },

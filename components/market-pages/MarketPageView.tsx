@@ -1,3 +1,4 @@
+import EmmaMattresses from '@/components/market-pages/EmmaMattresses'
 import FaqSection from '@/components/FaqSection'
 import Navbar from '@/components/Navbar'
 import { SiteFooter } from '@/components/ui'
@@ -38,6 +39,7 @@ export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers 
         <ComparisonTable page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} />
         <Ranking page={page} />
         <Sections page={page} />
+        {page.locale === 'it' && page.slug === 'scaldasonno-coperta-elettrica' && <EmmaMattresses />}
         <IndependentTesters page={page} />
         {page.faq.length > 0 && (
           <div id="faq" className="scroll-mt-24">

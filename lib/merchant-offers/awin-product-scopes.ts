@@ -52,7 +52,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
     ['72227', 'JBL', 'hors-catalogue'],
     ['129491', 'DREO', 'dreo'],
     ['131754', 'Coway', 'coway'],
-    ['127985', 'Conrad', 'multimarque'],
   ],
   GB: [
     ['74734', 'Appliances Direct', 'electromenager'],
@@ -81,7 +80,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
     ['80048', 'Narwal', 'narwal'],
     ['13633', 'Nespresso', 'nespresso'],
     ['14815', 'Samsung', 'samsung'],
-    ['11792', 'Tchibo', 'multimarque'],
     ['42784', 'WMF', 'wmf'],
     ['14525', 'Zwilling', 'zwilling'],
     ['11657', 'cyberport', 'multimarque'],
@@ -101,7 +99,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
     ['26720', 'AEG', 'aeg'],
   ],
   IT: [
-    ['21198', 'Emma', 'hors-catalogue'],
     ['116027', 'LG', 'lg'],
     ['82873', 'Narwal', 'narwal'],
     ['24941', 'Nespresso', 'nespresso'],
