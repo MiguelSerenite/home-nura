@@ -8,7 +8,7 @@ const now = Date.parse('2026-12-08T17:00:00Z')
 const header = 'merchant_product_id,product_name,merchant_deep_link,merchant_image_url,display_price,currency,stock_status'
 const row = [
   doors.sku, 'Arlo Essential 2K Wireless Video Doorbell', doors.destination,
-  'https://www.arlo.com/example.png', '£99.90', 'GBP', 'Out of stock',
+  'https://www.arlo.com/content/dam/arlo/example.png', '£99.90', 'GBP', 'Out of stock',
 ].join(',')
 
 describe('Arlo UK affiliate offers', () => {
@@ -29,7 +29,7 @@ describe('Arlo UK affiliate offers', () => {
     expect(arloFeedProducts(header + '\n' + row, importAt, now).get(doors.sku)).toEqual({
       name: doors.name,
       checkedAt: '2026-12-08T12:00:00.000Z',
-      image: 'https://www.arlo.com/example.png',
+      image: 'https://www.arlo.com/content/dam/arlo/example.png',
       price: '£99.90',
       availability: 'Out of stock',
     })

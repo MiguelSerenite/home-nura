@@ -2,7 +2,7 @@ import 'server-only'
 
 import { gunzipSync } from 'node:zlib'
 import { connection } from 'next/server'
-import { ARLO_UK_MODELS, ARLO_UK_PROGRAMME } from './arlo-uk'
+import { ARLO_UK_IMAGE_SOURCE, ARLO_UK_MODELS, ARLO_UK_PROGRAMME } from './arlo-uk'
 import { parseCsvRecords } from './csv'
 import { createAFeedUrl, feedListUrl, parseFeedDate, parseFeedList } from './feed'
 import { freshMerchantDate } from './priority'
@@ -44,7 +44,7 @@ export function arloFeedProducts(csv: string, lastImported: string | null, now: 
     products.set(model.sku, {
       name: row.product_name,
       checkedAt,
-      image: image?.href,
+      image: image?.href.startsWith(ARLO_UK_IMAGE_SOURCE) ? image.href : undefined,
       price: row.display_price || (/^\d+(?:\.\d{1,2})?$/.test(row.search_price ?? '') ? row.search_price + ' GBP' : undefined),
       availability: row.stock_status || ({
         '1': 'In stock', 'yes': 'In stock', 'true': 'In stock',

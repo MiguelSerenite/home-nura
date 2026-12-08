@@ -1,4 +1,5 @@
 export const ARLO_UK_PROGRAMME = { advertiserId: '122884', store: 'arlo.com' } as const
+export const ARLO_UK_IMAGE_SOURCE = 'https://www.arlo.com/content/dam/arlo/'
 
 export const ARLO_UK_MODELS = [
   {

@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test'
 import { LANGUAGES } from '../lib/i18n'
-import { ARLO_UK_MODELS } from '../lib/merchant-offers/arlo-uk'
+import { ARLO_UK_IMAGE_SOURCE, ARLO_UK_MODELS } from '../lib/merchant-offers/arlo-uk'
 
 for (const model of ARLO_UK_MODELS) {
   test(`Arlo ${model.sku} points to its official product on the UK category alone`, async ({ page }) => {
     const path = '/securite-maison/' + model.category
-    await page.goto('/en' + path)
+    const ukResponse = await page.goto('/en' + path)
+    expect(ukResponse?.headers()['content-security-policy']).toContain(ARLO_UK_IMAGE_SOURCE)
     const link = page.locator('a[href*="awinmid=122884"]')
     await expect(link).toHaveCount(1)
     await expect(link).toHaveAttribute('rel', 'sponsored nofollow')
@@ -21,6 +22,7 @@ for (const model of ARLO_UK_MODELS) {
     for (const lang of LANGUAGES.filter((value) => value !== 'en')) {
       const response = await page.request.get('/' + lang + path)
       expect(response.ok()).toBe(true)
+      expect(response.headers()['content-security-policy']).not.toContain(ARLO_UK_IMAGE_SOURCE)
       expect(await response.text()).not.toContain('awinmid=122884')
     }
   })
