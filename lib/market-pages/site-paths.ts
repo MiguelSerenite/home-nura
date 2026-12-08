@@ -25,6 +25,7 @@ import {
 import { FLOOR_CARE_GUIDES, FLOOR_CARE_LABELS, FLOOR_CARE_MARKETS, floorCarePath } from '@/lib/floor-care/config'
 import type { Lang } from '@/lib/i18n'
 import { SMART_KITCHEN_CATEGORIES } from '@/lib/smart-kitchen-products'
+import { EMMA_GUIDE_PATH } from '@/lib/merchant-offers/emma-it'
 import { MARKET_PAGE_UI } from './ui'
 
 /** Pages every locale serves that a related link may not name. */
@@ -75,6 +76,7 @@ function sharedPages(lang: Lang): [string, string | null][] {
     [blackFridayPath(), 'Black Friday'],
     ...getBlackFridayPages(lang).map((page): [string, string] => [page.path, page.copy.name]),
     // Gift guides: one locale each (Sinterklaas, Boxing Day, Reyes).
+    ...(lang === 'it' ? [[EMMA_GUIDE_PATH, 'Materassi Emma One e Original'] as [string, string]] : []),
     ...giftGuidesFor(lang).map((guide): [string, string] => [giftGuidePath(guide), guide.label]),
     ...((CHRISTMAS_LOCALES as readonly Lang[]).includes(lang) ? [[CHRISTMAS_PATH, null] as [string, null]] : []),
     ...((CHRISTMAS_PARENTS_LOCALES as readonly Lang[]).includes(lang) ? [[CHRISTMAS_PARENTS_PATH, null] as [string, null]] : []),

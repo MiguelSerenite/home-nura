@@ -1,3 +1,5 @@
+import { EMMA_GUIDE_PATH, EMMA_GUIDE_SLUG } from './merchant-offers/emma-it'
+
 /**
  * i18n — single source of truth for language handling.
  *
@@ -108,6 +110,7 @@ export const CHRISTMAS_PARENTS_LOCALES = ['fr', 'it', 'en'] as const satisfies r
  */
 export const LOCALE_LIMITED_SECTIONS: ReadonlyArray<{ readonly prefix: string; readonly langs: readonly Lang[]; readonly fallback: string }> = [
   { prefix: '/guides/floor-care', langs: ['us', 'ca'], fallback: '/entretien-maison' },
+  { prefix: EMMA_GUIDE_PATH, langs: ['it'], fallback: '/confort-air' },
   // Category hubs indexed in some markets only (lib/catalog `indexableIn`):
   // elsewhere, the section hub. Kept in step by tests/lib/catalog/categories.test.ts.
   { prefix: '/cuisine-connectee/robots-multifonctions', langs: ['fr', 'de', 'es', 'it', 'pl'], fallback: '/cuisine-connectee' },
@@ -137,12 +140,12 @@ export const LOCALE_LIMITED_SECTIONS: ReadonlyArray<{ readonly prefix: string; r
 ]
 
 /**
- * Static guide routes every locale serves (app/[lang]/guides/{slug}).
+ * Static guide routes (app/[lang]/guides/{slug}), including locale-limited guides.
  * Any other /guides/{slug} is a market page (lib/market-pages), which
  * exists in one locale only; tests/lib/market-pages/routes.test.ts keeps
  * this list in step with the app directory.
  */
-export const SHARED_GUIDE_SLUGS = ['acheteur', 'airfryer-vs-four', 'airfryers', 'cuisine-connectee', 'floor-care', 'probleme'] as const
+export const SHARED_GUIDE_SLUGS = ['acheteur', 'airfryer-vs-four', 'airfryers', 'cuisine-connectee', 'floor-care', EMMA_GUIDE_SLUG, 'probleme'] as const
 
 /** Sections whose every page exists in one locale only: market duels and news. */
 export const SINGLE_LOCALE_SECTIONS = ['/vs', '/news'] as const
@@ -181,6 +184,7 @@ export interface SwitchContext {
 /** Reason announced when a locale-limited section falls back to its stand-in page. */
 const FALLBACK_REASONS: Readonly<Record<string, SwitchReason>> = {
   '/entretien-maison': 'cleaning',
+  '/confort-air': 'market',
   '/black-friday': 'black-friday',
   '/christmas-gifts': 'market',
 }

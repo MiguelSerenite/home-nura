@@ -1,4 +1,5 @@
-export const EMMA_GUIDE_PATH = '/guides/materassi-emma'
+export const EMMA_GUIDE_SLUG = 'materassi-emma'
+export const EMMA_GUIDE_PATH = '/guides/' + EMMA_GUIDE_SLUG
 export const IT_HEATED_BEDDING_PATH = '/it/guides/scaldasonno-coperta-elettrica'
 export const EMMA_REVIEW_DATE = '2026-12-08'
 
