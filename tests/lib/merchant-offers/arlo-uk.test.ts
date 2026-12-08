@@ -28,10 +28,13 @@ describe('Arlo UK affiliate offers', () => {
     const importAt = '2026-12-08 12:00:00'
     expect(arloFeedProducts(header + '\n' + row, importAt, now).get(doors.sku)).toEqual({
       name: doors.name,
+      checkedAt: '2026-12-08T12:00:00.000Z',
       image: 'https://www.arlo.com/example.png',
       price: '£99.90',
       availability: 'Out of stock',
     })
+    const stockFlag = header.replace('stock_status', 'in_stock') + '\n' + row.replace('Out of stock', '1')
+    expect(arloFeedProducts(stockFlag, importAt, now).get(doors.sku)?.availability).toBe('In stock')
     expect(arloFeedProducts(header + '\n' + row, '2026-12-07 17:00:00', now).size).toBe(0)
     expect(arloFeedProducts(header + '\n' + row.replace('-100EUS', '-200EUS'), importAt, now).size).toBe(0)
     expect(arloFeedProducts(header + '\n' + row.replace('GBP', 'EUR'), importAt, now).size).toBe(0)

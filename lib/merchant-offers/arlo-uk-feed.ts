@@ -7,11 +7,12 @@ import { parseCsvRecords } from './csv'
 import { createAFeedUrl, feedListUrl, parseFeedDate, parseFeedList } from './feed'
 import { freshMerchantDate } from './priority'
 
-const COLUMNS = ['merchant_product_id', 'mpn', 'product_name', 'merchant_deep_link', 'merchant_image_url', 'display_price', 'search_price', 'currency', 'stock_status', 'last_updated']
+const COLUMNS = ['merchant_product_id', 'mpn', 'product_name', 'merchant_deep_link', 'merchant_image_url', 'display_price', 'search_price', 'currency', 'stock_status', 'in_stock', 'last_updated']
 const AWIN_FETCH = { next: { revalidate: 6 * 60 * 60 }, redirect: 'error' } as const
 
 export interface ArloFeedProduct {
   name: string
+  checkedAt: string
   image?: string
   price?: string
   availability?: string
@@ -36,14 +37,20 @@ export function arloFeedProducts(csv: string, lastImported: string | null, now: 
     const productUrl = httpsUrl(row.merchant_deep_link ?? '')
     if (!productUrl || !/^(?:[^.]+\.)*arlo\.com$/.test(productUrl.hostname) ||
         productUrl.pathname.replace(/\/$/, '') !== new URL(model.destination).pathname) continue
-    if (!freshMerchantDate(importedAt ?? parseFeedDate(row.last_updated ?? '') ?? undefined, now)) continue
+    const checkedAt = importedAt ?? parseFeedDate(row.last_updated ?? '')
+    if (!checkedAt || !freshMerchantDate(checkedAt, now)) continue
     if (products.has(model.sku)) duplicates.add(model.sku)
     const image = httpsUrl(row.merchant_image_url ?? '')
     products.set(model.sku, {
       name: row.product_name,
+      checkedAt,
       image: image?.href,
       price: row.display_price || (/^\d+(?:\.\d{1,2})?$/.test(row.search_price ?? '') ? row.search_price + ' GBP' : undefined),
-      availability: row.stock_status || undefined,
+      availability: row.stock_status || ({
+        '1': 'In stock', 'yes': 'In stock', 'true': 'In stock',
+        '0': 'Out of stock', 'no': 'Out of stock', 'false': 'Out of stock',
+        'in stock': 'In stock', 'out of stock': 'Out of stock',
+      } as Record<string, string>)[row.in_stock?.toLowerCase()],
     })
   }
   for (const sku of duplicates) products.delete(sku)
@@ -78,8 +85,9 @@ export async function getArloUkFeed() {
         const csv = (data[0] === 0x1f && data[1] === 0x8b ? gunzipSync(data) : data).toString('utf8')
         for (const [sku, product] of arloFeedProducts(csv, entry.lastImported, Date.now())) {
           const prior = products.get(sku)
-          if (prior && JSON.stringify(prior) !== JSON.stringify(product)) conflicts.add(sku)
-          products.set(sku, product)
+          if (prior && (prior.name !== product.name || prior.image !== product.image ||
+            prior.price !== product.price || prior.availability !== product.availability)) conflicts.add(sku)
+          if (!prior || prior.checkedAt < product.checkedAt) products.set(sku, product)
         }
       } catch {
         // Keep the checked merchant link available when a feed cannot be read.
