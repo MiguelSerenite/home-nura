@@ -33,6 +33,7 @@ export interface UkAwinProgramme {
   advertiserId: string
   imageSources: readonly string[]
   locale?: 'en' | 'de' | 'nl' | 'fr'
+  feedId?: string
   currency?: 'GBP' | 'EUR'
   match: (row: FeedRow) => string | undefined
 }
@@ -90,7 +91,9 @@ export async function getUkAwinOffers(programme: UkAwinProgramme, requestTimeRen
       console.info('[uk-awin] programme', programme.advertiserId, 'feed list HTTP', list.status)
       return new Map<string, UkAwinProduct>()
     }
-    const feeds = parseFeedList(await list.text()).filter(({ advertiserId }) => advertiserId === programme.advertiserId)
+    const feeds = parseFeedList(await list.text()).filter(({ advertiserId, feedId }) =>
+      advertiserId === programme.advertiserId && (!programme.feedId || programme.feedId === feedId),
+    )
     const products = new Map<string, UkAwinProduct>()
     const conflicts = new Set<string>()
     for (const entry of feeds.slice(0, 3)) {

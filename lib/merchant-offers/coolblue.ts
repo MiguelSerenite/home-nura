@@ -161,7 +161,7 @@ export async function coolblueOfferFor(query: ModelQuery, merchantId: MerchantId
   const loaded = await feeds(merchant)
   if (!loaded) return null
   const product = matchProduct(loaded.index, query)
-  return product ? toOffer(merchant, product, loaded.fetchedAt) : null
+  return product ? toOffer(merchant, product, loaded.fetchedAt, Boolean(query.ean && product.ean === query.ean)) : null
 }
 
 const asRef = (model: string | ModelRef): ModelRef => (typeof model === 'string' ? { name: model } : model)

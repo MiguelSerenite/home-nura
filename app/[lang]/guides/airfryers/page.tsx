@@ -1,3 +1,4 @@
+import GermanCoolblueSelection from '@/components/GermanCoolblueSelection'
 import GermanPurchaseChecks from '@/components/GermanPurchaseChecks'
 import DecemberFeedOfferCards from '@/components/DecemberFeedOfferCards'
 import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
@@ -1048,6 +1049,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
       {lang === 'de' && <DecemberFeedOfferCards programme="cosoriDe" page="/de/guides/airfryers" exclude={products.map(({ title }) => title)} />}
 
       {lang === 'de' && <GermanPurchaseChecks category="airfryers" />}
+
+      {lang === 'de' && <GermanCoolblueSelection category="airfryers" exclude={products.map(({ title }) => title)} />}
 
       {/* Comparison Table */}
       <section className="max-w-7xl mx-auto px-4 py-20">

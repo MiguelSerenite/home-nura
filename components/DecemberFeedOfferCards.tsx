@@ -57,7 +57,7 @@ async function VerifiedOfferCards({ programme, page, exclude }: {
     const path = decemberProductPath(product)
     const productData = feed[path]
     if (exclude.some((name) => product.names.some((alias) => alias === name)) || !tips[index] ||
-        !productData?.price || productData.stock !== 'in' || !freshMerchantDate(productData.checkedAt, Date.now()) ||
+        !productData?.price || productData.stock !== 'in' || !freshMerchantDate(productData.checkedAt) ||
         !parsePrice(productData.price)) return []
     const href = awinDeepLinkFor(merchant.advertiserId, merchant.locale, page,
       location === 'gift_guide' ? 'gift_secondary' : 'brand_offer_' + (index + 1), new URL('https://' + merchant.host + path))

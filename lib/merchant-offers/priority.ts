@@ -1,7 +1,7 @@
 /** A confirmed Awin offer needs a fresh, positively dated price and stock signal. */
 export const MERCHANT_OFFER_MAX_AGE = 24 * 60 * 60 * 1000
 
-export function freshMerchantDate(checkedAt: string | undefined, now: number): boolean {
+export function freshMerchantDate(checkedAt: string | undefined, now = Date.now()): boolean {
   const age = now - Date.parse(checkedAt ?? '')
   return age >= 0 && age < MERCHANT_OFFER_MAX_AGE
 }
