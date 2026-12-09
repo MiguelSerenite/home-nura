@@ -44,7 +44,7 @@ function brandPrices(advertiser: string) {
   const cached = priceRequests.get(advertiser)
   if (cached && cached.expiresAt > now) return cached.promise
   const path = advertiser === BRAND_PROGRAMMES.ecovacsFr.advertiserId ? '/ecovacs' : '/brand/' + advertiser
-  const promise = fetch('/api/merchant-offers' + path).then(async (response) =>
+  const promise: Promise<PriceMap> = fetch('/api/merchant-offers' + path).then(async (response) =>
     response.ok ? await response.json() as PriceMap : {},
   ).catch(() => ({}))
   priceRequests.set(advertiser, { expiresAt: now + 5 * 60 * 1000, promise })
@@ -83,8 +83,8 @@ function OfferButton({ offer, model, lang, position, placement, price, item, pri
           : 'inline-flex min-h-11 items-center rounded-full border border-slate-400 px-4 py-1 text-sm font-bold text-slate-900 hover:bg-slate-100'}
       >{offer.button}</a>
       {item && (item.price || item.availability) && (
-        <p data-merchant-feed-price={item.price ? true : undefined} className="text-xs text-slate-700">
-          {item.price && <strong>{item.price}</strong>} {item.availability}{' · '}
+        <p data-merchant-feed-price={item.price && !item.source ? true : undefined} data-merchant-price-source={item.source} className="text-xs text-slate-700">
+          {item.price && <strong>{item.price}</strong>} {item.availability}{item.source === 'narwal-website' ? ' chez Narwal, relevé le ' : ' · '}
           <time dateTime={item.checkedAt}>{date.format(new Date(item.checkedAt))}</time>
         </p>
       )}
@@ -99,16 +99,21 @@ function OfferButton({ offer, model, lang, position, placement, price, item, pri
   )
 }
 
-function PurchaseOptions({ offer, model, lang, position, placement, coolblue, children }: {
+function PurchaseOptions({ offer, model, lang, position, placement, coolblue, initialStock, children }: {
   offer: Offer | null
   model: string
   lang: string
   position?: number
   placement: string
   coolblue?: readonly CoolblueOffer[]
+  initialStock?: { observedAt: number; product?: UkAwinProduct }
   children?: ReactNode
 }) {
-  const [snapshot, setSnapshot] = useState<{ now: number; country: string | null; prices: PriceMap }>()
+  const destination = offer && new URL(offer.destination)
+  const path = destination ? destination.pathname + destination.search : ''
+  const [snapshot, setSnapshot] = useState<{ now: number; country: string | null; prices: PriceMap } | undefined>(
+    initialStock && { now: initialStock.observedAt, country: null, prices: initialStock.product ? { [path]: initialStock.product } : {} },
+  )
   const advertiser = offer?.advertiserId
   const onlyCountry = offer?.country
   useEffect(() => {
@@ -126,24 +131,23 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, ch
         .map((date) => Date.parse(date) + MERCHANT_OFFER_MAX_AGE)
       if (expiries.length) expiry = setTimeout(() => update(prices), Math.min(...expiries) - now)
     }
-    const initial = setTimeout(() => update({}), 0)
+    const initial = setTimeout(() => update(initialStock?.product ? { [path]: initialStock.product } : {}), 0)
     if (advertiser && (!onlyCountry || document.documentElement.dataset.hnCountry === onlyCountry)) {
       void brandPrices(advertiser).then((prices) => {
         clearTimeout(initial)
-        update(prices)
+        update(prices[path] || !initialStock?.product ? prices : { ...prices, [path]: initialStock.product })
       })
     }
     return () => { active = false; clearTimeout(initial); clearTimeout(expiry) }
-  }, [advertiser, coolblue, onlyCountry])
+  }, [advertiser, coolblue, initialStock, onlyCountry, path])
 
   const now = snapshot?.now
-  const destination = offer && new URL(offer.destination)
-  const path = destination ? destination.pathname + destination.search : ''
   const data = snapshot?.prices[path]
   const brandPrice = now !== undefined && data && 'amount' in data ? freshEcovacsPrice(data, now) : undefined
   const feedItem = now !== undefined && data && 'name' in data && freshMerchantDate(data.checkedAt, now) ? data : undefined
-  const visibleOffer = offer && (!onlyCountry || snapshot?.country === onlyCountry) && feedItem?.stock !== 'out' ? offer : null
   const provedStock = feedItem?.price && /^(?:[€£]\s*\d[\d.,]*|\d[\d.,]*\s*(?:€|EUR|GBP))$/i.test(feedItem.price.trim()) && feedItem.stock === 'in'
+  const visibleOffer = offer && (!onlyCountry || snapshot?.country === onlyCountry) &&
+    feedItem?.stock !== 'out' && (!initialStock || provedStock) ? offer : null
   let primary: string | undefined
   if (snapshot && now !== undefined) {
     // A named variation cannot be proved identical to a recommendation with no variation.
@@ -188,12 +192,13 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, ch
   )
 }
 
-export default function BrandOfferLink({ model, lang, manufacturerUrl, position, slot, coolblue, children }: {
+export default function BrandOfferLink({ model, lang, manufacturerUrl, position, slot, coolblue, initialStock, children }: {
   model: string
   lang: string
   manufacturerUrl?: string
   position?: number
   slot: string
+  initialStock?: { observedAt: number; product?: UkAwinProduct }
   coolblue?: readonly CoolblueOffer[]
   children?: ReactNode
 }) {
@@ -201,5 +206,5 @@ export default function BrandOfferLink({ model, lang, manufacturerUrl, position,
   const placement = position ? slot + '_' + position : slot
   const offer = brandOfferFor(model, lang, page, manufacturerUrl, placement)
   if (!offer && !coolblue?.length) return children ?? null
-  return <PurchaseOptions {...{ offer, coolblue, model, lang, position, placement }}>{children}</PurchaseOptions>
+  return <PurchaseOptions {...{ offer, coolblue, initialStock, model, lang, position, placement }}>{children}</PurchaseOptions>
 }

@@ -16,6 +16,7 @@ export interface UkAwinProduct {
   price?: string
   availability?: string
   stock?: 'in' | 'out'
+  source?: 'narwal-website'
 }
 
 export function httpsUrl(value: string) {
@@ -36,10 +37,11 @@ export interface UkAwinProgramme {
   feedId?: string
   currency?: 'GBP' | 'EUR'
   match: (row: FeedRow) => string | undefined
+  diagnose?: (row: FeedRow, stage: 'currency' | 'identity' | 'date' | 'matched') => void
 }
 
 export function parseUkAwinOffers(csv: string, lastImported: string | null, now: number,
-  { imageSources, match, currency = 'GBP' }: UkAwinProgramme,
+  { imageSources, match, currency = 'GBP', diagnose }: UkAwinProgramme,
 ) {
   const products = new Map<string, UkAwinProduct>()
   const duplicates = new Set<string>()
@@ -51,11 +53,22 @@ export function parseUkAwinOffers(csv: string, lastImported: string | null, now:
       display_price: source.price ?? '', merchant_deep_link: source.link ?? '',
       merchant_image_url: source.image_link ?? '', stock_status: source.availability ?? '', ean: source.gtin ?? '',
     } : source
-    if (!row.product_name || row.currency !== currency || row.is_bundle === 'true' || Number(row.multipack) > 1) continue
+    if (!row.product_name || row.is_bundle === 'true' || Number(row.multipack) > 1) continue
+    if (row.currency !== currency) {
+      diagnose?.(row, 'currency')
+      continue
+    }
     const code = match(row)
-    if (!code) continue
+    if (!code) {
+      diagnose?.(row, 'identity')
+      continue
+    }
     const checkedAt = parseFeedDate(row.last_updated ?? '') ?? importedAt
-    if (!checkedAt || !freshMerchantDate(checkedAt, now)) continue
+    if (!checkedAt || !freshMerchantDate(checkedAt, now)) {
+      diagnose?.(row, 'date')
+      continue
+    }
+    diagnose?.(row, 'matched')
     if (products.has(code)) duplicates.add(code)
     const image = httpsUrl(row.merchant_image_url ?? '')
     const stockText = (row.stock_status || row.in_stock || '').trim().toLowerCase()
@@ -98,6 +111,8 @@ export async function getUkAwinOffers(programme: UkAwinProgramme, requestTimeRen
     const conflicts = new Set<string>()
     for (const entry of feeds.slice(0, 3)) {
       try {
+        if (programme.diagnose) console.info('[uk-awin] programme', programme.advertiserId, 'feed', entry.feedId,
+          'import', parseFeedDate(entry.lastImported ?? '') ?? 'unknown')
         const listed = httpsUrl(entry.url ?? '')
         const allowed = listed && (listed.hostname === 'productdata.awin.com' ||
           (listed.hostname === 'ui.awin.com' && listed.pathname.startsWith('/productdata-darwin-download/'))) ? listed : null
