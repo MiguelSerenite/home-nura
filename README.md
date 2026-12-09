@@ -50,7 +50,7 @@ npx tsx scripts/analytics/affiliate-clicks.ts clicks.jsonl
 
 `--no-branch` est indispensable : sans lui, la CLI ne garde que les logs de la branche git courante (aucun clic depuis une branche de travail). Le script (`scripts/analytics/affiliate-clicks.ts`, lecture seule) affiche les clics par emplacement, par marché, par boutique, par identifiant de suivi, les croisements emplacement × marché et emplacement × position (`surface`), et les 10 pages les plus cliquées. Il lit aussi l'entrée standard, un export JSON du tableau de bord ou du texte brut. Si l'export atteint la limite, le découper en périodes qui ne se chevauchent pas (`--since 2026-11-01T00:00:00Z --until 2026-11-04T00:00:00Z`, puis la suite) et concaténer les fichiers : une ligne de log n'a pas d'identifiant, deux périodes qui se chevauchent compteraient deux fois les mêmes clics.
 
-Vercel Web Analytics (onglet *Analytics* → *Events* → `click_affiliate`) ne reçoit que 2 propriétés sur le plan Pro : `placement` et `market` (raisons dans `VERCEL_PROPERTIES`, `lib/analytics.ts`). Le détail complet (modèle, page, boutique, identifiant de suivi) est dans les logs.
+Vercel Web Analytics (onglet *Analytics* → *Events* → `click_affiliate`) ne reçoit que 2 propriétés sur le plan Pro : `placement` et `merchant` (raisons dans `VERCEL_PROPERTIES`, `lib/analytics.ts`). Le détail complet (modèle, page, marché, boutique, réseau et identifiant de programme) est dans les logs. Les événements antérieurs conservent leurs dimensions d’origine.
 
 ## Offres Coolblue (via Awin : `/nl`, `/de`, Belgique)
 

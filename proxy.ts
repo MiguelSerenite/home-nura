@@ -4,6 +4,7 @@ import { COUNTRY_COOKIE, DEFAULT_LANG, isValidLang } from './lib/i18n'
 import { isCrawlerUserAgent } from './lib/country-entry/choices'
 import { LEGACY_LOCALE_COOKIE, MARKET_COOKIE, parseMarketPreference, preferenceCookieOptions } from './lib/market-preference'
 import { articleOfferMarket, articleOfferVariant, parseArticleOfferVariant } from './lib/blog/article-market-route'
+import { DECEMBER_PROGRAMMES } from './lib/merchant-offers/december-programmes'
 import { SHELLY_UK_IMAGE_SOURCES, SHELLY_UK_PAGES } from './lib/merchant-offers/shelly-uk'
 import { ARLO_UK_IMAGE_SOURCE, ARLO_UK_MODELS } from './lib/merchant-offers/arlo-uk'
 import { NOT_FOUND_MARKDOWN, acceptsMarkdown, isCertainNotFound } from './lib/agent-markdown'
@@ -162,6 +163,9 @@ export function proxy(request: NextRequest) {
   }
   if (pathname.startsWith('/en/') && SHELLY_UK_PAGES.includes(pathname.slice('/en'.length))) {
     imageSources.push(...SHELLY_UK_IMAGE_SOURCES)
+  }
+  for (const programme of Object.values(DECEMBER_PROGRAMMES)) {
+    if (pathname.startsWith('/' + programme.locale + '/')) imageSources.push(...programme.imageSources)
   }
   const csp = [
     "default-src 'self'",

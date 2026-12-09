@@ -11,6 +11,7 @@ import { getAllArticles } from '@/lib/blog'
 import { blackFridayPath, getBlackFridayPages } from '@/lib/black-friday'
 import { giftGuidePath, giftGuidesFor } from '@/lib/gift-guides'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH } from '@/lib/gift-guides/copy/christmas-gifts'
+import { CHRISTMAS_DETAIL_LOCALES, CHRISTMAS_DETAIL_SLUGS } from '@/lib/gift-guides/copy/christmas-detail'
 import { CHRISTMAS_PARENTS_LOCALES, CHRISTMAS_PARENTS_PATH, SECRET_SANTA_LOCALES, SECRET_SANTA_PATH } from '@/lib/i18n'
 import {
   PROBLEMS,
@@ -79,6 +80,8 @@ function sharedPages(lang: Lang): [string, string | null][] {
     ...(lang === 'it' ? [[EMMA_GUIDE_PATH, 'Materassi Emma One e Original'] as [string, string]] : []),
     ...giftGuidesFor(lang).map((guide): [string, string] => [giftGuidePath(guide), guide.label]),
     ...((CHRISTMAS_LOCALES as readonly Lang[]).includes(lang) ? [[CHRISTMAS_PATH, null] as [string, null]] : []),
+    ...((CHRISTMAS_DETAIL_LOCALES as readonly Lang[]).includes(lang)
+      ? CHRISTMAS_DETAIL_SLUGS.map((slug): [string, null] => [CHRISTMAS_PATH + '/' + slug, null]) : []),
     ...((CHRISTMAS_PARENTS_LOCALES as readonly Lang[]).includes(lang) ? [[CHRISTMAS_PARENTS_PATH, null] as [string, null]] : []),
     ...((SECRET_SANTA_LOCALES as readonly Lang[]).includes(lang) ? [[SECRET_SANTA_PATH, null] as [string, null]] : []),
   ]

@@ -27,7 +27,7 @@ describe('trackEvent → Vercel Web Analytics', () => {
     expect(track).toHaveBeenCalledWith(EVENTS.SEARCH_QUERY, { results: 0 })
   })
 
-  it('records an affiliate click with its placement and market, the two questions the click report answers', () => {
+  it('records an affiliate click with its placement and merchant', () => {
     vi.stubGlobal('navigator', { sendBeacon: () => true })
     trackAffiliateClick({
       asin: 'B0TEST',
@@ -38,7 +38,7 @@ describe('trackEvent → Vercel Web Analytics', () => {
       lang: 'sv',
       url: 'https://www.amazon.fr/dp/B0TEST',
     })
-    expect(track).toHaveBeenCalledWith(EVENTS.CLICK_AFFILIATE, { placement: 'sticky_bar', market: 'se' })
+    expect(track).toHaveBeenCalledWith(EVENTS.CLICK_AFFILIATE, { placement: 'sticky_bar', merchant: 'amazon' })
   })
 
   it('keeps the approved Awin merchant as a Vercel affiliate property', () => {

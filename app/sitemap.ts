@@ -27,6 +27,7 @@ import {
   problemImages,
   smartKitchenCategoryImages,
 } from '@/lib/sitemap-images'
+import { CHRISTMAS_DETAIL_DATE, CHRISTMAS_DETAIL_LOCALES, CHRISTMAS_DETAIL_SLUGS } from '@/lib/gift-guides/copy/christmas-detail'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH, CHRISTMAS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-gifts'
 import { CHRISTMAS_PARENTS_LOCALES, CHRISTMAS_PARENTS_PATH, CHRISTMAS_PARENTS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-parents'
 import { SECRET_SANTA_GUIDES, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
@@ -258,7 +259,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   entries.push(...localized(CHRISTMAS_PATH, CHRISTMAS_LOCALES, {
     lastModified: new Date(CHRISTMAS_REVIEW_DATE), changeFrequency: 'weekly', priority: 0.7,
-  }))
+  }).map((entry) => CHRISTMAS_DETAIL_LOCALES.some((lang) => entry.url.endsWith('/' + lang + CHRISTMAS_PATH))
+    ? { ...entry, lastModified: new Date(CHRISTMAS_DETAIL_DATE) } : entry))
+
+  for (const selection of CHRISTMAS_DETAIL_SLUGS) {
+    entries.push(...localized(CHRISTMAS_PATH + '/' + selection, CHRISTMAS_DETAIL_LOCALES, {
+      lastModified: new Date(CHRISTMAS_DETAIL_DATE), changeFrequency: 'weekly', priority: 0.6,
+    }))
+  }
 
   entries.push(...localized(CHRISTMAS_PARENTS_PATH, CHRISTMAS_PARENTS_LOCALES, {
     lastModified: new Date(CHRISTMAS_PARENTS_REVIEW_DATE), changeFrequency: 'weekly', priority: 0.7,

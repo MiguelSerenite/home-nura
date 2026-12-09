@@ -77,7 +77,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
     ['20612', 'Emma', 'hors-catalogue'],
     ['63126', 'LG', 'lg'],
     ['45487', 'Meaco', 'meaco'],
-    ['80048', 'Narwal', 'narwal'],
     ['13633', 'Nespresso', 'nespresso'],
     ['14815', 'Samsung', 'samsung'],
     ['42784', 'WMF', 'wmf'],

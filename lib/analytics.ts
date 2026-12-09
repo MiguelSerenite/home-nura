@@ -62,17 +62,11 @@ export const VERCEL_MAX_PROPERTIES = 2
  * The properties sent to Vercel Web Analytics, per event. Never free text
  * typed by the reader (the search query stays out).
  *
- * click_affiliate sends `placement` and `market`, the two questions the
- * click data has to answer: which blocks earn, and in which market. The
- * page is already in the event's request path, but Vercel groups events by
- * route (/[lang]/blog/[slug]), which merges the ten language versions, so
- * the market needs its own property. The store and the tracking ID follow
- * from the market (lib/amazon.ts), and the model name is too varied for a
- * 2-property plan: those stay in the /api/click log line, which has every
- * field (README.md, "Clics affiliés").
+ * click_affiliate records merchant and placement on Vercel's two-property
+ * plan. Market, destination and programme stay in the first-party beacon.
  */
 export const VERCEL_PROPERTIES: { readonly [E in EventName]: readonly string[] } = {
-  click_affiliate: ['placement', 'market'],
+  click_affiliate: ['placement', 'merchant'],
   newsletter_submit: [],
   newsletter_success: [],
   newsletter_error: ['reason'],
@@ -210,7 +204,7 @@ export function trackAffiliateClick(input: {
     surface: input.surface,
     lang: input.lang,
     market: target?.market ?? market.market,
-    ...affiliateProgramme(store, tag),
+    ...affiliateProgramme(store, tag, input.lang),
     store: target?.store ?? store,
     country: country && /^[A-Z]{2}$/.test(country) ? country : undefined,
   })
@@ -253,10 +247,7 @@ export function sendClickBeacon(click: AffiliateClickBeacon): void {
 
 function pickVercelProps(event: EventName, props: EventProps): Record<string, string | number | boolean> {
   const out: Record<string, string | number | boolean> = {}
-  const properties = event === EVENTS.CLICK_AFFILIATE && props.placement === 'brand_offer'
-    ? ['placement', 'merchant']
-    : VERCEL_PROPERTIES[event]
-  for (const key of properties.slice(0, VERCEL_MAX_PROPERTIES)) {
+  for (const key of VERCEL_PROPERTIES[event].slice(0, VERCEL_MAX_PROPERTIES)) {
     const value = props[key]
     if (value !== undefined) out[key] = value
   }

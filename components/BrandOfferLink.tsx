@@ -4,18 +4,23 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { usePathname } from 'next/navigation'
 import { trackAffiliateClick } from '@/lib/analytics'
 import { brandOfferFor } from '@/lib/merchant-offers/brand-offers'
+import type { UkAwinProduct } from '@/lib/merchant-offers/uk-awin-feed'
 import { freshEcovacsPrice, type EcovacsPrice } from '@/lib/merchant-offers/ecovacs-price'
 import { eligibleMerchantEpc, expectedEpc, freshMerchantDate, MERCHANT_OFFER_MAX_AGE } from '@/lib/merchant-offers/priority'
 import CoolblueOfferSlot from './CoolblueOfferSlot'
 import { awinProgrammeForStore, BRAND_PROGRAMMES, type CoolblueOffer } from '@/lib/merchant-offers/types'
 
 type Offer = NonNullable<ReturnType<typeof brandOfferFor>>
-type PriceMap = Record<string, EcovacsPrice>
+type FeedItem = EcovacsPrice | UkAwinProduct
+type PriceMap = Record<string, FeedItem>
 
 const priceRequests = new Map<string, { expiresAt: number; promise: Promise<PriceMap> }>()
 const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
 const dates = {
   fr: new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'short', timeStyle: 'short' }),
+  de: new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'short', timeStyle: 'short' }),
+  en: new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', dateStyle: 'short', timeStyle: 'short' }),
+  nl: new Intl.DateTimeFormat('nl-NL', { timeZone: 'Europe/Amsterdam', dateStyle: 'short', timeStyle: 'short' }),
   it: new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', dateStyle: 'short', timeStyle: 'short' }),
 }
 const secondary: Readonly<Record<string, string>> = {
@@ -46,17 +51,23 @@ function brandPrices(advertiser: string) {
   return promise
 }
 
-function OfferButton({ offer, model, lang, position, placement, price, primary }: {
+function OfferButton({ offer, model, lang, position, placement, price, item, primary }: {
   offer: Offer
   model: string
   lang: string
   position?: number
   placement: string
   price?: EcovacsPrice
+  item?: UkAwinProduct
   primary?: boolean
 }) {
+  const date = dates[lang as keyof typeof dates] ?? dates.en
   return (
     <div data-brand-offer={offer.store} data-merchant-primary={primary || undefined} className="mt-2 flex flex-col items-start gap-1">
+      {item?.image && (
+        // eslint-disable-next-line @next/next/no-img-element -- Show the original Awin feed photo.
+        <img src={item.image} alt={item.name} loading="lazy" decoding="async" className="h-20 w-20 object-contain" />
+      )}
       <a
         href={offer.url}
         target="_blank"
@@ -71,6 +82,12 @@ function OfferButton({ offer, model, lang, position, placement, price, primary }
           ? 'inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 py-1 text-sm font-bold text-white hover:bg-brand-700'
           : 'inline-flex min-h-11 items-center rounded-full border border-slate-400 px-4 py-1 text-sm font-bold text-slate-900 hover:bg-slate-100'}
       >{offer.button}</a>
+      {item && (item.price || item.availability) && (
+        <p data-merchant-feed-price={item.price ? true : undefined} className="text-xs text-slate-700">
+          {item.price && <strong>{item.price}</strong>} {item.availability}{' · '}
+          <time dateTime={item.checkedAt}>{date.format(new Date(item.checkedAt))}</time>
+        </p>
+      )}
       {price && (
         <p data-merchant-verified-price data-ecovacs-price={offer.store === 'ecovacs.com' || undefined} className="text-xs text-slate-700">
           <strong>{euros.format(price.amount)}</strong> {lang === 'it' ? '· Rilevato il' : '· Relevé le'}{' '}
@@ -93,6 +110,7 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, ch
 }) {
   const [snapshot, setSnapshot] = useState<{ now: number; country: string | null; prices: PriceMap }>()
   const advertiser = offer?.advertiserId
+  const onlyCountry = offer?.country
   useEffect(() => {
     let active = true
     let expiry: ReturnType<typeof setTimeout> | undefined
@@ -109,26 +127,32 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, ch
       if (expiries.length) expiry = setTimeout(() => update(prices), Math.min(...expiries) - now)
     }
     const initial = setTimeout(() => update({}), 0)
-    if (advertiser) {
+    if (advertiser && (!onlyCountry || document.documentElement.dataset.hnCountry === onlyCountry)) {
       void brandPrices(advertiser).then((prices) => {
         clearTimeout(initial)
         update(prices)
       })
     }
     return () => { active = false; clearTimeout(initial); clearTimeout(expiry) }
-  }, [advertiser, coolblue])
+  }, [advertiser, coolblue, onlyCountry])
 
   const now = snapshot?.now
   const path = offer ? new URL(offer.destination).pathname : ''
-  const brandPrice = now === undefined ? undefined : freshEcovacsPrice(snapshot?.prices[path], now)
+  const data = snapshot?.prices[path]
+  const brandPrice = now !== undefined && data && 'amount' in data ? freshEcovacsPrice(data, now) : undefined
+  const feedItem = now !== undefined && data && 'name' in data && freshMerchantDate(data.checkedAt, now) ? data : undefined
+  const visibleOffer = offer && (!onlyCountry || snapshot?.country === onlyCountry) ? offer : null
+  const provedStock = feedItem?.price && /^(?:[€£]\s*\d[\d.,]*|\d[\d.,]*\s*(?:€|EUR|GBP))$/i.test(feedItem.price.trim()) && /^(?:in stock|auf lager|lieferbar|op voorraad|available)$/i.test(feedItem.availability?.trim() ?? '')
   let primary: string | undefined
   if (snapshot && now !== undefined) {
     // A named variation cannot be proved identical to a recommendation with no variation.
-    const brandEpc = offer && !offer.variant ? eligibleMerchantEpc(offer.advertiserId, brandPrice?.checkedAt, now) : 0
+    const priorityAt = brandPrice?.checkedAt ?? (provedStock ? feedItem?.checkedAt : undefined)
+    const brandEpc = visibleOffer && !visibleOffer.variant
+      ? eligibleMerchantEpc(visibleOffer.advertiserId, priorityAt, now) : 0
     let bestEpc = expectedEpc('amazon', now)
-    if (offer && brandEpc > bestEpc) {
+    if (visibleOffer && brandEpc > bestEpc) {
       bestEpc = brandEpc
-      primary = offer.store
+      primary = visibleOffer.store
     }
     for (const candidate of coolblue ?? []) {
       if (candidate.onlyCountry && candidate.onlyCountry !== snapshot.country) continue
@@ -140,8 +164,9 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, ch
       }
     }
   }
-  const brandFirst = Boolean(offer && primary === offer.store)
-  const brandButton = offer ? <OfferButton {...{ offer, model, lang, position, placement }} primary={brandFirst} price={brandPrice} /> : null
+  const brandFirst = Boolean(visibleOffer && primary === visibleOffer.store)
+  const brandButton = visibleOffer ? <OfferButton offer={visibleOffer} {...{ model, lang, position, placement }}
+    primary={brandFirst} price={brandPrice} item={feedItem} /> : null
   const primaryCoolblue = coolblue?.filter(({ store }) => store === primary)
   const remaining = coolblue?.filter(({ store }) => store !== primary)
   const slot = { model, lang, position, slot: placement, className: 'mt-2', now }

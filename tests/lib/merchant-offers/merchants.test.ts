@@ -80,7 +80,7 @@ describe('merchant table', () => {
   })
 
   it('maps stores and advertisers', () => {
-    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com'])
+    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com', 'levoit.de', 'eu.narwal.com'])
     expect(langsOfStore('coolblue.be')).toEqual(['nl', 'fr'])
     expect(langsOfStore('coolblue.de')).toEqual(['de'])
     expect(langsOfStore('amazon.fr')).toEqual([])
@@ -122,10 +122,10 @@ describe('merchant table', () => {
       '17547': 'FR', '19810': 'DE', '22916': 'FR', '23309': 'IT', '25781': 'GB',
       '32297': 'ES', '33739': 'US', '33741': 'CA', '81679': 'SE', '103189': 'PL',
       '119839': 'GB', '121790': 'FR', '122484': 'ES', '128655': 'GB',
-      '119845': 'FR', '131249': 'ES', '119831': 'GB', '125148': 'ES', '16860': 'GB', '30007': 'DE', '12677': 'BE', '11792': 'DE', '127985': 'FR',
+      '119845': 'FR', '131249': 'ES', '119831': 'GB', '125148': 'ES', '16860': 'GB', '30007': 'DE', '12677': 'BE', '11792': 'DE', '127985': 'FR', '80048': 'DE', '128037': 'FR',
     })
-    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(175)
-    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '121796', '122884', '131716', '15685', '21198', '32299', '85161', '85165', '85171'])
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(171)
+    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '112902', '121796', '122884', '131578', '131716', '15685', '21198', '30761', '32299', '85161', '85165', '85171'])
   })
 
   it('binds an approved deep link to its merchant host and market', () => {
@@ -141,7 +141,7 @@ describe('merchant table', () => {
 
   it('stages all ten editions and matches only complete, consistent product identifiers', () => {
     expect(Object.values(AWIN_MARKET_LANGUAGES).sort()).toEqual([...LANGUAGES].sort())
-    expect(Object.values(AWIN_APPLICATIONS_DEC_08).flat()).toHaveLength(80)
+    expect(Object.values(AWIN_APPLICATIONS_DEC_08).flat()).toHaveLength(79)
     const product = { brand: 'Philips', mpn: 'EP3347/90' }
     expect(sameAwinProduct(product, { brand: 'PHILIPS', mpn: 'ep3347/90' })).toBe(true)
     expect(sameAwinProduct(product, { brand: 'Philips', mpn: 'EP3347/91' })).toBe(false)
