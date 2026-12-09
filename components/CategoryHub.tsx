@@ -28,6 +28,7 @@
  * FaqSection emits its own FAQPage payload.
  */
 
+import NarwalNlOption from '@/components/NarwalNlOption'
 import ShellyUkOffers from '@/components/ShellyUkOffers'
 import ArloUkOffer from '@/components/ArloUkOffer'
 import { ARLO_UK_MODELS } from '@/lib/merchant-offers/arlo-uk'
@@ -402,6 +403,7 @@ export default async function CategoryHub({
 
         {arlo && <ArloUkOffer model={arlo} />}
         {safeLang === 'en' && <ShellyUkOffers path={path} />}
+        {safeLang === 'nl' && <NarwalNlOption path={path} />}
 
         <FloorCareEntryBanner lang={safeLang} category={category.slug} />
 

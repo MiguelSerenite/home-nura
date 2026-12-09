@@ -1,3 +1,4 @@
+import NarwalNlOption from '@/components/NarwalNlOption'
 import ShellyUkOffers from '@/components/ShellyUkOffers'
 import UkSearchIntent from '@/components/UkSearchIntent'
 import { getUkSearchIntent } from '@/lib/editorial/uk-search-intents'
@@ -462,6 +463,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         <AffiliateClickTracker lang={lang} />
 
         {lang === 'en' && <ShellyUkOffers path={editorialPath} />}
+        {lang === 'nl' && <NarwalNlOption path={editorialPath} />}
 
         {/* Related Articles */}
         {related.length > 0 && (

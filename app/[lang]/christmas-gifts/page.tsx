@@ -14,6 +14,7 @@ import GiftGuidePage from '@/components/gift-guides/GiftGuidePage'
 import { CHRISTMAS_GUIDES, CHRISTMAS_LOCALES, CHRISTMAS_PATH, type ChristmasLocale } from '@/lib/gift-guides/copy/christmas-gifts'
 import { CHRISTMAS_PARENTS_PATH, getChristmasParentsGuide } from '@/lib/gift-guides/copy/christmas-parents'
 import { getSecretSantaGuide, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
+import { christmasDetailGuides } from '@/lib/gift-guides/copy/christmas-detail'
 import { christmasPriceLinks } from '@/lib/gift-guides/christmas-offers'
 import { secretSantaCandidates } from '@/lib/gift-guides/secret-santa-offers'
 import { buildPageMetadata } from '@/lib/seo'
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function ChristmasGiftPage({ params }: { params: Promise<{ lang: string }> }) {
   const guide = getGuide((await params).lang)
   if (!guide) notFound()
+  const detail = christmasDetailGuides(guide.lang)
   const exchange = getSecretSantaGuide(guide.lang)
   const parents = getChristmasParentsGuide(guide.lang)
   const recipients = guide.cards.map(({ category }) => ({
@@ -81,6 +83,15 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
       <section aria-labelledby="gift-budget" className="mx-auto max-w-6xl px-4 pb-12 md:px-6">
         <h2 id="gift-budget" className="mb-5 text-2xl font-bold text-slate-900">{guide.budgetHeading}</h2>
         <ChristmasBudgetCards budgets={guide.budgets} picks={picks} market={priceMarket} prices={prices} />
+        {detail.length > 0 && (
+          <ul className="mt-5 grid gap-2 sm:grid-cols-2" data-christmas-detail-links>
+            {detail.map(({ slug, label }) => (
+              <li key={slug}>
+                <Link href={`/${guide.lang}/${slug}`} className="inline-flex min-h-11 items-center font-semibold text-brand-700 underline">{label}</Link>
+              </li>
+            ))}
+          </ul>
+        )}
         {guide.blanketGuide && (
           <Link href={'/' + guide.lang + guide.blanketGuide.path} className="mt-4 inline-block font-semibold text-brand-700 underline">
             {guide.blanketGuide.label}

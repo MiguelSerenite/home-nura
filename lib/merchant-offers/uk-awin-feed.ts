@@ -31,17 +31,19 @@ type FeedRow = Record<string, string>
 export interface UkAwinProgramme {
   advertiserId: string
   imageSources: readonly string[]
+  locale?: 'en' | 'de' | 'nl'
+  currency?: 'GBP' | 'EUR'
   match: (row: FeedRow) => string | undefined
 }
 
 export function parseUkAwinOffers(csv: string, lastImported: string | null, now: number,
-  { imageSources, match }: UkAwinProgramme,
+  { imageSources, match, currency = 'GBP' }: UkAwinProgramme,
 ) {
   const products = new Map<string, UkAwinProduct>()
   const duplicates = new Set<string>()
   const importedAt = parseFeedDate(lastImported ?? '')
   for (const row of parseCsvRecords(csv)) {
-    if (!row.product_name || row.currency !== 'GBP') continue
+    if (!row.product_name || row.currency !== currency) continue
     const code = match(row)
     if (!code) continue
     const checkedAt = importedAt ?? parseFeedDate(row.last_updated ?? '')
@@ -52,7 +54,7 @@ export function parseUkAwinOffers(csv: string, lastImported: string | null, now:
       name: row.product_name,
       checkedAt,
       image: image && imageSources.some((source) => image.href.startsWith(source)) ? image.href : undefined,
-      price: row.display_price || (/^\d+(?:\.\d{1,2})?$/.test(row.search_price ?? '') ? row.search_price + ' GBP' : undefined),
+      price: row.display_price || (/^\d+(?:\.\d{1,2})?$/.test(row.search_price ?? '') ? row.search_price + ' ' + currency : undefined),
       availability: row.stock_status || ({
         '1': 'In stock', 'yes': 'In stock', 'true': 'In stock',
         '0': 'Out of stock', 'no': 'Out of stock', 'false': 'Out of stock',
@@ -64,12 +66,12 @@ export function parseUkAwinOffers(csv: string, lastImported: string | null, now:
   return products
 }
 
-export async function getUkAwinOffers(programme: UkAwinProgramme) {
+export async function getUkAwinOffers(programme: UkAwinProgramme, requestTimeRender = true) {
   const key = process.env.AWIN_DATAFEED_KEY?.trim()
   const configured = process.env.AWIN_FEED_LIST_URL?.trim()
   const url = httpsUrl(configured || (key ? feedListUrl(key) : ''))
   if (!url || !['ui.awin.com', 'productdata.awin.com'].includes(url.hostname)) return new Map<string, UkAwinProduct>()
-  await connection()
+  if (requestTimeRender) await connection()
 
   try {
     const list = await fetch(url, { ...AWIN_FETCH, signal: AbortSignal.timeout(3500) })
@@ -82,7 +84,7 @@ export async function getUkAwinOffers(programme: UkAwinProgramme) {
     const conflicts = new Set<string>()
     for (const entry of feeds.slice(0, 3)) {
       try {
-        const feedUrl = httpsUrl(key ? createAFeedUrl(key, entry.feedId, 'en', COLUMNS) : (entry.url ?? ''))
+        const feedUrl = httpsUrl(key ? createAFeedUrl(key, entry.feedId, programme.locale ?? 'en', COLUMNS) : (entry.url ?? ''))
         if (!feedUrl || feedUrl.hostname !== 'productdata.awin.com') continue
         // Keep separate cache entries when Awin publishes a new feed import.
         if (entry.lastImported) feedUrl.searchParams.set('lastImported', entry.lastImported)

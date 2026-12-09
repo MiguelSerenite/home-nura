@@ -1,3 +1,4 @@
+import { DECEMBER_PRODUCTS, DECEMBER_PROGRAMMES } from './december-programmes'
 import { ARLO_UK_MODELS, ARLO_UK_PROGRAMME } from './arlo-uk'
 import { SHELLY_UK_PROGRAMME, shellyUkProductsFor } from './shelly-uk'
 import { awinClickref } from './awin-clickref'
@@ -12,6 +13,11 @@ export function awinDeepLinkFor(advertiserId: string, lang: string, pagePath: st
   if (pagePath !== '/' + lang && !pagePath.startsWith('/' + lang + '/')) return null
   if (destination.protocol !== 'https:' || destination.username || destination.password ||
       destination.port || destination.hostname.replace(/^www\./, '') !== store) return null
+  const market = (Object.keys(DECEMBER_PROGRAMMES) as (keyof typeof DECEMBER_PROGRAMMES)[])
+    .find((key) => DECEMBER_PROGRAMMES[key].advertiserId === advertiserId)
+  if (market && (DECEMBER_PROGRAMMES[market].locale !== lang ||
+    !DECEMBER_PRODUCTS[market].some(({ path }) => destination.pathname === path) ||
+    destination.search || destination.hash)) return null
   if (advertiserId === ICI_PRESENT_PROGRAMME.advertiserId &&
       (pagePath !== '/fr/christmas-gifts' || placement !== 'gift_secondary' ||
        destination.pathname !== ICI_PRESENT_PROGRAMME.path || destination.search || destination.hash)) return null

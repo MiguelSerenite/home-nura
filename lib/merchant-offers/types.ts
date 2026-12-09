@@ -1,3 +1,4 @@
+import { DECEMBER_PROGRAMMES } from './december-programmes'
 import { ARLO_UK_PROGRAMME } from './arlo-uk'
 import { SHELLY_UK_PROGRAMME } from './shelly-uk'
 /**
@@ -27,6 +28,7 @@ export const AWIN_LINK_HOSTS: readonly string[] = ['www.awin1.com', 'awin1.com']
 
 /** Approved direct-link programmes. Their pages use exact records, independent of price feeds. */
 export const BRAND_PROGRAMMES = {
+  ...DECEMBER_PROGRAMMES,
   it: { locale: 'it', advertiserId: '32299', store: 'sharkninja.it', host: 'www.sharkninja.it', brand: 'Ninja' },
   fr: { locale: 'fr', advertiserId: '103269', store: 'fr.eufy.com', host: 'fr.eufy.com', brand: 'eufy' },
   emmaIt: { locale: 'it', advertiserId: '21198', store: 'emma-materasso.it', host: 'www.emma-materasso.it', brand: 'Emma' },
@@ -42,6 +44,9 @@ export const ICI_PRESENT_PROGRAMME = {
 
 /** Store host of each Awin advertiser of the merchant table. */
 export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
+  [DECEMBER_PROGRAMMES.levoitDe.advertiserId]: DECEMBER_PROGRAMMES.levoitDe.store,
+  [DECEMBER_PROGRAMMES.ecovacsUk.advertiserId]: DECEMBER_PROGRAMMES.ecovacsUk.store,
+  [DECEMBER_PROGRAMMES.narwalNl.advertiserId]: DECEMBER_PROGRAMMES.narwalNl.store,
   '85161': 'coolblue.nl',
   '85171': 'coolblue.de',
   '85165': 'coolblue.be',
@@ -65,16 +70,27 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   [BRAND_PROGRAMMES.it.store]: ['it'],
   [BRAND_PROGRAMMES.fr.store]: ['fr'],
   [BRAND_PROGRAMMES.emmaIt.store]: ['it'],
-  [BRAND_PROGRAMMES.ecovacsFr.store]: ['fr'],
+  [BRAND_PROGRAMMES.ecovacsFr.store]: ['en', 'fr'],
+  [DECEMBER_PROGRAMMES.levoitDe.store]: ['de'],
+  [DECEMBER_PROGRAMMES.narwalNl.store]: ['nl'],
 }
 
-export function awinProgrammeForStore(store: string): string | undefined {
+export function awinProgrammeForStore(store: string, lang?: string): string | undefined {
+  if (store === BRAND_PROGRAMMES.ecovacsFr.store) {
+    return lang === 'en' ? BRAND_PROGRAMMES.ecovacsUk.advertiserId : BRAND_PROGRAMMES.ecovacsFr.advertiserId
+  }
   return Object.keys(ADVERTISER_STORES).find((id) => ADVERTISER_STORES[id] === store)
 }
 
 /** Store hosts of the merchant table. */
 export function affiliateMerchantName(store: string) {
-  return store === BRAND_PROGRAMMES.ecovacsFr.store ? 'ecovacs_fr' : store
+  if (store.startsWith('amazon.')) return 'amazon'
+  if (store.startsWith('coolblue.')) return 'coolblue'
+  return ({
+    'ecovacs.com': 'ecovacs', 'fr.eufy.com': 'eufy', 'sharkninja.it': 'sharkninja',
+    'emma-materasso.it': 'emma', 'shelly.com': 'shelly', 'arlo.com': 'arlo',
+    'levoit.de': 'levoit', 'eu.narwal.com': 'narwal', 'icipresent.com': 'ici_present',
+  } as Record<string, string>)[store] ?? store
 }
 
 export const MERCHANT_STORES: readonly string[] = Object.keys(STORE_LANGS)

@@ -1,5 +1,6 @@
 import type { Lang } from '@/lib/i18n'
 import { awinDeepLinkFor } from './awin-deep-link'
+import { DECEMBER_PRODUCTS, decemberProgramme } from './december-programmes'
 import { EMMA_MATTRESSES } from './emma-it'
 import { BRAND_PROGRAMMES } from './types'
 
@@ -22,6 +23,7 @@ const BRAND_LABELS: Record<Lang, { button: (brand: string) => string; note: stri
 // Exact model names from Home Nura's catalog and editorial picks. Variants
 // with different model numbers are kept separate, even when they share a name.
 const PRODUCTS: Record<BrandProgramme, readonly Product[]> = {
+  ...DECEMBER_PRODUCTS,
   it: [
     { path: '/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html', names: [
       'Ninja Foodi FlexDrawer 10.4L Double Zone', 'Ninja Foodi FlexDrawer 10,4 L Dual Zone',
@@ -84,13 +86,13 @@ function modelKey(name: string) {
 }
 
 export function brandOfferFor(model: string, lang: string, pagePath: string | null, manufacturerUrl?: string, placement = 'brand_offer', ecovacsOnly = false) {
-  if ((lang !== 'fr' && lang !== 'it') || !pagePath) return null
+  if (!pagePath) return null
   const modelName = modelKey(model)
   for (const key of Object.keys(BRAND_PROGRAMMES) as BrandProgramme[]) {
     const programme = BRAND_PROGRAMMES[key]
     if (programme.locale !== lang || (ecovacsOnly && key !== 'ecovacsFr')) continue
     const origin = 'https://' + programme.host
-    const product = key !== 'ecovacsFr' && manufacturerUrl?.startsWith(origin + '/')
+    const product = !decemberProgramme(programme.advertiserId) && key !== 'ecovacsFr' && manufacturerUrl?.startsWith(origin + '/')
       ? PRODUCTS[key].find(({ path }) => manufacturerUrl === origin + path)
       : PRODUCTS[key].find(({ names }) => names.some((name) => modelKey(name) === modelName))
     if (!product) continue
@@ -98,7 +100,7 @@ export function brandOfferFor(model: string, lang: string, pagePath: string | nu
     const url = awinDeepLinkFor(programme.advertiserId, lang, pagePath, placement, new URL(destination))
     if (!url) return null
     const { button, note } = BRAND_LABELS[lang]
-    return { ...programme, button: button(programme.brand), note, variant: product.variant, url, destination }
+    return { ...programme, country: decemberProgramme(programme.advertiserId)?.country, button: button(programme.brand), note, variant: product.variant, url, destination }
   }
   return null
 }

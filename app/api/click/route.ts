@@ -63,7 +63,7 @@ export async function POST(request: Request) {
       surface: click.surface,
       model: click.model,
       store: click.store,
-      ...affiliateProgramme(click.store, click.tag),
+      ...affiliateProgramme(click.store, click.tag, click.lang),
       targetStore: affiliateTarget(click.store, click.tag)?.store ?? click.store,
       country: country && /^[A-Z]{2}$/.test(country) ? country : null,
       tag: click.tag,

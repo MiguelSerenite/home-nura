@@ -127,8 +127,8 @@ export interface AffiliateClick {
 }
 
 /** Derive reporting dimensions from the validated pair, including legacy beacons. */
-export function affiliateProgramme(store: string, tag: string) {
-  const programme = awinProgrammeForStore(store)
+export function affiliateProgramme(store: string, tag: string, lang?: string) {
+  const programme = awinProgrammeForStore(store, lang)
   return {
     merchant: affiliateMerchantName(store),
     network: programme ? 'awin' as const : 'amazon' as const,

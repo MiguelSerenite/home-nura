@@ -119,7 +119,7 @@ describe('trackAffiliateClick', () => {
       placement: 'table',
       lang: 'en',
       market: 'uk',
-      merchant: 'amazon.fr',
+      merchant: 'amazon',
     })
   })
 

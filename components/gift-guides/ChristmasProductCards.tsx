@@ -2,7 +2,7 @@ import { Suspense, type ComponentProps } from 'react'
 import AffiliateLink from '@/components/AffiliateLink'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import BrandOfferLink from '@/components/BrandOfferLink'
-import { AMAZON_PRICE_COPY, amazonPriceAsin, type AmazonPrice, type ChristmasPriceMarket } from '@/lib/amazon-creators/price'
+import { AMAZON_PRICE_COPY, amazonPriceAsin, type AmazonPrice, type CreatorsMarket } from '@/lib/amazon-creators/price'
 import type { CategoryPick } from '@/lib/catalog/category-guides'
 import { christmasRecipientPrice } from '@/lib/gift-guides/christmas-offers'
 import type { Lang } from '@/lib/i18n'
@@ -26,7 +26,7 @@ type ChristmasPrices = Promise<Record<string, AmazonPrice>>
 
 function AmazonPriceButton({ button, market, prices, lookupExact, amazonOnly, coolblue }: {
   button: AmazonButtonProps
-  market: ChristmasPriceMarket
+  market: CreatorsMarket
   prices: Record<string, AmazonPrice>
   lookupExact: boolean
   amazonOnly?: boolean
@@ -46,7 +46,7 @@ function AmazonPriceButton({ button, market, prices, lookupExact, amazonOnly, co
   )
   if (!price) return <div data-gift-amazon-price-status={status}>{purchase}</div>
   const copy = AMAZON_PRICE_COPY[market]
-  const checkedAt = new Intl.DateTimeFormat(market === 'fr' ? 'fr-FR' : 'it-IT', {
+  const checkedAt = new Intl.DateTimeFormat(copy.locale, {
     timeZone: copy.zone, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
   }).format(new Date(price.checkedAt))
   return (
@@ -66,7 +66,7 @@ function AmazonPriceButton({ button, market, prices, lookupExact, amazonOnly, co
 
 async function AmazonButtonWithPrice({ button, market, prices, lookupExact, amazonOnly, coolblue }: {
   button: AmazonButtonProps
-  market: ChristmasPriceMarket
+  market: CreatorsMarket
   prices: ChristmasPrices
   lookupExact: boolean
   amazonOnly?: boolean
@@ -82,7 +82,7 @@ export default function ChristmasProductCards({
   lang: Lang
   offers: CoolblueOffers
   start: number
-  priceMarket: ChristmasPriceMarket | null
+  priceMarket: CreatorsMarket | null
   prices?: ChristmasPrices | Record<string, AmazonPrice>
   lookupExact?: boolean
   amazonOnly?: boolean

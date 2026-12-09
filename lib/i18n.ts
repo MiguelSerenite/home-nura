@@ -98,6 +98,9 @@ export const JANUARY_DEALS_LOCALES = ['en', 'us', 'it', 'de', 'es', 'nl', 'pl', 
 
 export const SECRET_SANTA_PATH = '/christmas-gifts/secret-santa'
 export const SECRET_SANTA_LOCALES = ['us', 'en', 'fr', 'es', 'de', 'it', 'ca'] as const satisfies readonly Lang[]
+export const CHRISTMAS_DETAIL_LOCALES = ['fr', 'en', 'it', 'de', 'es'] as const satisfies readonly Lang[]
+export const CHRISTMAS_BUDGET_LIMITS = [20, 30, 50, 100, 200] as const
+export const CHRISTMAS_DETAIL_SLUGS = [...CHRISTMAS_BUDGET_LIMITS.map((cap) => `under-${cap}`), 'home-cooks', 'smart-home']
 export const CHRISTMAS_PARENTS_PATH = '/christmas-gifts/parents'
 export const CHRISTMAS_PARENTS_LOCALES = ['fr', 'it', 'en'] as const satisfies readonly Lang[]
 
@@ -130,6 +133,7 @@ export const LOCALE_LIMITED_SECTIONS: ReadonlyArray<{ readonly prefix: string; r
   { prefix: '/black-friday/purificateurs-air', langs: ['pl', 'us'], fallback: '/black-friday' },
   { prefix: '/black-friday/detecteurs-fumee-co', langs: ['pl', 'ca'], fallback: '/black-friday' },
   { prefix: '/black-friday/bornes-recharge-ve', langs: ['sv'], fallback: '/black-friday' },
+  ...CHRISTMAS_DETAIL_SLUGS.map((slug) => ({ prefix: '/christmas-gifts/' + slug, langs: CHRISTMAS_DETAIL_LOCALES, fallback: '/christmas-gifts' })),
   { prefix: CHRISTMAS_PARENTS_PATH, langs: CHRISTMAS_PARENTS_LOCALES, fallback: '/christmas-gifts' },
   { prefix: SECRET_SANTA_PATH, langs: SECRET_SANTA_LOCALES, fallback: '/christmas-gifts' },
   { prefix: '/soldes-hiver', langs: ['fr'], fallback: '' },

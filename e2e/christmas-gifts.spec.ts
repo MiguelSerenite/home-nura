@@ -149,3 +149,16 @@ test('the parents guide is linked from the Christmas hub and home, with paired c
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   }
 })
+
+test('links detailed Christmas guides only in the five supported editions', async ({ request }) => {
+  const paths = ['under-20', 'under-30', 'under-50', 'under-100', 'under-200', 'home-cooks', 'smart-home']
+  for (const lang of ['fr', 'en', 'it', 'de', 'es']) {
+    const hub = await request.get('/' + lang + '/christmas-gifts')
+    const html = await hub.text()
+    for (const path of paths) expect(html).toContain(`href="/${lang}/christmas-gifts/${path}"`)
+    const guide = await request.get(`/${lang}/christmas-gifts/under-50`)
+    expect(guide.status()).toBe(200)
+    expect(await guide.text()).toContain(`https://homenura.com/${lang}/christmas-gifts/under-50`)
+  }
+  expect((await request.get('/nl/christmas-gifts/under-50')).status()).toBe(404)
+})
