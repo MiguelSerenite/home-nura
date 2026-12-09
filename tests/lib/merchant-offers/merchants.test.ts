@@ -80,7 +80,7 @@ describe('merchant table', () => {
   })
 
   it('maps stores and advertisers', () => {
-    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com', 'levoit.de', 'eu.narwal.com'])
+    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com', 'fr.narwal.com', 'cosori.de', 'mibrofit.com', 'levoit.de', 'eu.narwal.com'])
     expect(langsOfStore('coolblue.be')).toEqual(['nl', 'fr'])
     expect(langsOfStore('coolblue.de')).toEqual(['de'])
     expect(langsOfStore('amazon.fr')).toEqual([])
@@ -122,10 +122,10 @@ describe('merchant table', () => {
       '17547': 'FR', '19810': 'DE', '22916': 'FR', '23309': 'IT', '25781': 'GB',
       '32297': 'ES', '33739': 'US', '33741': 'CA', '81679': 'SE', '103189': 'PL',
       '119839': 'GB', '121790': 'FR', '122484': 'ES', '128655': 'GB',
-      '119845': 'FR', '131249': 'ES', '119831': 'GB', '125148': 'ES', '16860': 'GB', '30007': 'DE', '12677': 'BE', '11792': 'DE', '127985': 'FR', '80048': 'DE', '128037': 'FR',
+      '119845': 'FR', '131249': 'ES', '119831': 'GB', '125148': 'ES', '16860': 'GB', '30007': 'DE', '12677': 'BE', '11792': 'DE', '127985': 'FR', '80048': 'DE', '128037': 'FR', '82873': 'IT',
     })
-    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(171)
-    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '112902', '121796', '122884', '131578', '131716', '15685', '21198', '30761', '32299', '85161', '85165', '85171'])
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(167)
+    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '112896', '112902', '114674', '121796', '122884', '131578', '131716', '131783', '15685', '21198', '30761', '30763', '32299', '85161', '85165', '85171'])
   })
 
   it('binds an approved deep link to its merchant host and market', () => {
@@ -141,7 +141,7 @@ describe('merchant table', () => {
 
   it('stages all ten editions and matches only complete, consistent product identifiers', () => {
     expect(Object.values(AWIN_MARKET_LANGUAGES).sort()).toEqual([...LANGUAGES].sort())
-    expect(Object.values(AWIN_APPLICATIONS_DEC_08).flat()).toHaveLength(79)
+    expect(Object.values(AWIN_APPLICATIONS_DEC_08).flat()).toHaveLength(78)
     const product = { brand: 'Philips', mpn: 'EP3347/90' }
     expect(sameAwinProduct(product, { brand: 'PHILIPS', mpn: 'ep3347/90' })).toBe(true)
     expect(sameAwinProduct(product, { brand: 'Philips', mpn: 'EP3347/91' })).toBe(false)
@@ -150,13 +150,14 @@ describe('merchant table', () => {
     expect(sameAwinProduct({ ...product, gtin: '4006381333931' }, { ...product, gtin: '9501101530003' })).toBe(false)
   })
 
-  it('limits Ici Présent to the verified French gift, below the main picks', () => {
+  it('limits Ici Présent to verified gift variants on the French Christmas guides', () => {
     const path = '/fr/christmas-gifts'
-    const exact = new URL('https://www.icipresent.com' + ICI_PRESENT_PROGRAMME.path)
+    const exact = new URL('https://www.icipresent.com' + ICI_PRESENT_PROGRAMME.path + '?variant=41073977327771')
     const link = awinDeepLinkFor('15685', 'fr', path, 'gift_secondary', exact)
     expect(link && new URL(link).searchParams.get('ued')).toBe(exact.href)
     expect(link && new URL(link).searchParams.get('clickref')).toBe('homenura_fr_christmas-gifts_gift_secondary')
     expect(awinDeepLinkFor('15685', 'fr', path, 'quick_answer', exact)).toBeNull()
+    expect(awinDeepLinkFor('15685', 'fr', path, 'gift_secondary', new URL(exact.origin + exact.pathname))).toBeNull()
     expect(awinDeepLinkFor('15685', 'fr', path, 'gift_secondary', new URL('https://www.icipresent.com/'))).toBeNull()
     expect(awinDeepLinkFor('15685', 'fr', path, 'gift_secondary', new URL('https://example.com' + exact.pathname))).toBeNull()
     expect(awinDeepLinkFor('15685', 'fr', path + '/secret-santa', 'gift_secondary', exact)).toBeNull()

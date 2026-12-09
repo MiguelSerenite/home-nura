@@ -1,3 +1,4 @@
+import DecemberFeedOfferCards from '@/components/DecemberFeedOfferCards'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { connection } from 'next/server'
@@ -50,6 +51,10 @@ export default async function ChristmasParentsPage({ params }: { params: Promise
         {verified.length > 0 && <ChristmasProductCards picks={verified} lang={lang} offers={{}} start={0} priceMarket={lang === 'en' ? null : lang} prices={prices} amazonOnly />}
         {(lang === 'en' || verified.length < 6) && <p className="mt-4 text-slate-700">{guide.unavailable}</p>}
       </section>
+      {lang === 'fr' && <>
+        <DecemberFeedOfferCards programme="mibroFr" page="/fr/christmas-gifts/parents" />
+        <DecemberFeedOfferCards programme="iciFr" page="/fr/christmas-gifts/parents" />
+      </>}
       <section aria-labelledby="parents-compare" className="mx-auto max-w-6xl px-4 pb-12 md:px-6">
         <h2 id="parents-compare" className="mb-4 text-2xl font-bold text-slate-900">{guide.tableTitle}</h2>
         <div className="overflow-x-auto">

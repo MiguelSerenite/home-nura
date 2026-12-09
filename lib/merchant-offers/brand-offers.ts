@@ -1,11 +1,11 @@
 import type { Lang } from '@/lib/i18n'
 import { awinDeepLinkFor } from './awin-deep-link'
-import { DECEMBER_PRODUCTS, decemberProgramme } from './december-programmes'
+import { DECEMBER_PRODUCTS, decemberProductPath, decemberProgramme } from './december-programmes'
 import { EMMA_MATTRESSES } from './emma-it'
 import { BRAND_PROGRAMMES } from './types'
 
 type BrandProgramme = keyof typeof BRAND_PROGRAMMES
-type Product = { path: string; names: readonly string[]; variant?: string }
+type Product = { path: string; names: readonly string[]; variant?: string; variantId?: string }
 
 const BRAND_LABELS: Record<Lang, { button: (brand: string) => string; note: string }> = {
   fr: { button: (brand) => `Voir chez ${brand}`, note: 'Lien rémunéré' },
@@ -96,7 +96,7 @@ export function brandOfferFor(model: string, lang: string, pagePath: string | nu
       ? PRODUCTS[key].find(({ path }) => manufacturerUrl === origin + path)
       : PRODUCTS[key].find(({ names }) => names.some((name) => modelKey(name) === modelName))
     if (!product) continue
-    const destination = origin + product.path
+    const destination = origin + decemberProductPath(product)
     const url = awinDeepLinkFor(programme.advertiserId, lang, pagePath, placement, new URL(destination))
     if (!url) return null
     const { button, note } = BRAND_LABELS[lang]

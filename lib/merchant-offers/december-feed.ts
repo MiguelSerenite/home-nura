@@ -1,6 +1,7 @@
 import 'server-only'
 
-import { DECEMBER_PROGRAMMES, DECEMBER_PRODUCTS } from './december-programmes'
+import { DECEMBER_PROGRAMMES, DECEMBER_PRODUCTS, decemberProductPath } from './december-programmes'
+import { awinAdvertiserOf } from './types'
 import { getUkAwinOffers, httpsUrl } from './uk-awin-feed'
 
 export async function decemberFeedProducts(advertiser: string) {
@@ -11,9 +12,19 @@ export async function decemberFeedProducts(advertiser: string) {
   const records = await getUkAwinOffers({
     ...programme,
     match(row) {
-      const url = httpsUrl(row.merchant_deep_link ?? '')
-      if (!url || url.hostname.replace(/^www\./, '') !== programme.store || url.searchParams.has('variant')) return undefined
-      return DECEMBER_PRODUCTS[key].find(({ path }) => path === url.pathname.replace(/\/$/, ''))?.path
+      const tracked = httpsUrl(row.aw_deep_link ?? '')
+      const url = httpsUrl(row.merchant_deep_link ?? '') ??
+        (tracked && awinAdvertiserOf(tracked.href) === advertiser ? httpsUrl(tracked.searchParams.get('ued') ?? '') : null)
+      if (!url || url.hostname.replace(/^www\./, '') !== programme.store) return undefined
+      const products: ReadonlyArray<{ path: string; names: readonly string[]; variantId?: string; ean?: string }> = DECEMBER_PRODUCTS[key]
+      const product = products.find(({ path, variantId, ean }) => {
+        if (path !== url.pathname.replace(/\/$/, '')) return false
+        if (!variantId) return !url.searchParams.has('variant')
+        if (url.searchParams.get('variant') !== variantId) return false
+        const actualEan = (row.ean || row.upc || '').replace(/^0+/, '')
+        return !ean || !actualEan || actualEan === ean
+      })
+      return product && decemberProductPath(product)
     },
   }, false)
   return Object.fromEntries(records)

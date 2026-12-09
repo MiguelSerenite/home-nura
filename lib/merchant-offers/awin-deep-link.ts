@@ -1,9 +1,9 @@
-import { DECEMBER_PRODUCTS, DECEMBER_PROGRAMMES } from './december-programmes'
+import { DECEMBER_PRODUCTS, DECEMBER_PROGRAMMES, decemberProductPath, FRENCH_CHRISTMAS_OFFER_PAGES, FRENCH_CHRISTMAS_PROGRAMMES } from './december-programmes'
 import { ARLO_UK_MODELS, ARLO_UK_PROGRAMME } from './arlo-uk'
 import { SHELLY_UK_PROGRAMME, shellyUkProductsFor } from './shelly-uk'
 import { awinClickref } from './awin-clickref'
 import { EMMA_GUIDE_PATH, EMMA_MATTRESSES, IT_HEATED_BEDDING_PATH } from './emma-it'
-import { ADVERTISER_STORES, AWIN_PUBLISHER_ID, BRAND_PROGRAMMES, ICI_PRESENT_PROGRAMME, langsOfStore } from './types'
+import { ADVERTISER_STORES, AWIN_PUBLISHER_ID, BRAND_PROGRAMMES, langsOfStore } from './types'
 
 /** Only approved advertisers can generate a link, on their configured store and locale. */
 export function awinDeepLinkFor(advertiserId: string, lang: string, pagePath: string, placement: string, destination: URL): string | null {
@@ -16,11 +16,10 @@ export function awinDeepLinkFor(advertiserId: string, lang: string, pagePath: st
   const market = (Object.keys(DECEMBER_PROGRAMMES) as (keyof typeof DECEMBER_PROGRAMMES)[])
     .find((key) => DECEMBER_PROGRAMMES[key].advertiserId === advertiserId)
   if (market && (DECEMBER_PROGRAMMES[market].locale !== lang ||
-    !DECEMBER_PRODUCTS[market].some(({ path }) => destination.pathname === path) ||
-    destination.search || destination.hash)) return null
-  if (advertiserId === ICI_PRESENT_PROGRAMME.advertiserId &&
-      (pagePath !== '/fr/christmas-gifts' || placement !== 'gift_secondary' ||
-       destination.pathname !== ICI_PRESENT_PROGRAMME.path || destination.search || destination.hash)) return null
+    !DECEMBER_PRODUCTS[market].some((product) => destination.pathname + destination.search === decemberProductPath(product)) ||
+    destination.hash)) return null
+  if (FRENCH_CHRISTMAS_PROGRAMMES.some((id) => id === advertiserId) &&
+      (!FRENCH_CHRISTMAS_OFFER_PAGES.some((path) => path === pagePath) || placement !== 'gift_secondary')) return null
   if (advertiserId === BRAND_PROGRAMMES.ecovacsFr.advertiserId &&
       (!/^\/fr\/shop\/(?:deebot-robotic-vacuum-cleaner|winbot-window-cleaning-robot|goat-robotic-lawn-mower)\/[a-z0-9-]+$/.test(destination.pathname) ||
        destination.search || destination.hash)) return null

@@ -11,7 +11,7 @@
  */
 import 'server-only'
 import { gunzipSync } from 'node:zlib'
-import { createAFeedUrl, feedListUrl, parseCoolblueFeed, parseFeedList, redactKey, type FeedListEntry, type FeedProduct } from './feed'
+import { createAFeedUrl, feedListUrl, parseCoolblueFeed, parseFeedDate, parseFeedList, redactKey, type FeedListEntry, type FeedProduct } from './feed'
 import { buildOfferIndex, closestProductName, matchProduct, matchProductByName, type ModelQuery, type OfferIndex } from './match'
 import { merchantById, merchantsForLang, type Merchant, type MerchantId } from './merchants'
 import { modelReferences, type ModelRef } from './references'
@@ -90,9 +90,13 @@ async function readUrl(url: string, key: string, merchant: Merchant, feedId: str
  */
 async function readFeed(feedId: string, key: string, merchant: Merchant, feedList: () => Promise<FeedListEntry[]>): Promise<ReadFeed> {
   const primary = await readUrl(createAFeedUrl(key, feedId, merchant.feedLanguage), key, merchant, feedId)
-  if (primary.products.length > 0) return primary
-  const listed = (await feedList()).find((e) => e.feedId === feedId && e.advertiserId === merchant.advertiserId)?.url
-  return listed ? readUrl(listed, key, merchant, feedId) : primary
+  const needsDate = merchant.id === 'coolblue-de' && primary.products.some((product) => product.confirmedStock && !product.updatedAt)
+  if (primary.products.length > 0 && !needsDate) return primary
+  const listed = (await feedList()).find((entry) => entry.feedId === feedId && entry.advertiserId === merchant.advertiserId)
+  const loaded = primary.products.length === 0 && listed?.url ? await readUrl(listed.url, key, merchant, feedId) : primary
+  const importedAt = merchant.id === 'coolblue-de' ? parseFeedDate(listed?.lastImported ?? '') : null
+  return importedAt ? { ...loaded, products: loaded.products.map((product) =>
+    product.updatedAt ? product : { ...product, updatedAt: importedAt }) } : loaded
 }
 
 async function loadFeeds(merchant: Merchant): Promise<LoadedFeeds | null> {
@@ -157,7 +161,7 @@ export async function coolblueOfferFor(query: ModelQuery, merchantId: MerchantId
   const loaded = await feeds(merchant)
   if (!loaded) return null
   const product = matchProduct(loaded.index, query)
-  return product ? toOffer(merchant, product, loaded.fetchedAt) : null
+  return product ? toOffer(merchant, product, loaded.fetchedAt, Boolean(query.ean && product.ean === query.ean)) : null
 }
 
 const asRef = (model: string | ModelRef): ModelRef => (typeof model === 'string' ? { name: model } : model)
@@ -204,7 +208,7 @@ export async function coolblueOffersFor(
         return []
       }
       const requestedCodes = [...referenceCodes(name, { lettersOnly: true }), ...references.codes]
-      const offeredCodes = referenceCodes(product.name, { lettersOnly: true })
+      const offeredCodes = referenceCodes(product.name + (product.mpn ? ' ' + product.mpn : ''), { lettersOnly: true })
       const exactReference = Boolean(product.ean && references.eans.includes(product.ean)) ||
         requestedCodes.some((code) => offeredCodes.includes(code))
       return [[name, toOffer(merchant, product, loaded.fetchedAt, exactReference)] as const]

@@ -120,7 +120,7 @@ export function buildOfferIndex(products: readonly FeedProduct[]): OfferIndex {
       product,
       tokens: new Set(tokens),
       signature: [...new Set(tokens)].sort().join(' '),
-      codes: new Set(referenceCodes(product.name, { lettersOnly: true })),
+      codes: new Set(referenceCodes(product.name + (product.mpn ? ' ' + product.mpn : ''), { lettersOnly: true })),
       bundle: isBundleName(product.name),
     }
     // Built in place: a full feed holds thousands of products per brand.

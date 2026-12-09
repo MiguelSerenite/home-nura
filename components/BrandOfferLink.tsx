@@ -137,12 +137,13 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, ch
   }, [advertiser, coolblue, onlyCountry])
 
   const now = snapshot?.now
-  const path = offer ? new URL(offer.destination).pathname : ''
+  const destination = offer && new URL(offer.destination)
+  const path = destination ? destination.pathname + destination.search : ''
   const data = snapshot?.prices[path]
   const brandPrice = now !== undefined && data && 'amount' in data ? freshEcovacsPrice(data, now) : undefined
   const feedItem = now !== undefined && data && 'name' in data && freshMerchantDate(data.checkedAt, now) ? data : undefined
-  const visibleOffer = offer && (!onlyCountry || snapshot?.country === onlyCountry) ? offer : null
-  const provedStock = feedItem?.price && /^(?:[€£]\s*\d[\d.,]*|\d[\d.,]*\s*(?:€|EUR|GBP))$/i.test(feedItem.price.trim()) && /^(?:in stock|auf lager|lieferbar|op voorraad|available)$/i.test(feedItem.availability?.trim() ?? '')
+  const visibleOffer = offer && (!onlyCountry || snapshot?.country === onlyCountry) && feedItem?.stock !== 'out' ? offer : null
+  const provedStock = feedItem?.price && /^(?:[€£]\s*\d[\d.,]*|\d[\d.,]*\s*(?:€|EUR|GBP))$/i.test(feedItem.price.trim()) && feedItem.stock === 'in'
   let primary: string | undefined
   if (snapshot && now !== undefined) {
     // A named variation cannot be proved identical to a recommendation with no variation.

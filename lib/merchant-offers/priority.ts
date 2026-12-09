@@ -1,7 +1,7 @@
 /** A confirmed Awin offer needs a fresh, positively dated price and stock signal. */
 export const MERCHANT_OFFER_MAX_AGE = 24 * 60 * 60 * 1000
 
-export function freshMerchantDate(checkedAt: string | undefined, now: number): boolean {
+export function freshMerchantDate(checkedAt: string | undefined, now = Date.now()): boolean {
   const age = now - Date.parse(checkedAt ?? '')
   return age >= 0 && age < MERCHANT_OFFER_MAX_AGE
 }
@@ -9,7 +9,7 @@ export function freshMerchantDate(checkedAt: string | undefined, now: number): b
 // Awin programme EPC, EUR per click, reported by Miguel on 8 December 2026.
 const NETWORK_EPC: Readonly<Record<string, number>> = {
   '85171': 2.44, '85165': 0.67, '85161': 0.59, '103269': 0.38, '32299': 0.35,
-  '112902': 0.31,
+  '112902': 0.31, '114674': 1.09, '112896': 0.87, '30763': 0.05,
   '119535': 0.23, '21198': 0.23, '131716': 0.38, // ECOVACS uses eufy's benchmark until its own EPC is available.
 }
 

@@ -1,3 +1,6 @@
+import GermanCoolblueSelection from '@/components/GermanCoolblueSelection'
+import GermanPurchaseChecks from '@/components/GermanPurchaseChecks'
+import DecemberFeedOfferCards from '@/components/DecemberFeedOfferCards'
 import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 import AmazonDatedPrice from '@/components/AmazonDatedPrice'
 import { editorialAmazonOffer, editorialAmazonOffers } from '@/lib/amazon-creators/editorial'
@@ -1042,6 +1045,12 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
         </div>
         <AmazonDisclosure lang={lang} className="mt-6 text-center text-xs text-slate-500" />
       </section>
+
+      {lang === 'de' && <DecemberFeedOfferCards programme="cosoriDe" page="/de/guides/airfryers" exclude={products.map(({ title }) => title)} />}
+
+      {lang === 'de' && <GermanPurchaseChecks category="airfryers" />}
+
+      {lang === 'de' && <GermanCoolblueSelection category="airfryers" exclude={products.map(({ title }) => title)} />}
 
       {/* Comparison Table */}
       <section className="max-w-7xl mx-auto px-4 py-20">

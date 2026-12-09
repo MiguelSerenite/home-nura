@@ -24,6 +24,7 @@ export const FEED_COLUMNS: readonly string[] = [
   'search_price',
   'currency',
   'ean',
+  'mpn',
   'in_stock',
   'last_updated',
 ]
@@ -98,6 +99,7 @@ export interface FeedProduct {
   name: string
   brand: string
   ean: string | null
+  mpn?: string
   url: string
   price: number
   /** When Awin last saw the product (ISO), if the feed says. */
@@ -156,7 +158,7 @@ export function parseCoolblueFeed(text: string, merchant: Merchant = COOLBLUE_NL
     const currency = (row.currency ?? 'EUR').toUpperCase()
     if (!name || !brand || price === null || (currency !== '' && currency !== 'EUR')) return []
     if (!isInStock(row.in_stock) || !isCoolblueAwinLink(url, merchant.advertiserId)) return []
-    return [{ name, brand, ean: normalizeEan(row.ean), url, price, updatedAt: parseFeedDate(row.last_updated ?? ''),
+    return [{ name, brand, ean: normalizeEan(row.ean), ...(row.mpn ? { mpn: row.mpn } : {}), url, price, updatedAt: parseFeedDate(row.last_updated ?? ''),
       ...(IN_STOCK.has((row.in_stock ?? '').trim().toLowerCase()) ? { confirmedStock: true } : {}) }]
   })
 }
