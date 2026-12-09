@@ -1,3 +1,4 @@
+import GermanPurchaseChecks from '@/components/GermanPurchaseChecks'
 /**
  * Phase CC — generic catalog-driven category hub component.
  *
@@ -398,6 +399,8 @@ export default async function CategoryHub({
         )}
 
         <BlackFridayHubLink lang={safeLang} categorySlug={category.slug} />
+
+        {safeLang === 'de' && <GermanPurchaseChecks category={category.slug} />}
 
         <CategoryCatalog category={category.slug} lang={safeLang} path={path} exclude={catalogExclude} offers={offers} amazonOffers={amazonOffers} />
 

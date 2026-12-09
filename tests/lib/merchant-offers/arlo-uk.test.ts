@@ -32,6 +32,7 @@ describe('Arlo UK affiliate offers', () => {
       image: 'https://www.arlo.com/content/dam/arlo/example.png',
       price: '£99.90',
       availability: 'Out of stock',
+      stock: 'out',
     })
     const stockFlag = header.replace('stock_status', 'in_stock') + '\n' + row.replace('Out of stock', '1')
     expect(arloFeedProducts(stockFlag, importAt, now).get(doors.sku)?.availability).toBe('In stock')

@@ -44,6 +44,10 @@ export const ICI_PRESENT_PROGRAMME = {
 
 /** Store host of each Awin advertiser of the merchant table. */
 export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
+  [DECEMBER_PROGRAMMES.narwalFr.advertiserId]: DECEMBER_PROGRAMMES.narwalFr.store,
+  [DECEMBER_PROGRAMMES.cosoriDe.advertiserId]: DECEMBER_PROGRAMMES.cosoriDe.store,
+  [DECEMBER_PROGRAMMES.ecovacsDe.advertiserId]: DECEMBER_PROGRAMMES.ecovacsDe.store,
+  [DECEMBER_PROGRAMMES.mibroFr.advertiserId]: DECEMBER_PROGRAMMES.mibroFr.store,
   [DECEMBER_PROGRAMMES.levoitDe.advertiserId]: DECEMBER_PROGRAMMES.levoitDe.store,
   [DECEMBER_PROGRAMMES.ecovacsUk.advertiserId]: DECEMBER_PROGRAMMES.ecovacsUk.store,
   [DECEMBER_PROGRAMMES.narwalNl.advertiserId]: DECEMBER_PROGRAMMES.narwalNl.store,
@@ -70,13 +74,17 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   [BRAND_PROGRAMMES.it.store]: ['it'],
   [BRAND_PROGRAMMES.fr.store]: ['fr'],
   [BRAND_PROGRAMMES.emmaIt.store]: ['it'],
-  [BRAND_PROGRAMMES.ecovacsFr.store]: ['en', 'fr'],
+  [BRAND_PROGRAMMES.ecovacsFr.store]: ['de', 'en', 'fr'],
+  [DECEMBER_PROGRAMMES.narwalFr.store]: ['fr'],
+  [DECEMBER_PROGRAMMES.cosoriDe.store]: ['de'],
+  [DECEMBER_PROGRAMMES.mibroFr.store]: ['fr'],
   [DECEMBER_PROGRAMMES.levoitDe.store]: ['de'],
   [DECEMBER_PROGRAMMES.narwalNl.store]: ['nl'],
 }
 
 export function awinProgrammeForStore(store: string, lang?: string): string | undefined {
   if (store === BRAND_PROGRAMMES.ecovacsFr.store) {
+    if (lang === 'de') return BRAND_PROGRAMMES.ecovacsDe.advertiserId
     return lang === 'en' ? BRAND_PROGRAMMES.ecovacsUk.advertiserId : BRAND_PROGRAMMES.ecovacsFr.advertiserId
   }
   return Object.keys(ADVERTISER_STORES).find((id) => ADVERTISER_STORES[id] === store)
@@ -89,7 +97,8 @@ export function affiliateMerchantName(store: string) {
   return ({
     'ecovacs.com': 'ecovacs', 'fr.eufy.com': 'eufy', 'sharkninja.it': 'sharkninja',
     'emma-materasso.it': 'emma', 'shelly.com': 'shelly', 'arlo.com': 'arlo',
-    'levoit.de': 'levoit', 'eu.narwal.com': 'narwal', 'icipresent.com': 'ici_present',
+    'levoit.de': 'levoit', 'eu.narwal.com': 'narwal', 'fr.narwal.com': 'narwal',
+    'cosori.de': 'cosori', 'mibrofit.com': 'mibro', 'icipresent.com': 'ici_present',
   } as Record<string, string>)[store] ?? store
 }
 

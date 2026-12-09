@@ -1,4 +1,14 @@
 export const DECEMBER_PROGRAMMES = {
+  narwalFr: { locale: 'fr', advertiserId: '114674', store: 'fr.narwal.com', host: 'fr.narwal.com', brand: 'Narwal', country: null, currency: 'EUR',
+    imageSources: ['https://fr.narwal.com/cdn/shop/files/'] },
+  cosoriDe: { locale: 'de', advertiserId: '112896', store: 'cosori.de', host: 'cosori.de', brand: 'COSORI', country: null, currency: 'EUR',
+    imageSources: ['https://cosori.de/cdn/shop/files/', 'https://cdn.shopify.com/s/files/1/0622/3121/6321/files/'] },
+  ecovacsDe: { locale: 'de', advertiserId: '30763', store: 'ecovacs.com', host: 'www.ecovacs.com', brand: 'ECOVACS', country: null, currency: 'EUR',
+    imageSources: ['https://site-static.ecovacs.com/upload/', 'https://site-static.ecovacs.com/cdn/'] },
+  mibroFr: { locale: 'fr', advertiserId: '131783', store: 'mibrofit.com', host: 'www.mibrofit.com', brand: 'Mibro', country: null, currency: 'EUR',
+    imageSources: ['https://www.mibrofit.com/cdn/shop/files/'] },
+  iciFr: { locale: 'fr', advertiserId: '15685', store: 'icipresent.com', host: 'www.icipresent.com', brand: 'Ici Présent', country: null, currency: 'EUR',
+    imageSources: ['https://www.icipresent.com/cdn/shop/files/', 'https://cdn.shopify.com/s/files/1/0016/7179/0653/'] },
   levoitDe: { locale: 'de', advertiserId: '112902', store: 'levoit.de', host: 'levoit.de', brand: 'Levoit', country: null, currency: 'EUR',
     imageSources: ['https://levoit.de/cdn/shop/files/', 'https://cdn.shopify.com/s/files/1/0840/9373/1138/files/'] },
   ecovacsUk: { locale: 'en', advertiserId: '30761', store: 'ecovacs.com', host: 'www.ecovacs.com', brand: 'ECOVACS', country: 'GB', currency: 'GBP',
@@ -7,7 +17,32 @@ export const DECEMBER_PROGRAMMES = {
     imageSources: ['https://eu.narwal.com/cdn/shop/files/'] },
 } as const
 
+type Product = { path: string; names: readonly string[]; variantId?: string; ean?: string }
+
 export const DECEMBER_PRODUCTS = {
+  narwalFr: [
+    { path: '/products/narwal-freo-z-ultra-aspirateur', names: ['Narwal Freo Z Ultra'] },
+    { path: '/products/narwal-freo-z10-ultra-aspirateur-robot-laveur', names: ['Narwal Freo Z10 Ultra'] },
+    { path: '/products/narwal-flow-2-aspirateur-robot-laveur', names: ['Narwal Flow 2'], variantId: '53737511387441' },
+  ],
+  cosoriDe: [
+    { path: '/products/cosori-2-liter-heissluftfritteuse', names: ['COSORI Mini 2 L'], variantId: '47489903133019', ean: '810123674725' },
+    { path: '/products/cosori-dual-blaze-64-liter-smart-heissluftfrutteuse', names: ['Cosori Dual Blaze Smart Air Fryer - 6.4L', 'Cosori Dual Blaze 6,4 L'], variantId: '49593251070299', ean: '810123676163' },
+    { path: '/products/cosori-turboblaze-6-liter-heissluftfritteuse', names: ['COSORI TurboBlaze 6 L (dunkelgrau)'], variantId: '50085922406747', ean: '810123674831' },
+    { path: '/products/cosori-dual-blaze-twinfry-10-litre-heissluftfritteuse', names: ['COSORI Dual Blaze TwinFry 10 L (weiß)'], variantId: '50923782078811', ean: '810123678440' },
+  ],
+  ecovacsDe: [
+    { path: '/de/shop/deebot-robotic-vacuum-cleaner/deebot-x8-pro-omni', names: ['Ecovacs Deebot X8 Pro Omni', 'Deebot X8 Pro Omni'] },
+    { path: '/de/shop/deebot-robotic-vacuum-cleaner/deebot-t90-pro-omni', names: ['Ecovacs Deebot T90 Pro Omni', 'Deebot T90 Pro Omni'] },
+  ],
+  mibroFr: [
+    { path: '/products/mibro-gs-active2', names: ['Mibro GS Active2 gris foncé'], variantId: '43941310136500', ean: '6976367680954' },
+    { path: '/products/fit', names: ['Mibro FIT argent'], variantId: '44108565938356', ean: '6976367682248' },
+  ],
+  iciFr: [
+    { path: '/products/coffret-cadeau-decouverte-artisanat', names: ['Coffret Découverte Ici Présent (e-coffret, un cadeau)'], variantId: '41073977327771' },
+    { path: '/products/calendrier-de-lapres-the', names: ['Calendrier de l’Après Thé Bien Être 2026'], variantId: '47104120848715' },
+  ],
   levoitDe: [
     { path: '/products/levoit-core-300s-luftreiniger', names: ['Levoit Core 300S'] },
     { path: '/products/levoit-core-400s-luftreiniger', names: ['Levoit Core 400S'] },
@@ -27,7 +62,14 @@ export const DECEMBER_PRODUCTS = {
   narwalNl: [
     { path: '/nl/products/flow-2-robot-vacuum-and-mop', names: ['Narwal Flow 2'] },
   ],
-} as const
+} as const satisfies Record<keyof typeof DECEMBER_PROGRAMMES, readonly Product[]>
+
+export function decemberProductPath(product: Product) {
+  return product.path + (product.variantId ? '?variant=' + product.variantId : '')
+}
+
+export const FRENCH_CHRISTMAS_PROGRAMMES = ['131783', '15685'] as const
+export const FRENCH_CHRISTMAS_OFFER_PAGES = ['/fr/christmas-gifts', '/fr/christmas-gifts/parents'] as const
 
 export function decemberProgramme(advertiser: string) {
   return Object.values(DECEMBER_PROGRAMMES).find(({ advertiserId }) => advertiser === advertiserId)

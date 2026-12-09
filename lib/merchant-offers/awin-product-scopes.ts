@@ -99,7 +99,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
   ],
   IT: [
     ['116027', 'LG', 'lg'],
-    ['82873', 'Narwal', 'narwal'],
     ['24941', 'Nespresso', 'nespresso'],
     ['55835', 'Samsung', 'samsung'],
     ['76422', 'AEG', 'aeg'],

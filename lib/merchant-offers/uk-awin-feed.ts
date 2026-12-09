@@ -6,7 +6,7 @@ import { parseCsvRecords } from './csv'
 import { createAFeedUrl, feedListUrl, parseFeedDate, parseFeedList } from './feed'
 import { freshMerchantDate } from './priority'
 
-const COLUMNS = ['merchant_product_id', 'mpn', 'ean', 'upc', 'product_name', 'merchant_deep_link', 'merchant_image_url', 'display_price', 'search_price', 'currency', 'stock_status', 'in_stock', 'last_updated']
+const COLUMNS = ['merchant_product_id', 'mpn', 'ean', 'upc', 'product_name', 'merchant_deep_link', 'aw_deep_link', 'merchant_image_url', 'display_price', 'search_price', 'currency', 'stock_status', 'in_stock', 'last_updated']
 const AWIN_FETCH = { next: { revalidate: 6 * 60 * 60 }, redirect: 'error' } as const
 
 export interface UkAwinProduct {
@@ -15,6 +15,7 @@ export interface UkAwinProduct {
   image?: string
   price?: string
   availability?: string
+  stock?: 'in' | 'out'
 }
 
 export function httpsUrl(value: string) {
@@ -31,7 +32,7 @@ type FeedRow = Record<string, string>
 export interface UkAwinProgramme {
   advertiserId: string
   imageSources: readonly string[]
-  locale?: 'en' | 'de' | 'nl'
+  locale?: 'en' | 'de' | 'nl' | 'fr'
   currency?: 'GBP' | 'EUR'
   match: (row: FeedRow) => string | undefined
 }
@@ -42,17 +43,27 @@ export function parseUkAwinOffers(csv: string, lastImported: string | null, now:
   const products = new Map<string, UkAwinProduct>()
   const duplicates = new Set<string>()
   const importedAt = parseFeedDate(lastImported ?? '')
-  for (const row of parseCsvRecords(csv)) {
-    if (!row.product_name || row.currency !== currency) continue
+  for (const source of parseCsvRecords(csv)) {
+    const google = !source.product_name && Boolean(source.title)
+    const row: FeedRow = google ? {
+      ...source, product_name: source.title, currency: source.price?.split(/\s+/).at(-1) ?? '',
+      display_price: source.price ?? '', merchant_deep_link: source.link ?? '',
+      merchant_image_url: source.image_link ?? '', stock_status: source.availability ?? '', ean: source.gtin ?? '',
+    } : source
+    if (!row.product_name || row.currency !== currency || row.is_bundle === 'true' || Number(row.multipack) > 1) continue
     const code = match(row)
     if (!code) continue
-    const checkedAt = importedAt ?? parseFeedDate(row.last_updated ?? '')
+    const checkedAt = parseFeedDate(row.last_updated ?? '') ?? importedAt
     if (!checkedAt || !freshMerchantDate(checkedAt, now)) continue
     if (products.has(code)) duplicates.add(code)
     const image = httpsUrl(row.merchant_image_url ?? '')
+    const stockText = (row.stock_status || row.in_stock || '').trim().toLowerCase()
+    const stock = /^(?:1|yes|true|in[ _]stock|auf lager|lieferbar|op voorraad|en stock|available)$/.test(stockText) ? 'in'
+      : /^(?:0|no|false|out[ _]of[ _]stock|ausverkauft|épuisé)$/.test(stockText) ? 'out' : undefined
     products.set(code, {
       name: row.product_name,
       checkedAt,
+      ...(stock ? { stock } : {}),
       image: image && imageSources.some((source) => image.href.startsWith(source)) ? image.href : undefined,
       price: row.display_price || (/^\d+(?:\.\d{1,2})?$/.test(row.search_price ?? '') ? row.search_price + ' ' + currency : undefined),
       availability: row.stock_status || ({
@@ -84,18 +95,28 @@ export async function getUkAwinOffers(programme: UkAwinProgramme, requestTimeRen
     const conflicts = new Set<string>()
     for (const entry of feeds.slice(0, 3)) {
       try {
-        const feedUrl = httpsUrl(key ? createAFeedUrl(key, entry.feedId, programme.locale ?? 'en', COLUMNS) : (entry.url ?? ''))
-        if (!feedUrl || feedUrl.hostname !== 'productdata.awin.com') continue
-        // Keep separate cache entries when Awin publishes a new feed import.
-        if (entry.lastImported) feedUrl.searchParams.set('lastImported', entry.lastImported)
-        const response = await fetch(feedUrl, { ...AWIN_FETCH, signal: AbortSignal.timeout(4000) })
-        if (!response.ok) continue
+        const listed = httpsUrl(entry.url ?? '')
+        const allowed = listed && (listed.hostname === 'productdata.awin.com' ||
+          (listed.hostname === 'ui.awin.com' && listed.pathname.startsWith('/productdata-darwin-download/'))) ? listed : null
+        const classic = key && /^\d+$/.test(entry.feedId)
+          ? httpsUrl(createAFeedUrl(key, entry.feedId, programme.locale ?? 'en', COLUMNS)) : null
+        let response: Response | undefined
+        for (const feedUrl of [classic, allowed]) {
+          if (!feedUrl || (response?.ok ?? false)) continue
+          // Keep separate cache entries when Awin publishes a new feed import.
+          if (entry.lastImported) feedUrl.searchParams.set('lastImported', entry.lastImported)
+          response = await fetch(feedUrl, { ...AWIN_FETCH, signal: AbortSignal.timeout(5500) }).catch(() => undefined)
+        }
+        if (!response?.ok) {
+          console.info('[uk-awin] programme', programme.advertiserId, 'feed', entry.feedId, 'HTTP', response?.status ?? 'unavailable')
+          continue
+        }
         const data = Buffer.from(await response.arrayBuffer())
         const csv = (data[0] === 0x1f && data[1] === 0x8b ? gunzipSync(data) : data).toString('utf8')
         for (const [sku, product] of parseUkAwinOffers(csv, entry.lastImported, Date.now(), programme)) {
           const prior = products.get(sku)
           if (prior && (prior.name !== product.name || prior.image !== product.image ||
-            prior.price !== product.price || prior.availability !== product.availability)) conflicts.add(sku)
+            prior.price !== product.price || prior.availability !== product.availability || prior.stock !== product.stock)) conflicts.add(sku)
           if (!prior || prior.checkedAt < product.checkedAt) products.set(sku, product)
         }
       } catch {

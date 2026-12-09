@@ -24,7 +24,7 @@ describe('Shelly UK offers', () => {
 
   it('preserves the GBP price and availability and rejects stale or different references', () => {
     expect(shellyFeedProducts(header + '\n' + row, imported, now).get(plug.ean)).toEqual({
-      name: plug.name, image, price: '£22.99', availability: 'Out of stock', checkedAt: '2026-12-08T12:00:00.000Z',
+      name: plug.name, image, price: '£22.99', availability: 'Out of stock', stock: 'out', checkedAt: '2026-12-08T12:00:00.000Z',
     })
     expect(shellyFeedProducts(header + '\n' + row.replace(plug.ean, '3800235261675'), imported, now).size).toBe(0)
     expect(shellyFeedProducts(header + '\n' + row.replace('GBP', 'EUR'), imported, now).size).toBe(0)
