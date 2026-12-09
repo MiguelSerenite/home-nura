@@ -27,11 +27,13 @@ interface AffiliateLinkProps {
   ariaLabel?: string
   manufacturerUrl?: string
   amazonOffer?: DatedAmazonOffer
+  preserveLabel?: boolean
   coolblue?: readonly CoolblueOffer[]
 }
 
-function AmazonAnchor({ model, children, ...props }: ComponentProps<'a'> & { model: string }) {
-  const secondary = useAmazonSecondaryLabel()
+function AmazonAnchor({ model, children, preserveLabel, ...props }: ComponentProps<'a'> & { model: string; preserveLabel?: boolean }) {
+  const secondaryLabel = useAmazonSecondaryLabel()
+  const secondary = preserveLabel ? null : secondaryLabel
   return <RegionalAmazonLink {...props} model={model} aria-label={secondary ? secondary + ' – ' + model : props['aria-label']}>{secondary ?? children}</RegionalAmazonLink>
 }
 
@@ -62,6 +64,7 @@ export default function AffiliateLink({
   placement,
   surface,
   manufacturerUrl,
+  preserveLabel,
   coolblue,
 }: AffiliateLinkProps) {
   if (!href) return null
@@ -69,6 +72,7 @@ export default function AffiliateLink({
   const link = (
     <AmazonAnchor
       model={productName}
+      preserveLabel={preserveLabel}
       href={href}
       target="_blank"
       rel="sponsored nofollow noopener noreferrer"

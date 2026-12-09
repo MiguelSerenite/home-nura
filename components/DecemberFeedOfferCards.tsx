@@ -1,6 +1,8 @@
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import AffiliateLink from './AffiliateLink'
+import BrandOfferLink from './BrandOfferLink'
+import { amazonProductUrl, amazonSearchUrl } from '@/lib/amazon'
 import { awinDeepLinkFor } from '@/lib/merchant-offers/awin-deep-link'
 import { decemberFeedProducts } from '@/lib/merchant-offers/december-feed'
 import { DECEMBER_PROGRAMMES, DECEMBER_PRODUCTS, decemberProductPath } from '@/lib/merchant-offers/december-programmes'
@@ -12,8 +14,11 @@ const COPY = {
     title: 'Autres robots Narwal disponibles',
     tips: [
       'Vérifiez la hauteur du robot avant de le choisir pour passer sous un meuble.',
-      'Pour un nettoyage régulier des tapis et sols durs, contrôlez la hauteur des seuils et la place de la station.',
-      'Pour laver souvent, mesurez l’espace près de la station et vérifiez les raccordements de la version choisie.',
+      'Deux serpillières rotatives pour les sols durs. Vérifiez la place disponible pour la station.',
+      'Lavage au rouleau à l’eau chaude sur la version à station standard. Vérifiez la hauteur des seuils si plusieurs pièces sont séparées.',
+      'Un rouleau lavant et un mode pour les tapis. Vérifiez le dégagement devant la station standard.',
+      'Pour privilégier le lavage des sols durs à l’eau chaude tout en conservant une station d’entretien.',
+      'Pour soigner le nettoyage le long des plinthes avec la serpillière extensible. Mesurez les passages étroits.',
     ],
   },
   cosoriDe: {
@@ -43,6 +48,9 @@ const COPY = {
 
 type CardProgramme = keyof typeof COPY
 
+// Narwal France links this ASIN for the original Flow with its standard station.
+const NARWAL_FLOW_ASIN = 'B0FMKJ7GPN'
+
 async function VerifiedOfferCards({ programme, page, exclude }: {
   programme: CardProgramme
   page: string
@@ -52,6 +60,37 @@ async function VerifiedOfferCards({ programme, page, exclude }: {
   const merchant = DECEMBER_PROGRAMMES[programme]
   const feed = await decemberFeedProducts(merchant.advertiserId)
   const { title, tips } = COPY[programme]
+  if (programme === 'narwalFr') {
+    const products = DECEMBER_PRODUCTS.narwalFr.filter((product) => !exclude.includes(product.names[0]))
+    return (
+      <section aria-labelledby="narwal-alternatives" className="mx-auto max-w-6xl px-4 pb-10 md:px-6">
+        <h2 id="narwal-alternatives" className="mb-4 text-xl font-bold text-slate-950">Robots Narwal à comparer</h2>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => {
+            const index = DECEMBER_PRODUCTS.narwalFr.indexOf(product)
+            const item = feed[decemberProductPath(product)]
+            const name = product.names[0]
+            const asin = name === 'Narwal Flow' ? NARWAL_FLOW_ASIN : ''
+            const href = asin ? amazonProductUrl(asin, 'fr') : amazonSearchUrl(name + (index === 1 || index === 2 ? ' blanc' : ''), 'fr')
+            return (
+              <li key={name} className="rounded-2xl border border-slate-200 p-4">
+                <h3 className="font-bold text-slate-950">{name}</h3>
+                <p className="my-2 text-sm text-slate-700">{tips[index]}</p>
+                <BrandOfferLink model={name} lang="fr" position={index + 1} slot="brand_offer"
+                  initialStock={{ observedAt: item ? Date.parse(item.checkedAt) : 0, product: item }}>
+                  <AffiliateLink href={href} asin={asin} productName={name} lang="fr" preserveLabel={!asin}
+                    placement="brand_offer" location="brand_offer"
+                    className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-slate-700 underline underline-offset-2">
+                    {asin ? 'Voir chez Amazon' : 'Rechercher cette référence sur Amazon'}
+                  </AffiliateLink>
+                </BrandOfferLink>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+    )
+  }
   const location = programme === 'mibroFr' || programme === 'iciFr' ? 'gift_guide' : 'brand_offer'
   const cards = DECEMBER_PRODUCTS[programme].flatMap((product, index) => {
     const path = decemberProductPath(product)
@@ -61,7 +100,7 @@ async function VerifiedOfferCards({ programme, page, exclude }: {
         !parsePrice(productData.price)) return []
     const href = awinDeepLinkFor(merchant.advertiserId, merchant.locale, page,
       location === 'gift_guide' ? 'gift_secondary' : 'brand_offer_' + (index + 1), new URL('https://' + merchant.host + path))
-    return href ? [{ ...productData, tip: tips[index], href }] : []
+    return href ? [{ ...productData, name: productData.name, tip: tips[index], href }] : []
   })
   if (!cards.length) return null
   const de = merchant.locale === 'de'

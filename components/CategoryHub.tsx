@@ -1,3 +1,4 @@
+import DecemberFeedOfferCards from '@/components/DecemberFeedOfferCards'
 import GermanCoolblueSelection from '@/components/GermanCoolblueSelection'
 import GermanPurchaseChecks from '@/components/GermanPurchaseChecks'
 /**
@@ -441,6 +442,10 @@ export default async function CategoryHub({
         <MarketPagesHubList lang={safeLang} path={path} />
 
         <IndependentSources categorySlug={category.slug} categoryTitle={categoryTitle} lang={safeLang} />
+
+        {safeLang === 'fr' && siloSlug === 'entretien-maison' && ['aspirateurs-robots', 'aspirateurs-laveurs'].includes(categorySlug) && (
+          <DecemberFeedOfferCards programme="narwalFr" page={`/fr${path}`} exclude={['Narwal Freo Z Ultra']} />
+        )}
 
         {/* Related categories (hidden when the section has no other guide: nothing is announced) */}
         {related.length > 0 && (

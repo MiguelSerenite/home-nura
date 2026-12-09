@@ -21,9 +21,12 @@ type Product = { path: string; names: readonly string[]; variantId?: string; ean
 
 export const DECEMBER_PRODUCTS = {
   narwalFr: [
-    { path: '/products/narwal-freo-z-ultra-aspirateur', names: ['Narwal Freo Z Ultra'] },
-    { path: '/products/narwal-freo-z10-ultra-aspirateur-robot-laveur', names: ['Narwal Freo Z10 Ultra'] },
-    { path: '/products/narwal-flow-2-aspirateur-robot-laveur', names: ['Narwal Flow 2'], variantId: '53737511387441' },
+    { path: '/products/narwal-freo-z-ultra-aspirateur', names: ['Narwal Freo Z Ultra'], variantId: '50528879935793', ean: '6972075734590' },
+    { path: '/products/narwal-freo-z10-ultra-aspirateur-robot-laveur', names: ['Narwal Freo Z10 Ultra'], variantId: '51248857121073', ean: '6972075735092' },
+    { path: '/products/narwal-flow-2-aspirateur-robot-laveur', names: ['Narwal Flow 2'], variantId: '55577178734897', ean: '6972075733470' },
+    { path: '/products/narwal-flow-aspirateur-robot-laveur', names: ['Narwal Flow'], variantId: '51730469355825', ean: '6972075736235' },
+    { path: '/products/narwal-freo-20', names: ['Narwal Freo 20'], variantId: '56059722367281', ean: '6972075737713' },
+    { path: '/products/narwal-freo-20-edge', names: ['Narwal Freo 20 Edge'], variantId: '56064641138993', ean: '6972075736587' },
   ],
   cosoriDe: [
     { path: '/products/cosori-2-liter-heissluftfritteuse', names: ['COSORI Mini 2 L'], variantId: '47489903133019', ean: '810123674725' },
