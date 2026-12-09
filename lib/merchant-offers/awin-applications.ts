@@ -28,12 +28,10 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['22897', 'Xiaomi'],
     ['22920', 'Kenwood'],
     ['23005', 'SharkNinja'],
-    ['28937', 'Electrolux'],
     ['29611', 'LG'],
     ['39498', 'Whirlpool'],
     ['41324', 'Braun'],
     ['62745', 'Lidl'],
-    ['108890', 'Arlo'],
     ['128137', 'Yale'],
   ]),
   ...applications('DE', [
@@ -44,7 +42,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['22915', "De'Longhi"],
     ['22919', 'Kenwood'],
     ['23675', 'Xiaomi'],
-    ['23861', 'AEG'],
     ['25714', 'smaart.haus'],
     ['30691', 'Anker'],
     ['31107', 'Tefal'],
@@ -142,6 +139,11 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...applications('FR', [['128037', 'UGREEN']], 'refused'),
   ...applications('FR', [['131783', 'Mibro'], ['15685', 'Ici Present']], 'joined'),
   ...applications('GB', [['121796', 'Shelly UK'], ['122884', 'Arlo Security UK']], 'joined'),
+  // Awin publisher report, 9 December at 18:45.
+  ...applications('FR', [['108890', 'Arlo Security FR']], 'joined'),
+  ...applications('FR', [['28937', 'Electrolux D2C']], 'refused'),
+  ...applications('DE', [['14815', 'Samsung Shop'], ['23861', 'AEG'], ['13633', 'Nespresso']], 'refused'),
+  ...applications('ES', [['31267', 'LG PRM']], 'refused'),
   // Awin publisher report, 8 December at 15:55.
   ...applications('IT', [['21198', 'Emma']], 'joined'),
   ...applications('DE', [['69786', 'Lunzo']], 'joined'),

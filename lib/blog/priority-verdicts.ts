@@ -1,7 +1,7 @@
 import type { Lang } from '@/lib/i18n'
 
 /** Purchase-intent articles appearing in the November 7–December 6 traffic cohort. */
-const PRIORITY_VERDICTS: Partial<Record<Lang, readonly string[]>> = {
+export const PRIORITY_VERDICTS: Partial<Record<Lang, readonly string[]>> = {
   it: ['ninja-vs-philips-quel-choisir', 'station-meteo-connectee-comparatif', 'test-ninja-foodi-flexdrawer', 'alarme-maison-sans-abonnement'],
   en: [
     'ninja-vs-philips-quel-choisir', 'eclairage-connecte-comparatif', 'robot-cuiseur-connecte-comparatif',

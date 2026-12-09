@@ -82,12 +82,13 @@ export default function QuickAnswer({
   if (compact) return <CompactQuickAnswer {...{ question, picks, lang, kicker, placement, location, surface, labels, offers }} />
   const localOffers = regionalOffers && <RegionalArticleOffers groups={regionalOffers} placement={placement} surface={surface}>{null}</RegionalArticleOffers>
   return (
-    <section aria-labelledby="quick-answer-title" className="not-prose my-8 rounded-2xl border-2 border-brand-600 bg-white p-5 md:p-6">
+    <section aria-labelledby="quick-answer-title" className={`not-prose rounded-2xl border-2 border-brand-600 bg-white md:p-6 ${priorityOffer ? 'my-4 p-3 sm:my-8 sm:p-5' : 'my-8 p-5'}`}>
       <p id="quick-answer-title" className="text-xs font-bold uppercase tracking-widest text-brand-700">{kicker ?? labels.title}</p>
       <h2 className="mt-1 text-xl font-bold text-slate-900">{question}</h2>
       {priorityOffer && localOffers}
-      <ol className="mt-4 space-y-4">
+      <ol className={priorityOffer ? "mt-2 space-y-4 sm:mt-4" : "mt-4 space-y-4"}>
         {picks.map((pick, i) => {
+          const buyFirst = priorityOffer && i === 0 && !regionalOffers && Boolean(pick.url)
           const track = () =>
             trackAffiliateClick({ asin: pick.amazonOffer?.asin ?? '', productName: pick.model, position: i + 1, location, lang, placement, surface, url: pick.url })
           return (
@@ -117,7 +118,7 @@ export default function QuickAnswer({
                 <div className="min-w-0">
                   {pick.role && <p className="text-sm font-bold text-brand-700">{pick.role}</p>}
                   <p className="text-base font-bold text-slate-900">{pick.model}</p>
-                  {pick.why && <p className="mt-1 text-sm text-slate-700 leading-relaxed">{pick.why}</p>}
+                  {pick.why && <p className={`mt-1 text-sm leading-relaxed text-slate-700 ${buyFirst ? 'hidden sm:block' : ''}`}>{pick.why}</p>}
                   {pick.photo && <p className="mt-1 text-[11px] text-slate-500">{pick.photo.credit}</p>}
                 </div>
               </div>
@@ -134,6 +135,7 @@ export default function QuickAnswer({
               </RegionalAmazonLink>}
               </BrandOfferLink>
               </div>
+              {buyFirst && pick.why && <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:hidden">{pick.why}</p>}
               <AmazonDatedPrice offer={pick.amazonOffer} />
 
             </li>

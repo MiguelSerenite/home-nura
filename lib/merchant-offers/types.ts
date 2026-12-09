@@ -1,4 +1,5 @@
 import { DECEMBER_PROGRAMMES } from './december-programmes'
+import { ARLO_FR_PROGRAMME } from './arlo-fr'
 import { ARLO_UK_PROGRAMME } from './arlo-uk'
 import { SHELLY_UK_PROGRAMME } from './shelly-uk'
 /**
@@ -31,6 +32,7 @@ export const BRAND_PROGRAMMES = {
   ...DECEMBER_PROGRAMMES,
   it: { locale: 'it', advertiserId: '32299', store: 'sharkninja.it', host: 'www.sharkninja.it', brand: 'Ninja' },
   fr: { locale: 'fr', advertiserId: '103269', store: 'fr.eufy.com', host: 'fr.eufy.com', brand: 'eufy' },
+  arloFr: ARLO_FR_PROGRAMME,
   emmaIt: { locale: 'it', advertiserId: '21198', store: 'emma-materasso.it', host: 'www.emma-materasso.it', brand: 'Emma' },
   ecovacsFr: { locale: 'fr', advertiserId: '131716', store: 'ecovacs.com', host: 'www.ecovacs.com', brand: 'ECOVACS' },
 } as const
@@ -56,6 +58,7 @@ export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
   '85165': 'coolblue.be',
   [SHELLY_UK_PROGRAMME.advertiserId]: SHELLY_UK_PROGRAMME.store,
   [ARLO_UK_PROGRAMME.advertiserId]: ARLO_UK_PROGRAMME.store,
+  [ARLO_FR_PROGRAMME.advertiserId]: ARLO_FR_PROGRAMME.store,
   [ICI_PRESENT_PROGRAMME.advertiserId]: ICI_PRESENT_PROGRAMME.store,
   [BRAND_PROGRAMMES.it.advertiserId]: BRAND_PROGRAMMES.it.store,
   [BRAND_PROGRAMMES.fr.advertiserId]: BRAND_PROGRAMMES.fr.store,
@@ -69,7 +72,7 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   'coolblue.de': ['de'],
   'coolblue.be': ['nl', 'fr'],
   [SHELLY_UK_PROGRAMME.store]: ['en'],
-  [ARLO_UK_PROGRAMME.store]: ['en'],
+  [ARLO_UK_PROGRAMME.store]: ['en', 'fr'],
   [ICI_PRESENT_PROGRAMME.store]: ['fr'],
   [BRAND_PROGRAMMES.it.store]: ['it'],
   [BRAND_PROGRAMMES.fr.store]: ['fr'],
@@ -83,6 +86,10 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
 }
 
 export function awinProgrammeForStore(store: string, lang?: string): string | undefined {
+  if (store === ARLO_UK_PROGRAMME.store) {
+    if (lang === 'fr') return ARLO_FR_PROGRAMME.advertiserId
+    return lang === 'en' || !lang ? ARLO_UK_PROGRAMME.advertiserId : undefined
+  }
   if (store === BRAND_PROGRAMMES.ecovacsFr.store) {
     if (lang === 'de') return BRAND_PROGRAMMES.ecovacsDe.advertiserId
     return lang === 'en' ? BRAND_PROGRAMMES.ecovacsUk.advertiserId : BRAND_PROGRAMMES.ecovacsFr.advertiserId
