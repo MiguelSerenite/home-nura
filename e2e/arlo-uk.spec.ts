@@ -22,7 +22,9 @@ for (const model of ARLO_UK_MODELS) {
     for (const lang of LANGUAGES.filter((value) => value !== 'en')) {
       const response = await page.request.get('/' + lang + path)
       expect(response.ok()).toBe(true)
-      expect(response.headers()['content-security-policy']).not.toContain(ARLO_UK_IMAGE_SOURCE)
+      const policy = response.headers()['content-security-policy']
+      if (lang === 'fr') expect(policy).toContain(ARLO_UK_IMAGE_SOURCE)
+      else expect(policy).not.toContain(ARLO_UK_IMAGE_SOURCE)
       expect(await response.text()).not.toContain('awinmid=122884')
     }
   })
