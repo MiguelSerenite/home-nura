@@ -6,6 +6,12 @@ export function freshMerchantDate(checkedAt: string | undefined, now = Date.now(
   return age >= 0 && age < MERCHANT_OFFER_MAX_AGE
 }
 
+// Awin can supply a currency code before the amount without whitespace.
+export function hasMerchantPrice(price: string | undefined): boolean {
+  const match = /^(?:(?:EUR|GBP|[€£])\s*(\d[\d.,]*)|(\d[\d.,]*)\s*(?:EUR|GBP|[€£]))$/i.exec(price?.trim() ?? '')
+  return Boolean(match && /[1-9]/.test(match[1] ?? match[2]))
+}
+
 // Awin programme EPC, EUR per click, reported by Miguel on 8 December 2026.
 const NETWORK_EPC: Readonly<Record<string, number>> = {
   '85171': 2.44, '85165': 0.67, '85161': 0.59, '103269': 0.38, '32299': 0.35,
