@@ -6,7 +6,7 @@ import { AWIN_APPLICATIONS } from '@/lib/merchant-offers/awin-applications'
 import { AWIN_APPLICATIONS_DEC_08 } from '@/lib/merchant-offers/awin-product-scopes'
 import { awinDeepLinkFor } from '@/lib/merchant-offers/awin-deep-link'
 import { awinAdvertiserOf } from '@/lib/merchant-offers/types'
-import { eligibleMerchantEpc, expectedEpc } from '@/lib/merchant-offers/priority'
+import { eligibleMerchantEpc, expectedEpc, hasMerchantPrice } from '@/lib/merchant-offers/priority'
 
 const indoor = ARLO_FR_MODELS[1]
 const programme = ARLO_FR_PROGRAMME.advertiserId
@@ -27,6 +27,15 @@ describe('Arlo France and Awin refusals', () => {
     expect(affiliateProgramme('arlo.com', 'awin-1255925', 'fr')).toEqual({ merchant: 'arlo', network: 'awin', program_id: '108890' })
     expect(affiliateProgramme('arlo.com', 'awin-1255925', 'en').program_id).toBe('122884')
     expect(eligibleMerchantEpc(programme, new Date(now).toISOString(), now)).toBe(expectedEpc('amazon', now))
+  })
+
+  it('recognises the confirmed French feed price format without accepting a bare or zero amount', () => {
+    expect(hasMerchantPrice('EUR89.99')).toBe(true)
+    expect(hasMerchantPrice('109.99 EUR')).toBe(true)
+    expect(hasMerchantPrice('89,99 €')).toBe(true)
+    expect(hasMerchantPrice('89.99')).toBe(false)
+    expect(hasMerchantPrice('EUR0.00')).toBe(false)
+    expect(hasMerchantPrice('EUR preorder')).toBe(false)
   })
 
   it('validates the market, variant and date and only keeps official feed imagery', () => {
