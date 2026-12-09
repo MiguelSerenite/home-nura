@@ -197,7 +197,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   })
   const verdictPicks = (quickAnswer?.picks ?? []).map((pick) => {
     const offer = showOffer(pick.model, pick.url)
-    return offer ? { ...pick, url: offer.href, amazonOffer: offer } : pick
+    return { ...pick, url: offer?.href ?? pick.url, amazonOffer: offer }
   })
   const affiliateModels = articleModels.map((model) => {
     const offer = showOffer(model.name, model.url)
@@ -206,7 +206,10 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const seeAllHref = recommendations?.kind !== 'catalog' || recommendations.source === 'airfryers'
     ? `/${lang}/guides/airfryers`
     : `/${lang}/cuisine-connectee/${recommendations.source}`
-  const stickyProduct = topProducts[0] ?? (citedModels[0] && { asin: showOffer(cited[0].name, cited[0].url)?.asin ?? '', title: citedModels[0].name, url: citedModels[0].url })
+  const firstVerdictOffer = verdictBeforeImage && verdictPicks.find(({ url }) => url)
+  const stickyProduct = firstVerdictOffer
+    ? { asin: firstVerdictOffer.amazonOffer?.asin ?? '', title: firstVerdictOffer.model, url: firstVerdictOffer.url }
+    : topProducts[0] ?? (citedModels[0] && { asin: showOffer(cited[0].name, cited[0].url)?.asin ?? '', title: citedModels[0].name, url: citedModels[0].url })
   const pillarSilo = getMetaSilo(article.pillar)
   const title = article.title[lang] || article.title.fr
   const rawContent = article.content[lang]
@@ -236,6 +239,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     : citedModels.map(({ name }) => name)
   const inlineOffers = regionalGroups(topProducts.length > 0 ? ctaNames.slice(0, 1) : ctaNames)
   const bottomOffers = regionalGroups(ctaNames)
+  const stickyOffers = (verdictBeforeImage && quickAnswerOffers?.some(({ offers }) => offers.length)) ? quickAnswerOffers : bottomOffers
   const affiliateContent = enrichArticleHtml(rawContent, affiliateModels, lang, market)
   const enrichedContent = await requestsBritishAmazon(lang)
     ? britishAmazonArticleHtml(affiliateContent, affiliateModels)
@@ -354,6 +358,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 leading-tight">{title}</h1>
           {verdictBeforeImage && verdict}
           <p className="text-lg sm:text-xl text-slate-600 leading-relaxed mb-6">{excerpt}</p>
+          {verdictBeforeImage && <ArticleCapacityComparison lang={lang} products={capacityComparison} picks={verdictPicks} />}
 
           {/* Meta */}
           <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500 border-t border-b border-slate-100 py-4">
@@ -387,7 +392,6 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         )}
 
         {!verdictBeforeImage && !historyFirst && verdict}
-        <ArticleCapacityComparison lang={lang} products={capacityComparison} />
         {availabilityNotice && <MarketAvailabilityNotice text={availabilityNotice} />}
         {ninjaPhilipsIt && (
           <nav aria-label="Indice del confronto" className="mb-8 rounded-xl border border-slate-200 bg-white p-4">
@@ -457,7 +461,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           <ArticleModelLinks models={citedModels} lang={lang} offers={coolblue} surface="bottom" />
         </RegionalArticleOffers>
         {!market && stickyProduct && <ArticleStickyBuyBar product={stickyProduct} lang={lang} offers={coolblue[stickyProduct.title]} />}
-        {bottomOffers?.map(({ market, offers: [offer] }) => offer && (
+        {stickyOffers?.map(({ market, offers: [offer] }) => offer && (
           <ArticleStickyBuyBar key={market} market={market} lang={lang}
             product={{ asin: '', title: offer.name, url: offer.url }} />
         ))}

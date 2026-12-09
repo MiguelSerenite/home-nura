@@ -1,25 +1,42 @@
 import { expect, test } from '@playwright/test'
 
-const CASES = [
-  { path: '/en/blog/ninja-vs-philips-quel-choisir', country: 'GB' },
-  { path: '/en/blog/ninja-vs-philips-quel-choisir', country: 'US' },
-  { path: '/it/blog/ninja-vs-philips-quel-choisir', country: 'IT' },
-  { path: '/fr/blog/station-meteo-connectee-comparatif', country: 'FR' },
-]
+import { PRIORITY_VERDICTS } from '../lib/blog/priority-verdicts'
+
+const countries: Record<string, string> = { en: 'GB', fr: 'FR', it: 'IT', de: 'DE', us: 'US', ca: 'CA' }
+const CASES = Object.entries(PRIORITY_VERDICTS).flatMap(([lang, slugs]) =>
+  slugs.map((slug) => ({ path: `/${lang}/blog/${slug}`, country: countries[lang] })),
+)
+CASES.push({ path: '/en/blog/ninja-vs-philips-quel-choisir', country: 'US' })
 
 for (const { path, country } of CASES) {
   test('The buying verdict appears in the first mobile screen: ' + path + ' ' + country, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.setExtraHTTPHeaders({ 'x-vercel-ip-country': country, DNT: '1' })
     expect((await page.goto(path))?.ok()).toBe(true)
-    const verdict = page.locator('section[aria-labelledby=quick-answer-title]')
+    await page.evaluate(() => document.fonts.ready)
+    const verdict = page.locator('header section[aria-labelledby=quick-answer-title]')
     await expect(verdict).toHaveCount(1)
     const button = verdict.locator('a[data-aff-placement=quick_answer]:visible:not([aria-hidden=true])').first()
     await expect(button).toBeVisible()
-    await expect(button).toBeInViewport()
+    const bounds = await button.boundingBox()
+    expect(bounds && bounds.y + bounds.height).toBeLessThanOrEqual(844)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+    await expect(page.locator('header table[data-priority-comparison] tbody tr').first()).toBeVisible()
   })
 }
+
+test('A weather comparison keeps its verdict purchase available while reading on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/fr/blog/station-meteo-connectee-comparatif')
+  const verdictLink = await page.locator('a[data-aff-placement=quick_answer]:not([aria-hidden=true])').first().getAttribute('href')
+  await page.evaluate(() => {
+    const content = document.querySelector('main article header') ?? document.querySelector('main header')
+    window.scrollTo(0, Math.max(650, Math.min(900, (content?.getBoundingClientRect().bottom ?? 900) - 100)))
+  })
+  const sticky = page.locator('a[data-aff-placement=sticky_bar]:visible').first()
+  await expect(sticky).toBeVisible()
+  await expect(sticky).toHaveAttribute('href', verdictLink!)
+})
 
 test('Italian Ninja–Philips has an above-the-fold offer, revision date, contents and documented products', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 723 })
