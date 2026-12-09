@@ -6,6 +6,7 @@ import { LEGACY_LOCALE_COOKIE, MARKET_COOKIE, parseMarketPreference, preferenceC
 import { articleOfferMarket, articleOfferVariant, parseArticleOfferVariant } from './lib/blog/article-market-route'
 import { DECEMBER_PROGRAMMES } from './lib/merchant-offers/december-programmes'
 import { SHELLY_UK_IMAGE_SOURCES, SHELLY_UK_PAGES } from './lib/merchant-offers/shelly-uk'
+import { ARLO_FR_MODELS } from './lib/merchant-offers/arlo-fr'
 import { ARLO_UK_IMAGE_SOURCE, ARLO_UK_MODELS } from './lib/merchant-offers/arlo-uk'
 import { NOT_FOUND_MARKDOWN, acceptsMarkdown, isCertainNotFound } from './lib/agent-markdown'
 
@@ -158,7 +159,8 @@ export function proxy(request: NextRequest) {
     .join(' ')
 
   const imageSources = ["'self'", 'data:', 'https://img.youtube.com']
-  if (ARLO_UK_MODELS.some(({ category }) => pathname === '/en/securite-maison/' + category)) {
+  if (ARLO_UK_MODELS.some(({ category }) => pathname === '/en/securite-maison/' + category) ||
+      ARLO_FR_MODELS.some(({ category }) => pathname === '/fr/securite-maison/' + category)) {
     imageSources.push(ARLO_UK_IMAGE_SOURCE)
   }
   if (pathname.startsWith('/en/') && SHELLY_UK_PAGES.includes(pathname.slice('/en'.length))) {

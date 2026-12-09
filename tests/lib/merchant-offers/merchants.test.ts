@@ -123,9 +123,10 @@ describe('merchant table', () => {
       '32297': 'ES', '33739': 'US', '33741': 'CA', '81679': 'SE', '103189': 'PL',
       '119839': 'GB', '121790': 'FR', '122484': 'ES', '128655': 'GB',
       '119845': 'FR', '131249': 'ES', '119831': 'GB', '125148': 'ES', '16860': 'GB', '30007': 'DE', '12677': 'BE', '11792': 'DE', '127985': 'FR', '80048': 'DE', '128037': 'FR', '82873': 'IT',
+      '31267': 'ES', '14815': 'DE', '28937': 'FR', '23861': 'DE', '13633': 'DE',
     })
-    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(167)
-    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '112896', '112902', '114674', '121796', '122884', '131578', '131716', '131783', '15685', '21198', '30761', '30763', '32299', '85161', '85165', '85171'])
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(161)
+    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '108890', '112896', '112902', '114674', '121796', '122884', '131578', '131716', '131783', '15685', '21198', '30761', '30763', '32299', '85161', '85165', '85171'])
   })
 
   it('binds an approved deep link to its merchant host and market', () => {
@@ -141,7 +142,7 @@ describe('merchant table', () => {
 
   it('stages all ten editions and matches only complete, consistent product identifiers', () => {
     expect(Object.values(AWIN_MARKET_LANGUAGES).sort()).toEqual([...LANGUAGES].sort())
-    expect(Object.values(AWIN_APPLICATIONS_DEC_08).flat()).toHaveLength(78)
+    expect(Object.values(AWIN_APPLICATIONS_DEC_08).flat()).toHaveLength(75)
     const product = { brand: 'Philips', mpn: 'EP3347/90' }
     expect(sameAwinProduct(product, { brand: 'PHILIPS', mpn: 'ep3347/90' })).toBe(true)
     expect(sameAwinProduct(product, { brand: 'Philips', mpn: 'EP3347/91' })).toBe(false)

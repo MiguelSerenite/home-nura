@@ -77,8 +77,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
     ['20612', 'Emma', 'hors-catalogue'],
     ['63126', 'LG', 'lg'],
     ['45487', 'Meaco', 'meaco'],
-    ['13633', 'Nespresso', 'nespresso'],
-    ['14815', 'Samsung', 'samsung'],
     ['42784', 'WMF', 'wmf'],
     ['14525', 'Zwilling', 'zwilling'],
     ['11657', 'cyberport', 'multimarque'],
@@ -110,7 +108,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
   ES: [
     ['129489', 'DREO', 'dreo'],
     ['21197', 'Emma', 'hors-catalogue'],
-    ['31267', 'LG', 'lg'],
     ['21707', 'Samsung', 'samsung'],
     ['13077', 'Zwilling', 'zwilling'],
     ['9294', 'alternate', 'multimarque'],

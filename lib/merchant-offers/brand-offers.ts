@@ -1,6 +1,7 @@
 import type { Lang } from '@/lib/i18n'
 import { awinDeepLinkFor } from './awin-deep-link'
 import { DECEMBER_PRODUCTS, decemberProductPath, decemberProgramme } from './december-programmes'
+import { ARLO_FR_MODELS } from './arlo-fr'
 import { EMMA_MATTRESSES } from './emma-it'
 import { BRAND_PROGRAMMES } from './types'
 
@@ -58,6 +59,7 @@ const PRODUCTS: Record<BrandProgramme, readonly Product[]> = {
     { path: '/products/t81703w1', names: ['eufy SoloCam S340'] },
     { path: '/products/t88923w1', names: ['eufyCam S3 Pro'], variant: 'kit de 2 caméras avec HomeBase' },
   ],
+  arloFr: ARLO_FR_MODELS.map(({ name, path }) => ({ path, names: [name] })),
   emmaIt: EMMA_MATTRESSES.map(({ name, path }) => ({ path, names: [name] })),
   // Official French product pages checked on 8 December 2026.
   ecovacsFr: [

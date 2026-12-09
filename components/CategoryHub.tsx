@@ -34,6 +34,8 @@ import GermanPurchaseChecks from '@/components/GermanPurchaseChecks'
 import NarwalNlOption from '@/components/NarwalNlOption'
 import ShellyUkOffers from '@/components/ShellyUkOffers'
 import ArloUkOffer from '@/components/ArloUkOffer'
+import ArloFrOffer from '@/components/ArloFrOffer'
+import { ARLO_FR_MODELS } from '@/lib/merchant-offers/arlo-fr'
 import { ARLO_UK_MODELS } from '@/lib/merchant-offers/arlo-uk'
 import { editorialAmazonOffers, editorialAmazonPick, hubAmazonModels } from '@/lib/amazon-creators/editorial'
 import UkSearchIntent from '@/components/UkSearchIntent'
@@ -242,6 +244,10 @@ export default async function CategoryHub({
     ? ARLO_UK_MODELS.find((model) => model.category === category.slug)
     : undefined
 
+  const arloFr = safeLang === 'fr' && silo.slug === 'securite-maison'
+    ? ARLO_FR_MODELS.find((model) => model.category === category.slug)
+    : undefined
+
   const breadcrumbSchema = buildBreadcrumbListSchema(safeLang, [
     { name: ui.home, path: '' },
     { name: siloTitle, path: `/${silo.slug}` },
@@ -409,6 +415,7 @@ export default async function CategoryHub({
         {safeLang === 'de' && <GermanCoolblueSelection category={category.slug} exclude={[...catalogExclude, ...entries.map(({ name }) => name)]} />}
 
         {arlo && <ArloUkOffer model={arlo} />}
+        {arloFr && <ArloFrOffer model={arloFr} />}
         {safeLang === 'en' && <ShellyUkOffers path={path} />}
         {safeLang === 'nl' && <NarwalNlOption path={path} />}
 

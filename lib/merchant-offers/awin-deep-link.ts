@@ -1,4 +1,5 @@
 import { DECEMBER_PRODUCTS, DECEMBER_PROGRAMMES, decemberProductPath, FRENCH_CHRISTMAS_OFFER_PAGES, FRENCH_CHRISTMAS_PROGRAMMES } from './december-programmes'
+import { ARLO_FR_MODELS, ARLO_FR_PROGRAMME } from './arlo-fr'
 import { ARLO_UK_MODELS, ARLO_UK_PROGRAMME } from './arlo-uk'
 import { SHELLY_UK_PROGRAMME, shellyUkProductsFor } from './shelly-uk'
 import { awinClickref } from './awin-clickref'
@@ -32,6 +33,12 @@ export function awinDeepLinkFor(advertiserId: string, lang: string, pagePath: st
   if (advertiserId === ARLO_UK_PROGRAMME.advertiserId &&
       !ARLO_UK_MODELS.some((model) =>
         pagePath === '/en/securite-maison/' + model.category && destination.href === model.destination,
+      )) return null
+
+  if (advertiserId === ARLO_FR_PROGRAMME.advertiserId &&
+      !ARLO_FR_MODELS.some((model) =>
+        pagePath === '/fr/securite-maison/' + model.category &&
+        destination.href === 'https://' + ARLO_FR_PROGRAMME.host + model.path,
       )) return null
 
   if (advertiserId === SHELLY_UK_PROGRAMME.advertiserId &&

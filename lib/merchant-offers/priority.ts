@@ -9,7 +9,7 @@ export function freshMerchantDate(checkedAt: string | undefined, now = Date.now(
 // Awin programme EPC, EUR per click, reported by Miguel on 8 December 2026.
 const NETWORK_EPC: Readonly<Record<string, number>> = {
   '85171': 2.44, '85165': 0.67, '85161': 0.59, '103269': 0.38, '32299': 0.35,
-  '112902': 0.31, '114674': 1.09, '112896': 0.87, '30763': 0.05,
+  '108890': 0.15, '112902': 0.31, '114674': 1.09, '112896': 0.87, '30763': 0.05,
   '119535': 0.23, '21198': 0.23, '131716': 0.38, // ECOVACS uses eufy's benchmark until its own EPC is available.
 }
 
