@@ -27,7 +27,7 @@ export function DateLine({ lang, iso, extra }: { lang: Lang; iso: string; extra?
 }
 
 /** The answer first: 40 to 70 words that settle the reader's question. */
-export function AnswerBox({ title, answer }: { title: string; answer: string }) {
+export function AnswerBox({ title, answer, children }: { title: string; answer: string; children?: ReactNode }) {
   return (
     <section id="answer" aria-labelledby="answer-title" className="mx-auto max-w-3xl px-4 pt-4 md:px-6 md:pt-8">
       <div className="rounded-2xl border border-brand-100 bg-brand-50/60 px-4 py-3 md:p-6">
@@ -35,6 +35,7 @@ export function AnswerBox({ title, answer }: { title: string; answer: string }) 
           {title}
         </h2>
         <p className="mt-1.5 text-[15px] leading-relaxed text-slate-800 md:mt-2 md:text-[17px]">{answer}</p>
+        {children}
       </div>
     </section>
   )

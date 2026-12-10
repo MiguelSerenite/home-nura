@@ -1,3 +1,9 @@
+import AffiliateLink from '@/components/AffiliateLink'
+import AmazonDatedPrice from '@/components/AmazonDatedPrice'
+import AmazonDisclosure from '@/components/AmazonDisclosure'
+import ArticleStickyBuyBar from '@/components/ArticleStickyBuyBar'
+import { marketPickUrl } from '@/lib/market-pages/picks'
+import { pickId, pickName } from '@/lib/pick-names'
 import EmmaMattresses from '@/components/market-pages/EmmaMattresses'
 import FaqSection from '@/components/FaqSection'
 import Navbar from '@/components/Navbar'
@@ -9,6 +15,13 @@ import type { MarketPage } from '@/lib/market-pages/types'
 import ComparisonTable from './ComparisonTable'
 import { AnswerBox, IndependentTesters, JsonLd, PageHeader, Ranking, RelatedLinks, Sections, Sources } from './PageParts'
 import PickCards from './PickCards'
+
+const EARLY_MARKET_PICKS = new Set([
+  '/es/guides/brasero-electrico',
+  '/en/guides/best-electric-heaters-uk',
+  '/fr/guides/aspirateur-laveur',
+  '/fr/guides/couverture-chauffante',
+])
 
 interface MarketPageViewProps {
   page: MarketPage
@@ -27,6 +40,11 @@ interface MarketPageViewProps {
  * buy button there) → FAQ (FAQPage) → sources → related pages.
  */
 export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers }: MarketPageViewProps) {
+  const featured = EARLY_MARKET_PICKS.has('/' + page.locale + page.path) ? page.picks[0] : undefined
+  const name = featured ? pickName(featured) : ''
+  const offer = featured ? amazonOffers?.get(pickId(featured)) : undefined
+  const href = featured ? offer?.href ?? marketPickUrl(featured, page.locale) : ''
+  const asin = offer?.asin ?? featured?.asin ?? ''
   return (
     <div className="min-h-screen overflow-x-clip bg-white">
       <JsonLd page={page} />
@@ -34,7 +52,20 @@ export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers 
       <Navbar currentLang={page.locale} marketHub={marketHubOf(page)} />
       <main id="main" data-market-page={page.type}>
         <PageHeader page={page} />
-        <AnswerBox page={page} />
+        <AnswerBox page={page}>
+          {featured && href && (
+            <div className="mt-2">
+              <p className="text-sm font-bold text-slate-900">{name}</p>
+              <AffiliateLink
+                href={href} asin={asin} productName={name} manufacturerUrl={featured.manufacturerUrl}
+                position={1} lang={page.locale} location="category_picks" placement="quick_answer" surface="market_page"
+                className="mt-1 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white"
+              >{buyLabel} →</AffiliateLink>
+              <AmazonDatedPrice offer={offer} />
+              <AmazonDisclosure lang={page.locale} className="mt-1 text-xs text-slate-600" />
+            </div>
+          )}
+        </AnswerBox>
         <PickCards page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} />
         <ComparisonTable page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} />
         <Ranking page={page} />
@@ -48,6 +79,7 @@ export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers 
         )}
         <Sources page={page} />
         <RelatedLinks page={page} links={relatedLinks(page)} />
+        {href && <ArticleStickyBuyBar lang={page.locale} product={{ title: name, url: href, asin }} />}
       </main>
       <SiteFooter currentLang={page.locale} />
     </div>

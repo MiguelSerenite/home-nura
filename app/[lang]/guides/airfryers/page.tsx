@@ -24,6 +24,8 @@ import IndependentSources from '@/components/IndependentSources'
 import MarketPagesHubList from '@/components/market-pages/HubList'
 import { getCategory } from '@/lib/catalog'
 import AffiliateLink from '@/components/AffiliateLink'
+import ArticleStickyBuyBar from '@/components/ArticleStickyBuyBar'
+import QuickAnswer from '@/components/QuickAnswer'
 import CookieBanner from '@/components/CookieBanner'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { getStaticProducts } from '@/lib/products'
@@ -629,6 +631,9 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
     products.map((p) => ({ name: p.title, asin: p.asin })),
   )
 
+  const britishPicks = lang === 'en' ? products.filter((product) => product.url).slice(0, 3) : []
+  const leading = britishPicks[0]
+
   // BreadcrumbList Schema
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -711,7 +716,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
 
       <main id="main">
       {/* Hero */}
-      <section className="relative px-6 py-20 lg:py-28 overflow-hidden">
+      <section className={`relative overflow-hidden px-6 lg:py-28 ${leading ? 'pt-8 pb-1 md:pt-14' : 'py-20'}`}>
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <span className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest text-brand-600 uppercase bg-brand-50 rounded-full">
             {EXPERT_GUIDE_LABEL[resolveLang(lang)]}
@@ -735,6 +740,16 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
           <AuthorByline lang={lang} className="justify-center mt-4 text-sm" />
         </div>
       </section>
+
+      {leading && (
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <QuickAnswer question="Which air fryer should you buy in the UK?" lang={lang} placement="quick_answer" priorityOffer
+            picks={britishPicks.map((product) => ({
+              model: product.title, role: product.badge, why: product.bestFor, url: product.url, amazonOffer: product.amazonOffer,
+            }))} />
+          <ArticleStickyBuyBar lang={lang} product={{ title: leading.title, url: leading.url, asin: leading.amazonOffer?.asin ?? leading.asin }} />
+        </div>
+      )}
 
       {lang === 'fr' && (
         <section aria-labelledby="choisir-selon-votre-repas" className="max-w-5xl mx-auto px-6 pb-12">

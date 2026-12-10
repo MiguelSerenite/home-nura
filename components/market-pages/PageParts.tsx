@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { ChevronRight, ExternalLink } from 'lucide-react'
 import { AnswerBox as AnswerBlock, DateLine, RankingBox } from '@/components/answer-first/Parts'
 import RichText from '@/components/RichText'
@@ -56,8 +57,8 @@ export function PageHeader({ page }: { page: MarketPage }) {
 }
 
 /** The answer first: 40 to 70 words that settle the reader's question. */
-export function AnswerBox({ page }: { page: MarketPage }) {
-  return <AnswerBlock title={MARKET_PAGE_UI[page.locale].answerTitle} answer={page.answer} />
+export function AnswerBox({ page, children }: { page: MarketPage; children?: ReactNode }) {
+  return <AnswerBlock title={MARKET_PAGE_UI[page.locale].answerTitle} answer={page.answer}>{children}</AnswerBlock>
 }
 
 /** "Why this ranking": the weighted product criteria, the writer's own explanation, and how we compare. */

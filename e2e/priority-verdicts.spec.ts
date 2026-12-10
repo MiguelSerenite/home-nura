@@ -27,16 +27,60 @@ for (const { path, country } of CASES) {
 
 test('A weather comparison keeps its verdict purchase available while reading on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
+  await page.addInitScript(() => {
+    window.dataLayer = []
+    document.cookie = 'homenura_cookie_consent=accepted;path=/'
+    Object.defineProperty(navigator, 'doNotTrack', { get: () => '0' })
+  })
   await page.goto('/fr/blog/station-meteo-connectee-comparatif')
   const verdictLink = await page.locator('a[data-aff-placement=quick_answer]:not([aria-hidden=true])').first().getAttribute('href')
-  await page.evaluate(() => {
-    const content = document.querySelector('main article header') ?? document.querySelector('main header')
-    window.scrollTo(0, Math.max(650, Math.min(900, (content?.getBoundingClientRect().bottom ?? 900) - 100)))
-  })
+  const verdict = page.locator('a[data-aff-placement=quick_answer]:not([aria-hidden=true])').first()
+  const top = await verdict.evaluate((link) => window.scrollY + link.getBoundingClientRect().top)
   const sticky = page.locator('a[data-aff-placement=sticky_bar]:visible').first()
+  const inPage = page.locator('a[data-aff-placement=product_block]').first()
+  await page.evaluate((offset) => window.scrollTo(0, offset - 120), top)
+  await expect(sticky).toHaveCount(0)
+  await page.evaluate(() => {
+    const verdict = document.querySelectorAll('a[data-aff-placement=quick_answer]:not([aria-hidden=true])')
+    const last = verdict[verdict.length - 1]
+    if (last) window.scrollBy(0, last.getBoundingClientRect().bottom + 10)
+  })
   await expect(sticky).toBeVisible()
   await expect(sticky).toHaveAttribute('href', verdictLink!)
+  const readingOffset = await page.evaluate(() => window.scrollY)
+  const exposures = () => page.evaluate(() => window.dataLayer?.filter(({ event }) => event === 'sticky_bar_view').length)
+  await expect.poll(exposures).toBe(1)
+  await inPage.scrollIntoViewIfNeeded()
+  await expect(sticky).toHaveCount(0)
+  await page.evaluate((offset) => window.scrollTo(0, offset), readingOffset)
+  await expect(sticky).toBeVisible()
+  await expect.poll(exposures).toBe(1)
 })
+
+const guides = [
+  ['/es/guides/brasero-electrico', 'ES'],
+  ['/en/guides/best-electric-heaters-uk', 'GB'],
+  ['/fr/guides/aspirateur-laveur', 'FR'],
+  ['/fr/guides/couverture-chauffante', 'FR'],
+  ['/en/guides/airfryers', 'GB'],
+  ['/en/guides/airfryer-vs-four', 'GB'],
+  ['/us/guides/airfryer-vs-four', 'US'],
+  ['/en/entretien-maison/fers-centrales-vapeur', 'GB'],
+]
+
+for (const [path, country] of guides) {
+  test('Shows the existing buying choice in the first mobile screen: ' + path, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.setExtraHTTPHeaders({ 'x-vercel-ip-country': country, DNT: '1' })
+    expect((await page.goto(path))?.ok()).toBe(true)
+    await page.evaluate(() => document.fonts.ready)
+    const button = page.locator('main a[data-aff-placement=quick_answer]:visible:not([aria-hidden=true])').first()
+    await expect(button).toBeVisible()
+    const bounds = await button.boundingBox()
+    expect(bounds && bounds.y + bounds.height).toBeLessThanOrEqual(844)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  })
+}
 
 test('Italian Ninja–Philips has an above-the-fold offer, revision date, contents and documented products', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 723 })

@@ -54,3 +54,9 @@ Vercel Web Analytics, pages vues et visiteurs groupés par URL du 7 novembre au 
 | 48 | /us/blog/rideau-motorise-connecte-guide | 19 | 16 |
 | 49 | /fr/blog/interrupteur-connecte-comparatif | 19 | 15 |
 | 50 | /it/blog/alarme-maison-sans-abonnement | 18 | 18 |
+
+## Recette mobile du 10 décembre
+
+Les 50 URL ont été relevées à 390 × 844 px à partir du HTML public, après chargement des styles. Trois comparatifs ont rejoint les 22 verdicts prioritaires. Huit guides ont gagné un bouton près du verdict, avec la destination produit déjà utilisée sur leur page. Les accueils et les articles historiques, de dépannage ou de consommation gardent leur rôle éditorial.
+
+La barre mobile attend le passage du premier bouton de verdict. Elle se masque lorsqu’un bouton d’achat dans la page est utilisable, plutôt que dès le début d’un bloc produit. Le nouvel événement `sticky_bar_view` mesure au plus une exposition par visite sur la page, lorsque le bouton n’est pas recouvert. Utiliser les clics `sticky_bar` et les expositions sur les mêmes pages et la même période. Les 3 clics précédents ne donnent pas de taux d’exposition.

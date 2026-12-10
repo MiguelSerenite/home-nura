@@ -1,9 +1,10 @@
 'use client'
 
 import RegionalAmazonLink from '@/components/RegionalAmazonLink'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import type { ClickPlacement } from '@/lib/affiliate-click'
-import { trackAffiliateClick } from '@/lib/analytics'
+import { EVENTS, trackAffiliateClick, trackEvent } from '@/lib/analytics'
 import type { CoolblueOffer } from '@/lib/merchant-offers/types'
 import BrandOfferLink, { AmazonButtonLabel } from './BrandOfferLink'
 
@@ -43,10 +44,10 @@ const AFFILIATE_NOTE: Record<string, string> = {
   ca: 'Affiliate link',
 }
 
-// Show once the reader is past the hero, hide while a product block
-// ([data-buy-block]: mid-article or bottom) is on screen so the two never
-// compete.
-const SHOW_AFTER_SCROLL_PX = 600
+// Reserve the bottom of the viewport for the bar when judging whether an
+// in-page purchase button can still be used.
+const CTA_VISIBLE_RATIO = 0.75
+const MOBILE = '(max-width: 1023px)'
 
 /** Mobile-only bottom bar keeping the top pick one tap away while reading. */
 export default function ArticleStickyBuyBar({
@@ -57,35 +58,76 @@ export default function ArticleStickyBuyBar({
   market?: 'us' | 'ca'
   offers?: readonly CoolblueOffer[]
 }) {
-  const [pastHero, setPastHero] = useState(false)
-  const [productsVisible, setProductsVisible] = useState(false)
+  const pathname = usePathname()
+  const measured = useRef<string | null>(null)
+  const bar = useRef<HTMLDivElement>(null)
+  const [reading, setReading] = useState(false)
+  const [inPageOfferVisible, setInPageOfferVisible] = useState(true)
 
   useEffect(() => {
-    const onScroll = () => setPastHero(window.scrollY > SHOW_AFTER_SCROLL_PX)
-    onScroll()
+    const mobile = window.matchMedia(MOBILE)
+    const buttons = [...document.querySelectorAll<HTMLAnchorElement>(
+      'main a[data-aff-placement]:not([data-aff-placement="sticky_bar"]):not([aria-hidden="true"])',
+    )]
+    const firstVerdict = buttons.find((button) => button.dataset.affPlacement === 'quick_answer' && button.getClientRects().length)
+    const onScroll = () => setReading(mobile.matches && (firstVerdict
+      ? firstVerdict.getBoundingClientRect().bottom <= 0 : window.scrollY >= 320))
+    const start = requestAnimationFrame(() => {
+      onScroll()
+      if (buttons.length === 0) setInPageOfferVisible(false)
+    })
     window.addEventListener('scroll', onScroll, { passive: true })
+    mobile.addEventListener('change', onScroll)
 
-    const targets = document.querySelectorAll('[data-buy-block]')
     const visible = new Set<Element>()
-    const observer =
-      targets.length > 0
-        ? new IntersectionObserver((entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) visible.add(entry.target)
-              else visible.delete(entry.target)
-            }
-            setProductsVisible(visible.size > 0)
-          })
-        : null
-    targets.forEach((target) => observer?.observe(target))
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= CTA_VISIBLE_RATIO) visible.add(entry.target)
+        else visible.delete(entry.target)
+      }
+      setInPageOfferVisible(visible.size > 0)
+    }, { threshold: CTA_VISIBLE_RATIO, rootMargin: '0px 0px -96px 0px' })
+    buttons.forEach((button) => observer.observe(button))
 
     return () => {
+      cancelAnimationFrame(start)
       window.removeEventListener('scroll', onScroll)
-      observer?.disconnect()
+      mobile.removeEventListener('change', onScroll)
+      observer.disconnect()
     }
-  }, [])
+  }, [pathname])
 
-  if (!product.url || !pastHero || productsVisible) return null
+  const showBar = Boolean(product.url && reading && !inPageOfferVisible)
+  useEffect(() => {
+    if (!showBar || !pathname || measured.current === pathname) return
+    const record = () => {
+      if (document.visibilityState !== 'visible' || measured.current === pathname) return
+      const link = bar.current?.querySelector('a')
+      const box = link?.getBoundingClientRect()
+      if (!box || !link?.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))) return
+      measured.current = pathname
+      if (navigator.doNotTrack !== '1' &&
+          !(navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl &&
+          !document.cookie.split('; ').includes('homenura_cookie_consent=rejected')) {
+        trackEvent(EVENTS.STICKY_BAR_VIEW)
+      }
+    }
+    let frame = requestAnimationFrame(record)
+    const check = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(record)
+    }
+    document.addEventListener('visibilitychange', check)
+    // A cookie banner can cover the bar until the reader dismisses it.
+    document.addEventListener('click', check)
+    return () => {
+      cancelAnimationFrame(frame)
+      document.removeEventListener('visibilitychange', check)
+      document.removeEventListener('click', check)
+    }
+  }, [showBar, pathname])
+
+  if (!showBar) return null
 
   const button = (
         <RegionalAmazonLink model={product.title}
@@ -113,7 +155,7 @@ export default function ArticleStickyBuyBar({
   )
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] lg:hidden">
+    <div ref={bar} className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] lg:hidden">
       <div className="mx-auto flex max-w-xl items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold text-slate-900">{product.title}</p>
