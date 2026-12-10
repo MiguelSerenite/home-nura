@@ -1,14 +1,14 @@
 # Qualité des clics affiliés
 
-## État relevé le 7 décembre 2026
+## Premier relevé du 7 décembre 2026
 
-Le pare-feu de home-nura est activé. Il comporte zéro règle personnalisée. La protection gérée des bots défie les requêtes classées non conformes. Le groupe Vercel ai_crawlers est actif en refus et le groupe ai_assistants est inactif. La catégorie Vercel ai_crawler inclut au moins un indexeur de recherche utilisé pour générer des réponses, Meta Web Indexer. OAI-SearchBot et PerplexityBot sont classés ai_assistant. Le contrôle des véritables accès doit se faire dans les logs Vercel sur leurs signatures vérifiées, avec le code de réponse. [Répertoire Vercel des bots vérifiés](https://vercel.com/docs/bot-management)
+Le pare-feu de home-nura est activé. Ce premier relevé précède les exceptions de recherche ajoutées le 7 décembre pour Meta Web Indexer et Applebot. La protection gérée des bots défie les requêtes classées non conformes. Le groupe Vercel ai_crawlers est actif en refus et le groupe ai_assistants est inactif. La catégorie Vercel ai_crawler inclut au moins un indexeur de recherche utilisé pour générer des réponses, Meta Web Indexer. OAI-SearchBot et PerplexityBot sont classés ai_assistant. Le contrôle des véritables accès doit se faire dans les logs Vercel sur leurs signatures vérifiées, avec le code de réponse. [Répertoire Vercel des bots vérifiés](https://vercel.com/docs/bot-management)
 
 Le rapport transmis fait apparaître des volumes atypiques. Les 418 clics en provenance de Singapour et les 1 041 visiteurs en Chine ne suffisent pas à déterminer un taux de robot. Le dénominateur pertinent sera l’ensemble des tentatives de POST mesurables, avec une catégorie séparée pour les verdicts manquants.
 
-## Changement à préparer après Noël
+## Protocole de validation
 
-1. Mettre BotID Basic en observation sur POST /api/click. Suivre la documentation du client et vérifier l’envoi de la preuve avec une requête keepalive. Le statut indéterminé doit rester visible dans les mesures de la recette. [Vercel BotID](https://vercel.com/docs/botid)
+1. Vérifier sur l’aperçu l’envoi de la preuve BotID Basic avec une requête keepalive sur POST /api/click. Un navigateur automatisé doit produire un verdict bot. Le statut indéterminé doit rester visible dans les mesures de la recette. [Vercel BotID](https://vercel.com/docs/botid)
 2. Contrôler que les clics souris, clavier et tactiles déclenchent au plus un événement, et que la navigation vers l’URL Amazon publique est immédiate. Exclure les événements synthétiques évidents et les requêtes classées bot du décompte click_affiliate. Éviter les essais qui ouvrent des liens Amazon tagués.
 3. Vérifier les logs de recherche et le fichier robots.txt avant de modifier le groupe géré. Quand un indexeur de recherche voulu se trouve dans le groupe refusé, passer ce groupe en observation ou appliquer une exception avec une identité vérifiée. Suivre séparément les décisions sur les robots d’entraînement. Les pages éditoriales et la mesure des clics ont des besoins distincts.
 4. Suivre pendant au moins une journée les signaux classés, les indéterminés et les échecs de mesure. Vérifier les pages indexables aux trois principaux moteurs avant de considérer le filtre prêt. Un visiteur ou un script qui ouvre le lien chez Amazon hors de Home Nura est en dehors de ce contrôle.
@@ -21,6 +21,6 @@ Dans Vercel, filtrer sur `affiliate_beacon_verdict` et compter `human`, `bot` et
 
 Vercel Web Analytics reçoit le marchand et l’emplacement après le contrôle. Les journaux de première partie conservent le chemin de la page, le réseau et l’identifiant du programme pour les analyses par article. Les comparaisons de trafic et de clics Vercel doivent tenir compte de cette mise en service.
 
-Les deux exceptions de pare-feu existantes pour Meta Web Indexer (AS32934) et Applebot (AS714) continuent de s’appliquer aux pages publiques. La mention officielle Amazon est servie par le pied de page et par les blocs marchands. L’accord amazon.se publie la formulation en anglais, annoncée comme telle aux lecteurs d’écran.
+Les deux exceptions de pare-feu ajoutées le 7 décembre continuent de s’appliquer aux pages publiques. Elles combinent l’agent `meta-webindexer` et le réseau Meta AS32934, ou l’agent `Applebot` et le réseau Apple AS714. La configuration active avait toujours la version 5 au contrôle du 10 décembre. La mention officielle Amazon est servie par le pied de page et par les blocs marchands. L’accord amazon.se publie la formulation en anglais, annoncée comme telle aux lecteurs d’écran.
 
 Pour un export complet de la fenêtre voulue, exécuter `npx tsx scripts/analytics/affiliate-clicks.ts --verdicts < verdicts.ndjson`. Le mode normal répartit les clics par marchand, réseau et programme. Les lignes historiques sans marchand conservent une valeur manquante. Les exports eux-mêmes restent hors du dépôt.
