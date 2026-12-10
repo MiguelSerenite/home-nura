@@ -22,3 +22,5 @@ Dans Vercel, filtrer sur `affiliate_beacon_verdict` et compter `human`, `bot` et
 Vercel Web Analytics reçoit le marchand et l’emplacement après le contrôle. Les journaux de première partie conservent le chemin de la page, le réseau et l’identifiant du programme pour les analyses par article. Les comparaisons de trafic et de clics Vercel doivent tenir compte de cette mise en service.
 
 Les deux exceptions de pare-feu existantes pour Meta Web Indexer (AS32934) et Applebot (AS714) continuent de s’appliquer aux pages publiques. La mention officielle Amazon est servie par le pied de page et par les blocs marchands. L’accord amazon.se publie la formulation en anglais, annoncée comme telle aux lecteurs d’écran.
+
+Pour un export complet de la fenêtre voulue, exécuter `npx tsx scripts/analytics/affiliate-clicks.ts --verdicts < verdicts.ndjson`. Le mode normal répartit les clics par marchand, réseau et programme. Les lignes historiques sans marchand conservent une valeur manquante. Les exports eux-mêmes restent hors du dépôt.

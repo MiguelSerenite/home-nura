@@ -11,7 +11,7 @@
  * prints a report and writes nothing.
  */
 import { readFileSync } from 'node:fs'
-import { extractClicks, formatClickReport } from '../../lib/affiliate-click-report'
+import { extractAffiliateVerdicts, extractClicks, formatAffiliateVerdicts, formatClickReport } from '../../lib/affiliate-click-report'
 
 const STDIN_FD = 0
 
@@ -25,7 +25,9 @@ function readInput(path: string | undefined): string {
 }
 
 try {
-  console.log(formatClickReport(extractClicks(readInput(process.argv[2]))))
+  const [option, input] = process.argv.slice(2)
+  if (option === '--verdicts') console.log(formatAffiliateVerdicts(extractAffiliateVerdicts(readInput(input))))
+  else console.log(formatClickReport(extractClicks(readInput(option))))
 } catch (error) {
   console.error(error instanceof Error ? error.message : error)
   process.exit(1)

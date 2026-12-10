@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { amazonMarket } from '@/lib/amazon'
-import { countBy, crossTab, extractClicks, formatClickReport, NO_VALUE } from '@/lib/affiliate-click-report'
+import { countBy, crossTab, extractAffiliateVerdicts, extractClicks, formatAffiliateVerdicts, formatClickReport, NO_VALUE } from '@/lib/affiliate-click-report'
 
 const DE = amazonMarket('de')
 const IT = amazonMarket('it')
@@ -20,7 +20,7 @@ describe('extractClicks', () => {
       JSON.stringify({ type: 'summary', recordsReturned: 2, pagination: { hasMore: false, next: null } }),
     ].join('\n')
     expect(extractClicks(text)).toEqual([
-      { at: '2026-11-02T10:00:00.000Z', path: '/de/blog/x', lang: 'de', market: 'de', placement: 'table', surface: NO_VALUE, model: 'Ninja AF300', store: 'amazon.fr', targetStore: NO_VALUE, country: NO_VALUE, tag: DE.tag },
+      { at: '2026-11-02T10:00:00.000Z', path: '/de/blog/x', lang: 'de', market: 'de', placement: 'table', surface: NO_VALUE, model: 'Ninja AF300', store: 'amazon.fr', targetStore: NO_VALUE, country: NO_VALUE, tag: DE.tag, merchant: NO_VALUE, network: NO_VALUE, programme: NO_VALUE },
     ])
   })
 
@@ -39,7 +39,7 @@ describe('extractClicks', () => {
   it('reads lines logged before placements: no placement, store under `marketplace`, market from the language', () => {
     const old = JSON.stringify({ event: 'affiliate_click', at: '2026-10-31T09:00:00.000Z', path: '/en/blog/y', lang: 'en', surface: 'verdict', model: 'Levoit', marketplace: 'amazon.fr' })
     expect(extractClicks(old)).toEqual([
-      { at: '2026-10-31T09:00:00.000Z', path: '/en/blog/y', lang: 'en', market: 'uk', placement: NO_VALUE, surface: 'verdict', model: 'Levoit', store: 'amazon.fr', targetStore: NO_VALUE, country: NO_VALUE, tag: NO_VALUE },
+      { at: '2026-10-31T09:00:00.000Z', path: '/en/blog/y', lang: 'en', market: 'uk', placement: NO_VALUE, surface: 'verdict', model: 'Levoit', store: 'amazon.fr', targetStore: NO_VALUE, country: NO_VALUE, tag: NO_VALUE, merchant: NO_VALUE, network: NO_VALUE, programme: NO_VALUE },
     ])
   })
 
@@ -93,5 +93,23 @@ describe('counts', () => {
 
   it('says so when no click was found', () => {
     expect(formatClickReport([])).toContain('Aucun clic affilié')
+  })
+})
+
+describe('affiliate programme and bot reporting', () => {
+  it('keeps the original merchant dimensions and the distinction with historical clicks', () => {
+    const recent = logLine({ merchant: 'arlo', network: 'awin', program_id: '108890' })
+    expect(extractClicks([recent, tableDe].join('\n')).map(({ merchant, network, programme }) => [merchant, network, programme]))
+      .toEqual([['arlo', 'awin', '108890'], [NO_VALUE, NO_VALUE, NO_VALUE]])
+  })
+
+  it('reports the denominator separately for classified and unclassified beacons', () => {
+    const record = (verdict: string) => JSON.stringify({ event: 'affiliate_beacon_verdict', at: '2026-12-10T10:00:00Z', verdict })
+    const events = JSON.stringify([{ message: record('bot'), duplicate: record('bot') },
+      { message: record('human') }, { message: record('unknown') }, { message: tableDe }])
+    const counts = extractAffiliateVerdicts(events)
+    expect(counts).toEqual({ bot: 1, human: 1, unknown: 1 })
+    expect(formatAffiliateVerdicts(counts)).toBe('Robots 1/2 verdicts déterminés (50,0 %). Indéterminés 1/3 beacons observés.')
+    expect(formatAffiliateVerdicts(extractAffiliateVerdicts(tableDe))).toMatch(/indéterminée/)
   })
 })
