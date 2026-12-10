@@ -15,6 +15,8 @@ export const DECEMBER_PROGRAMMES = {
     imageSources: ['https://site-static.ecovacs.com/upload/', 'https://site-static.ecovacs.com/cdn/'] },
   narwalNl: { locale: 'nl', advertiserId: '131578', store: 'eu.narwal.com', host: 'eu.narwal.com', brand: 'Narwal', country: null, currency: 'EUR',
     imageSources: ['https://eu.narwal.com/cdn/shop/files/'] },
+  yaleFr: { locale: 'fr', advertiserId: '128137', store: 'yalehome.fr', host: 'yalehome.fr', brand: 'Yale', country: 'FR', currency: 'EUR', imageSources: [] },
+  yaleUk: { locale: 'en', advertiserId: '19571', store: 'yalehome.co.uk', host: 'yalehome.co.uk', brand: 'Yale', country: 'GB', currency: 'GBP', imageSources: [] },
 } as const
 
 type Product = { path: string; names: readonly string[]; variantId?: string; ean?: string }
@@ -64,6 +66,14 @@ export const DECEMBER_PRODUCTS = {
   ],
   narwalNl: [
     { path: '/nl/products/flow-2-robot-vacuum-and-mop', names: ['Narwal Flow 2'] },
+  ],
+  yaleFr: [
+    { path: '/serrure-connectee-linus-l2', names: ['Yale Linus Smart Lock L2'] },
+    { path: '/coffre-fort-connecte', names: ['Yale Smart Safe YSS/250/EB1'] },
+  ],
+  yaleUk: [
+    { path: '/linus-smart-lock-l2-uk', names: ['Yale Linus Smart Lock L2'] },
+    { path: '/smart-safe-medium', names: ['Yale Smart Safe YSS/250/EB1'] },
   ],
 } as const satisfies Record<keyof typeof DECEMBER_PROGRAMMES, readonly Product[]>
 
