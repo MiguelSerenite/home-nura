@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const track = vi.fn()
 vi.mock('@vercel/analytics', () => ({ track: (...args: unknown[]) => track(...args) }))
 
+import { CLICK_PLACEMENTS } from '@/lib/affiliate-click'
 import { trackEvent, trackAffiliateClick, EVENTS, VERCEL_PROPERTIES, VERCEL_MAX_PROPERTIES } from '@/lib/analytics'
 
 describe('trackEvent → Vercel Web Analytics', () => {
@@ -12,8 +13,8 @@ describe('trackEvent → Vercel Web Analytics', () => {
   })
 
   it('forwards only the listed properties that are defined', () => {
-    trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B0TEST', lang: 'fr', location: 'article_inline', placement: 'body_link', market: undefined })
-    expect(track).toHaveBeenCalledWith(EVENTS.CLICK_AFFILIATE, { placement: 'body_link' })
+    trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B0TEST', lang: 'fr', location: 'article_inline', placement: 'body_link', merchant: 'amazon', market: undefined })
+    expect(track).toHaveBeenCalledWith(EVENTS.CLICK_AFFILIATE, { placement: 'body_link', merchant: 'amazon' })
   })
 
   it('stays within the Pro plan property limit for every event', () => {
@@ -27,23 +28,30 @@ describe('trackEvent → Vercel Web Analytics', () => {
     expect(track).toHaveBeenCalledWith(EVENTS.SEARCH_QUERY, { results: 0 })
   })
 
-  it('records an affiliate click with its placement and merchant', () => {
+  it.each(CLICK_PLACEMENTS)('records merchant and placement for %s', (placement) => {
     vi.stubGlobal('navigator', { sendBeacon: () => true })
     trackAffiliateClick({
-      asin: 'B0TEST',
-      productName: 'Airfryer X',
-      location: 'article_sticky',
-      placement: 'sticky_bar',
-      surface: 'sticky',
-      lang: 'sv',
-      url: 'https://www.amazon.fr/dp/B0TEST',
+      asin: 'B0TEST', productName: 'Airfryer X', location: 'article_inline',
+      placement, lang: 'fr', url: 'https://www.amazon.fr/dp/B0TEST?tag=homenuraen05-21',
     })
-    expect(track).toHaveBeenCalledWith(EVENTS.CLICK_AFFILIATE, { placement: 'sticky_bar', merchant: 'amazon' })
+    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { placement, merchant: 'amazon' })
   })
 
-  it('keeps the approved Awin merchant as a Vercel affiliate property', () => {
-    trackEvent(EVENTS.CLICK_AFFILIATE, { placement: 'brand_offer', merchant: 'sharkninja.it', market: 'it' })
-    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { placement: 'brand_offer', merchant: 'sharkninja.it' })
+  it.each([
+    { lang: 'fr', id: '108890', merchant: 'arlo', placement: 'brand_offer' },
+    { lang: 'it', id: '32299', merchant: 'sharkninja', placement: 'quick_answer' },
+    { lang: 'nl', id: '85161', merchant: 'coolblue', placement: 'coolblue_offer' },
+  ] as const)('records the destination merchant $merchant from a tracked Awin link', ({ lang, id, merchant, placement }) => {
+    vi.stubGlobal('navigator', { sendBeacon: () => true })
+    trackAffiliateClick({ asin: '', productName: 'Fixture', location: 'brand_offer', placement, lang,
+      url: 'https://www.awin1.com/cread.php?awinaffid=1255925&awinmid=' + id })
+    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { placement, merchant })
+  })
+
+  it('drops a legacy call missing its merchant', () => {
+    // @ts-expect-error simulate a caller outside the typed application
+    trackEvent(EVENTS.CLICK_AFFILIATE, { placement: 'table' })
+    expect(track).not.toHaveBeenCalled()
   })
 
   it('records the country choice: entry page views and choices, suggestion shown / accepted / dismissed', () => {
@@ -66,6 +74,6 @@ describe('trackEvent → Vercel Web Analytics', () => {
     track.mockImplementation(() => {
       throw new Error('blocked by an ad blocker')
     })
-    expect(() => trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B0TEST' })).not.toThrow()
+    expect(() => trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B0TEST', merchant: 'amazon', placement: 'table' })).not.toThrow()
   })
 })

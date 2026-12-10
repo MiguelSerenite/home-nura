@@ -18,7 +18,7 @@ describe('trackEvent', () => {
 
   it('pushes to window.dataLayer when present', () => {
     window.dataLayer = []
-    trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B001', location: 'comparison_table' })
+    trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B001', location: 'comparison_table', merchant: 'amazon', placement: 'table' })
     expect(window.dataLayer).toHaveLength(1)
     expect(window.dataLayer[0]).toMatchObject({
       event: 'click_affiliate',
@@ -60,7 +60,7 @@ describe('trackEvent', () => {
     trackEvent(EVENTS.CLICK_AFFILIATE, {
       asin: 'B001',
       position: undefined,
-      location: 'article_inline',
+      location: 'article_inline', merchant: 'amazon', placement: 'body_link',
     })
     const payload = window.dataLayer[0]
     expect(payload).toHaveProperty('asin', 'B001')
@@ -71,7 +71,7 @@ describe('trackEvent', () => {
   it('is a safe no-op during SSR (no window)', () => {
     // @ts-expect-error force server-side
     delete globalThis.window
-    expect(() => trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B001' })).not.toThrow()
+    expect(() => trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B001', merchant: 'amazon', placement: 'table' })).not.toThrow()
   })
 
   it('works without props', () => {
