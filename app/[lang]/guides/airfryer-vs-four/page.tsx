@@ -6,6 +6,8 @@ import ProductHeroVisual from '@/components/ProductHeroVisual'
 import ProductVisual from '@/components/ProductVisual'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import AffiliateLink from '@/components/AffiliateLink'
+import ArticleStickyBuyBar from '@/components/ArticleStickyBuyBar'
+import QuickAnswer from '@/components/QuickAnswer'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { getStaticProducts } from '@/lib/products'
 import { buildPageMetadata, buildArticleSchema, SITE_LAST_UPDATED_ISO } from '@/lib/seo'
@@ -660,6 +662,7 @@ export default async function AirfryerVsFour({ params }: { params: Promise<{ lan
   const dict = await getDictionary(lang)
   const c = pageContent[lang] || pageContent.fr
   const products = getStaticProducts(lang)
+  const choice = lang === 'en' || lang === 'us' ? products.find(({ url }) => url) : undefined
   const offers = await coolblueOffersForPage(resolveLang(lang), products.map(({ title, asin }) => ({ name: title, asin })))
   // Editorial chapter list for the post-table deep dive
   const chapters = [
@@ -711,7 +714,7 @@ export default async function AirfryerVsFour({ params }: { params: Promise<{ lan
 
       <main id="main">
       {/* Hero */}
-      <section className="relative px-6 py-20 lg:py-28 overflow-hidden">
+      <section className={`relative overflow-hidden px-6 lg:py-28 ${choice ? 'pt-8 pb-1 md:pt-14' : 'py-20'}`}>
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <span className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest text-brand-600 uppercase bg-brand-50 rounded-full">
             VS 2026
@@ -722,6 +725,18 @@ export default async function AirfryerVsFour({ params }: { params: Promise<{ lan
           <p className="text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">{c.subtitle}</p>
         </div>
       </section>
+
+      {choice && (
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <QuickAnswer question="Air fryer or oven for your kitchen?" lang={lang} placement="quick_answer" priorityOffer
+            picks={[{
+              model: choice.title, role: 'Air fryer for small batches',
+              why: 'Use an air fryer for small batches and quick reheating. Keep the oven for full trays or when several dishes need to cook together.',
+              url: choice.url,
+            }]} />
+          <ArticleStickyBuyBar lang={lang} product={{ title: choice.title, url: choice.url, asin: choice.asin }} />
+        </div>
+      )}
 
       {/* Intro sections */}
       <section className="max-w-3xl mx-auto px-6 pb-12">

@@ -235,6 +235,7 @@ export default async function CategoryHub({
   const faqModifiedIso = searchIntent ? editorialModifiedIso(path, safeLang, categoryFaqIso) : categoryFaqIso
   const updatedText = `${lastUpdatedLabel[safeLang]} ${formatLastUpdated(safeLang, faqModifiedIso)}`
   const answerFirst = getAnswerFirstHub(category.slug, safeLang)
+  const earlyPicks = safeLang === 'en' && category.slug === 'fers-centrales-vapeur' && !answerFirst
   const hubModifiedIso = answerFirst?.modifiedIso ?? faqModifiedIso
   const modifiedIso = hasSearchUpdate ? editorialModifiedIso(path, safeLang, hubModifiedIso) : hubModifiedIso
   const ui = uiStrings[safeLang]
@@ -345,7 +346,7 @@ export default async function CategoryHub({
           </ol>
         </nav>
 
-        {answerFirst ? (
+        {answerFirst || earlyPicks ? (
           <HubHeader lang={safeLang} kicker={hero.kicker} h1={hero.title} subtitle={hero.subtitle} modifiedIso={modifiedIso} />
         ) : (
           <>
@@ -374,7 +375,7 @@ export default async function CategoryHub({
           </section>
         )}
 
-        <ProductSceneBanner photo={picks[0]?.photo} />
+        {!earlyPicks && <ProductSceneBanner photo={picks[0]?.photo} />}
 
         {answerFirst ? (
           <AnswerFirstTop
@@ -398,7 +399,8 @@ export default async function CategoryHub({
                 picks={picks.map((pick) => amazonOffers ? editorialAmazonPick(amazonOffers, pick) : pick)}
                 lang={safeLang}
                 kicker={ui.picksKicker}
-                placement="picks"
+                placement={earlyPicks ? 'quick_answer' : 'picks'}
+                priorityOffer={earlyPicks}
                 location="category_picks"
                 offers={offers}
               />
@@ -406,6 +408,7 @@ export default async function CategoryHub({
           )
         )}
 
+        {earlyPicks && <ProductSceneBanner photo={picks[0]?.photo} />}
         <BlackFridayHubLink lang={safeLang} categorySlug={category.slug} />
 
         {safeLang === 'de' && <GermanPurchaseChecks category={category.slug} />}

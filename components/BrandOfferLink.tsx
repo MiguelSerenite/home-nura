@@ -62,6 +62,7 @@ function OfferButton({ offer, model, lang, position, placement, price, item, pri
   primary?: boolean
 }) {
   const date = dates[lang as keyof typeof dates] ?? dates.en
+  const clickPlacement = /^sticky_bar(?:_|$)/.test(placement) ? 'sticky_bar' : 'brand_offer'
   return (
     <div data-brand-offer={offer.store} data-merchant-primary={primary || undefined} className="mt-2 flex flex-col items-start gap-1">
       {item?.image && (
@@ -72,11 +73,12 @@ function OfferButton({ offer, model, lang, position, placement, price, item, pri
         href={offer.url}
         target="_blank"
         rel="sponsored nofollow noopener noreferrer"
-        data-aff-placement="brand_offer"
+        data-aff-placement={clickPlacement}
         data-awin-slot={placement}
         aria-label={offer.button + ': ' + model + (offer.variant ? ' (' + offer.variant + ')' : '')}
         onClick={() => trackAffiliateClick({
-          asin: '', productName: model, position, lang, placement: 'brand_offer', location: 'brand_offer', url: offer.url,
+          asin: '', productName: model, position, lang, placement: clickPlacement, location: 'brand_offer', url: offer.url,
+          surface: clickPlacement === 'sticky_bar' ? 'sticky' : undefined,
         })}
         className={primary
           ? 'inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 py-1 text-sm font-bold text-white hover:bg-brand-700'

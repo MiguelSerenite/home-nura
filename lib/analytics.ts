@@ -34,6 +34,7 @@ import { COOLBLUE_TAG, MERCHANT_STORES } from '@/lib/merchant-offers/types'
 
 export const EVENTS = {
   CLICK_AFFILIATE: 'click_affiliate',
+  STICKY_BAR_VIEW: 'sticky_bar_view',
   NEWSLETTER_SUBMIT: 'newsletter_submit',
   NEWSLETTER_SUCCESS: 'newsletter_success',
   NEWSLETTER_ERROR: 'newsletter_error',
@@ -67,6 +68,7 @@ export const VERCEL_MAX_PROPERTIES = 2
  */
 export const VERCEL_PROPERTIES: { readonly [E in EventName]: readonly string[] } = {
   click_affiliate: ['placement', 'merchant'],
+  sticky_bar_view: [],
   newsletter_submit: [],
   newsletter_success: [],
   newsletter_error: ['reason'],

@@ -45,6 +45,7 @@ export default function CoolblueOffer({
 }) {
   const page = usePathname()
   const placement = slot
+  const clickPlacement = /^sticky_bar(?:_|$)/.test(slot) ? 'sticky_bar' : 'coolblue_offer'
   return (
     <>
       {offers.map((offer) => {
@@ -72,7 +73,7 @@ export default function CoolblueOffer({
                 href={href}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
-                data-aff-placement="coolblue_offer"
+                data-aff-placement={clickPlacement}
                 onClick={() =>
                   trackAffiliateClick({
                     asin: '',
@@ -81,7 +82,8 @@ export default function CoolblueOffer({
                     position,
                     location: 'coolblue_offer',
                     lang,
-                    placement: 'coolblue_offer',
+                    placement: clickPlacement,
+                    surface: clickPlacement === 'sticky_bar' ? 'sticky' : undefined,
                     url: href,
                   })
                 }
