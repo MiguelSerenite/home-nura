@@ -110,10 +110,16 @@ declare global {
  * Props are stripped of `undefined` values before being forwarded so
  * consumers can pass optional fields without guarding every one.
  */
-export function trackEvent(event: EventName, props: EventProps = {}): void {
+type AffiliateEventProps = EventProps & { merchant: string; placement: ClickPlacement }
+type AnalyticsArgs = [event: typeof EVENTS.CLICK_AFFILIATE, props: AffiliateEventProps]
+  | [event: Exclude<EventName, typeof EVENTS.CLICK_AFFILIATE>, props?: EventProps]
+
+export function trackEvent(...[event, props = {}]: AnalyticsArgs): void {
   if (typeof window === 'undefined') return
 
   const cleanProps = stripUndefined(props)
+  // Older callers must not add permanently unattributed clicks to the reports.
+  if (event === EVENTS.CLICK_AFFILIATE && (!cleanProps.merchant || !cleanProps.placement)) return
 
   // GA4 / GTM — every site embedding gtag.js exposes a dataLayer array.
   if (Array.isArray(window.dataLayer)) {

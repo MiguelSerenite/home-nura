@@ -62,7 +62,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['19526', 'AO.com'],
     ['19571', 'Yale'],
     ['20823', 'Tower'],
-    ['23680', 'Xiaomi'],
     ['23934', 'KitchenAid'],
     ['24881', 'Tado'],
     ['25779', 'Braun'],
@@ -77,7 +76,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['99139', 'Aqara'],
     ['107077', 'Meross'],
     ['110966', 'BISSELL'],
-    ['115194', 'Morphy Richards'],
     ['122208', 'Blueair'],
   ]),
   ...applications('IT', [
@@ -139,6 +137,9 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...applications('FR', [['128037', 'UGREEN']], 'refused'),
   ...applications('FR', [['131783', 'Mibro'], ['15685', 'Ici Present']], 'joined'),
   ...applications('GB', [['121796', 'Shelly UK'], ['122884', 'Arlo Security UK']], 'joined'),
+  // Awin publisher report, 10 December at 10:45.
+  ...applications('FR', [['13301', 'Camif']], 'refused'),
+  ...applications('GB', [['23680', 'Xiaomi UK'], ['34687', 'Zwilling UK'], ['115194', 'Morphy Richards UK']], 'refused'),
   // Awin publisher report, 9 December at 18:45.
   ...applications('FR', [['108890', 'Arlo Security FR']], 'joined'),
   ...applications('FR', [['28937', 'Electrolux D2C']], 'refused'),
