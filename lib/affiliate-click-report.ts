@@ -13,6 +13,8 @@ import { AMAZON_MARKETS } from '@/lib/amazon'
 import { isValidLang } from '@/lib/i18n'
 
 export const CLICK_EVENT = 'affiliate_click'
+const VERDICT_EVENT = 'affiliate_beacon_verdict'
+type AffiliateLogEvent = typeof CLICK_EVENT | typeof VERDICT_EVENT
 /** Value shown for a field a log line does not have. */
 export const NO_VALUE = '(none)'
 
@@ -28,6 +30,9 @@ export interface ClickRecord {
   targetStore: string
   country: string
   tag: string
+  merchant: string
+  network: string
+  programme: string
 }
 
 export type ClickField = Exclude<keyof ClickRecord, 'at'>
@@ -37,7 +42,7 @@ export type ClickField = Exclude<keyof ClickRecord, 'at'>
  * line has no nested object); braces and escaped quotes inside its string
  * values do not end it.
  */
-const EMBEDDED_CLICK = /\{"event":"affiliate_click"(?:[^{}"]|"(?:[^"\\]|\\.)*")*\}/g
+const EMBEDDED_AFFILIATE_EVENT = /\{"event":"(?:affiliate_click|affiliate_beacon_verdict)"(?:[^{}"]|"(?:[^"\\]|\\.)*")*\}/g
 /** Control, invisible formatting and line separator characters: never printed to the terminal. */
 const UNPRINTABLE = /[\p{Cc}\p{Cf}\u2028\u2029]/gu
 
@@ -61,6 +66,9 @@ function toRecord(line: Record<string, unknown>): ClickRecord {
     targetStore: text(line.targetStore),
     country: text(line.country),
     tag: text(line.tag),
+    merchant: text(line.merchant),
+    network: text(line.network),
+    programme: text(line.program_id),
   }
 }
 
@@ -72,21 +80,22 @@ function parseJson(value: string): unknown {
   }
 }
 
-function isClickLine(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && (value as Record<string, unknown>).event === CLICK_EVENT
+function isAffiliateEvent(value: unknown, event: AffiliateLogEvent): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && (value as Record<string, unknown>).event === event
 }
 
-function embeddedClicks(value: string): Record<string, unknown>[] {
-  return [...value.matchAll(EMBEDDED_CLICK)].map((m) => parseJson(m[0])).filter(isClickLine)
+function embeddedEvents(value: string, event: AffiliateLogEvent): Record<string, unknown>[] {
+  return [...value.matchAll(EMBEDDED_AFFILIATE_EVENT)].map((match) => parseJson(match[0]))
+    .filter((line): line is Record<string, unknown> => isAffiliateEvent(line, event))
 }
 
-/** The first click line found in a log record, depth first. */
-function clickIn(value: unknown): Record<string, unknown> | null {
-  if (isClickLine(value)) return value
-  if (typeof value === 'string') return embeddedClicks(value)[0] ?? null
+/** The first matching event in a log record, depth first. */
+function eventIn(value: unknown, event: AffiliateLogEvent): Record<string, unknown> | null {
+  if (isAffiliateEvent(value, event)) return value
+  if (typeof value === 'string') return embeddedEvents(value, event)[0] ?? null
   if (typeof value !== 'object' || value === null) return null
   for (const child of Object.values(value)) {
-    const found = clickIn(child)
+    const found = eventIn(child, event)
     if (found) return found
   }
   return null
@@ -96,17 +105,40 @@ function recordsOf(json: unknown): unknown[] {
   return Array.isArray(json) ? json : [json]
 }
 
-/** Every click of a log export, in the export's order. */
-export function extractClicks(exported: string): ClickRecord[] {
+function extractEvents(exported: string, event: AffiliateLogEvent): Record<string, unknown>[] {
+  const match = (record: unknown) => eventIn(record, event)
   const whole = parseJson(exported)
   const lines =
     whole !== undefined
-      ? recordsOf(whole).map(clickIn)
+      ? recordsOf(whole).map(match)
       : exported.split('\n').flatMap((line) => {
           const json = parseJson(line)
-          return json === undefined ? embeddedClicks(line) : recordsOf(json).map(clickIn)
+          return json === undefined ? embeddedEvents(line, event) : recordsOf(json).map(match)
         })
-  return lines.filter((line): line is Record<string, unknown> => line !== null).map(toRecord)
+  return lines.filter((line): line is Record<string, unknown> => line !== null)
+}
+
+/** Every click of a log export, in the export's order. */
+export function extractClicks(exported: string): ClickRecord[] {
+  return extractEvents(exported, CLICK_EVENT).map(toRecord)
+}
+
+/** Only beacons actually classified by this deployment, never geographic proxies. */
+export function extractAffiliateVerdicts(exported: string) {
+  const counts = { human: 0, bot: 0, unknown: 0 }
+  for (const { verdict } of extractEvents(exported, VERDICT_EVENT)) {
+    if (verdict === 'human' || verdict === 'bot') counts[verdict]++
+    else counts.unknown++
+  }
+  return counts
+}
+
+export function formatAffiliateVerdicts({ bot, human, unknown }: ReturnType<typeof extractAffiliateVerdicts>) {
+  const classified = bot + human
+  const total = classified + unknown
+  if (!total) return 'Aucun verdict observé dans cet export. Part de robots indéterminée.'
+  const share = classified ? ` (${SHARE.format(100 * bot / classified)} %)` : ' (part indéterminée)'
+  return `Robots ${bot}/${classified} verdicts déterminés${share}. Indéterminés ${unknown}/${total} beacons observés.`
 }
 
 /** Clicks per value of `field`, most clicked first (ties in alphabetical order). */
@@ -167,6 +199,9 @@ export function formatClickReport(clicks: readonly ClickRecord[]): string {
     countTable('Par boutique visée (targetStore)', countBy(clicks, 'targetStore'), total),
     countTable('Par pays du visiteur (country)', countBy(clicks, 'country'), total),
     countTable('Par identifiant de suivi (tag)', countBy(clicks, 'tag'), total),
+    countTable('Par marchand', countBy(clicks, 'merchant'), total),
+    countTable('Par réseau', countBy(clicks, 'network'), total),
+    crossTable('Programme × marché', crossTab(clicks, 'programme', 'market')),
     crossTable('Emplacement × marché', crossTab(clicks, 'placement', 'market')),
     crossTable('Emplacement × position (surface : after-h2 = milieu d\'article, bottom = fin)', crossTab(clicks, 'placement', 'surface')),
     countTable(`Pages (${TOP_PAGES} premières)`, countBy(clicks, 'path').slice(0, TOP_PAGES), total),
