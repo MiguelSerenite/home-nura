@@ -59,6 +59,7 @@ export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers 
               <AffiliateLink
                 href={href} asin={asin} productName={name} manufacturerUrl={featured.manufacturerUrl}
                 position={1} lang={page.locale} location="category_picks" placement="quick_answer" surface="market_page"
+                ariaLabel={buyLabel + ': ' + name}
                 className="mt-1 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white"
               >{buyLabel} →</AffiliateLink>
               <AmazonDatedPrice offer={offer} />
