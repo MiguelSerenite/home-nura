@@ -129,8 +129,10 @@ export function trackEvent(...[event, props = {}]: AnalyticsArgs): void {
   // Vercel Web Analytics (cookieless, same-origin script, Pro plan): only
   // the properties listed in VERCEL_PROPERTIES, within the plan limit.
   try {
-    ensureVercelQueue()
-    trackVercel(event, pickVercelProps(event, cleanProps))
+    if (event !== EVENTS.CLICK_AFFILIATE || process.env.NODE_ENV !== 'production') {
+      ensureVercelQueue()
+      trackVercel(event, pickVercelProps(event, cleanProps))
+    }
   } catch {
     // Blocked by an extension or not loaded yet: never block the click.
   }
@@ -200,7 +202,7 @@ export function trackAffiliateClick(input: {
   const country = typeof document === 'undefined'
     ? undefined
     : document.cookie.split('; ').find((part) => part.startsWith(COUNTRY_COOKIE + '='))?.split('=')[1]
-  trackEvent(EVENTS.CLICK_AFFILIATE, {
+  const properties = {
     asin: input.asin,
     product_name: input.productName,
     price: input.priceNumeric,
@@ -213,8 +215,10 @@ export function trackAffiliateClick(input: {
     ...affiliateProgramme(store, tag, input.lang),
     store: target?.store ?? store,
     country: country && /^[A-Z]{2}$/.test(country) ? country : undefined,
-  })
+  }
   if (typeof window === 'undefined') return
+  const reportBrowserClick = () => trackEvent(EVENTS.CLICK_AFFILIATE, properties)
+  if (process.env.NODE_ENV !== 'production') reportBrowserClick()
   sendClickBeacon({
     path: window.location?.pathname ?? '/',
     lang: input.lang,
@@ -224,17 +228,24 @@ export function trackAffiliateClick(input: {
     model: input.productName,
     store,
     tag,
-  })
+  }, reportBrowserClick)
 }
 
 /**
- * POST the click to /api/click. sendBeacon survives the navigation the
- * click starts; keepalive fetch is the fallback. Never throws: analytics
- * must not block the reader on the way to Amazon.
+ * Keepalive lets the request survive navigation. On a production build,
+ * BotID decorates the matching fetch request with a challenge proof.
  */
-export function sendClickBeacon(click: AffiliateClickBeacon): void {
+export function sendClickBeacon(click: AffiliateClickBeacon, confirmed?: () => void): void {
   try {
     const body = JSON.stringify(click)
+    if (process.env.NODE_ENV === 'production') {
+      void fetch(CLICK_ENDPOINT, {
+        method: 'POST', body, keepalive: true, headers: { 'content-type': 'text/plain' },
+      }).then((response) => {
+        if (response.headers.get('x-hn-click-accepted') === '1') confirmed?.()
+      }).catch(() => {})
+      return
+    }
     if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
       if (navigator.sendBeacon(CLICK_ENDPOINT, body)) return
     }

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withBotId } from "botid/next/config";
 import { LANGUAGES } from "./lib/i18n";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 
@@ -10,6 +11,7 @@ const analyzer = withBundleAnalyzer({
 });
 
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_HN_BOTID: process.env.VERCEL === "1" ? "1" : "0" },
   // Blog URLs from before the language prefixes (/blog/<slug>) still get
   // crawled (Search Console 404s): send them to the French article.
   // The entry page (/) also answers Accept: text/markdown (proxy.ts):
@@ -49,4 +51,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default analyzer(nextConfig);
+export default withBotId(analyzer(nextConfig));
