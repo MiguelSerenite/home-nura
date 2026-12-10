@@ -53,6 +53,8 @@ export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
   [DECEMBER_PROGRAMMES.levoitDe.advertiserId]: DECEMBER_PROGRAMMES.levoitDe.store,
   [DECEMBER_PROGRAMMES.ecovacsUk.advertiserId]: DECEMBER_PROGRAMMES.ecovacsUk.store,
   [DECEMBER_PROGRAMMES.narwalNl.advertiserId]: DECEMBER_PROGRAMMES.narwalNl.store,
+  [DECEMBER_PROGRAMMES.yaleFr.advertiserId]: DECEMBER_PROGRAMMES.yaleFr.store,
+  [DECEMBER_PROGRAMMES.yaleUk.advertiserId]: DECEMBER_PROGRAMMES.yaleUk.store,
   '85161': 'coolblue.nl',
   '85171': 'coolblue.de',
   '85165': 'coolblue.be',
@@ -83,6 +85,8 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   [DECEMBER_PROGRAMMES.mibroFr.store]: ['fr'],
   [DECEMBER_PROGRAMMES.levoitDe.store]: ['de'],
   [DECEMBER_PROGRAMMES.narwalNl.store]: ['nl'],
+  [DECEMBER_PROGRAMMES.yaleFr.store]: ['fr'],
+  [DECEMBER_PROGRAMMES.yaleUk.store]: ['en'],
 }
 
 export function awinProgrammeForStore(store: string, lang?: string): string | undefined {
@@ -105,6 +109,7 @@ export function affiliateMerchantName(store: string) {
     'ecovacs.com': 'ecovacs', 'fr.eufy.com': 'eufy', 'sharkninja.it': 'sharkninja',
     'emma-materasso.it': 'emma', 'shelly.com': 'shelly', 'arlo.com': 'arlo',
     'levoit.de': 'levoit', 'eu.narwal.com': 'narwal', 'fr.narwal.com': 'narwal',
+    'yalehome.fr': 'yale', 'yalehome.co.uk': 'yale',
     'cosori.de': 'cosori', 'mibrofit.com': 'mibro', 'icipresent.com': 'ici_present',
   } as Record<string, string>)[store] ?? store
 }
