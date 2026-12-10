@@ -84,12 +84,10 @@ export const AWIN_APPLICATIONS_DEC_08 = {
   ],
   NL: [
     ['79334', 'Coway', 'coway'],
-    ['23652', 'Emma', 'hors-catalogue'],
     ['22921', 'Kenwood', 'kenwood'],
     ['104943', 'LG', 'lg'],
     ['131578', 'Narwal EU', 'narwal'],
     ['21527', 'Nespresso', 'nespresso'],
-    ['8330', 'Samsung', 'samsung'],
     ['127655', 'WMF', 'wmf'],
     ['26720', 'AEG', 'aeg'],
   ],
@@ -118,7 +116,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
     ['25183', 'Dyson', 'dyson'],
     ['106119', 'LG', 'lg'],
     ['21710', 'Samsung', 'samsung'],
-    ['27381', 'Zwilling', 'zwilling'],
   ],
   US: [
     ['84173', 'DREO', 'dreo'],

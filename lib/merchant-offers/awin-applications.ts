@@ -32,7 +32,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['39498', 'Whirlpool'],
     ['41324', 'Braun'],
     ['62745', 'Lidl'],
-    ['128137', 'Yale'],
   ]),
   ...applications('DE', [
     ['12802', 'Dyson'],
@@ -60,7 +59,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['3090', 'very.co.uk'],
     ['18546', 'Hoover'],
     ['19526', 'AO.com'],
-    ['19571', 'Yale'],
     ['20823', 'Tower'],
     ['23934', 'KitchenAid'],
     ['24881', 'Tado'],
@@ -93,7 +91,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['130337', 'Miele'],
   ]),
   ...applications('ES', [
-    ['11125', 'Conforama'],
     ['20982', 'PcComponentes'],
     ['23677', 'Xiaomi'],
     ['51549', 'KitchenAid'],
@@ -137,6 +134,12 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...applications('FR', [['128037', 'UGREEN']], 'refused'),
   ...applications('FR', [['131783', 'Mibro'], ['15685', 'Ici Present']], 'joined'),
   ...applications('GB', [['121796', 'Shelly UK'], ['122884', 'Arlo Security UK']], 'joined'),
+  // Awin publisher report, 10 December at 18:45.
+  ...applications('FR', [['128137', 'Yale Home FR']], 'joined'),
+  ...applications('GB', [['19571', 'Yale Store UK']], 'joined'),
+  ...applications('NL', [['8330', 'Samsung'], ['23652', 'Emma']], 'refused'),
+  ...applications('ES', [['11125', 'Conforama']], 'refused'),
+  ...applications('SE', [['27381', 'Zwilling']], 'refused'),
   // Awin publisher report, 10 December at 10:45.
   ...applications('FR', [['13301', 'Camif']], 'refused'),
   ...applications('GB', [['23680', 'Xiaomi UK'], ['34687', 'Zwilling UK'], ['115194', 'Morphy Richards UK']], 'refused'),
