@@ -4,7 +4,7 @@ import { getAllArticles } from '@/lib/blog'
 import { editorialModifiedIso } from '@/lib/editorial-dates'
 import { describe, it, expect, vi } from 'vitest'
 import { GIFT_GUIDES, giftGuidePath } from '@/lib/gift-guides'
-import { CHRISTMAS_DETAIL_DATE, CHRISTMAS_DETAIL_LOCALES, CHRISTMAS_DETAIL_SLUGS } from '@/lib/gift-guides/copy/christmas-detail'
+import { CHRISTMAS_DETAIL_DATE, CHRISTMAS_EXTRA_DETAIL_DATE, CHRISTMAS_EXTRA_DETAIL_LOCALES, CHRISTMAS_DETAIL_SLUGS } from '@/lib/gift-guides/copy/christmas-detail'
 import { CHRISTMAS_PARENTS_LOCALES, CHRISTMAS_PARENTS_PATH, CHRISTMAS_PARENTS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-parents'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH, CHRISTMAS_REVIEW_DATE } from '@/lib/gift-guides/copy/christmas-gifts'
 import { SECRET_SANTA_GUIDES, SECRET_SANTA_PATH } from '@/lib/gift-guides/copy/secret-santa'
@@ -124,8 +124,8 @@ describe('app/sitemap.ts', () => {
     expect(christmas.map((entry) => entry.url).sort()).toEqual(expected)
     for (const entry of christmas) {
       expect([...new Set(Object.values(entry.alternates?.languages ?? {}))].sort()).toEqual(expected)
-      const updated = CHRISTMAS_DETAIL_LOCALES.some((lang) => entry.url.endsWith('/' + lang + CHRISTMAS_PATH))
-      expect(entry.lastModified).toEqual(new Date(updated ? CHRISTMAS_DETAIL_DATE : CHRISTMAS_REVIEW_DATE))
+      const updated = CHRISTMAS_EXTRA_DETAIL_LOCALES.some((lang) => entry.url.endsWith('/' + lang + CHRISTMAS_PATH))
+      expect(entry.lastModified).toEqual(new Date(updated ? CHRISTMAS_EXTRA_DETAIL_DATE : CHRISTMAS_DETAIL_DATE))
     }
   })
 
@@ -178,7 +178,8 @@ describe('app/sitemap.ts', () => {
     expect(gifts.map((entry) => entry.url).sort()).toEqual(expected)
     for (const entry of gifts) {
       expect([...new Set(Object.values(entry.alternates?.languages ?? {}))].sort()).toEqual(expected)
-      expect(entry.lastModified).toEqual(new Date(CHRISTMAS_REVIEW_DATE))
+      const added = ['nl', 'pl', 'sv'].some((lang) => entry.url.endsWith('/' + lang + SECRET_SANTA_PATH))
+      expect(entry.lastModified).toEqual(new Date(added ? CHRISTMAS_EXTRA_DETAIL_DATE : CHRISTMAS_REVIEW_DATE))
     }
   })
 

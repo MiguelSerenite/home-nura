@@ -97,8 +97,8 @@ const LOCALE_PREFIX = /^\/([a-z]{2})(\/.*)?$/
 export const JANUARY_DEALS_LOCALES = ['en', 'us', 'it', 'de', 'es', 'nl', 'pl', 'sv'] as const satisfies readonly Lang[]
 
 export const SECRET_SANTA_PATH = '/christmas-gifts/secret-santa'
-export const SECRET_SANTA_LOCALES = ['us', 'en', 'fr', 'es', 'de', 'it', 'ca'] as const satisfies readonly Lang[]
-export const CHRISTMAS_DETAIL_LOCALES = ['fr', 'en', 'it', 'de', 'es'] as const satisfies readonly Lang[]
+export const SECRET_SANTA_LOCALES = ['us', 'en', 'fr', 'es', 'de', 'it', 'ca', 'nl', 'pl', 'sv'] as const satisfies readonly Lang[]
+export const CHRISTMAS_DETAIL_LOCALES = LANGUAGES
 export const CHRISTMAS_BUDGET_LIMITS = [20, 30, 50, 100, 200] as const
 export const CHRISTMAS_DETAIL_SLUGS = [...CHRISTMAS_BUDGET_LIMITS.map((cap) => `under-${cap}`), 'home-cooks', 'smart-home']
 export const CHRISTMAS_PARENTS_PATH = '/christmas-gifts/parents'

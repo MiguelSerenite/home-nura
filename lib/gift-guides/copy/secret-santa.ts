@@ -91,6 +91,42 @@ export const SECRET_SANTA_GUIDES = [
     ],
     faq: [{ question: 'Is the spending cap in Canadian dollars?', answer: 'Yes. Check the retailer’s currency and the complete checkout amount when buying from outside Canada.' }],
   },
+  {
+    ...shared, lang: 'nl', label: 'Kerstlootjes onder € 20', metaTitle: 'Cadeau voor kerstlootjes onder € 20',
+    metaDescription: 'Praktische ideeën voor kerstlootjes met een budget van € 20. Controleer fitting, batterijen en bezorgkosten.',
+    h1: 'Een cadeau onder € 20 voor kerstlootjes',
+    intro: 'Wie een kerstlootje trekt, kent de woning van de ontvanger niet altijd. Kies iets dat zelfstandig werkt en houd bij de prijsvergelijking rekening met eventuele bezorgkosten.',
+    categoriesTitle: 'Twee ideeën voor het getrokken lootje',
+    cards: [
+      { category: 'stations-meteo', name: 'Een afleesbare bureau­thermometer', line: 'Kies voor een model met een standaard en controleer of de batterijen meekomen.' },
+      { category: 'eclairage-connecte', name: 'Een lamp voor een bekende fitting', line: 'Vraag of de lamp E27 of E14 nodig heeft. Kies iets anders als je dat niet kunt achterhalen.' },
+    ],
+    faq: [{ question: 'Telt bezorging mee voor de € 20?', answer: 'Volg de afspraak van de groep. Controleer in elk geval het totaalbedrag met verzending en de onderdelen die nodig zijn.' }],
+  },
+  {
+    ...shared, lang: 'pl', label: 'Mikołajki do 20 zł', metaTitle: 'Prezent na mikołajki do 20 zł',
+    metaDescription: 'Pomysły na klasowe lub biurowe mikołajki do 20 zł. Sprawdź baterie, potrzebne dodatki i cenę z dostawą.',
+    h1: 'Pomysły na prezent do 20 zł na mikołajki',
+    intro: 'W klasie lub w pracy najlepiej sprawdzi się drobiazg, który nie wymaga zakładania konta. Jeśli 20 zł obejmuje także dostawę, sprawdź ostateczną cenę jeszcze przed zakupem.',
+    categoriesTitle: 'Dwa pomysły na drobny prezent',
+    cards: [
+      { category: 'stations-meteo', name: 'Mały termometr na biurko', line: 'Porównaj czytelność cyfr i sprawdź, czy potrzebne baterie można łatwo dostać.' },
+      { category: 'eclairage-connecte', name: 'Żarówka do znanej lampy', line: 'Sprawdź gwint i wymiary, zanim wybierzesz model. Jeśli ich nie znasz, wybierz inny drobiazg.' },
+    ],
+    faq: [{ question: 'Czy 20 zł to bieżąca cena?', answer: 'To limit wymiany. Sprawdź cenę dokładnego wariantu i dolicz potrzebne dodatki oraz dostawę zgodnie z zasadami grupy.' }],
+  },
+  {
+    ...shared, lang: 'sv', label: 'Julklappslek under 20 kr', metaTitle: 'Julklapp till julklappsleken under 20 kr',
+    metaDescription: 'Enkla idéer till julklappsleken med en låg prisgräns. Kontrollera frakt, batterier och vilka tillbehör som behövs.',
+    h1: 'Små gåvor till julklappsleken under 20 kr',
+    intro: 'När budgeten för julklappsleken är låg kan en fraktavgift ta större delen av beloppet. Börja med det som kan användas direkt eller köpas lokalt utan extra tillbehör.',
+    categoriesTitle: 'Idéer att kontrollera mot budgeten',
+    cards: [
+      { category: 'eclairage-connecte', name: 'En enkel reservlampa till en känd armatur', line: 'Se efter vilken sockel som behövs. Ett smart tillbehör är ofta olämpligt när budgeten även ska täcka installation.' },
+      { category: 'stations-meteo', name: 'Ett litet tillbehör till en befintlig termometer', line: 'Fråga efter batteritypen om mottagaren redan har en termometer som ofta blir liggande utan fungerande batteri.' },
+    ],
+    faq: [{ question: 'Är 20 kr ett aktuellt pris?', answer: 'Det är en budgetgräns för leken. Kontrollera totalpriset för rätt vara och frakt innan du handlar.' }],
+  },
 ] as const satisfies readonly GiftGuide[]
 
 export function getSecretSantaGuide(lang: string) {

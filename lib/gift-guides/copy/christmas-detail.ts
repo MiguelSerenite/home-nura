@@ -1,3 +1,4 @@
+import { CHRISTMAS_EXTRA_DETAILS } from './christmas-extra-details'
 import { CHRISTMAS_GUIDES, CHRISTMAS_PATH } from './christmas-gifts'
 import type { GiftGuide, GiftGuideCard } from '../types'
 
@@ -5,10 +6,12 @@ import { CHRISTMAS_BUDGET_LIMITS, CHRISTMAS_DETAIL_LOCALES } from '@/lib/i18n'
 
 export { CHRISTMAS_DETAIL_LOCALES, CHRISTMAS_DETAIL_SLUGS } from '@/lib/i18n'
 export const CHRISTMAS_DETAIL_DATE = '2026-12-09'
+export const CHRISTMAS_EXTRA_DETAIL_DATE = '2026-12-10'
+export const CHRISTMAS_EXTRA_DETAIL_LOCALES = Object.keys(CHRISTMAS_EXTRA_DETAILS)
 type DetailLocale = (typeof CHRISTMAS_DETAIL_LOCALES)[number]
 type EditorialSection = readonly [heading: string, text: string]
 type Recipient = readonly [title: string, intro: string, checklist: EditorialSection, faq: EditorialSection]
-interface DetailCopy {
+export interface DetailCopy {
   budgetTitle: (cap: number) => string
   budgets: readonly EditorialSection[]
   kitchen: Recipient
@@ -21,6 +24,7 @@ interface DetailCopy {
 }
 
 const copy: Record<DetailLocale, DetailCopy> = {
+  ...CHRISTMAS_EXTRA_DETAILS,
   fr: {
     budgetTitle: (cap) => `Cadeaux de Noël à moins de ${cap} €`,
     budgets: [
