@@ -12,3 +12,13 @@ Le rapport transmis fait apparaître des volumes atypiques. Les 418 clics en pro
 2. Contrôler que les clics souris, clavier et tactiles déclenchent au plus un événement, et que la navigation vers l’URL Amazon publique est immédiate. Exclure les événements synthétiques évidents et les requêtes classées bot du décompte click_affiliate. Éviter les essais qui ouvrent des liens Amazon tagués.
 3. Vérifier les logs de recherche et le fichier robots.txt avant de modifier le groupe géré. Quand un indexeur de recherche voulu se trouve dans le groupe refusé, passer ce groupe en observation ou appliquer une exception avec une identité vérifiée. Suivre séparément les décisions sur les robots d’entraînement. Les pages éditoriales et la mesure des clics ont des besoins distincts.
 4. Suivre pendant au moins une journée les signaux classés, les indéterminés et les échecs de mesure. Vérifier les pages indexables aux trois principaux moteurs avant de considérer le filtre prêt. Un visiteur ou un script qui ouvre le lien chez Amazon hors de Home Nura est en dehors de ce contrôle.
+
+## Mesure BotID Basic du 10 décembre
+
+Le contrôle se limite aux POST /api/click. Un verdict bot est compté comme tentative observée et écarté de click_affiliate. En cas d’échec de la vérification ou de contournement autorisé par le service, le verdict reste indéterminé. DNT et GPC sont respectés avant la mesure. La navigation vers le marchand reste immédiate.
+
+Dans Vercel, filtrer sur `affiliate_beacon_verdict` et compter `human`, `bot` et `unknown` sur la même fenêtre. Rapporter le taux de robots classés parmi les verdicts déterminés `bot / (human + bot)` et le nombre indéterminé sur le total des trois. Le dénominateur est celui des beacons valides observés par l’application. Les requêtes bloquées en amont et les navigateurs qui désactivent la mesure sont hors périmètre.
+
+Vercel Web Analytics reçoit le marchand et l’emplacement après le contrôle. Les journaux de première partie conservent le chemin de la page, le réseau et l’identifiant du programme pour les analyses par article. Les comparaisons de trafic et de clics Vercel doivent tenir compte de cette mise en service.
+
+Les deux exceptions de pare-feu existantes pour Meta Web Indexer (AS32934) et Applebot (AS714) continuent de s’appliquer aux pages publiques. La mention officielle Amazon est servie par le pied de page et par les blocs marchands. L’accord amazon.se publie la formulation en anglais, annoncée comme telle aux lecteurs d’écran.

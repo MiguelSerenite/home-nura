@@ -1,4 +1,6 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { afterEach, describe, it, expect, beforeEach, vi } from 'vitest'
+import { track } from '@vercel/analytics/server'
+import { checkBotId } from 'botid/server'
 import { POST, GET } from '@/app/api/click/route'
 import { amazonMarket } from '@/lib/amazon'
 import { __resetRateLimitForTests } from '@/lib/rate-limit'
@@ -12,6 +14,9 @@ import {
   tagOf,
 } from '@/lib/affiliate-click'
 import { LANGUAGES } from '@/lib/i18n'
+
+vi.mock('@vercel/analytics/server', () => ({ track: vi.fn() }))
+vi.mock('botid/server', () => ({ checkBotId: vi.fn() }))
 
 function makeRequest(body: unknown, ip = '1.2.3.4'): Request {
   return new Request('http://localhost/api/click', {
@@ -42,6 +47,57 @@ describe('POST /api/click', () => {
     __resetRateLimitForTests()
     vi.restoreAllMocks()
     vi.spyOn(console, 'log').mockImplementation(() => {})
+  })
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.clearAllMocks()
+  })
+
+  it('records a BotID human verdict and attributes the qualified analytics event', async () => {
+    vi.stubEnv('VERCEL', '1')
+    vi.stubEnv('VERCEL_ENV', 'production')
+    vi.mocked(checkBotId).mockResolvedValueOnce({ isHuman: true, isBot: false, isVerifiedBot: false, bypassed: false })
+    const response = await POST(makeRequest(valid))
+    expect(response.headers.get('x-hn-click-accepted')).toBe('1')
+    expect(loggedLine(0)).toMatchObject({ event: 'affiliate_beacon_verdict', verdict: 'human' })
+    expect(loggedLine(1)).toMatchObject({ event: 'affiliate_click', merchant: 'amazon' })
+    expect(track).toHaveBeenCalledWith('click_affiliate', { merchant: 'amazon', placement: 'body_link' }, {
+      headers: { referer: 'https://homenura.com' + valid.path },
+    })
+  })
+
+  it('keeps BotID-identified bots out of click reports and records the verdict', async () => {
+    vi.stubEnv('VERCEL', '1')
+    vi.stubEnv('VERCEL_ENV', 'production')
+    vi.mocked(checkBotId).mockResolvedValueOnce({ isHuman: false, isBot: true, isVerifiedBot: false, bypassed: false })
+    const response = await POST(makeRequest(valid))
+    expect(response.status).toBe(204)
+    expect(response.headers.has('x-hn-click-accepted')).toBe(false)
+    expect(console.log).toHaveBeenCalledOnce()
+    expect(loggedLine()).toMatchObject({ event: 'affiliate_beacon_verdict', verdict: 'bot' })
+    expect(track).not.toHaveBeenCalled()
+  })
+
+  it('reports a verification failure as unknown without blocking a normal navigation', async () => {
+    vi.stubEnv('VERCEL', '1')
+    vi.stubEnv('VERCEL_ENV', 'production')
+    vi.mocked(checkBotId).mockRejectedValueOnce(new Error('unavailable'))
+    const response = await POST(makeRequest(valid))
+    expect(response.headers.has('x-hn-click-accepted')).toBe(true)
+    expect(loggedLine(0)).toMatchObject({ event: 'affiliate_beacon_verdict', verdict: 'unknown' })
+    expect(loggedLine(1)).toMatchObject({ event: 'affiliate_click', merchant: 'amazon' })
+    expect(track).toHaveBeenCalledOnce()
+  })
+
+  it('respects privacy signals before classification or analytics', async () => {
+    vi.stubEnv('VERCEL', '1')
+    const request = makeRequest(valid)
+    request.headers.set('sec-gpc', '1')
+    expect((await POST(request)).headers.has('x-hn-click-accepted')).toBe(false)
+    expect(checkBotId).not.toHaveBeenCalled()
+    expect(console.log).not.toHaveBeenCalled()
+    expect(track).not.toHaveBeenCalled()
   })
 
   it('logs one JSON line per valid click, with placement, market, store and tag, and returns 204', async () => {
