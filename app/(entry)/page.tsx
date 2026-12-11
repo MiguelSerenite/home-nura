@@ -66,6 +66,9 @@ export default async function EntryPage() {
                 {entryCopy(primary).enter} <span aria-hidden="true">→</span>
               </span>
             </EntryChoiceLink>
+            <EntryChoiceLink code={primary} proposed guide className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand-700 underline underline-offset-4">
+              {entryCopy(primary).airfryerGuide} →
+            </EntryChoiceLink>
             {secondary.length > 0 && (
               <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                 {secondary.map((code) => (

@@ -28,7 +28,7 @@ import { regionalArticleOffers } from '@/lib/blog/regional-article-offers'
 import { ARTICLE_OFFER_MARKETS, articleOfferVariant, parseArticleOfferVariant } from '@/lib/blog/article-market-route'
 import MarketAvailabilityNotice from '@/components/MarketAvailabilityNotice'
 import QuickAnswer from '@/components/QuickAnswer'
-import { getQuickAnswer } from '@/lib/blog/quick-answers'
+import { getQuickAnswer, type QuickAnswer as ArticleVerdict } from '@/lib/blog/quick-answers'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { promotesVerdict } from '@/lib/blog/priority-verdicts'
 import ArticleCapacityComparison from '@/components/ArticleCapacityComparison'
@@ -135,11 +135,22 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   })) ?? []
   const articleFaq: FAQItem[] = [...searchFaq, ...(baseFaq ?? [])]
   const editorialLead = lang === 'it' ? AIRFRYER_ARTICLE_LEADS_IT[slug] : lang === 'fr' ? DOMOTIQUE_ARTICLE_LEADS_FR[slug] : lang === 'en' ? AIRFRYER_ARTICLE_LEADS_EN[slug] : undefined
-  const historyFirst = lang === 'en' && slug === 'histoire-evolution-airfryer'
   const dict = await getDictionary(lang)
   const related = getRelatedArticles(article)
   const recommendations = getArticleRecommendations(article, lang)
-  const quickAnswer = getQuickAnswer(article, lang)
+  const articleModels = getArticleAffiliateModels(article, lang)
+  const energyExample = lang === 'en' && slug === 'heissluftfritteuse-stromverbrauch-kosten'
+    ? articleModels.find(({ url }) => url)
+    : undefined
+  const quickAnswer: ArticleVerdict | null = getQuickAnswer(article, lang) ?? (energyExample ? {
+    question: 'What should you compare before buying an air fryer?',
+    picks: [{
+      model: energyExample.name,
+      url: energyExample.url,
+      role: 'Example from this guide',
+      why: 'Compare the energy used for the same portion. If you already own an air fryer, measure a typical cooking cycle before buying a replacement.',
+    }],
+  } : null)
   const ninjaPhilipsIt = lang === 'it' && slug === 'ninja-vs-philips-quel-choisir'
   const verdictBeforeImage = quickAnswer !== null && promotesVerdict(lang, slug)
   const updatedLabel = ({
@@ -172,7 +183,6 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   }
   const catalog = recommendations?.kind === 'catalog' ? recommendations.products : []
   const cited = recommendations?.kind === 'models' ? recommendations.models : []
-  const articleModels = getArticleAffiliateModels(article, lang)
   const [prices, coolblue] = await Promise.all([
     editorialAmazonOffers(`/${lang}/blog/${slug}`, lang, [
       ...articleModels,
@@ -391,7 +401,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           </div>
         )}
 
-        {!verdictBeforeImage && !historyFirst && verdict}
+        {!verdictBeforeImage && verdict}
         {availabilityNotice && <MarketAvailabilityNotice text={availabilityNotice} />}
         {ninjaPhilipsIt && (
           <nav aria-label="Indice del confronto" className="mb-8 rounded-xl border border-slate-200 bg-white p-4">
@@ -418,8 +428,6 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           )}
         </RegionalArticleOffers>
         {contentAfterCta && <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentAfterCta }} />}
-
-        {historyFirst && !verdictBeforeImage && verdict}
 
         <ChristmasGiftArticleLink lang={lang} slug={slug} />
 

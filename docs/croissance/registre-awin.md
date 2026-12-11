@@ -33,3 +33,9 @@ Le second relevé du 8 décembre laisse 80 candidatures de ce lot en attente sur
 Le relevé du 8 décembre à 15 h 55 confirme Emma IT (21198, EPC réseau 0,23 €) et Lunzo DE (69786, EPC réseau 0,02 €). Les fiches Emma One (EMAON160190CAC) et Emma Original (EMAHE160190AAE), toutes deux en 160 × 190 cm, ont été ouvertes sur le site Emma et permettaient de sélectionner l'achat. Le prix et la priorité du bouton dépendent du flux Awin, du stock et d'un relevé de moins de 24 h. Une offre Amazon exige une preuve pour la même référence.
 Lunzo est accepté. Un bouton secondaire reste soumis à la correspondance exacte du produit et à une absence vérifiée de ce produit sur Amazon.de. Aucun produit du catalogue allemand ne remplit ces conditions dans ce relevé.
 Tchibo DE (11792) et Conrad FR (127985) sont refusés.
+
+## Relevé du 11 décembre 2026
+
+Vevor FR (28835) est accepté. Le réseau annonce un EPC de 0,19 €, une conversion de 5,9 % et 85,7 % de ventes validées. Aucun modèle Vevor n’est actuellement nommé dans le catalogue Home Nura. Autoriser une fiche seulement après rapprochement d’une référence exacte avec le flux de ce programme et un prix daté avec stock confirmé. Aucun bouton Vevor n’est activé sur la seule base de son EPC.
+
+Bosch Hausgeräte DE (102205) et EURONICS DE (14433) sont refusés.

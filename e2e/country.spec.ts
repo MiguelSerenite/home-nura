@@ -59,6 +59,10 @@ test.describe('entry page (/)', () => {
     expect(box).not.toBeNull()
     expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(PHONE.height)
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(64)
+    const guide = page.locator('[data-entry-guide="fr"]')
+    await expect(guide).toHaveAttribute('href', '/fr/guides/airfryers')
+    const guideBounds = await guide.boundingBox()
+    expect(guideBounds && guideBounds.y + guideBounds.height).toBeLessThanOrEqual(PHONE.height)
     // Text only: the small logo is the one image.
     expect(await page.locator('img').count()).toBe(1)
   })
