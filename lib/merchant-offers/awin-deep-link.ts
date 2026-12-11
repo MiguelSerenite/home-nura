@@ -42,7 +42,7 @@ export function awinDeepLinkFor(advertiserId: string, lang: string, pagePath: st
       )) return null
 
   if (advertiserId === SHELLY_UK_PROGRAMME.advertiserId &&
-      !shellyUkProductsFor(pagePath.slice('/en'.length)).some((model) => destination.href === model.destination)) return null
+      (lang !== 'en' || !shellyUkProductsFor(pagePath.slice('/en'.length)).some((model) => destination.href === model.destination))) return null
 
   const link = new URL('https://www.awin1.com/cread.php')
   link.search = new URLSearchParams({

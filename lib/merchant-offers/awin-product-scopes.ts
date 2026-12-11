@@ -78,7 +78,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
     ['42784', 'WMF', 'wmf'],
     ['14525', 'Zwilling', 'zwilling'],
     ['11657', 'cyberport', 'multimarque'],
-    ['11348', 'notebooksbilliger', 'multimarque'],
     ['128039', 'UGREEN', 'ugreen'],
     ['32623', 'Anker Solix', 'anker-solix'],
   ],

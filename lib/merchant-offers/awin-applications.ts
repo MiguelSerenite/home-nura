@@ -25,7 +25,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['18009', 'Dyson'],
     ['18417', 'Samsung'],
     ['19556', 'KitchenAid'],
-    ['22897', 'Xiaomi'],
     ['22920', 'Kenwood'],
     ['23005', 'SharkNinja'],
     ['29611', 'LG'],
@@ -45,13 +44,10 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['31107', 'Tefal'],
     ['31113', 'Krups'],
     ['31123', 'Rowenta'],
-    ['34689', 'Arlo'],
     ['42901', 'Hoover'],
     ['67898', 'Govee'],
     ['84283', 'Yale'],
     ['120567', 'Haier'],
-    ['121642', 'Siemens'],
-    ['121792', 'Shelly'],
   ]),
   ...applications('GB', [
     ['3090', 'very.co.uk'],
@@ -94,7 +90,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['51549', 'KitchenAid'],
     ['77630', 'Fnac'],
     ['128235', 'Miele'],
-    ['128973', 'Shelly'],
   ]),
   ...applications('NL', [
     ['12484', 'Dyson'],
@@ -120,7 +115,7 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ]),
   // Awin publisher update, 8 December. Scope is independent from programme approval.
   ...Object.entries(AWIN_APPLICATIONS_DEC_08).flatMap(([market, rows]) =>
-    applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835').map(([id, name]) => [id, name])),
+    applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835' && id !== '18530').map(([id, name]) => [id, name])),
   ),
   ...applications('FR', [['114674', 'Narwal FR']], 'joined'),
   ...applications('DE', [['112896', 'COSORI DE'], ['30763', 'Ecovacs DE']], 'joined'),
@@ -132,6 +127,12 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...applications('FR', [['128037', 'UGREEN']], 'refused'),
   ...applications('FR', [['131783', 'Mibro'], ['15685', 'Ici Present']], 'joined'),
   ...applications('GB', [['121796', 'Shelly UK'], ['122884', 'Arlo Security UK']], 'joined'),
+  // Awin publisher report, 11 December at 18:45.
+  ...applications('DE', [['121792', 'Shelly DE']], 'joined'),
+  ...applications('CA', [['18530', 'Samsung Canada']], 'joined'),
+  ...applications('DE', [['34689', 'Arlo Security DE'], ['11348', 'notebooksbilliger DE/AT'], ['121642', 'SIEMENS Hausgeräte']], 'refused'),
+  ...applications('ES', [['128973', 'Shelly ES']], 'refused'),
+  ...applications('FR', [['22897', 'Xiaomi FR']], 'refused'),
   // Awin publisher report, 11 December at 10:45.
   ...applications('FR', [['28835', 'Vevor FR']], 'joined'),
   ...applications('DE', [['102205', 'Bosch Hausgeräte'], ['14433', 'EURONICS']], 'refused'),

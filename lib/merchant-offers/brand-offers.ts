@@ -102,7 +102,8 @@ export function brandOfferFor(model: string, lang: string, pagePath: string | nu
     const url = awinDeepLinkFor(programme.advertiserId, lang, pagePath, placement, new URL(destination))
     if (!url) return null
     const { button, note } = BRAND_LABELS[lang]
-    return { ...programme, country: decemberProgramme(programme.advertiserId)?.country, button: button(programme.brand), note, variant: product.variant, url, destination }
+    const market = decemberProgramme(programme.advertiserId)
+    return { ...programme, country: market?.country, feedOnly: Boolean(market && 'feedOnly' in market && market.feedOnly), button: button(programme.brand), note, variant: product.variant, url, destination }
   }
   return null
 }

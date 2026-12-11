@@ -12,9 +12,11 @@ export async function decemberFeedProducts(advertiser: string) {
   if (!key) return {}
   const programme = DECEMBER_PROGRAMMES[key]
   const narwal = key === 'narwalFr'
+  const feedOnly = 'feedOnly' in programme && programme.feedOnly
   const zUltraStages = { currency: 0, identity: 0, date: 0, matched: 0 }
   const [records, website] = await Promise.all([getUkAwinOffers({
     ...programme,
+    locale: 'feedLanguage' in programme ? programme.feedLanguage : programme.locale,
     diagnose: narwal ? (row, stage) => {
       if (/freo[\s-]+z[\s-]+ultra/i.test(row.product_name ?? '')) zUltraStages[stage]++
     } : undefined,
@@ -22,10 +24,21 @@ export async function decemberFeedProducts(advertiser: string) {
       const tracked = httpsUrl(row.aw_deep_link ?? '')
       const url = httpsUrl(row.merchant_deep_link ?? '') ??
         (tracked && awinAdvertiserOf(tracked.href) === advertiser ? httpsUrl(tracked.searchParams.get('ued') ?? '') : null)
-      if (!url || url.hostname.replace(/^www\./, '') !== programme.store) return undefined
-      const products: ReadonlyArray<{ path: string; names: readonly string[]; variantId?: string; ean?: string }> = DECEMBER_PRODUCTS[key]
-      const product = products.find(({ path, names, variantId, ean }) => {
-        if (path !== url.pathname.replace(/\/$/, '')) return false
+      if (!url) return undefined
+      const host = url.hostname.replace(/^www\./, '')
+      if (host !== programme.store && !(key === 'samsungCa' && host === 'shop.samsung.com')) return undefined
+      const products: ReadonlyArray<{ path: string; names: readonly string[]; variantId?: string; ean?: string; mpn?: string; feedVariant?: string }> = DECEMBER_PRODUCTS[key]
+      const product = products.find(({ path, names, variantId, ean, mpn, feedVariant }) => {
+        const feedPath = url.pathname.replace(/\/$/, '')
+        if (path.replace(/\/$/, '') !== feedPath && !(key === 'shellyDe' && path.slice('/de'.length) === feedPath)) return false
+        if (feedOnly) {
+          const variant = url.searchParams.get('variant')
+          const country = url.searchParams.get('country')
+          if (url.hash || (variant && variant !== feedVariant) || (country && country !== programme.country)) return false
+          if (mpn) return [row.mpn, row.merchant_product_id].some((code) =>
+            code?.toUpperCase().replace(/[^A-Z0-9]/g, '') === mpn.replace(/[^A-Z0-9]/g, ''))
+          return Boolean(ean && (row.ean || row.upc || '').replace(/^0+/, '') === ean)
+        }
         if (!variantId) return !url.searchParams.has('variant')
         const listedVariant = url.searchParams.get('variant')
         const actualEan = (row.ean || row.upc || '').replace(/^0+/, '')

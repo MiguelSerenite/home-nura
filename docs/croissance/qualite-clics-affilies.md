@@ -26,3 +26,7 @@ Les pages publiques continuent de bénéficier des deux exceptions de pare-feu a
 La mention officielle Amazon figure dans le pied de page et dans les blocs marchands. L’accord amazon.se publie la formulation en anglais, annoncée comme telle aux lecteurs d’écran.
 
 Pour un export complet de la fenêtre voulue, exécuter `npx tsx scripts/analytics/affiliate-clicks.ts --verdicts < verdicts.ndjson`. Le mode normal répartit les clics par marchand, réseau et programme. Les lignes historiques sans marchand conservent une valeur manquante. Les exports eux-mêmes restent hors du dépôt.
+
+## Directives publiques du 11 décembre
+
+Le fichier robots.txt autorise séparément les agents de recherche et déclare le refus d’utilisation pour l’entraînement. Les exceptions réseau de Meta Web Indexer et d’Applebot restent celles du pare-feu, distinctes des directives publiques. La présence d’un agent dans robots.txt décrit la politique du site. Pour vérifier le passage effectif au pare-feu, consulter les requêtes des agents vérifiés dans Vercel. [OpenAI](https://developers.openai.com/api/docs/bots) · [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) · [Apple](https://support.apple.com/en-ie/119829)
