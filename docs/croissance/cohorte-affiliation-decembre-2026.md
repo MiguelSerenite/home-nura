@@ -60,3 +60,7 @@ Vercel Web Analytics, pages vues et visiteurs groupés par URL du 7 novembre au 
 Les 50 URL ont été relevées à 390 × 844 px à partir du HTML public, après chargement des styles. Trois comparatifs ont rejoint les 22 verdicts prioritaires. Huit guides ont gagné un bouton près du verdict, avec la destination produit déjà utilisée sur leur page. Les accueils et les articles historiques, de dépannage ou de consommation gardent leur rôle éditorial.
 
 La barre mobile attend le passage du premier bouton de verdict. Elle se masque lorsqu’un bouton d’achat dans la page est utilisable, plutôt que dès le début d’un bloc produit. Le nouvel événement `sticky_bar_view` mesure au plus une exposition par visite sur la page, lorsque le bouton n’est pas recouvert. Utiliser les clics `sticky_bar` et les expositions sur les mêmes pages et la même période. Les 3 clics précédents ne donnent pas de taux d’exposition.
+
+## Dernières 17 URL du relevé initial
+
+Le 11 décembre, huit articles ont repris leur sélection existante près du titre, dont six éditions de l’historique des airfryers. L’article anglais sur le coût propose un exemple du comparatif et rappelle de mesurer l’appareil déjà possédé. Les accueils français et britannique présentent leur premier choix existant. Six guides de panne donnent d’abord accès au diagnostic et à la décision de réparer ou remplacer. À l’entrée internationale, le raccourci vers le guide dépend de l’édition proposée.

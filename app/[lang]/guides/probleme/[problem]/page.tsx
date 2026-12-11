@@ -297,6 +297,9 @@ export default async function ProblemGuidePage({
   const categoryTitle = category.title[safeLang]
   const categoryHref = `/${safeLang}${categoryPath(category)}`
   const buyBox = getProblemBuyBox(prob, safeLang)
+  const earlyAction = prob.slug === 'balai-aspirateur-led-clignote'
+    ? ['fr', 'es', 'de', 'it', 'en'].includes(safeLang)
+    : prob.slug === 'tiroir-ne-ferme-pas' && safeLang === 'fr'
 
   // Phase OO: sibling-problem cluster. Every problem on a given
   // category cross-links to its siblings so the troubleshooting
@@ -408,7 +411,21 @@ export default async function ProblemGuidePage({
           kicker={content.kicker}
           title={content.title}
           subtitle={content.subtitle}
-        />
+          padding={earlyAction ? 'sm' : undefined}
+        >
+          {earlyAction && (
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <a href="#diagnostic" className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white">
+                {ui.diagnosisTitle} →
+              </a>
+              {(guide || buyBox) && (
+                <a href="#reparer-ou-remplacer" className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-4 text-sm font-semibold text-slate-800">
+                  {ui.repairOrReplaceTitle}
+                </a>
+              )}
+            </div>
+          )}
+        </SectionHero>
 
         {/* Severity badge */}
         <section className="max-w-3xl mx-auto px-6 pb-6">
@@ -420,7 +437,7 @@ export default async function ProblemGuidePage({
         </section>
 
         {/* Diagnosis */}
-        <section className="max-w-3xl mx-auto px-6 pb-10">
+        <section id={earlyAction ? 'diagnostic' : undefined} className="scroll-mt-24 max-w-3xl mx-auto px-6 pb-10">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 mb-4">
             {ui.diagnosisTitle}
           </h2>
@@ -475,7 +492,7 @@ export default async function ProblemGuidePage({
         </section>
 
         {(guide || buyBox) && (
-          <section className="max-w-3xl mx-auto px-6 pb-10">
+          <section id={earlyAction ? 'reparer-ou-remplacer' : undefined} className="scroll-mt-24 max-w-3xl mx-auto px-6 pb-10">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 mb-4">
               {ui.repairOrReplaceTitle}
             </h2>

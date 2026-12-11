@@ -64,6 +64,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const products = getStaticProducts(lang);
   const safeLang = resolveLang(lang);
   const homeUpdatedIso = HOME_UPDATED_ISO[safeLang] ?? SITE_LAST_UPDATED_ISO;
+  const featured = safeLang === 'fr' || safeLang === 'en' ? products.find(({ url }) => url) : undefined
 
   // BreadcrumbList Schema
   const breadcrumbSchema = {
@@ -170,6 +171,17 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <p className="text-lg md:text-2xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
             {dict.description}
           </p>
+          {featured && (
+            <div className="mx-auto mt-4 max-w-md rounded-xl border border-brand-100 bg-brand-50 p-3">
+              <p className="text-sm font-bold text-slate-900">{featured.title}</p>
+              <AffiliateLink href={featured.url} asin={featured.asin} productName={featured.title}
+                lang={safeLang} location="category_picks" placement="quick_answer" position={1}
+                ariaLabel={dict.buy_button + ': ' + featured.title}
+                className="mt-1 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white"
+              >{dict.buy_button} →</AffiliateLink>
+              <AmazonDisclosure lang={safeLang} className="mt-1 text-xs text-slate-600" />
+            </div>
+          )}
           <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
             <a href="#top-picks" className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-600 px-7 text-base font-bold text-white hover:bg-brand-700 active:bg-brand-700 transition-colors">
               {(HERO_CTA[lang] ?? HERO_CTA.fr).primary}

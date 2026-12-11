@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { PRIORITY_VERDICTS } from '../lib/blog/priority-verdicts'
 
-const countries: Record<string, string> = { en: 'GB', fr: 'FR', it: 'IT', de: 'DE', us: 'US', ca: 'CA' }
+const countries: Record<string, string> = { en: 'GB', fr: 'FR', it: 'IT', de: 'DE', es: 'ES', nl: 'NL', sv: 'SE', us: 'US', ca: 'CA' }
 const CASES = Object.entries(PRIORITY_VERDICTS).flatMap(([lang, slugs]) =>
   slugs.map((slug) => ({ path: `/${lang}/blog/${slug}`, country: countries[lang] })),
 )
@@ -116,3 +116,44 @@ test('English Ninja–Philips explains what to check and how the selection was m
   await expect(page.getByRole('link', { name: /how Home Nura compares/ })).toHaveAttribute('href', '/en/methodologie')
   await expect(page.locator('header time[datetime="2026-12-07"]')).toBeInViewport()
 })
+
+
+const firstScreen = { width: 390, height: 844 }
+const diagnosticPages = [
+  ...['fr', 'es', 'de', 'it', 'en'].map((lang) => `/${lang}/guides/probleme/balai-aspirateur-led-clignote`),
+  '/fr/guides/probleme/tiroir-ne-ferme-pas',
+]
+
+for (const path of diagnosticPages) {
+  test('puts the checks before purchase recommendations on ' + path, async ({ page }) => {
+    await page.setViewportSize(firstScreen)
+    await page.goto(path)
+    await page.evaluate(() => document.fonts.ready)
+    const action = page.locator('a[href="#diagnostic"]')
+    await expect(action).toBeVisible()
+    const bounds = await action.boundingBox()
+    expect(bounds && bounds.y + bounds.height).toBeLessThanOrEqual(firstScreen.height)
+    await expect(page.locator('#diagnostic h2')).toHaveCount(1)
+    await expect(page.locator('#reparer-ou-remplacer a[rel~="sponsored"]').first()).toBeVisible()
+    const second = page.locator('a[href="#reparer-ou-remplacer"]')
+    await expect(second).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(firstScreen.width)
+    expect(await page.locator('main a[rel~="sponsored"]').first().evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(firstScreen.height)
+  })
+}
+
+for (const lang of ['fr', 'en']) {
+  test('shows an identified local pick in the first screen of the ' + lang + ' homepage', async ({ page }) => {
+    await page.setViewportSize(firstScreen)
+    await page.setExtraHTTPHeaders({ 'x-vercel-ip-country': countries[lang], DNT: '1' })
+    await page.goto('/' + lang)
+    await page.evaluate(() => document.fonts.ready)
+    const button = page.locator('main a[data-aff-placement="quick_answer"]').first()
+    await expect(button).toBeVisible()
+    const bounds = await button.boundingBox()
+    expect(bounds && bounds.y + bounds.height).toBeLessThanOrEqual(firstScreen.height)
+    const link = new URL((await button.getAttribute('href'))!)
+    expect(link.searchParams.get('tag')).toBe(lang === 'fr' ? 'homenuraen05-21' : 'homenurauk-21')
+    await expect(button).toHaveAttribute('aria-label', /Amazon.*: ./)
+  })
+}
