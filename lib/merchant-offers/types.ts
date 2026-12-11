@@ -55,6 +55,8 @@ export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
   [DECEMBER_PROGRAMMES.narwalNl.advertiserId]: DECEMBER_PROGRAMMES.narwalNl.store,
   [DECEMBER_PROGRAMMES.yaleFr.advertiserId]: DECEMBER_PROGRAMMES.yaleFr.store,
   [DECEMBER_PROGRAMMES.yaleUk.advertiserId]: DECEMBER_PROGRAMMES.yaleUk.store,
+  [DECEMBER_PROGRAMMES.shellyDe.advertiserId]: DECEMBER_PROGRAMMES.shellyDe.store,
+  [DECEMBER_PROGRAMMES.samsungCa.advertiserId]: DECEMBER_PROGRAMMES.samsungCa.store,
   '85161': 'coolblue.nl',
   '85171': 'coolblue.de',
   '85165': 'coolblue.be',
@@ -73,7 +75,7 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   'coolblue.nl': ['nl'],
   'coolblue.de': ['de'],
   'coolblue.be': ['nl', 'fr'],
-  [SHELLY_UK_PROGRAMME.store]: ['en'],
+  [SHELLY_UK_PROGRAMME.store]: ['en', 'de'],
   [ARLO_UK_PROGRAMME.store]: ['en', 'fr'],
   [ICI_PRESENT_PROGRAMME.store]: ['fr'],
   [BRAND_PROGRAMMES.it.store]: ['it'],
@@ -87,9 +89,11 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   [DECEMBER_PROGRAMMES.narwalNl.store]: ['nl'],
   [DECEMBER_PROGRAMMES.yaleFr.store]: ['fr'],
   [DECEMBER_PROGRAMMES.yaleUk.store]: ['en'],
+  [DECEMBER_PROGRAMMES.samsungCa.store]: ['ca'],
 }
 
 export function awinProgrammeForStore(store: string, lang?: string): string | undefined {
+  if (store === SHELLY_UK_PROGRAMME.store && lang === 'de') return DECEMBER_PROGRAMMES.shellyDe.advertiserId
   if (store === ARLO_UK_PROGRAMME.store) {
     if (lang === 'fr') return ARLO_FR_PROGRAMME.advertiserId
     return lang === 'en' || !lang ? ARLO_UK_PROGRAMME.advertiserId : undefined
@@ -110,7 +114,7 @@ export function affiliateMerchantName(store: string) {
     'emma-materasso.it': 'emma', 'shelly.com': 'shelly', 'arlo.com': 'arlo',
     'levoit.de': 'levoit', 'eu.narwal.com': 'narwal', 'fr.narwal.com': 'narwal',
     'yalehome.fr': 'yale', 'yalehome.co.uk': 'yale',
-    'cosori.de': 'cosori', 'mibrofit.com': 'mibro', 'icipresent.com': 'ici_present',
+    'cosori.de': 'cosori', 'samsung.com': 'samsung', 'mibrofit.com': 'mibro', 'icipresent.com': 'ici_present',
   } as Record<string, string>)[store] ?? store
 }
 

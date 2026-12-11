@@ -122,8 +122,12 @@ test('desktop and mobile navigation switch to the localized guide on 26 December
     await expect(nav.locator('a[href="' + christmas + '"]')).toBeVisible()
     await expect(nav.locator('a[href*="/black-friday"]')).toHaveCount(0)
     await page.clock.setFixedTime(new Date('2026-12-25T23:00:00Z'))
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
-    await expect(nav.locator('a[href="' + january + '"]')).toBeVisible()
+    const seasonalLink = nav.locator('a[href="' + january + '"]')
+    await expect(async () => {
+      // The client may still be hydrating while the server's Christmas navigation is already visible.
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+      expect(await seasonalLink.isVisible()).toBe(true)
+    }).toPass({ timeout: 10_000 })
     await expect(nav.locator('a[href="' + christmas + '"]')).toHaveCount(0)
     await page.setViewportSize({ width: 390, height: 844 })
     await nav.locator('button[aria-controls="mobile-menu"]').click()

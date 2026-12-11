@@ -19,6 +19,7 @@ const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR
 const dates = {
   fr: new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'short', timeStyle: 'short' }),
   de: new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'short', timeStyle: 'short' }),
+  ca: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', dateStyle: 'short', timeStyle: 'short' }),
   en: new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', dateStyle: 'short', timeStyle: 'short' }),
   nl: new Intl.DateTimeFormat('nl-NL', { timeZone: 'Europe/Amsterdam', dateStyle: 'short', timeStyle: 'short' }),
   it: new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', dateStyle: 'short', timeStyle: 'short' }),
@@ -149,7 +150,7 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, in
   const feedItem = now !== undefined && data && 'name' in data && freshMerchantDate(data.checkedAt, now) ? data : undefined
   const provedStock = feedItem?.stock === 'in' && hasMerchantPrice(feedItem.price)
   const visibleOffer = offer && (!onlyCountry || snapshot?.country === onlyCountry) &&
-    feedItem?.stock !== 'out' && (!initialStock || provedStock) ? offer : null
+    feedItem?.stock !== 'out' && (!(initialStock || offer.feedOnly) || provedStock) ? offer : null
   let primary: string | undefined
   if (snapshot && now !== undefined) {
     // A named variation cannot be proved identical to a recommendation with no variation.

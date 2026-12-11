@@ -16,10 +16,14 @@ export const DECEMBER_PROGRAMMES = {
   narwalNl: { locale: 'nl', advertiserId: '131578', store: 'eu.narwal.com', host: 'eu.narwal.com', brand: 'Narwal', country: null, currency: 'EUR',
     imageSources: ['https://eu.narwal.com/cdn/shop/files/'] },
   yaleFr: { locale: 'fr', advertiserId: '128137', store: 'yalehome.fr', host: 'yalehome.fr', brand: 'Yale', country: 'FR', currency: 'EUR', imageSources: [] },
+  shellyDe: { locale: 'de', advertiserId: '121792', store: 'shelly.com', host: 'www.shelly.com', brand: 'Shelly', country: 'DE',
+    currency: 'EUR', feedOnly: true, imageSources: ['https://www.shelly.com/cdn/shop/files/'] },
+  samsungCa: { locale: 'ca', advertiserId: '18530', store: 'samsung.com', host: 'www.samsung.com', brand: 'Samsung', country: 'CA',
+    currency: 'CAD', feedLanguage: 'en', feedOnly: true, imageSources: ['https://images.samsung.com/'] },
   yaleUk: { locale: 'en', advertiserId: '19571', store: 'yalehome.co.uk', host: 'yalehome.co.uk', brand: 'Yale', country: 'GB', currency: 'GBP', imageSources: [] },
 } as const
 
-type Product = { path: string; names: readonly string[]; variantId?: string; ean?: string }
+type Product = { path: string; names: readonly string[]; variantId?: string; ean?: string; mpn?: string; feedVariant?: string }
 
 export const DECEMBER_PRODUCTS = {
   narwalFr: [
@@ -70,6 +74,17 @@ export const DECEMBER_PRODUCTS = {
   yaleFr: [
     { path: '/serrure-connectee-linus-l2', names: ['Yale Linus Smart Lock L2'] },
     { path: '/coffre-fort-connecte', names: ['Yale Smart Safe YSS/250/EB1'] },
+  ],
+  shellyDe: [
+    { path: '/de/products/shelly-plug-s-gen3', names: ['Shelly Plug S Gen3', 'Shelly Plug S MTR Gen3 White'], ean: '3800235261842', feedVariant: '56273482416477' },
+    { path: '/de/products/shelly-1-gen4', names: ['Shelly 1 Gen4'], ean: '3800238070687', feedVariant: '55085337706845' },
+    { path: '/de/products/shelly-1pm-gen4', names: ['Shelly 1PM Gen4'], ean: '3800238070717', feedVariant: '55579571716445' },
+    { path: '/de/products/shelly-2pm-gen4', names: ['Shelly 2PM Gen4'], ean: '3800238070748', feedVariant: '57301971173725' },
+    { path: '/de/products/shelly-em-gen3', names: ['Shelly EM Gen3', 'Shelly EM Gen3 (50 A clamp)'], ean: '3800235261873', feedVariant: '56273483202909' },
+  ],
+  samsungCa: [
+    { path: '/ca/vacuum-cleaners/stick/vc9700cl-stick-vacuum-jet-ai-ultra-400w-black-vs90f40dmk-aa/',
+      names: ['Samsung Bespoke AI Jet Ultra Cordless Stick Vacuum (VS90F40DMK)', 'Samsung VS90F40DMK/AA'], mpn: 'VS90F40DMK/AA' },
   ],
   yaleUk: [
     { path: '/linus-smart-lock-l2-uk', names: ['Yale Linus Smart Lock L2'] },

@@ -4,6 +4,39 @@ import { awinDeepLinkFor } from '@/lib/merchant-offers/awin-deep-link'
 import { affiliateProgramme } from '@/lib/affiliate-click'
 
 describe('December Awin offers', () => {
+  it.each([
+    ['121792', 'de', 'shelly.com', '/de/products/shelly-1pm-gen4', '3800238070717', 'EUR'],
+    ['18530', 'ca', 'samsung.com', '/ca/vacuum-cleaners/stick/vc9700cl-stick-vacuum-jet-ai-ultra-400w-black-vs90f40dmk-aa/', 'VS90F40DMK/AA', 'CAD'],
+  ])('binds programme %s to a fresh feed and exact product in its market', async (id, lang, host, path, code, currency) => {
+    vi.stubEnv('AWIN_FEED_LIST_URL', 'https://ui.awin.com/test-feed-list')
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-11T12:00:00Z'))
+    const destination = new URL('https://www.' + host + path)
+    const row = (identity: string, money: string, at: string) =>
+      ['Exact model', destination.href, identity, identity, money, '100 ' + money, 'in_stock', at].join(',')
+    const header = 'product_name,merchant_deep_link,ean,mpn,currency,display_price,stock_status,last_updated\n'
+    let csv = ''
+    vi.stubGlobal('fetch', vi.fn(async (url: URL) => new Response(url.hostname === 'ui.awin.com'
+      ? 'Advertiser ID,Feed ID,Last Imported,URL\n' + id + ',F123,2026-12-11 08:00:00,https://productdata.awin.com/test-feed'
+      : header + csv)))
+    try {
+      csv = row('OTHER', currency, '2026-12-11 08:00:00')
+      expect(await decemberFeedProducts(id)).toEqual({})
+      csv = row(code, 'GBP', '2026-12-11 08:00:00')
+      expect(await decemberFeedProducts(id)).toEqual({})
+      csv = row(code, currency, '2026-12-10 12:00:00')
+      expect(await decemberFeedProducts(id)).toEqual({})
+      csv = row(code, currency, '2026-12-11 08:00:00')
+      expect((await decemberFeedProducts(id))[path]).toMatchObject({ price: '100 ' + currency, stock: 'in' })
+      expect(awinDeepLinkFor(id, lang, '/' + lang + '/blog/model', 'card_1', destination)).toContain('awinmid=' + id)
+      expect(awinDeepLinkFor(id, 'en', '/en/blog/model', 'card_1', destination)).toBeNull()
+      expect(affiliateProgramme(host, 'awin-1255925', lang).program_id).toBe(id)
+    } finally {
+      vi.unstubAllEnvs()
+      vi.unstubAllGlobals()
+      vi.restoreAllMocks()
+    }
+  })
+
   it('uses the listed Google feed and matches the exact local variant and EAN', async () => {
     vi.stubEnv('AWIN_FEED_LIST_URL', 'https://ui.awin.com/test-feed-list')
     vi.stubEnv('AWIN_DATAFEED_KEY', 'test-key')

@@ -110,7 +110,7 @@ export async function brandFeedPrices(advertiser: string) {
     const validPaths = new Set(paths)
     for (const entry of entries.slice(0, 6)) {
       try {
-        const feed = await fetch(createAFeedUrl(key, entry.feedId, programme.locale, COLUMNS), {
+        const feed = await fetch(createAFeedUrl(key, entry.feedId, 'feedLanguage' in programme ? programme.feedLanguage : programme.locale, COLUMNS), {
           next: { revalidate: 3600 },
           signal: AbortSignal.timeout(4000),
         })

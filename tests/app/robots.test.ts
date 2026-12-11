@@ -41,14 +41,17 @@ describe('lib/robots.ts', () => {
     }
   })
 
-  it('every rule allows the root path', () => {
-    for (const rule of rules) {
-      expect(rule.allow).toBe('/')
+  it('allows the search indexers while declining training use', () => {
+    for (const agent of ['Googlebot', 'bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'Applebot', 'meta-webindexer']) {
+      expect(rules.find(({ userAgent }) => userAgent === agent)).toMatchObject({ allow: '/', disallow: ['/admin/', '/api/'] })
+    }
+    for (const agent of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'Meta-ExternalAgent', 'CCBot']) {
+      expect(rules.find(({ userAgent }) => userAgent === agent)).toEqual({ userAgent: agent, disallow: '/' })
     }
   })
 
-  it('every rule disallows /api/ and /admin/', () => {
-    for (const rule of rules) {
+  it('the public crawl rules disallow /api/ and /admin/', () => {
+    for (const rule of rules.filter(({ allow }) => allow === '/')) {
       const disallow = Array.isArray(rule.disallow) ? rule.disallow : [rule.disallow]
       expect(disallow, `rule for ${rule.userAgent}`).toEqual(
         expect.arrayContaining(['/api/', '/admin/'])
@@ -60,7 +63,7 @@ describe('lib/robots.ts', () => {
     // Search Console listed /_next/static/media/*.woff2 under "Blocked by
     // robots.txt" (2026-11-16). Google asks that render resources stay
     // crawlable; /_next/image also serves every optimised product photo.
-    for (const rule of rules) {
+    for (const rule of rules.filter(({ allow }) => allow === '/')) {
       const disallow = Array.isArray(rule.disallow) ? rule.disallow : [rule.disallow]
       for (const path of disallow as string[]) {
         expect('/_next/static/'.startsWith(path), `rule for ${rule.userAgent}: ${path}`).toBe(false)
@@ -84,7 +87,7 @@ describe('lib/robots.ts', () => {
   it('does NOT disallow legal pages — they use meta-robots noindex', () => {
     // Disallowing in robots.txt would prevent Google from reading the
     // noindex directive. Must remain crawlable even though indexed: false.
-    for (const rule of rules) {
+    for (const rule of rules.filter(({ allow }) => allow === '/')) {
       const disallow = Array.isArray(rule.disallow) ? rule.disallow : [rule.disallow]
       const asString = disallow.join(' ')
       expect(asString).not.toMatch(/mentions-legales|politique-confidentialite|politique-cookies/)

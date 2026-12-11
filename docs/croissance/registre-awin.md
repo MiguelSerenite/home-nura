@@ -39,3 +39,10 @@ Tchibo DE (11792) et Conrad FR (127985) sont refusés.
 Vevor FR (28835) est accepté. Le réseau annonce un EPC de 0,19 €, une conversion de 5,9 % et 85,7 % de ventes validées. Aucun modèle Vevor n’est actuellement nommé dans le catalogue Home Nura. Autoriser une fiche seulement après rapprochement d’une référence exacte avec le flux de ce programme et un prix daté avec stock confirmé. Aucun bouton Vevor n’est activé sur la seule base de son EPC.
 
 Bosch Hausgeräte DE (102205) et EURONICS DE (14433) sont refusés.
+
+### Relevé du 11 décembre à 18 h 45 (Madrid)
+
+- **Shelly DE (121792)**. Références européennes retenues : Plug S MTR Gen3 blanc (3800235261842), 1 Gen4 (3800238070687), 1PM Gen4 (3800238070717), 2PM Gen4 (3800238070748) et EM Gen3 avec pince 50 A (3800235261873). L’offre exige une ligne EUR datée, en stock, avec le code exact. [Shelly Allemagne](https://www.shelly.com/de/collections/smart-switches-dimmers)
+- **Samsung Canada (18530)**. Le Bespoke AI Jet Ultra VS90F40DMK/AA peut être associé au modèle canadien déjà recommandé. La fiche du fabricant établit la référence. L’offre exige la ligne CAD exacte, datée et en stock. Le registre ne contient pas de téléviseur Samsung CA vérifié. [Fiche Samsung Canada](https://www.samsung.com/ca/vacuum-cleaners/stick/vc9700cl-stick-vacuum-jet-ai-ultra-400w-black-vs90f40dmk-aa/)
+- Les offres Shelly et Samsung restent derrière Amazon au gain par clic de référence. Le bouton apparaît dans le pays concerné uniquement.
+- Refus en vigueur : Shelly ES 128973, Arlo Security DE 34689, notebooksbilliger DE/AT 11348, Xiaomi FR 22897 et SIEMENS Hausgeräte DE 121642.
