@@ -35,7 +35,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ]),
   ...applications('DE', [
     ['12802', 'Dyson'],
-    ['14433', 'EURONICS'],
     ['16503', 'Tado'],
     ['22852', 'KitchenAid'],
     ['22915', "De'Longhi"],
@@ -50,7 +49,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['42901', 'Hoover'],
     ['67898', 'Govee'],
     ['84283', 'Yale'],
-    ['102205', 'Bosch'],
     ['120567', 'Haier'],
     ['121642', 'Siemens'],
     ['121792', 'Shelly'],
@@ -122,7 +120,7 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ]),
   // Awin publisher update, 8 December. Scope is independent from programme approval.
   ...Object.entries(AWIN_APPLICATIONS_DEC_08).flatMap(([market, rows]) =>
-    applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674').map(([id, name]) => [id, name])),
+    applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835').map(([id, name]) => [id, name])),
   ),
   ...applications('FR', [['114674', 'Narwal FR']], 'joined'),
   ...applications('DE', [['112896', 'COSORI DE'], ['30763', 'Ecovacs DE']], 'joined'),
@@ -134,6 +132,9 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...applications('FR', [['128037', 'UGREEN']], 'refused'),
   ...applications('FR', [['131783', 'Mibro'], ['15685', 'Ici Present']], 'joined'),
   ...applications('GB', [['121796', 'Shelly UK'], ['122884', 'Arlo Security UK']], 'joined'),
+  // Awin publisher report, 11 December at 10:45.
+  ...applications('FR', [['28835', 'Vevor FR']], 'joined'),
+  ...applications('DE', [['102205', 'Bosch Hausgeräte'], ['14433', 'EURONICS']], 'refused'),
   // Awin publisher report, 10 December at 18:45.
   ...applications('FR', [['128137', 'Yale Home FR']], 'joined'),
   ...applications('GB', [['19571', 'Yale Store UK']], 'joined'),
