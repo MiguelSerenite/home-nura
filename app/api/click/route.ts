@@ -76,7 +76,8 @@ export async function POST(request: Request) {
     if (verdict === 'bot') return new NextResponse(null, { status: 204 })
   }
 
-  const country = request.headers.get('x-vercel-ip-country')?.toUpperCase()
+  const detectedCountry = request.headers.get('x-vercel-ip-country')?.toUpperCase()
+  const country = detectedCountry && /^[A-Z]{2}$/.test(detectedCountry) ? detectedCountry : null
   const programme = affiliateProgramme(click.store, click.tag, click.lang)
   console.log(
     JSON.stringify({
@@ -93,16 +94,28 @@ export async function POST(request: Request) {
       store: click.store,
       ...programme,
       targetStore: affiliateTarget(click.store, click.tag)?.store ?? click.store,
-      country: country && /^[A-Z]{2}$/.test(country) ? country : null,
+      country,
       tag: click.tag,
     }),
   )
 
   if (process.env.VERCEL_ENV === 'production') {
-    // Only the two report dimensions and the public page are sent to Analytics.
-    await track('click_affiliate', { placement: click.placement, merchant: programme.merchant }, {
-      headers: { referer: 'https://homenura.com' + click.path },
-    })
+    const options = { headers: { referer: 'https://homenura.com' + click.path } }
+    const attribution = { merchant: programme.merchant, placement: click.placement }
+    const context = { market: click.market, store: click.store, country }
+    if (process.env.HOMENURA_WEB_ANALYTICS_FULL_CLICK === '1') {
+      await track('click_affiliate', { ...attribution, ...context }, options)
+    } else {
+      // Pro accepts two properties. Keep the existing click count and dimensions
+      // and record the destination in a companion event, never as a second click.
+      await Promise.all([
+        track('click_affiliate', attribution, options),
+        track('click_affiliate_context', {
+          market: context.market,
+          store_country: context.store + '|' + (context.country ?? 'unknown'),
+        }, options),
+      ])
+    }
   }
   return new NextResponse(null, { status: 204, headers: { 'x-hn-click-accepted': '1' } })
 }

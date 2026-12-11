@@ -58,13 +58,28 @@ describe('POST /api/click', () => {
     vi.stubEnv('VERCEL', '1')
     vi.stubEnv('VERCEL_ENV', 'production')
     vi.mocked(checkBotId).mockResolvedValueOnce({ isHuman: true, isBot: false, isVerifiedBot: false, bypassed: false })
-    const response = await POST(makeRequest(valid))
+    const request = makeRequest(valid)
+    request.headers.set('x-vercel-ip-country', 'DE')
+    const response = await POST(request)
     expect(response.headers.get('x-hn-click-accepted')).toBe('1')
     expect(loggedLine(0)).toMatchObject({ event: 'affiliate_beacon_verdict', verdict: 'human' })
     expect(loggedLine(1)).toMatchObject({ event: 'affiliate_click', merchant: 'amazon' })
-    expect(track).toHaveBeenCalledWith('click_affiliate', { merchant: 'amazon', placement: 'body_link' }, {
-      headers: { referer: 'https://homenura.com' + valid.path },
-    })
+    const options = { headers: { referer: 'https://homenura.com' + valid.path } }
+    expect(track).toHaveBeenCalledTimes(2)
+    expect(track).toHaveBeenCalledWith('click_affiliate', { merchant: 'amazon', placement: 'body_link' }, options)
+    expect(track).toHaveBeenCalledWith('click_affiliate_context', { market: 'de', store_country: 'amazon.fr|DE' }, options)
+    expect(loggedLine(1)).toMatchObject({ market: 'de', store: 'amazon.fr', country: 'DE', merchant: 'amazon', placement: 'body_link' })
+  })
+
+  it('sends all five custom properties on a plan that supports them', async () => {
+    vi.stubEnv('VERCEL_ENV', 'production')
+    vi.stubEnv('HOMENURA_WEB_ANALYTICS_FULL_CLICK', '1')
+    const request = makeRequest({ ...valid, path: '/fr/blog/example', lang: 'fr', store: 'ecovacs.com', tag: 'awin-1255925', placement: 'brand_offer' })
+    request.headers.set('x-vercel-ip-country', 'BE')
+    await POST(request)
+    expect(track).toHaveBeenCalledExactlyOnceWith('click_affiliate', {
+      market: 'fr', store: 'ecovacs.com', country: 'BE', merchant: 'ecovacs', placement: 'brand_offer',
+    }, { headers: { referer: 'https://homenura.com/fr/blog/example' } })
   })
 
   it('keeps BotID-identified bots out of click reports and records the verdict', async () => {
@@ -87,7 +102,8 @@ describe('POST /api/click', () => {
     expect(response.headers.has('x-hn-click-accepted')).toBe(true)
     expect(loggedLine(0)).toMatchObject({ event: 'affiliate_beacon_verdict', verdict: 'unknown' })
     expect(loggedLine(1)).toMatchObject({ event: 'affiliate_click', merchant: 'amazon' })
-    expect(track).toHaveBeenCalledOnce()
+    expect(track).toHaveBeenCalledTimes(2)
+    expect(track).toHaveBeenCalledWith('click_affiliate_context', { market: 'de', store_country: 'amazon.fr|unknown' }, expect.anything())
   })
 
   it('respects privacy signals before classification or analytics', async () => {
