@@ -32,6 +32,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import CategoryHub from '@/components/CategoryHub'
+import { requestsUsAmazon } from '@/lib/request-country'
 import { isValidLang, type Lang } from '@/lib/i18n'
 import {
   getMetaSilo,
@@ -104,5 +105,7 @@ export default async function GenericCategoryPage({
   const safeLang: Lang = isValidLang(lang) ? lang : 'fr'
   if (!isCategoryIndexableIn(cat, safeLang)) notFound()
   const dict = await getDictionary(safeLang)
-  return <CategoryHub siloSlug={silo} categorySlug={category} lang={safeLang} buyLabel={dict.buy_button} />
+  const localizeOffers = ['chauffages-appoint', 'aspirateurs-robots'].includes(category) && await requestsUsAmazon(safeLang)
+  return <CategoryHub siloSlug={silo} categorySlug={category} lang={safeLang}
+    offerLang={localizeOffers ? 'us' : safeLang} buyLabel={dict.buy_button} />
 }

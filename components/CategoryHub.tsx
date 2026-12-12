@@ -78,7 +78,6 @@ import { BlackFridayHubLink } from '@/components/black-friday/Promos'
 import FloorCareEntryBanner from '@/components/floor-care/EntryBanner'
 import MarketPagesHubList from '@/components/market-pages/HubList'
 import CategoryCatalog from '@/components/category-catalog/CategoryCatalog'
-import { requestsUsAmazon } from '@/lib/request-country'
 import { getCatalogEntries } from '@/lib/category-catalog/data'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 
@@ -208,6 +207,7 @@ interface CategoryHubProps {
   lang: string
   /** Store-neutral CTA of the comparison table (the dictionary's buy_button). */
   buyLabel: string
+  offerLang?: Lang
 }
 
 export default async function CategoryHub({
@@ -215,6 +215,7 @@ export default async function CategoryHub({
   categorySlug,
   lang,
   buyLabel,
+  offerLang: requestedOfferLang,
 }: CategoryHubProps) {
   const safeLang: Lang = isValidLang(lang) ? lang : 'fr'
   const silo = getMetaSilo(siloSlug)
@@ -235,8 +236,8 @@ export default async function CategoryHub({
   const categoryFaqIso = categoryModifiedIso(category.slug, SITE_LAST_UPDATED_ISO, safeLang)
   const faqModifiedIso = searchIntent ? editorialModifiedIso(path, safeLang, categoryFaqIso) : categoryFaqIso
   const updatedText = `${lastUpdatedLabel[safeLang]} ${formatLastUpdated(safeLang, faqModifiedIso)}`
-  const localizeOffers = ['chauffages-appoint', 'aspirateurs-robots'].includes(category.slug) && await requestsUsAmazon(safeLang)
-  const offerLang = localizeOffers ? 'us' : safeLang
+  const offerLang = requestedOfferLang ?? safeLang
+  const localizeOffers = offerLang !== safeLang
   const answerFirst = getAnswerFirstHub(category.slug, offerLang)
   const earlyPicks = safeLang === 'en' && category.slug === 'fers-centrales-vapeur' && !answerFirst
   const hubModifiedIso = answerFirst?.modifiedIso ?? faqModifiedIso
