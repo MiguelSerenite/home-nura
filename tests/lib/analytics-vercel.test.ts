@@ -13,8 +13,8 @@ describe('trackEvent → Vercel Web Analytics', () => {
   })
 
   it('forwards only the listed properties that are defined', () => {
-    trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B0TEST', lang: 'fr', location: 'article_inline', placement: 'body_link', merchant: 'amazon', market: undefined })
-    expect(track).toHaveBeenCalledWith(EVENTS.CLICK_AFFILIATE, { placement: 'body_link', merchant: 'amazon' })
+    trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B0TEST', lang: 'fr', location: 'article_inline', placement: 'body_link', merchant: 'amazon', market: 'fr' })
+    expect(track).toHaveBeenCalledWith(EVENTS.CLICK_AFFILIATE, { market: 'fr', merchant: 'amazon' })
   })
 
   it('stays within the Pro plan property limit for every event', () => {
@@ -28,13 +28,13 @@ describe('trackEvent → Vercel Web Analytics', () => {
     expect(track).toHaveBeenCalledWith(EVENTS.SEARCH_QUERY, { results: 0 })
   })
 
-  it.each(CLICK_PLACEMENTS)('records merchant and placement for %s', (placement) => {
+  it.each(CLICK_PLACEMENTS)('records market and merchant for placement %s', (placement) => {
     vi.stubGlobal('navigator', { sendBeacon: () => true })
     trackAffiliateClick({
       asin: 'B0TEST', productName: 'Airfryer X', location: 'article_inline',
       placement, lang: 'fr', url: 'https://www.amazon.fr/dp/B0TEST?tag=homenuraen05-21',
     })
-    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { placement, merchant: 'amazon' })
+    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { market: 'fr', merchant: 'amazon' })
   })
 
   it.each([
@@ -45,12 +45,18 @@ describe('trackEvent → Vercel Web Analytics', () => {
     vi.stubGlobal('navigator', { sendBeacon: () => true })
     trackAffiliateClick({ asin: '', productName: 'Fixture', location: 'brand_offer', placement, lang,
       url: 'https://www.awin1.com/cread.php?awinaffid=1255925&awinmid=' + id })
-    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { placement, merchant })
+    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { market: lang, merchant })
   })
 
   it('drops a legacy call missing its merchant', () => {
     // @ts-expect-error simulate a caller outside the typed application
     trackEvent(EVENTS.CLICK_AFFILIATE, { placement: 'table' })
+    expect(track).not.toHaveBeenCalled()
+  })
+
+  it('drops a legacy call missing its market', () => {
+    // @ts-expect-error simulate a caller outside the typed application
+    trackEvent(EVENTS.CLICK_AFFILIATE, { merchant: 'amazon', placement: 'table' })
     expect(track).not.toHaveBeenCalled()
   })
 
@@ -74,6 +80,6 @@ describe('trackEvent → Vercel Web Analytics', () => {
     track.mockImplementation(() => {
       throw new Error('blocked by an ad blocker')
     })
-    expect(() => trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B0TEST', merchant: 'amazon', placement: 'table' })).not.toThrow()
+    expect(() => trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B0TEST', market: 'fr', merchant: 'amazon', placement: 'table' })).not.toThrow()
   })
 })

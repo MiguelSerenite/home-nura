@@ -63,11 +63,11 @@ export const VERCEL_MAX_PROPERTIES = 2
  * The properties sent to Vercel Web Analytics, per event. Never free text
  * typed by the reader (the search query stays out).
  *
- * click_affiliate records merchant and placement on Vercel's two-property
- * plan. Market, destination and programme stay in the first-party beacon.
+ * click_affiliate records market and merchant on Vercel's two-property
+ * plan. Placement, destination and programme stay in the first-party beacon.
  */
 export const VERCEL_PROPERTIES: { readonly [E in EventName]: readonly string[] } = {
-  click_affiliate: ['placement', 'merchant'],
+  click_affiliate: ['market', 'merchant'],
   sticky_bar_view: [],
   newsletter_submit: [],
   newsletter_success: [],
@@ -112,7 +112,7 @@ declare global {
  * Props are stripped of `undefined` values before being forwarded so
  * consumers can pass optional fields without guarding every one.
  */
-type AffiliateEventProps = EventProps & { merchant: string; placement: ClickPlacement }
+type AffiliateEventProps = EventProps & { market: string; merchant: string; placement: ClickPlacement }
 type AnalyticsArgs = [event: typeof EVENTS.CLICK_AFFILIATE, props: AffiliateEventProps]
   | [event: Exclude<EventName, typeof EVENTS.CLICK_AFFILIATE>, props?: EventProps]
 
@@ -121,7 +121,7 @@ export function trackEvent(...[event, props = {}]: AnalyticsArgs): void {
 
   const cleanProps = stripUndefined(props)
   // Older callers must not add permanently unattributed clicks to the reports.
-  if (event === EVENTS.CLICK_AFFILIATE && (!cleanProps.merchant || !cleanProps.placement)) return
+  if (event === EVENTS.CLICK_AFFILIATE && (!cleanProps.market || !cleanProps.merchant || !cleanProps.placement)) return
 
   // GA4 / GTM — every site embedding gtag.js exposes a dataLayer array.
   if (Array.isArray(window.dataLayer)) {

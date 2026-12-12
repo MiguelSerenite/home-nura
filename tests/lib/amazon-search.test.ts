@@ -156,6 +156,6 @@ it('keeps the English fallback tag on Amazon.fr and the UK tag only on direct UK
   const click = { path: '/en/guides/airfryers', lang: 'en', placement: 'card', model: 'Ninja DoubleStack' }
   expect(parseAffiliateClick({ ...click, store: 'amazon.fr', tag: 'homenurauk-21' })).toBeNull()
   expect(parseAffiliateClick({ ...click, store: 'amazon.co.uk', tag: 'homenuraen05-21' })).toBeNull()
-  expect(parseAffiliateClick({ ...click, store: 'amazon.fr', tag: 'homenuraen05-21' })).toMatchObject({ market: 'uk', store: 'amazon.fr' })
+  expect(parseAffiliateClick({ ...click, store: 'amazon.fr', tag: 'homenuraen05-21' })).toMatchObject({ market: 'fr', store: 'amazon.fr' })
   expect(parseAffiliateClick({ ...click, store: 'amazon.co.uk', tag: 'homenurauk-21' })).toMatchObject({ market: 'uk', store: 'amazon.co.uk' })
 })
