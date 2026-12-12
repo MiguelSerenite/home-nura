@@ -52,7 +52,7 @@ const CORE_GUIDES: Readonly<Record<'us' | 'en' | 'fr', ChristmasGiftGuide>> = {
     ],
     deliveryHeading: 'Will it arrive before Christmas?',
     delivery: 'Set the recipient’s ZIP code and check the date for the selected offer at checkout. Same-day delivery is limited to eligible products and addresses, and Amazon publishes a local order cutoff for it.',
-    source: { label: 'Amazon US same-day delivery help', url: 'https://digprjsurvey.amazon.com/csad/help/node/GFUT24ALVAVC6VFD' },
+    source: { label: 'How Amazon US Same-Day Delivery works', url: 'https://www.aboutamazon.com/news/amazon-prime/amazon-same-day-delivery' },
     faq: englishFaq,
   },
   en: {

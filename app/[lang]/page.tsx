@@ -10,6 +10,7 @@ import NewsletterForm from '@/components/NewsletterForm'
 import ComparisonTable from '@/components/ComparisonTable'
 import CookieBanner from '@/components/CookieBanner'
 import { getStaticProducts } from '@/lib/products'
+import { requestsUsAmazon } from '@/lib/request-country'
 import { productKicker } from '@/lib/product-types'
 import { HTML_LANG, resolveLang, type Lang } from '@/lib/i18n'
 import { CHAPTER_LABEL } from '@/lib/editorial-labels'
@@ -61,7 +62,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const dict = await getDictionary(lang);
 
   // Produits statiques avec liens affiliés
-  const products = getStaticProducts(lang);
+  const usOffers = await requestsUsAmazon(lang);
+  const products = getStaticProducts(usOffers ? 'us' : lang);
   const safeLang = resolveLang(lang);
   const homeUpdatedIso = HOME_UPDATED_ISO[safeLang] ?? SITE_LAST_UPDATED_ISO;
   const featured = safeLang === 'fr' || safeLang === 'en' ? products.find(({ url }) => url) : undefined
@@ -163,7 +165,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <section className="relative px-4 sm:px-6 py-12 sm:py-20 lg:py-28 overflow-hidden">
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <span className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest text-brand-600 uppercase bg-brand-50 rounded-full">
-            {HERO_EDITION[safeLang]}
+            {HERO_EDITION[usOffers ? 'us' : safeLang]}
           </span>
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 text-slate-900">
             {dict.welcome}

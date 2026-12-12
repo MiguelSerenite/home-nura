@@ -15,10 +15,11 @@ export interface ProblemBuyBox {
  * category buying guide (the same ones its hub shows), never made up for
  * the page. null when the category has no verdict or is review-only.
  */
-export function getProblemBuyBox(problem: Pick<Problem, 'categorySlug'>, lang: Lang): ProblemBuyBox | null {
+export function getProblemBuyBox(problem: Pick<Problem, 'categorySlug'>, lang: Lang, offerLang = lang): ProblemBuyBox | null {
   const category = getCategory(problem.categorySlug)
   if (!category || category.reviewOnly) return null
-  const { picks, articles } = getCategoryGuides(category.slug, lang)
+  const { picks, articles } = getCategoryGuides(category.slug, offerLang)
+  const guides = offerLang === lang ? articles : getCategoryGuides(category.slug, lang).articles
   if (picks.length === 0) return null
-  return { picks, guide: articles[0] }
+  return { picks, guide: guides[0] }
 }

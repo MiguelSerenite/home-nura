@@ -16,6 +16,7 @@ import { CATALOG_UI } from './ui'
 export default function CategoryCatalog({
   category,
   lang,
+  offerLang = lang,
   path,
   exclude = [],
   offers,
@@ -23,6 +24,7 @@ export default function CategoryCatalog({
 }: {
   category: string
   lang: Lang
+  offerLang?: Lang
   /** The hub's path without the locale ("/confort-air/purificateurs-air"). */
   path: string
   /** Names of the models the hub already shows as picks. */
@@ -31,7 +33,7 @@ export default function CategoryCatalog({
   offers?: CoolblueOffers
   amazonOffers?: ReadonlyMap<string, DatedAmazonOffer>
 }) {
-  const entries = getCatalogEntries(category, lang, exclude)
+  const entries = getCatalogEntries(category, offerLang, exclude)
   if (entries.length === 0) return null
   const ui = CATALOG_UI[lang]
   const schema = buildProductListSchema(

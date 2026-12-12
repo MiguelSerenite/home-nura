@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { buildPageMetadata } from '@/lib/seo'
 import { getStaticProducts } from '@/lib/products'
+import { requestsUsAmazon } from '@/lib/request-country'
 import Comparator from '@/components/Comparator'
 import { SectionHero, SiteFooter } from '@/components/ui'
 import { resolveLang, type Lang } from '@/lib/i18n'
@@ -144,7 +145,7 @@ export default async function ComparateurPage({ params }: { params: Promise<{ la
   const { lang } = await params
   const safeLang = resolveLang(lang)
   const c = pageContent[safeLang] || pageContent.fr
-  const rawProducts = getStaticProducts(safeLang)
+  const rawProducts = getStaticProducts(await requestsUsAmazon(safeLang) ? 'us' : safeLang)
   const products = rawProducts.map((p) => ({
     asin: p.asin,
     title: p.title,
