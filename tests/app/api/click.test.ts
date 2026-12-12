@@ -2,7 +2,7 @@ import { afterEach, describe, it, expect, beforeEach, vi } from 'vitest'
 import { track } from '@vercel/analytics/server'
 import { checkBotId } from 'botid/server'
 import { POST, GET } from '@/app/api/click/route'
-import { amazonMarket } from '@/lib/amazon'
+import { amazonMarket, AMAZON_UK_DIRECT } from '@/lib/amazon'
 import { __resetRateLimitForTests } from '@/lib/rate-limit'
 import {
   articleSlugOf,
@@ -66,9 +66,27 @@ describe('POST /api/click', () => {
     expect(loggedLine(1)).toMatchObject({ event: 'affiliate_click', merchant: 'amazon' })
     const options = { headers: { referer: 'https://homenura.com' + valid.path } }
     expect(track).toHaveBeenCalledTimes(2)
-    expect(track).toHaveBeenCalledWith('click_affiliate', { merchant: 'amazon', placement: 'body_link' }, options)
-    expect(track).toHaveBeenCalledWith('click_affiliate_context', { market: 'de', store_country: 'amazon.fr|DE' }, options)
+    expect(track).toHaveBeenCalledWith('click_affiliate', { market: 'de', merchant: 'amazon' }, options)
+    expect(track).toHaveBeenCalledWith('click_affiliate_context', { placement: 'body_link', store_country: 'amazon.fr|DE' }, options)
     expect(loggedLine(1)).toMatchObject({ market: 'de', store: 'amazon.fr', country: 'DE', merchant: 'amazon', placement: 'body_link' })
+  })
+
+  it.each([
+    ['US', amazonMarket('us'), 'us', 'amazon.com'],
+    ['GB', AMAZON_UK_DIRECT, 'uk', 'amazon.co.uk'],
+    ['ES', amazonMarket('en'), 'fr', 'amazon.fr'],
+  ] as const)('reports a %s reader of the English airfryer guide by destination', async (country, destination, market, targetStore) => {
+    vi.stubEnv('VERCEL_ENV', 'production')
+    const path = '/en/guides/airfryers'
+    const request = makeRequest({ ...valid, path, lang: 'en', placement: 'picks', store: destination.marketplace, tag: destination.tag })
+    request.headers.set('x-vercel-ip-country', country)
+    expect((await POST(request)).status).toBe(204)
+    const options = { headers: { referer: 'https://homenura.com' + path } }
+    expect(track).toHaveBeenCalledWith('click_affiliate', { market, merchant: 'amazon' }, options)
+    expect(track).toHaveBeenCalledWith('click_affiliate_context', {
+      placement: 'picks', store_country: destination.marketplace + '|' + country,
+    }, options)
+    expect(loggedLine()).toMatchObject({ market, targetStore, placement: 'picks', merchant: 'amazon' })
   })
 
   it('sends all five custom properties on a plan that supports them', async () => {
@@ -103,7 +121,7 @@ describe('POST /api/click', () => {
     expect(loggedLine(0)).toMatchObject({ event: 'affiliate_beacon_verdict', verdict: 'unknown' })
     expect(loggedLine(1)).toMatchObject({ event: 'affiliate_click', merchant: 'amazon' })
     expect(track).toHaveBeenCalledTimes(2)
-    expect(track).toHaveBeenCalledWith('click_affiliate_context', { market: 'de', store_country: 'amazon.fr|unknown' }, expect.anything())
+    expect(track).toHaveBeenCalledWith('click_affiliate_context', { placement: 'body_link', store_country: 'amazon.fr|unknown' }, expect.anything())
   })
 
   it('respects privacy signals before classification or analytics', async () => {

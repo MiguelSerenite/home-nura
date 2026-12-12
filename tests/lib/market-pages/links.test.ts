@@ -68,7 +68,7 @@ describe('market page Amazon links', () => {
         store: url.hostname.replace(/^www\./, ''),
         tag: url.searchParams.get('tag'),
       }
-      expect(parseAffiliateClick(beacon), lang).toMatchObject({ lang, placement: 'market_page', surface: 'market_page', market: amazonMarket(lang).market })
+      expect(parseAffiliateClick(beacon), lang).toMatchObject({ lang, placement: 'market_page', surface: 'market_page', market: lang === 'en' ? 'fr' : amazonMarket(lang).market })
     }
   })
 

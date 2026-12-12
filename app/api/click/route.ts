@@ -14,7 +14,7 @@ import { affiliateProgramme, affiliateTarget, articleSlugOf, conversionPlacement
  * the IP is only used for the in-memory rate limit, never logged.
  *
  * Each line names the block clicked (`placement`), the reader's market
- * (`market`, from the page language), the Amazon store and the tracking ID
+ * (`market`, from the destination or the page language), the Amazon store and the tracking ID
  * of the link: README.md ("Clics affiliés") and
  * scripts/analytics/affiliate-clicks.ts read them back from the logs.
  *
@@ -101,18 +101,19 @@ export async function POST(request: Request) {
 
   if (process.env.VERCEL_ENV === 'production') {
     const options = { headers: { referer: 'https://homenura.com' + click.path } }
-    const attribution = { merchant: programme.merchant, placement: click.placement }
-    const context = { market: click.market, store: click.store, country }
+    const attribution = { market: click.market, merchant: programme.merchant }
     if (process.env.HOMENURA_WEB_ANALYTICS_FULL_CLICK === '1') {
-      await track('click_affiliate', { ...attribution, ...context }, options)
+      await track('click_affiliate', {
+        ...attribution, placement: click.placement, store: click.store, country,
+      }, options)
     } else {
-      // Pro accepts two properties. Keep the existing click count and dimensions
-      // and record the destination in a companion event, never as a second click.
+      // Pro accepts two properties. The companion event keeps placement
+      // and the source of the outbound link available for aggregate reports.
       await Promise.all([
         track('click_affiliate', attribution, options),
         track('click_affiliate_context', {
-          market: context.market,
-          store_country: context.store + '|' + (context.country ?? 'unknown'),
+          placement: click.placement,
+          store_country: click.store + '|' + (country ?? 'unknown'),
         }, options),
       ])
     }

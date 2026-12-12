@@ -113,7 +113,7 @@ export interface AffiliateClickBeacon {
   tag: string
 }
 
-/** A validated click, as logged: its market follows from the page language. */
+/** A validated click, as logged: its market follows the link when explicitly routed. */
 export interface AffiliateClick {
   path: string
   lang: Lang
@@ -144,6 +144,9 @@ export function affiliateTarget(store: string, tag: string) {
   }
   if (store === AMAZON_MARKETS.ca.marketplace && tag === AMAZON_MARKETS.ca.tag) {
     return { market: 'ca', store: northAmericanTargetStore('ca') } as const
+  }
+  if (store === AMAZON_MARKETS.fr.marketplace && tag === AMAZON_MARKETS.fr.tag) {
+    return { market: 'fr', store } as const
   }
   return null
 }
