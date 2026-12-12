@@ -6,7 +6,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import CoolblueOffer from '@/components/CoolblueOffer'
 import QuickAnswer from '@/components/QuickAnswer'
-import { AWIN_KEY_ENV, __resetCoolblueFeedsForTests, coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
+import { AWIN_KEY_ENV, __resetCoolblueFeedsForTests, coolblueOffersFor, coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { formatEuro, formatPriceDate } from '@/lib/merchant-offers/format'
 import { offerView, type MerchantOffer } from '@/lib/merchant-offers/view'
 import { renderHtml } from './render-html'
@@ -90,6 +90,28 @@ describe('Coolblue DE and BE offers from the feeds', () => {
     const fids = fetchMock.mock.calls.map((c) => String(c[0]).match(/\/fid\/(\d+)\//)?.[1]).filter(Boolean)
     expect(fids).toEqual(['95921'])
     expect(String(fetchMock.mock.calls.find((c) => String(c[0]).includes('/fid/'))?.[0])).toContain('/language/de/')
+  })
+
+  it.each([
+    ['coolblue-nl', '85161', '96636'],
+    ['coolblue-de', '85171', '95921'],
+    ['coolblue-be-nl', '85165', '96638'],
+    ['coolblue-be-fr', '85165', '96637'],
+  ] as const)('uses the verified import date for exact, stocked %s offers without a row date', async (merchant, advertiser, feed) => {
+    vi.stubEnv(AWIN_KEY_ENV, KEY)
+    const listedAt = '2026-11-02T05:30:00.000Z'
+    const csv = [
+      'aw_deep_link,product_name,brand_name,search_price,currency,ean,in_stock,last_updated',
+      `https://www.awin1.com/pclick.php?p=1&a=1255925&m=${advertiser},Philips HD9880/90 Airfryer,Philips,299,EUR,,1,`,
+    ].join('\n')
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => new Response(
+      String(input).endsWith('/feedList')
+        ? `Advertiser ID,Feed ID,Last Imported\n${advertiser},${feed},2026-11-02 05:30:00\n`
+        : csv,
+    )))
+    const result = await coolblueOffersFor(['Philips HD9880/90', 'Philips HD9880/91'], merchant)
+    expect(result['Philips HD9880/90']?.priorityPriceAt).toBe(listedAt)
+    expect(result['Philips HD9880/91']).toBeUndefined()
   })
 
   it('gives /nl the Coolblue NL offer and, for the same model, the Coolblue BE one (table order)', async () => {

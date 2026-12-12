@@ -15,13 +15,14 @@ const SEPARATORS = /[\s,;()[\]{}:|"'’“”«»!?]+/
  * Compact reference codes of a text: letters and digits mixed, at least 5
  * characters starting with a letter or 6 otherwise ("EP3347/90" → "ep3347",
  * the regional suffix dropped like lib/blog/model-match does; "ECAM290.51.B"
- * → "ecam29051b"; "IBT-4XS" is too short to count alone). With
+ * → "ecam29051b"; "IBT-4XS" is too short to count alone). Keep the
+ * suffix when it is needed to verify the exact variant for pricing. With
  * `lettersOnly`, an all-capitals code without vowels ("TRVZB") counts too.
  */
-export function referenceCodes(text: string, { lettersOnly = false } = {}): string[] {
+export function referenceCodes(text: string, { lettersOnly = false, keepVariant = false } = {}): string[] {
   const codes = new Set<string>()
   for (const raw of text.normalize('NFD').replace(/[̀-ͯ]/g, '').split(SEPARATORS)) {
-    const chunk = raw.replace(/^[.\-/]+|[.\-/]+$/g, '').replace(/\/\d{1,3}$/, '')
+    const [chunk, variant] = raw.replace(/^[.\-/]+|[.\-/]+$/g, '').split(/(\/\d{1,3})$/)
     if (chunk.includes('/')) continue
     const compact = chunk.toLowerCase().replace(/[.\-]/g, '')
     if (!/^[a-z0-9]+$/.test(compact) || MEASURE.test(compact)) continue
@@ -30,7 +31,7 @@ export function referenceCodes(text: string, { lettersOnly = false } = {}): stri
     if (hasDigit && hasLetter) {
       // A small number glued to a word is a description ("2-Ebenen", "5-liter"), not a code.
       if (/^\d{1,2}[a-z]{4,}$/.test(compact)) continue
-      if ((/^[a-z]/.test(compact) && compact.length >= 5) || compact.length >= 6) codes.add(compact)
+      if ((/^[a-z]/.test(compact) && compact.length >= 5) || compact.length >= 6) codes.add(keepVariant ? compact + (variant ?? '') : compact)
     } else if (lettersOnly && !hasDigit && /^[A-Z]{4,8}$/.test(chunk) && !/[AEIOUY]/.test(chunk)) {
       codes.add(compact)
     }
