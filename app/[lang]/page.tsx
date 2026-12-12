@@ -10,6 +10,7 @@ import NewsletterForm from '@/components/NewsletterForm'
 import ComparisonTable from '@/components/ComparisonTable'
 import CookieBanner from '@/components/CookieBanner'
 import { getStaticProducts } from '@/lib/products'
+import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { requestsUsAmazon } from '@/lib/request-country'
 import { productKicker } from '@/lib/product-types'
 import { HTML_LANG, resolveLang, type Lang } from '@/lib/i18n'
@@ -65,6 +66,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const usOffers = await requestsUsAmazon(lang);
   const products = getStaticProducts(usOffers ? 'us' : lang);
   const safeLang = resolveLang(lang);
+  const offers = await coolblueOffersForPage(safeLang, products.map(({ title, asin }) => ({ name: title, asin })));
   const homeUpdatedIso = HOME_UPDATED_ISO[safeLang] ?? SITE_LAST_UPDATED_ISO;
   const featured = safeLang === 'fr' || safeLang === 'en' ? products.find(({ url }) => url) : undefined
 
@@ -178,6 +180,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <p className="text-sm font-bold text-slate-900">{featured.title}</p>
               <AffiliateLink href={featured.url} asin={featured.asin} productName={featured.title}
                 lang={safeLang} location="category_picks" placement="quick_answer" position={1}
+                coolblue={offers[featured.title]}
                 ariaLabel={dict.buy_button + ': ' + featured.title}
                 className="mt-1 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white"
               >{dict.buy_button} →</AffiliateLink>
@@ -245,6 +248,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                     priceNumeric={product.priceNumeric}
                     position={i + 1}
                     location="product_card"
+                    coolblue={offers[product.title]}
                     placement="picks"
                     lang={lang}
                     className="block w-full rounded-full bg-brand-600 px-4 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-brand-700"
@@ -300,6 +304,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               priceNumeric={product.priceNumeric}
               visual={product.visual}
               affiliateLink={product.url}
+              offers={offers[product.title]}
               asin={product.asin}
               buyButtonText={dict.buy_button}
               badge={product.badge}

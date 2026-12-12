@@ -20,8 +20,8 @@ export interface ModelRef {
 const NONE: ModelReferences = { eans: [], codes: [] }
 
 /** EANs and reference codes of a model (empty when our data has none). */
-export function modelReferences(model: ModelRef): ModelReferences {
+export function modelReferences(model: ModelRef, options?: { keepVariant?: boolean }): ModelReferences {
   const entry = findProductImage({ id: model.id, asin: model.asin, name: model.name })
   if (!entry?.officialModel) return NONE
-  return { eans: eansIn(entry.officialModel), codes: referenceCodes(entry.officialModel) }
+  return { eans: eansIn(entry.officialModel), codes: referenceCodes(entry.officialModel, options) }
 }

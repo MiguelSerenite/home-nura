@@ -90,11 +90,11 @@ async function readUrl(url: string, key: string, merchant: Merchant, feedId: str
  */
 async function readFeed(feedId: string, key: string, merchant: Merchant, feedList: () => Promise<FeedListEntry[]>): Promise<ReadFeed> {
   const primary = await readUrl(createAFeedUrl(key, feedId, merchant.feedLanguage), key, merchant, feedId)
-  const needsDate = merchant.id === 'coolblue-de' && primary.products.some((product) => product.confirmedStock && !product.updatedAt)
+  const needsDate = primary.products.some((product) => product.confirmedStock && !product.updatedAt)
   if (primary.products.length > 0 && !needsDate) return primary
   const listed = (await feedList()).find((entry) => entry.feedId === feedId && entry.advertiserId === merchant.advertiserId)
   const loaded = primary.products.length === 0 && listed?.url ? await readUrl(listed.url, key, merchant, feedId) : primary
-  const importedAt = merchant.id === 'coolblue-de' ? parseFeedDate(listed?.lastImported ?? '') : null
+  const importedAt = parseFeedDate(listed?.lastImported ?? '')
   return importedAt ? { ...loaded, products: loaded.products.map((product) =>
     product.updatedAt ? product : { ...product, updatedAt: importedAt }) } : loaded
 }
@@ -207,10 +207,16 @@ export async function coolblueOffersFor(
         reportMiss(merchant, loaded.index, name)
         return []
       }
-      const requestedCodes = [...referenceCodes(name, { lettersOnly: true }), ...references.codes]
-      const offeredCodes = referenceCodes(product.name + (product.mpn ? ' ' + product.mpn : ''), { lettersOnly: true })
-      const exactReference = Boolean(product.ean && references.eans.includes(product.ean)) ||
-        requestedCodes.some((code) => offeredCodes.includes(code))
+      const referenceOptions = { lettersOnly: true, keepVariant: true }
+      const requestedCodes = [...referenceCodes(name, referenceOptions), ...modelReferences(model, referenceOptions).codes]
+      const offeredCodes = referenceCodes(product.name + (product.mpn ? ' ' + product.mpn : ''), referenceOptions)
+      const sameEan = Boolean(product.ean && references.eans.includes(product.ean))
+      const exactReference = sameEan || requestedCodes.some((code) => offeredCodes.includes(code))
+      const conflictingVariant = requestedCodes.some((code) => {
+        const [base, variant] = code.split('/')
+        return variant && offeredCodes.some((offered) => offered.startsWith(base + '/') && offered !== code)
+      })
+      if (conflictingVariant && !sameEan) return []
       return [[name, toOffer(merchant, product, loaded.fetchedAt, exactReference)] as const]
     })
     return Object.fromEntries(entries)
