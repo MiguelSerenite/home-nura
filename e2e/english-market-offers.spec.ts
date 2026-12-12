@@ -39,11 +39,3 @@ for (const path of PATHS) {
     }
   })
 }
-
-test('the US Christmas guide cites Amazon’s public delivery explanation', async ({ request }) => {
-  const response = await request.get('/us/christmas-gifts')
-  expect(response.status()).toBe(200)
-  const html = await response.text()
-  expect(html).toContain('https://www.aboutamazon.com/news/amazon-prime/amazon-same-day-delivery')
-  expect(html).not.toContain('digprjsurvey.amazon.com')
-})

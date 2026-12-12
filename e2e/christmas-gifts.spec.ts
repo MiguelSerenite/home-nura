@@ -4,7 +4,7 @@ import type { Lang } from '../lib/i18n'
 import { getChristmasGuideInSeason } from '../lib/gift-guides/copy/christmas-gifts'
 
 const LOCALES = [
-  { lang: 'us', topBudget: 'Under $200', source: 'Amazon US same-day delivery help' },
+  { lang: 'us', topBudget: 'Under $200', source: 'How Amazon US Same-Day Delivery works' },
   { lang: 'en', topBudget: 'Under £200', source: 'Amazon UK help on delivery options and times' },
   { lang: 'fr', topBudget: 'Moins de 100 €', source: 'Amazon France, calcul et affichage du délai estimé' },
   { lang: 'it', topBudget: 'Meno di 100 €' },
@@ -24,7 +24,14 @@ for (const { lang, topBudget, source } of LOCALES as readonly { lang: Lang; topB
     await expect(page.locator('h1')).toHaveCount(1)
     await expect(page.locator('dt').filter({ hasText: topBudget })).toBeVisible()
     await expect(page.locator('#gift-delivery')).toBeVisible()
-    if (source) await expect(page.getByRole('link', { name: source })).toBeVisible()
+    if (source) {
+      const deliverySource = page.getByRole('link', { name: source })
+      await expect(deliverySource).toBeVisible()
+      if (lang === 'us') {
+        await expect(deliverySource).toHaveAttribute('href', 'https://www.aboutamazon.com/news/amazon-prime/amazon-same-day-delivery')
+        await expect(page.locator('a[href*="digprjsurvey.amazon.com"]')).toHaveCount(0)
+      }
+    }
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://homenura.com' + path)
     expect(await page.title()).toContain('2026')
     expect((await page.title()).length).toBeLessThanOrEqual(60)
