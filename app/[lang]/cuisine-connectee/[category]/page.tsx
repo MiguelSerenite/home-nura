@@ -1,5 +1,6 @@
 import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 import { editorialAmazonOffer, editorialAmazonOffers, hubAmazonModels } from '@/lib/amazon-creators/editorial'
+import { requestsUsAmazon } from '@/lib/request-country'
 import UkSearchIntent from '@/components/UkSearchIntent'
 import { getUkSearchIntent, getUkSearchRelated } from '@/lib/editorial/uk-search-intents'
 import Navbar from '@/components/Navbar'
@@ -610,7 +611,9 @@ export default async function CategoryPage({
   const safeCat = category as SmartKitchenCategory
   const c = (categoryContent[safeLang] || categoryContent.fr)[safeCat]
   const head = getCategoryHead(safeCat, safeLang)
-  const products = getSmartKitchenProductsByCategory(safeLang, safeCat)
+  const localizeOffers = safeCat === 'prises-connectees' && await requestsUsAmazon(safeLang)
+  const offerLang = localizeOffers ? 'us' : safeLang
+  const products = getSmartKitchenProductsByCategory(offerLang, safeCat)
   const editorialPath = `/cuisine-connectee/${safeCat}`
   const searchIntent = getUkSearchIntent(editorialPath, safeLang)
   const faqs = [...(searchIntent?.faq ?? []), ...getSmartKitchenFaqs(safeLang, safeCat)]
@@ -621,7 +624,7 @@ export default async function CategoryPage({
 
   // "Answer first" (lib/catalog/answer-first): picks, table and ranking
   // above the product grid, dated header and changelog, Article dateModified.
-  const answerFirst = getAnswerFirstHub(safeCat, safeLang)
+  const answerFirst = getAnswerFirstHub(safeCat, offerLang)
   const hubModifiedIso = answerFirst?.modifiedIso ?? faqModifiedIso
   const hasSearchUpdate = searchIntent || getUkSearchRelated(editorialPath, safeLang).length > 0
   const modifiedIso = hasSearchUpdate ? editorialModifiedIso(editorialPath, safeLang, hubModifiedIso) : hubModifiedIso
@@ -630,8 +633,8 @@ export default async function CategoryPage({
   // visitors), DE on /de, BE on /fr for Belgian visitors. Product titles are
   // catalogue titles: the ASIN finds the model's reference code and EAN.
   const catalogExclude = [...products.map((p) => p.title), ...(answerFirst?.picks.map((p) => p.model) ?? [])]
-  const catalogEntries = getCatalogEntries(safeCat, safeLang, catalogExclude)
-  const amazonOffers = safeLang === 'en' ? await editorialAmazonOffers('/en' + editorialPath, safeLang, [
+  const catalogEntries = getCatalogEntries(safeCat, offerLang, catalogExclude)
+  const amazonOffers = safeLang === 'en' && !localizeOffers ? await editorialAmazonOffers('/en' + editorialPath, safeLang, [
     ...products.map(({ title, url }) => ({ name: title, url })),
     ...hubAmazonModels(answerFirst),
     ...catalogEntries,
@@ -833,13 +836,14 @@ export default async function CategoryPage({
       <CategoryCatalog
         category={safeCat}
         lang={safeLang}
+        offerLang={offerLang}
         path={`/cuisine-connectee/${safeCat}`}
         exclude={catalogExclude}
         offers={offers}
         amazonOffers={amazonOffers}
       />
 
-      {safeLang === 'en' && <ShellyUkOffers path={`/cuisine-connectee/${safeCat}`} />}
+      {safeLang === 'en' && !localizeOffers && <ShellyUkOffers path={`/cuisine-connectee/${safeCat}`} />}
 
       <MarketPagesHubList lang={safeLang} path={`/cuisine-connectee/${safeCat}`} />
 

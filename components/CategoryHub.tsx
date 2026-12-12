@@ -78,6 +78,7 @@ import { BlackFridayHubLink } from '@/components/black-friday/Promos'
 import FloorCareEntryBanner from '@/components/floor-care/EntryBanner'
 import MarketPagesHubList from '@/components/market-pages/HubList'
 import CategoryCatalog from '@/components/category-catalog/CategoryCatalog'
+import { requestsUsAmazon } from '@/lib/request-country'
 import { getCatalogEntries } from '@/lib/category-catalog/data'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 
@@ -234,7 +235,9 @@ export default async function CategoryHub({
   const categoryFaqIso = categoryModifiedIso(category.slug, SITE_LAST_UPDATED_ISO, safeLang)
   const faqModifiedIso = searchIntent ? editorialModifiedIso(path, safeLang, categoryFaqIso) : categoryFaqIso
   const updatedText = `${lastUpdatedLabel[safeLang]} ${formatLastUpdated(safeLang, faqModifiedIso)}`
-  const answerFirst = getAnswerFirstHub(category.slug, safeLang)
+  const localizeOffers = ['chauffages-appoint', 'aspirateurs-robots'].includes(category.slug) && await requestsUsAmazon(safeLang)
+  const offerLang = localizeOffers ? 'us' : safeLang
+  const answerFirst = getAnswerFirstHub(category.slug, offerLang)
   const earlyPicks = safeLang === 'en' && category.slug === 'fers-centrales-vapeur' && !answerFirst
   const hubModifiedIso = answerFirst?.modifiedIso ?? faqModifiedIso
   const modifiedIso = hasSearchUpdate ? editorialModifiedIso(path, safeLang, hubModifiedIso) : hubModifiedIso
@@ -262,7 +265,8 @@ export default async function CategoryHub({
 
   // Verdict + guides from the blog: gives the hub real buying content
   // (it had none) and links it to the articles that rank.
-  const { picks, articles } = getCategoryGuides(category.slug, safeLang)
+  const { picks: editionPicks, articles } = getCategoryGuides(category.slug, safeLang)
+  const picks = localizeOffers ? getCategoryGuides(category.slug, offerLang).picks : editionPicks
 
   // Coolblue's offers (Awin feeds, lib/merchant-offers/merchants.ts) under
   // each pick and catalogue card whose exact model Coolblue sells: NL on /nl
@@ -270,8 +274,8 @@ export default async function CategoryHub({
   // visitors only. Empty elsewhere, without the feed key or when the feeds
   // are down.
   const catalogExclude = picks.map((p) => p.model)
-  const entries = getCatalogEntries(category.slug, safeLang, catalogExclude)
-  const amazonOffers = safeLang === 'en' ? await editorialAmazonOffers('/en' + path, safeLang, [
+  const entries = getCatalogEntries(category.slug, offerLang, catalogExclude)
+  const amazonOffers = safeLang === 'en' && !localizeOffers ? await editorialAmazonOffers('/en' + path, safeLang, [
     ...picks.map(({ model, url }) => ({ name: model, url })),
     ...hubAmazonModels(answerFirst),
     ...entries,
@@ -413,7 +417,7 @@ export default async function CategoryHub({
 
         {safeLang === 'de' && <GermanPurchaseChecks category={category.slug} />}
 
-        <CategoryCatalog category={category.slug} lang={safeLang} path={path} exclude={catalogExclude} offers={offers} amazonOffers={amazonOffers} />
+        <CategoryCatalog category={category.slug} lang={safeLang} offerLang={offerLang} path={path} exclude={catalogExclude} offers={offers} amazonOffers={amazonOffers} />
 
         {safeLang === 'de' && <GermanCoolblueSelection category={category.slug} exclude={[...catalogExclude, ...entries.map(({ name }) => name)]} />}
 

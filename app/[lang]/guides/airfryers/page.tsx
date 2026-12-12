@@ -4,6 +4,7 @@ import DecemberFeedOfferCards from '@/components/DecemberFeedOfferCards'
 import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 import AmazonDatedPrice from '@/components/AmazonDatedPrice'
 import { editorialAmazonOffer, editorialAmazonOffers } from '@/lib/amazon-creators/editorial'
+import { requestsUsAmazon } from '@/lib/request-country'
 import UkSearchIntent from '@/components/UkSearchIntent'
 import { getUkSearchIntent } from '@/lib/editorial/uk-search-intents'
 import { AIRFRYER_GUIDE_IT, AIRFRYER_HEAD_IT, AIRFRYER_PATHS_IT, AIRFRYER_SOURCES_IT, AIRFRYER_FAQS_IT } from '@/lib/editorial/airfryer-it'
@@ -615,8 +616,9 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
   const dict = await getDictionary(lang)
   const content = guideContent[lang] || guideContent.fr
   // Produits statiques avec liens affiliés
-  const catalog = getStaticProducts(lang)
-  const prices = lang === 'en' ? await editorialAmazonOffers('/en/guides/airfryers', lang,
+  const usOffers = await requestsUsAmazon(lang)
+  const catalog = getStaticProducts(usOffers ? 'us' : lang)
+  const prices = lang === 'en' && !usOffers ? await editorialAmazonOffers('/en/guides/airfryers', lang,
     catalog.map(({ title, url }) => ({ name: title, url }))) : undefined
   const products = catalog.map((product) => {
     const amazonOffer = prices && editorialAmazonOffer(prices, product.title, product.url)
@@ -631,8 +633,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
     products.map((p) => ({ name: p.title, asin: p.asin })),
   )
 
-  const britishPicks = lang === 'en' ? products.filter((product) => product.url).slice(0, 3) : []
-  const leading = britishPicks[0]
+  const englishPicks = lang === 'en' ? products.filter((product) => product.url).slice(0, 3) : []
+  const leading = englishPicks[0]
 
   // BreadcrumbList Schema
   const breadcrumbSchema = {
@@ -663,8 +665,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
   )
 
   const head = lang === 'it' ? AIRFRYER_HEAD_IT : lang === 'en' ? AIRFRYER_HEAD_EN : getCategoryHead(GUIDE_CATEGORY, lang)
-  const baseFaq = lang === 'it' ? AIRFRYER_FAQS_IT : lang === 'fr' ? AIRFRYER_FAQS_FR : lang === 'en' ? AIRFRYER_FAQS_EN : getCategorySpecificFaq(GUIDE_CATEGORY, lang) ?? dict.faq
-  const faqs = [...(getUkSearchIntent('/guides/airfryers', lang)?.faq ?? []), ...baseFaq]
+  const baseFaq = lang === 'it' ? AIRFRYER_FAQS_IT : lang === 'fr' ? AIRFRYER_FAQS_FR : lang === 'en' && !usOffers ? AIRFRYER_FAQS_EN : getCategorySpecificFaq(GUIDE_CATEGORY, usOffers ? 'us' : lang) ?? dict.faq
+  const faqs = [...(getUkSearchIntent('/guides/airfryers', usOffers ? 'us' : lang)?.faq ?? []), ...baseFaq]
   const modifiedIso = editorialModifiedIso('/guides/airfryers', lang, categoryModifiedIso(GUIDE_CATEGORY, SITE_LAST_UPDATED_ISO, lang))
   const lastUpdatedText = `${lastUpdatedLabel[lang] ?? lastUpdatedLabel.fr} ${formatLastUpdated(lang, modifiedIso)}`
 
@@ -743,8 +745,8 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
 
       {leading && (
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <QuickAnswer question="Which air fryer should you buy in the UK?" lang={lang} placement="quick_answer" priorityOffer
-            picks={britishPicks.map((product) => ({
+          <QuickAnswer question={usOffers ? "Which air fryer should you buy in the US?" : "Which air fryer should you buy in the UK?"} lang={lang} placement="quick_answer" priorityOffer
+            picks={englishPicks.map((product) => ({
               model: product.title, role: product.badge, why: product.bestFor, url: product.url, amazonOffer: product.amazonOffer,
             }))} />
           <ArticleStickyBuyBar lang={lang} product={{ title: leading.title, url: leading.url, asin: leading.amazonOffer?.asin ?? leading.asin }} />
@@ -1160,7 +1162,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
               <li key={source.url}><a href={source.url} className="font-semibold text-brand-700 underline">{source.title}</a><p>{source.note}</p></li>
             ))}
           </ul>
-          <p className="mt-5 text-sm text-slate-600">Check the full regional reference when following an offer: our existing catalogue links can refer to European versions. Specifications do not prove comparative cooking performance or lifetime.</p>
+          <p className="mt-5 text-sm text-slate-600">{usOffers ? 'The offers above use US model references. These editorial sources discuss the European models.' : 'Check the full regional reference when following an offer: some catalogue offers can refer to European versions.'} Specifications do not prove comparative cooking performance or lifetime.</p>
         </section>
       )}
 
@@ -1177,7 +1179,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
       )}
 
       {/* FAQ Section with Schema */}
-      <UkSearchIntent path="/guides/airfryers" lang={lang} />
+      {!usOffers && <UkSearchIntent path="/guides/airfryers" lang={lang} />}
       <FaqSection faqs={[...faqs]} title={dict.faq_title} />
       </main>
 
