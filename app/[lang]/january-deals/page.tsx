@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { connection } from 'next/server'
 import { januaryGuidesArePublished } from '@/lib/gift-guides/seasonal-dates'
+import { winterProductCards } from '@/components/gift-guides/winter-product-cards'
 import GiftGuidePage from '@/components/gift-guides/GiftGuidePage'
 import { buildPageMetadata } from '@/lib/seo'
 import { JANUARY_DEALS_LOCALES } from '@/lib/i18n'
@@ -26,7 +27,7 @@ export default async function JanuaryDealsPage({ params }: { params: Promise<{ l
   await connection()
   if (!januaryGuidesArePublished()) notFound()
   return (
-    <GiftGuidePage guide={guide} relatedGuide={null}>
+    <GiftGuidePage guide={guide} relatedGuide={null} productCards={await winterProductCards(guide)}>
       {guide.lang === 'us' && (
         <section aria-labelledby="january-floor-care" className="mx-auto max-w-5xl px-4 pb-10 md:px-6">
           <h2 id="january-floor-care" className="mb-2 text-xl font-bold text-slate-900">Floor cleaners</h2>
