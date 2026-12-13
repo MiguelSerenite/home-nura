@@ -64,15 +64,15 @@ describe('POST /api/click', () => {
     expect(response.headers.get('x-hn-click-accepted')).toBe('1')
     expect(loggedLine(0)).toMatchObject({ event: 'affiliate_beacon_verdict', verdict: 'human' })
     expect(loggedLine(1)).toMatchObject({ event: 'affiliate_click', merchant: 'amazon' })
-    const options = { headers: { referer: 'https://homenura.com' + valid.path } }
-    expect(track).toHaveBeenCalledTimes(2)
-    expect(track).toHaveBeenCalledWith('click_affiliate', { market: 'de', merchant: 'amazon' }, options)
-    expect(track).toHaveBeenCalledWith('click_affiliate_context', { placement: 'body_link', store_country: 'amazon.fr|DE' }, options)
+    expect(response.headers.get('x-hn-click-analytics')).toBe('client')
+    expect(response.headers.get('x-hn-click-country')).toBe('DE')
+    expect(track).not.toHaveBeenCalled()
     expect(loggedLine(1)).toMatchObject({ market: 'de', store: 'amazon.fr', country: 'DE', merchant: 'amazon', placement: 'body_link' })
   })
 
   it.each([
     ['US', amazonMarket('us'), 'us', 'amazon.com'],
+    ['CA', amazonMarket('ca'), 'ca', 'amazon.ca'],
     ['GB', AMAZON_UK_DIRECT, 'uk', 'amazon.co.uk'],
     ['ES', amazonMarket('en'), 'fr', 'amazon.fr'],
   ] as const)('reports a %s reader of the English airfryer guide by destination', async (country, destination, market, targetStore) => {
@@ -80,24 +80,13 @@ describe('POST /api/click', () => {
     const path = '/en/guides/airfryers'
     const request = makeRequest({ ...valid, path, lang: 'en', placement: 'picks', store: destination.marketplace, tag: destination.tag })
     request.headers.set('x-vercel-ip-country', country)
-    expect((await POST(request)).status).toBe(204)
-    const options = { headers: { referer: 'https://homenura.com' + path } }
-    expect(track).toHaveBeenCalledWith('click_affiliate', { market, merchant: 'amazon' }, options)
-    expect(track).toHaveBeenCalledWith('click_affiliate_context', {
-      placement: 'picks', store_country: destination.marketplace + '|' + country,
-    }, options)
-    expect(loggedLine()).toMatchObject({ market, targetStore, placement: 'picks', merchant: 'amazon' })
-  })
-
-  it('sends all five custom properties on a plan that supports them', async () => {
-    vi.stubEnv('VERCEL_ENV', 'production')
-    vi.stubEnv('HOMENURA_WEB_ANALYTICS_FULL_CLICK', '1')
-    const request = makeRequest({ ...valid, path: '/fr/blog/example', lang: 'fr', store: 'ecovacs.com', tag: 'awin-1255925', placement: 'brand_offer' })
-    request.headers.set('x-vercel-ip-country', 'BE')
-    await POST(request)
-    expect(track).toHaveBeenCalledExactlyOnceWith('click_affiliate', {
-      market: 'fr', store: 'ecovacs.com', country: 'BE', merchant: 'ecovacs', placement: 'brand_offer',
-    }, { headers: { referer: 'https://homenura.com/fr/blog/example' } })
+    const response = await POST(request)
+    expect(response.status).toBe(204)
+    expect(response.headers.get('x-hn-click-country')).toBe(country)
+    expect(track).not.toHaveBeenCalled()
+    expect(loggedLine()).toMatchObject({
+      path, country, market, store: destination.marketplace, targetStore, placement: 'picks', merchant: 'amazon',
+    })
   })
 
   it('keeps BotID-identified bots out of click reports and records the verdict', async () => {
@@ -120,8 +109,8 @@ describe('POST /api/click', () => {
     expect(response.headers.has('x-hn-click-accepted')).toBe(true)
     expect(loggedLine(0)).toMatchObject({ event: 'affiliate_beacon_verdict', verdict: 'unknown' })
     expect(loggedLine(1)).toMatchObject({ event: 'affiliate_click', merchant: 'amazon' })
-    expect(track).toHaveBeenCalledTimes(2)
-    expect(track).toHaveBeenCalledWith('click_affiliate_context', { placement: 'body_link', store_country: 'amazon.fr|unknown' }, expect.anything())
+    expect(response.headers.has('x-hn-click-country')).toBe(false)
+    expect(track).not.toHaveBeenCalled()
   })
 
   it('respects privacy signals before classification or analytics', async () => {

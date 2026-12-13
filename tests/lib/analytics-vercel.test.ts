@@ -48,6 +48,38 @@ describe('trackEvent → Vercel Web Analytics', () => {
     expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { market: lang, merchant })
   })
 
+  it.each([
+    ['accepted by the browser-tracking protocol', { 'x-hn-click-accepted': '1', 'x-hn-click-analytics': 'client', 'x-hn-click-country': 'CA' }, 1],
+    ['accepted by an older server', { 'x-hn-click-accepted': '1' }, 0],
+    ['rejected or opted out', {}, 0],
+  ] as const)('reports once or skips when %s', async (_label, headers, expected) => {
+    vi.stubEnv('NODE_ENV', 'production')
+    const fetch = vi.fn().mockResolvedValue(new Response(null, { status: 204, headers }))
+    vi.stubGlobal('fetch', fetch)
+    const dataLayer: unknown[] = []
+    vi.stubGlobal('window', { location: { pathname: '/en/guides/airfryers' }, dataLayer })
+    try {
+      trackAffiliateClick({
+        asin: '', productName: 'Ninja SL401', lang: 'en', placement: 'picks', location: 'category_picks',
+        url: 'https://www.amazon.fr/s?k=Ninja+SL401&tag=homenuraca-21',
+      })
+      expect(track).not.toHaveBeenCalled()
+      await vi.waitFor(() => {
+        expect(fetch).toHaveBeenCalledTimes(1)
+        expect(track).toHaveBeenCalledTimes(expected)
+      })
+      await Promise.resolve()
+      expect(track).toHaveBeenCalledTimes(expected)
+      if (expected) {
+        expect(track).toHaveBeenCalledWith('click_affiliate', { market: 'ca', merchant: 'amazon' })
+        expect(dataLayer).toEqual([expect.objectContaining({ country: 'CA', store: 'amazon.fr', targetStore: 'amazon.ca', placement: 'picks' })])
+      }
+    } finally {
+      vi.unstubAllEnvs()
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('drops a legacy call missing its merchant', () => {
     // @ts-expect-error simulate a caller outside the typed application
     trackEvent(EVENTS.CLICK_AFFILIATE, { placement: 'table' })
