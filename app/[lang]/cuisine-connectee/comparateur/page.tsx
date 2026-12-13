@@ -1,3 +1,4 @@
+import { northAmericanOfferMarket } from '@/lib/request-country'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -115,7 +116,7 @@ export default async function SmartKitchenComparatorPage({ params }: { params: P
   const { lang } = await params
   const safeLang = resolveLang(lang)
   const c = pageContent[safeLang] || pageContent.fr
-  const rawProducts = getSmartKitchenProducts(safeLang)
+  const rawProducts = getSmartKitchenProducts((await northAmericanOfferMarket(safeLang)) ?? safeLang)
   const products = rawProducts.map((p) => ({
     asin: p.asin,
     title: p.title,

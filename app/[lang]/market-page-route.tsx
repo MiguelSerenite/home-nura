@@ -11,6 +11,10 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { editorialAmazonOffer, editorialAmazonOffers } from '@/lib/amazon-creators/editorial'
 import { hasEditorialAmazonPrices } from '@/lib/amazon-creators/editorial-cohort'
+import { getCategoryGuides } from '@/lib/catalog/category-guides'
+import { getCatalogEntries } from '@/lib/category-catalog/data'
+import { getStaticProducts } from '@/lib/products'
+import { northAmericanOfferMarket } from '@/lib/request-country'
 import { marketPageHref } from '@/lib/market-pages/data'
 import { marketPickUrl } from '@/lib/market-pages/picks'
 import { pickId, pickName } from '@/lib/pick-names'
@@ -18,6 +22,14 @@ import MarketPageView from '@/components/market-pages/MarketPageView'
 import type { MarketPageType } from '@/lib/market-pages/config'
 import { marketPageMetadata, marketPageStaticParams, resolveMarketPage } from '@/lib/market-pages/routes'
 import { getDictionary } from './dictionaries'
+
+// These guides compare UK references. Keep their editorial tables and show
+// any verified local recommendations in a separate buying block.
+const REGIONAL_CATEGORIES: Readonly<Record<string, string>> = {
+  'best-electric-heaters-uk': 'chauffages-appoint',
+  'ninja-vs-tower-air-fryer': 'airfryers',
+  'shark-vs-dyson-cordless-vacuum': 'aspirateurs-balais',
+}
 
 type Params = Promise<{ lang: string; slug: string }>
 
@@ -37,7 +49,15 @@ export function marketPageRoute(type: MarketPageType) {
       if (!page) notFound()
       const dict = await getDictionary(page.locale)
       const path = marketPageHref(page)
-      const models = hasEditorialAmazonPrices(path) ? page.picks.map((pick) => ({
+      const offerMarket = type === 'news' ? undefined : await northAmericanOfferMarket(page.locale)
+      const category = REGIONAL_CATEGORIES[page.slug]
+      const regionalPicks = offerMarket && category ? (category === 'airfryers'
+        ? getStaticProducts(offerMarket).map(({ title, url }) => ({ model: title, url }))
+        : [...getCategoryGuides(category, offerMarket).picks,
+            ...getCatalogEntries(category, offerMarket).map(({ name, url }) => ({ model: name, url }))])
+        .filter((pick, index, picks) => pick.url && picks.findIndex(({ model }) => model === pick.model) === index)
+        .slice(0, 3) : []
+      const models = !offerMarket && hasEditorialAmazonPrices(path) ? page.picks.map((pick) => ({
         id: pickId(pick), name: pickName(pick), url: marketPickUrl(pick, page.locale),
       })) : []
       const verified = await editorialAmazonOffers(path, page.locale, models)
@@ -45,7 +65,7 @@ export function marketPageRoute(type: MarketPageType) {
         const offer = editorialAmazonOffer(verified, name, url)
         return offer ? [[id, offer] as const] : []
       }))
-      return <MarketPageView page={page} buyLabel={dict.buy_button} faqTitle={dict.faq_title} amazonOffers={amazonOffers} />
+      return <MarketPageView page={page} buyLabel={dict.buy_button} faqTitle={dict.faq_title} amazonOffers={amazonOffers} regional={offerMarket && { market: offerMarket, picks: regionalPicks }} />
     },
   }
 }

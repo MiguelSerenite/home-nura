@@ -245,7 +245,7 @@ export default async function CategoryHub({
   const ui = uiStrings[safeLang]
   const siloTitle = silo.title[safeLang]
   const categoryTitle = category.title[safeLang]
-  const arlo = safeLang === 'en' && silo.slug === 'securite-maison'
+  const arlo = !localizeOffers && safeLang === 'en' && silo.slug === 'securite-maison'
     ? ARLO_UK_MODELS.find((model) => model.category === category.slug)
     : undefined
 
@@ -424,7 +424,7 @@ export default async function CategoryHub({
 
         {arlo && <ArloUkOffer model={arlo} />}
         {arloFr && <ArloFrOffer model={arloFr} />}
-        {safeLang === 'en' && <ShellyUkOffers path={path} />}
+        {safeLang === 'en' && !localizeOffers && <ShellyUkOffers path={path} />}
         {safeLang === 'nl' && <NarwalNlOption path={path} />}
 
         <FloorCareEntryBanner lang={safeLang} category={category.slug} />

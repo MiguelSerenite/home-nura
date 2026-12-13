@@ -1,6 +1,6 @@
 import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 import { editorialAmazonOffer, editorialAmazonOffers, hubAmazonModels } from '@/lib/amazon-creators/editorial'
-import { requestsUsAmazon } from '@/lib/request-country'
+import { northAmericanOfferMarket } from '@/lib/request-country'
 import UkSearchIntent from '@/components/UkSearchIntent'
 import { getUkSearchIntent, getUkSearchRelated } from '@/lib/editorial/uk-search-intents'
 import Navbar from '@/components/Navbar'
@@ -600,10 +600,11 @@ export default async function CategoryPage({
 }) {
   const { lang, category } = await params
   const safeLang: Lang = resolveLang(lang)
+  const offerLang = await northAmericanOfferMarket(safeLang) ?? safeLang
   const hub = catalogHub(category, lang)
   if (hub) {
     const dict = await getDictionary(safeLang)
-    return <CategoryHub siloSlug="cuisine-connectee" categorySlug={hub.slug} lang={safeLang} buyLabel={dict.buy_button} />
+    return <CategoryHub siloSlug="cuisine-connectee" categorySlug={hub.slug} lang={safeLang} offerLang={offerLang} buyLabel={dict.buy_button} />
   }
   if (!(SMART_KITCHEN_CATEGORIES as readonly string[]).includes(category)) {
     notFound()
@@ -611,8 +612,7 @@ export default async function CategoryPage({
   const safeCat = category as SmartKitchenCategory
   const c = (categoryContent[safeLang] || categoryContent.fr)[safeCat]
   const head = getCategoryHead(safeCat, safeLang)
-  const localizeOffers = safeCat === 'prises-connectees' && await requestsUsAmazon(safeLang)
-  const offerLang = localizeOffers ? 'us' : safeLang
+  const localizeOffers = offerLang !== safeLang
   const products = getSmartKitchenProductsByCategory(offerLang, safeCat)
   const editorialPath = `/cuisine-connectee/${safeCat}`
   const searchIntent = getUkSearchIntent(editorialPath, safeLang)

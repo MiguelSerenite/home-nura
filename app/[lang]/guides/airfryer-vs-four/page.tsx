@@ -1,3 +1,4 @@
+import { northAmericanOfferMarket } from '@/lib/request-country'
 import { getDictionary } from '../../../[lang]/dictionaries'
 import Navbar from '@/components/Navbar'
 import FaqSection from '@/components/FaqSection'
@@ -661,7 +662,7 @@ export default async function AirfryerVsFour({ params }: { params: Promise<{ lan
   const { lang } = await params
   const dict = await getDictionary(lang)
   const c = pageContent[lang] || pageContent.fr
-  const products = getStaticProducts(lang)
+  const products = getStaticProducts((await northAmericanOfferMarket(lang)) ?? lang)
   const choice = lang === 'en' || lang === 'us' ? products.find(({ url }) => url) : undefined
   const offers = await coolblueOffersForPage(resolveLang(lang), products.map(({ title, asin }) => ({ name: title, asin })))
   // Editorial chapter list for the post-table deep dive

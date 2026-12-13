@@ -1,3 +1,4 @@
+import { northAmericanOfferMarket } from '@/lib/request-country'
 import DecemberFeedOfferCards from '@/components/DecemberFeedOfferCards'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -42,12 +43,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function ChristmasGiftPage({ params }: { params: Promise<{ lang: string }> }) {
   const guide = getGuide((await params).lang)
   if (!guide) notFound()
+  const offerMarket = await northAmericanOfferMarket(guide.lang)
   const detail = christmasDetailGuides(guide.lang)
   const exchange = getSecretSantaGuide(guide.lang)
   const parents = getChristmasParentsGuide(guide.lang)
   const recipients = guide.cards.map(({ category }) => ({
     category,
-    picks: getCategoryGuides(category, guide.lang).picks.filter((pick) => pick.url).map((pick) =>
+    picks: getCategoryGuides(category, offerMarket ?? guide.lang).picks.filter((pick) => pick.url).map((pick) =>
       // The catalog verdict conflates two Ninja models. This listing is the OL750EU SmartLid.
       new URL(pick.url).pathname === '/dp/B09N3VQBMX'
         ? { ...pick, model: 'Ninja Foodi MAX SmartLid OL750EU' }
@@ -55,7 +57,7 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
     ),
   }))
   const picks = recipients.flatMap((recipient) => recipient.picks)
-  const priceMarket = christmasPriceMarket(guide.lang)
+  const priceMarket = offerMarket ? null : christmasPriceMarket(guide.lang)
   // Branch by market before reading credentials, which may only exist at request time.
   if (priceMarket) await connection()
   const prices = priceMarket ? christmasAmazonPrices(priceMarket, [
