@@ -203,6 +203,16 @@ describe('German offer box', () => {
     expect(boxes(html)[0]).toContain('data-store="coolblue.de"')
   })
 
+  it('keeps the Coolblue link without the price or primary designation at exactly 24 hours', () => {
+    const stale = renderToStaticMarkup(createElement(CoolblueOffer, {
+      offers: [DE], model: 'Levoit Core 300S', lang: 'de', primary: true,
+      now: Date.parse(at) + 24 * 60 * 60 * 1000,
+    }))
+    expect(stale).not.toContain('data-merchant-primary')
+    expect(stale).not.toContain('129,99')
+    expect(stale).toContain('Bei Coolblue ansehen')
+  })
+
   it('sits under the matched pick of a German hub', async () => {
     const picks = [
       { model: 'Levoit Core 300S', url: 'https://www.amazon.fr/dp/B0001?tag=homenurade-21' },

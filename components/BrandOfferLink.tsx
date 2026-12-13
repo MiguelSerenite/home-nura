@@ -122,26 +122,41 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, in
   useEffect(() => {
     let active = true
     let expiry: ReturnType<typeof setTimeout> | undefined
-    const update = (prices: PriceMap) => {
+    const initialProduct = initialStock?.product
+    let prices: PriceMap = initialProduct ? { [path]: initialProduct } : {}
+    const refresh = () => {
       if (!active) return
       const now = Date.now()
-      const country = document.documentElement.getAttribute('data-hn-country')
+      const country = document.documentElement.dataset.hnCountry ?? null
       setSnapshot({ now, country, prices })
       if (expiry) clearTimeout(expiry)
-      const expiries = [...Object.values(prices).map(({ checkedAt }) => checkedAt),
-        ...(coolblue ?? []).map(({ priorityPriceAt }) => priorityPriceAt)]
-        .filter((date): date is string => typeof date === 'string' && freshMerchantDate(date, now))
+      const expiries = [prices[path]?.checkedAt, ...(coolblue ?? []).map(({ priorityPriceAt }) => priorityPriceAt)]
+        .filter((date): date is string => freshMerchantDate(date, now))
         .map((date) => Date.parse(date) + MERCHANT_OFFER_MAX_AGE)
-      if (expiries.length) expiry = setTimeout(() => update(prices), Math.min(...expiries) - now)
+      if (expiries.length) expiry = setTimeout(refresh, Math.min(...expiries) - now)
     }
-    const initial = setTimeout(() => update(initialStock?.product ? { [path]: initialStock.product } : {}), 0)
+    const resume = () => {
+      if (document.visibilityState === 'visible') refresh()
+    }
+    const initial = setTimeout(refresh, 0)
+    window.addEventListener('pageshow', resume)
+    window.addEventListener('focus', resume)
+    document.addEventListener('visibilitychange', resume)
     if (advertiser && (!onlyCountry || document.documentElement.dataset.hnCountry === onlyCountry)) {
-      void brandPrices(advertiser).then((prices) => {
+      void brandPrices(advertiser).then((result) => {
         clearTimeout(initial)
-        update(prices[path] || !initialStock?.product ? prices : { ...prices, [path]: initialStock.product })
+        prices = result[path] || !initialProduct ? result : { ...result, [path]: initialProduct }
+        refresh()
       })
     }
-    return () => { active = false; clearTimeout(initial); clearTimeout(expiry) }
+    return () => {
+      active = false
+      clearTimeout(initial)
+      clearTimeout(expiry)
+      window.removeEventListener('pageshow', resume)
+      window.removeEventListener('focus', resume)
+      document.removeEventListener('visibilitychange', resume)
+    }
   }, [advertiser, coolblue, initialStock, onlyCountry, path])
 
   const now = snapshot?.now

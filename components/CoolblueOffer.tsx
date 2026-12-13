@@ -53,12 +53,14 @@ export default function CoolblueOffer({
         if (page) url.searchParams.set('clickref', awinClickref(lang, page, placement))
         const href = url.href
         const showPrice = now !== undefined && freshMerchantDate(offer.priorityPriceAt, now)
+        const isPrimary = primary && showPrice
         return (
           <div
             key={offer.merchant}
             className={`rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 ${className}`}
             data-merchant="coolblue"
-            data-merchant-primary={primary || undefined}
+            data-merchant-primary={isPrimary || undefined}
+            data-merchant-feed-checked-at={showPrice ? offer.priorityPriceAt : undefined}
             data-store={offer.store}
             data-offer-only={offer.onlyCountry}
             data-offer-except={offer.exceptCountries}
@@ -87,7 +89,7 @@ export default function CoolblueOffer({
                     url: href,
                   })
                 }
-                className={primary
+                className={isPrimary
                   ? 'inline-flex min-h-11 items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white hover:bg-brand-700'
                   : 'inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900 hover:bg-slate-100'}
               >
