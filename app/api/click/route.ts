@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server'
-import { track } from '@vercel/analytics/server'
 import { checkBotId } from 'botid/server'
 import { rateLimited, getClientIp } from '@/lib/rate-limit'
 import { affiliateProgramme, affiliateTarget, articleSlugOf, conversionPlacement, MAX_CLICK_BODY_LENGTH, parseAffiliateClick } from '@/lib/affiliate-click'
@@ -99,26 +98,12 @@ export async function POST(request: Request) {
     }),
   )
 
-  if (process.env.VERCEL_ENV === 'production') {
-    const options = { headers: { referer: 'https://homenura.com' + click.path } }
-    const attribution = { market: click.market, merchant: programme.merchant }
-    if (process.env.HOMENURA_WEB_ANALYTICS_FULL_CLICK === '1') {
-      await track('click_affiliate', {
-        ...attribution, placement: click.placement, store: click.store, country,
-      }, options)
-    } else {
-      // Pro accepts two properties. The companion event keeps placement
-      // and the source of the outbound link available for aggregate reports.
-      await Promise.all([
-        track('click_affiliate', attribution, options),
-        track('click_affiliate_context', {
-          placement: click.placement,
-          store_country: click.store + '|' + (country ?? 'unknown'),
-        }, options),
-      ])
-    }
-  }
-  return new NextResponse(null, { status: 204, headers: { 'x-hn-click-accepted': '1' } })
+  // The accepted browser request is the only sender to Web Analytics.
+  // Keep the handshake distinct from older servers that also sent events.
+  const headers = { 'x-hn-click-accepted': '1', 'x-hn-click-analytics': 'client' }
+  return new NextResponse(null, { status: 204, headers: {
+    ...headers, ...(country ? { 'x-hn-click-country': country } : {}),
+  } })
 }
 
 export async function GET() {

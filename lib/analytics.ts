@@ -64,7 +64,8 @@ export const VERCEL_MAX_PROPERTIES = 2
  * typed by the reader (the search query stays out).
  *
  * click_affiliate records market and merchant on Vercel's two-property
- * plan. Placement, destination and programme stay in the first-party beacon.
+ * plan. The browser supplies the page and country. The first-party click
+ * log is the full record, including placement, country and both stores.
  */
 export const VERCEL_PROPERTIES: { readonly [E in EventName]: readonly string[] } = {
   click_affiliate: ['market', 'merchant'],
@@ -131,10 +132,8 @@ export function trackEvent(...[event, props = {}]: AnalyticsArgs): void {
   // Vercel Web Analytics (cookieless, same-origin script, Pro plan): only
   // the properties listed in VERCEL_PROPERTIES, within the plan limit.
   try {
-    if (event !== EVENTS.CLICK_AFFILIATE || process.env.NODE_ENV !== 'production') {
-      ensureVercelQueue()
-      trackVercel(event, pickVercelProps(event, cleanProps))
-    }
+    ensureVercelQueue()
+    trackVercel(event, pickVercelProps(event, cleanProps))
   } catch {
     // Blocked by an extension or not loaded yet: never block the click.
   }
@@ -215,14 +214,15 @@ export function trackAffiliateClick(input: {
     lang: input.lang,
     market: target?.market ?? market.market,
     ...affiliateProgramme(store, tag, input.lang),
-    store: target?.store ?? store,
+    store,
+    targetStore: target?.store ?? store,
     country: country && /^[A-Z]{2}$/.test(country) ? country : undefined,
   }
   if (typeof window === 'undefined') return
-  const reportBrowserClick = () => trackEvent(EVENTS.CLICK_AFFILIATE, properties)
-  if (process.env.NODE_ENV !== 'production') reportBrowserClick()
+  const path = window.location?.pathname ?? '/'
+  if (process.env.NODE_ENV !== 'production') trackEvent(EVENTS.CLICK_AFFILIATE, properties)
   sendClickBeacon({
-    path: window.location?.pathname ?? '/',
+    path,
     lang: input.lang,
     placement: input.placement,
     surface: input.surface,
@@ -230,21 +230,31 @@ export function trackAffiliateClick(input: {
     model: input.productName,
     store,
     tag,
-  }, reportBrowserClick)
+  }, (country) => {
+    // When the reader has already navigated, the original page is still
+    // recorded by the first-party beacon. Avoid attributing it to a new page.
+    if ((window.location?.pathname ?? '/') === path) {
+      trackEvent(EVENTS.CLICK_AFFILIATE, { ...properties, country })
+    }
+  })
 }
 
 /**
  * Keepalive lets the request survive navigation. On a production build,
  * BotID decorates the matching fetch request with a challenge proof.
  */
-export function sendClickBeacon(click: AffiliateClickBeacon, confirmed?: () => void): void {
+export function sendClickBeacon(click: AffiliateClickBeacon, confirmed?: (country?: string) => void): void {
   try {
     const body = JSON.stringify(click)
     if (process.env.NODE_ENV === 'production') {
       void fetch(CLICK_ENDPOINT, {
         method: 'POST', body, keepalive: true, headers: { 'content-type': 'text/plain' },
       }).then((response) => {
-        if (response.headers.get('x-hn-click-accepted') === '1') confirmed?.()
+        if (response.ok && response.headers.get('x-hn-click-accepted') === '1' &&
+            response.headers.get('x-hn-click-analytics') === 'client') {
+          const country = response.headers.get('x-hn-click-country')
+          confirmed?.(country && /^[A-Z]{2}$/.test(country) ? country : undefined)
+        }
       }).catch(() => {})
       return
     }
