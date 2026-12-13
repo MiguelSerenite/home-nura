@@ -5,7 +5,10 @@
  */
 
 import type { Metadata } from 'next'
+import { connection } from 'next/server'
+import { januaryGuidesArePublished } from '@/lib/gift-guides/seasonal-dates'
 import { notFound } from 'next/navigation'
+import { winterProductCards } from '@/components/gift-guides/winter-product-cards'
 import GiftGuidePage from '@/components/gift-guides/GiftGuidePage'
 import { giftGuideMetadata, giftGuideStaticParams, resolveGiftGuide } from '@/lib/gift-guides/routes'
 
@@ -25,5 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function BoxingDayPage({ params }: { params: Promise<{ lang: string }> }) {
   const guide = resolveGiftGuide(SLUG, (await params).lang)
   if (!guide) notFound()
-  return <GiftGuidePage guide={guide} />
+  await connection()
+  const productCards = januaryGuidesArePublished() ? await winterProductCards(guide) : undefined
+  return <GiftGuidePage guide={guide} productCards={productCards} />
 }

@@ -9,7 +9,7 @@ export const BOXING_DAY: GiftGuide = {
   metaTitle: `Boxing Day ${Y} in Canada: Smart Home Picks to Watch`,
   metaDescription: `Boxing Day ${Y} is Saturday, December 26. Air fryers, Instant Pots, humidifiers and more for Canadian homes: what to check in each category before you buy.`,
   h1: `Boxing Day ${Y} in Canada: the smart home devices worth watching`,
-  intro: `Boxing Day falls on Saturday, December 26, ${Y}, and many retailers carry their sales over the following days, often called Boxing Week. Instead of a list of offers that changes by the hour, here are the categories that matter in the middle of a Canadian winter, with the models our buying guides already recommend and what to check before you choose. We don't show prices: they change constantly, and Amazon shows the current one.`,
+  intro: `Boxing Day falls on Saturday, December 26, ${Y}, and many retailers carry their sales over the following days, often called Boxing Week. Instead of a list of offers that changes by the hour, here are the categories that matter in the middle of a Canadian winter, with the models our buying guides already recommend and what to check before you choose. A price is shown only when we have a recent merchant price for the exact model. Check the latest total at the retailer.`,
   categoriesTitle: 'Categories to watch',
   cards: [
     {
@@ -50,7 +50,7 @@ export const BOXING_DAY: GiftGuide = {
     {
       category: 'chauffages-appoint',
       name: 'Space heaters',
-      line: 'Wall-mounted or oil-filled: extra heat for the room you use most, with app control or a built-in timer.',
+      line: 'Check the room size, clearance and the controls on the heater itself.',
     },
   ],
   faq: [

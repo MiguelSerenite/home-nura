@@ -34,6 +34,8 @@ Pour le compte rendu horaire, passer l'export complet des journaux Vercel de la 
 
 Les sélections Père Noël secret exigent aussi un produit exact avec un prix public sous le plafond. La page française répartit les offres dans deux tranches sans doublon, sous 20 € et de 20 € à moins de 30 €. La page italienne garde un plafond strict de 20 € et une offre au plus par idée. Les autres marchés ne réutilisent pas ces prix pour qualifier leur propre budget.
 
+Les dix guides d’hiver reprennent les sélections du marché. Les prix Amazon datés viennent de la Creators API sur les marchés FR, IT et GB. Les prix des partenaires exigent un flux récent et l’ordre des boutons réutilise la règle de gain par clic, avec preuve du stock et de la référence. Les sélections de Boxing Day rejoignent la page canadienne existante le 26 décembre, sans nouvelle URL.
+
 Le menu bascule le 26 décembre à minuit (Madrid) vers le guide local des soldes, ou Boxing Day pour le Canada. Les nouvelles pages de janvier s’ouvrent à la même date. Les sitemaps se régénèrent par revalidation horaire ; le contrôle programmé du 26 décembre vérifie les URL publiques avant leur soumission à IndexNow.
 
 ## Décisions Amazon à documenter

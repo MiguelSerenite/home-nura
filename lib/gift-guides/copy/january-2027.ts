@@ -14,7 +14,7 @@ export const JANUARY_GUIDES = {
     metaTitle: 'Soldes d’hiver 2027 : cuisine et maison',
     metaDescription: 'Préparez vos achats pour les soldes d’hiver 2027. Comparez les modèles, le prix de référence et le coût complet de chaque appareil.',
     h1: 'Préparer ses achats pour les soldes d’hiver 2027',
-    intro: 'Relevez la référence précise, le prix de référence et le coût complet. Un pack avec des accessoires différents ou une livraison payante se compare séparément.',
+    intro: 'Les soldes nationales commencent le 6 janvier. Relevez la référence précise, le prix de référence et le coût complet. Un pack avec des accessoires différents ou une livraison payante se compare séparément.',
     categoriesTitle: 'Les comparatifs à consulter avant de choisir',
     cards: [
       { category: 'airfryers', name: 'Friteuses à air', line: 'Comparez la surface des paniers, les dégagements de la notice et le prix des paniers de rechange.' },
@@ -22,6 +22,7 @@ export const JANUARY_GUIDES = {
       { category: 'aspirateurs-balais', name: 'Aspirateurs balais', line: 'Comparez le poids à l’usage, l’autonomie avec brosse et le coût d’une batterie de rechange.' },
       { category: 'eclairage-connecte', name: 'Éclairage connecté', line: 'Incluez le prix de la passerelle ou du variateur si le système existant ne suffit pas.' },
       { category: 'cameras-exterieur', name: 'Caméras extérieures', line: 'Incluez le coût du stockage ou de l’abonnement et vérifiez la portée du Wi-Fi.' },
+      { category: 'sonnettes-video', name: 'Sonnettes vidéo', line: 'Vérifiez la compatibilité avec le carillon, le mode d’alimentation et le coût de conservation des vidéos.' },
     ],
     faq: [
       { question: 'Quand commencent les soldes d’hiver 2027 ?', answer: 'Selon le calendrier de droit commun, les soldes commencent le mercredi 6 janvier 2027 à 8 h. Certains départements et collectivités ont un calendrier distinct.' },
@@ -61,6 +62,7 @@ export const JANUARY_GUIDES = {
     categoriesTitle: 'Confronti prima di acquistare',
     cards: [
       { category: 'airfryers', name: 'Friggitrici ad aria', line: 'Misura il piano e controlla lo spazio richiesto dalla scheda di installazione durante l’uso.' },
+      { category: 'multicuiseurs', name: 'Multicooker', line: 'Verifica la capacità utile, il coperchio incluso e la disponibilità delle guarnizioni di ricambio.' },
       { category: 'aspirateurs-balais', name: 'Aspirapolvere senza filo', line: 'Confronta l’autonomia con la spazzola motorizzata e il costo della batteria.' },
     ],
     faq: [{ question: 'Quando iniziano i saldi?', answer: 'Il calendario varia per regione. Consulta quello della tua Regione prima di fare affidamento su una data.' }],
@@ -73,6 +75,7 @@ export const JANUARY_GUIDES = {
     intro: 'Vergleiche nur dieselbe Modellnummer und denselben Lieferumfang. Eine Akkuvariante ohne Ladegerät kann trotz Rabatt teurer werden.',
     categoriesTitle: 'Worauf es bei der Auswahl ankommt',
     cards: [
+      { category: 'airfryers', name: 'Heißluftfritteusen', line: 'Vergleiche die nutzbare Korbfläche, den Platz auf der Arbeitsplatte und die Kosten für Ersatzteile.' },
       { category: 'eclairage-connecte', name: 'Smarte Beleuchtung', line: 'Prüfe Fassung, Helligkeit und ob für die gewünschten Funktionen eine Bridge nötig ist.' },
       { category: 'aspirateurs-balais', name: 'Akku-Staubsauger', line: 'Vergleiche die Laufzeit mit Bodendüse und prüfe, ob es Ersatzakkus gibt.' },
     ],
