@@ -65,3 +65,31 @@ test('puts the same in-stock Ninja model before Amazon when its feed price is fr
   await expect(group.getByRole('link', { name: 'Anche su Amazon' })).toHaveAttribute('href', /tag=homenurait-21/)
   await expect(group.locator('[data-merchant-verified-price] time')).toHaveAttribute('datetime', /\d{4}-\d{2}-\d{2}T/)
 })
+
+for (const scenario of ['the timer expires', 'a suspended page is restored']) {
+  test('restores Amazon first at 24 hours after ' + scenario, async ({ page }) => {
+    const product = '/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html'
+    const now = Date.now()
+    const checkedAt = new Date(now - 24 * 60 * 60 * 1000 + 60_000).toISOString()
+    await page.clock.install({ time: now })
+    await page.route('/api/merchant-offers/brand/32299', (route) =>
+      route.fulfill({ json: { [product]: { amount: 199.99, checkedAt } } }),
+    )
+    const response = await page.goto('/it/blog/ninja-vs-philips-quel-choisir')
+    expect(response?.ok()).toBe(true)
+    const group = page.locator('[data-purchase-options]').filter({
+      has: page.locator('[data-brand-offer="sharkninja.it"] a[href*="AF500EU.html"]'),
+    }).first()
+    await expect(group.locator('a[rel~="sponsored"]').first()).toHaveAttribute('href', /awinmid=32299/)
+    await expect(group.locator('[data-merchant-verified-price]')).toBeVisible()
+    if (scenario === 'the timer expires') {
+      await page.clock.fastForward(60_100)
+    } else {
+      await page.clock.setSystemTime(now + 60_100)
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
+    }
+    await expect(group.locator('a[rel~="sponsored"]').first()).toHaveAttribute('href', /tag=homenurait-21/)
+    await expect(group.locator('[data-merchant-primary], [data-merchant-verified-price]')).toHaveCount(0)
+    await expect(group.getByRole('link', { name: /Vedi su Ninja/ })).toBeVisible()
+  })
+}
