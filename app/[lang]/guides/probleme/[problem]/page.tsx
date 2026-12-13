@@ -45,7 +45,7 @@ import FaqSection from '@/components/FaqSection'
 import QuickAnswer from '@/components/QuickAnswer'
 import { getProblemGuide } from '@/lib/catalog/problem-guides'
 import { getProblemBuyBox } from '@/lib/catalog/problem-buy-box'
-import { requestsUsAmazon } from '@/lib/request-country'
+import { northAmericanOfferMarket } from '@/lib/request-country'
 import {
   PROBLEMS,
   getProblem,
@@ -297,7 +297,7 @@ export default async function ProblemGuidePage({
   const ui = uiStrings[safeLang]
   const categoryTitle = category.title[safeLang]
   const categoryHref = `/${safeLang}${categoryPath(category)}`
-  const offerLang = await requestsUsAmazon(safeLang) ? 'us' : safeLang
+  const offerLang = (await northAmericanOfferMarket(safeLang)) ?? safeLang
   const buyBox = getProblemBuyBox(prob, safeLang, offerLang)
   const earlyAction = prob.slug === 'balai-aspirateur-led-clignote'
     ? ['fr', 'es', 'de', 'it', 'en'].includes(safeLang)

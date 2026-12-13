@@ -1,3 +1,6 @@
+import QuickAnswer from '@/components/QuickAnswer'
+import type { CategoryPick } from '@/lib/catalog/category-guides'
+import type { NorthAmericanMarket } from '@/lib/market-models/config'
 import AffiliateLink from '@/components/AffiliateLink'
 import AmazonDatedPrice from '@/components/AmazonDatedPrice'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
@@ -25,6 +28,7 @@ const EARLY_MARKET_PICKS = new Set([
 
 interface MarketPageViewProps {
   page: MarketPage
+  regional?: { market: NorthAmericanMarket; picks: CategoryPick[] }
   amazonOffers?: ReadonlyMap<string, DatedAmazonOffer>
   /** Store-neutral CTA ("View on Amazon"), the dictionary's buy_button. */
   buyLabel: string
@@ -39,8 +43,8 @@ interface MarketPageViewProps {
  * screens → why this ranking → the sections → independent testers (no
  * buy button there) → FAQ (FAQPage) → sources → related pages.
  */
-export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers }: MarketPageViewProps) {
-  const featured = EARLY_MARKET_PICKS.has('/' + page.locale + page.path) ? page.picks[0] : undefined
+export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers, regional }: MarketPageViewProps) {
+  const featured = !regional && EARLY_MARKET_PICKS.has('/' + page.locale + page.path) ? page.picks[0] : undefined
   const name = featured ? pickName(featured) : ''
   const offer = featured ? amazonOffers?.get(pickId(featured)) : undefined
   const href = featured ? offer?.href ?? marketPickUrl(featured, page.locale) : ''
@@ -67,8 +71,14 @@ export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers 
             </div>
           )}
         </AnswerBox>
-        <PickCards page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} />
-        <ComparisonTable page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} />
+        {regional && regional.picks.length > 0 && (
+          <div className="mx-auto max-w-6xl px-4 md:px-6" data-regional-market={regional.market}>
+            <QuickAnswer lang={page.locale} picks={regional.picks} placement="quick_answer" surface="market_page"
+              question={regional.market === 'us' ? 'Buying in the United States?' : 'Buying in Canada?'} />
+          </div>
+        )}
+        <PickCards page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} showAmazon={!regional} />
+        <ComparisonTable page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} showAmazon={!regional} />
         <Ranking page={page} />
         <Sections page={page} />
         {page.locale === 'it' && page.slug === 'scaldasonno-coperta-elettrica' && <EmmaMattresses />}

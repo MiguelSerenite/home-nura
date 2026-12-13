@@ -28,13 +28,13 @@ function BuyButton({ page, pick, position, buyLabel, offer }: { page: MarketPage
  * page's picks), or, on a duel, one spec per row with the two models as
  * columns (an Amazon row under them).
  */
-export default function ComparisonTable({ page, buyLabel, amazonOffers }: { page: MarketPage; buyLabel: string; amazonOffers?: ReadonlyMap<string, DatedAmazonOffer> }) {
+export default function ComparisonTable({ page, buyLabel, amazonOffers, showAmazon = true }: { page: MarketPage; buyLabel: string; amazonOffers?: ReadonlyMap<string, DatedAmazonOffer>; showAmazon?: boolean }) {
   const { columns, rows, rowsAreModels } = page.comparison
   if (rows.length === 0) return null
   const ui = MARKET_PAGE_UI[page.locale]
   const rowPicks = rowsAreModels ? rows.map((row) => findPick(page.picks, row[0])) : []
   const columnPicks = rowsAreModels ? [] : columns.slice(1).map((column) => findPick(page.picks, column))
-  const withLinks = rowPicks.some(Boolean) || columnPicks.some(Boolean)
+  const withLinks = showAmazon && (rowPicks.some(Boolean) || columnPicks.some(Boolean))
   const amazonColumn = rowsAreModels && withLinks
 
   const modelRows: TableRow[] = rows.map((row, r) => {
