@@ -1,9 +1,10 @@
-/** The Vercel/Search Console cohort frozen on 7 December 2026. */
+/** The Vercel/Search Console cohort of 7 December, plus the 14 December click review. */
 export const EDITORIAL_PRICE_PATHS = [
   '/it/blog/station-meteo-connectee-comparatif',
   '/it/blog/ninja-vs-philips-quel-choisir',
   '/fr/blog/station-meteo-connectee-comparatif',
   '/fr/guides/couverture-chauffante',
+  '/fr/blog/balance-cuisine-connectee-comparatif',
   '/fr/blog/sonnette-video-sans-abonnement',
   '/fr/guides/aspirateur-laveur',
   '/fr/blog/detecteur-fumee-connecte-comparatif',

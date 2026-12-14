@@ -135,8 +135,8 @@ export default function QuickAnswer({
               </RegionalAmazonLink>}
               </BrandOfferLink>
               </div>
-              {buyFirst && pick.why && <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:hidden">{pick.why}</p>}
               <AmazonDatedPrice offer={pick.amazonOffer} />
+              {buyFirst && pick.why && <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:hidden">{pick.why}</p>}
 
             </li>
           )
