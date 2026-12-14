@@ -242,7 +242,7 @@ export const AIRFRYER_ARTICLE_FAQS_IT: Record<string, FAQItem[]> = {
         "it": "Philips propone friggitrici a due cestelli?"
       },
       "answer": {
-        "it": "Sì. NA352/00 è un modello da 9 L a doppio cestello. La scelta tra uno e due cestelli non coincide quindi con la scelta tra Philips e Ninja."
+        "it": "Sì. La Philips NA352/00 divide i 9 L in due cestelli da 6 L e 3 L. La Ninja AF400EU ha invece due cassetti uguali da 4,75 L."
       }
     },
     {
@@ -283,7 +283,7 @@ export const AIRFRYER_ARTICLE_FAQS_IT: Record<string, FAQItem[]> = {
 export const AIRFRYER_ARTICLE_LEADS_IT: Record<string, string> = {
   "test-ninja-foodi-flexdrawer": "La FlexDrawer AF500EU serve soprattutto a chi alterna una preparazione voluminosa e due alimenti con regolazioni diverse. Il compromesso è un solo cassetto: aprendo un lato si estrae anche l’altro. Prima di scegliere, verifica spazio di apertura e lavaggio.",
   "test-ninja-foodi-max-dual-zone": "La Double Stack XL SL400EU serve a chi vuole due cassetti separati disposti in verticale. Le griglie aggiungono livelli, non quattro regolazioni indipendenti. Controlla soprattutto profondità, apertura dei cassetti e accesso agli alimenti prima di scegliere.",
-  "ninja-vs-philips-quel-choisir": "Scegli prima il formato del pasto, poi la marca. Ninja e Philips offrono entrambe modelli a due zone. FlexDrawer aggiunge un vano trasformabile; Philips HD9880/90 offre termosonda e connettività. Queste differenze non stabiliscono un vincitore per ogni cucina."
+  "ninja-vs-philips-quel-choisir": "Per due porzioni simili scegli la Ninja AF400EU con due cassetti da 4,75 L. Per un secondo più abbondante del contorno, la Philips NA352/00 offre 6 L e 3 L. Per una teglia larga valuta la Ninja AF500EU senza divisore.",
 }
 
 

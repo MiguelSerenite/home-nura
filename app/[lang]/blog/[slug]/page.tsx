@@ -152,6 +152,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     }],
   } : null)
   const ninjaPhilipsIt = lang === 'it' && slug === 'ninja-vs-philips-quel-choisir'
+  // Put the editorial answer before the purchase cards on these reviewed pages.
+  const historyAnswer = slug === 'histoire-evolution-airfryer' && (lang === 'en' || lang === 'fr')
+  const excerptFirst = historyAnswer || (lang === 'en' && slug === 'ninja-vs-philips-quel-choisir')
   const verdictBeforeImage = quickAnswer !== null && promotesVerdict(lang, slug)
   const updatedLabel = ({
     fr: 'Mis à jour le', de: 'Aktualisiert am', es: 'Actualizado el', it: 'Aggiornato il',
@@ -268,6 +271,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   ).replace(/<\/table>/gi, '</table></div>')
   const [contentBeforeCta, contentAfterCta] = splitBeforeNthH2(content, 2)
   const excerpt = article.excerpt[lang] || article.excerpt.fr
+  const summary = <p className="text-lg sm:text-xl text-slate-600 leading-relaxed mb-6">{excerpt}</p>
   const categoryLabel = CATEGORIES[article.category]?.[lang] || CATEGORIES[article.category]?.fr
 
   // Normalize the hero image to an absolute URL (required for Article rich results).
@@ -366,8 +370,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
             )}
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 leading-tight">{title}</h1>
+          {excerptFirst && summary}
           {verdictBeforeImage && verdict}
-          <p className="text-lg sm:text-xl text-slate-600 leading-relaxed mb-6">{excerpt}</p>
+          {!excerptFirst && summary}
           {verdictBeforeImage && <ArticleCapacityComparison lang={lang} products={capacityComparison} picks={verdictPicks} />}
 
           {/* Meta */}

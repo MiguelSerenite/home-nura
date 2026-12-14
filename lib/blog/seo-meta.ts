@@ -891,8 +891,8 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Robot Vacuum Guide 2026: How to Choose + 5 Best Picks", description: "How to choose a robot vacuum in 2026: suction, LiDAR, mopping, dock and height, plus 5 recent models compared, from Roborock Qrevo Curv to Dreame X50." },
   },
   "histoire-evolution-airfryer": {
-    fr: { title: "Qui a inventé l’airfryer ? Histoire de 2006 à 2026", description: "Qui a inventé l’airfryer, Tefal ou Philips ? ActiFry en 2006, Airfryer Philips de Fred van der Weij en 2010, double zone en 2020 : toute la chronologie." },
-    en: { title: "Who Invented the Air Fryer? History & Key Dates", description: "Fred van der Weij, ActiFry in 2006 and Philips in 2010: separate invention from launch with a sourced timeline and the original Philips announcement." },
+    fr: { title: "Qui a inventé l’airfryer ? De Tefal à Philips", description: "Qui a inventé l’airfryer et quand ? Le rôle de Fred van der Weij, l’ActiFry de 2006, la demande de brevet publiée en 2007 et le lancement Philips en 2010." },
+    en: { title: "Who Invented the Air Fryer? Why 2006 and 2010 Matter", description: "Fred van der Weij developed the modern air fryer. Follow the BBC account, the 2007 patent publication and the Philips launch to see why the dates differ." },
     de: { title: "Wer hat den Airfryer erfunden? Geschichte 2006–2026", description: "Wer hat die Heißluftfritteuse erfunden, Tefal oder Philips? ActiFry 2006, Philips Airfryer von Fred van der Weij 2010, Dual Zone 2020: alle Meilensteine." },
     es: { title: "¿Quién inventó la freidora de aire? Historia 2006-2026", description: "¿Quién inventó la freidora de aire, Tefal o Philips? ActiFry en 2006, la Airfryer de Fred van der Weij para Philips en 2010 y la doble zona en 2020." },
     it: { title: "Chi ha inventato la friggitrice ad aria? Storia 2006-2026", description: "Chi ha inventato la friggitrice ad aria, Tefal o Philips? ActiFry 2006, Airfryer Philips di Fred van der Weij 2010, doppia zona 2020: tutta la cronologia." },
@@ -916,7 +916,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "ninja-vs-philips-quel-choisir": {
     fr: { title: "Ninja vs Philips : quel airfryer choisir en 2026 ?", description: "Ninja ou Philips ? Double tiroir ou panier unique, capacité, connectivité : comparatif 2026 des FlexDrawer, Double Stack XL, Philips 3000 XL et Combi XXL." },
-    en: { title: "Ninja vs Philips Air Fryer: Models & Key Differences", description: "Compare Ninja and Philips by basket layout, usable capacity, app functions and cleaning. Exact references, UK/EU differences and documented limits." },
+    en: { title: "Ninja vs Philips Air Fryer: 4 UK Models Compared", description: "Ninja AF400UK vs Philips NA352/00 for two dishes, plus the FlexDrawer and a single basket. Compare drawer sizes, usable space, cleaning and app controls." },
     de: { title: "Ninja vs. Philips: Welcher Airfryer passt 2026 zu Ihnen?", description: "Ninja oder Philips? Doppelkammer oder Einzelkorb, Fassungsvermögen und App: FlexDrawer, Double Stack XL, Philips 3000 XL und Combi XXL im Vergleich." },
     es: { title: "Ninja vs Philips: ¿qué freidora de aire elegir en 2026?", description: "¿Ninja o Philips? Doble cajón o cesta única, capacidad y app: comparativa 2026 de FlexDrawer, Double Stack XL, Philips 3000 XL y Combi XXL para acertar." },
     it: { title: "Ninja vs Philips: quale friggitrice ad aria nel 2026?", description: "Ninja o Philips? Confronta i codici: uno o due cestelli, divisore, app e termosonda. Differenze documentate per scegliere secondo pasti e spazio." },
