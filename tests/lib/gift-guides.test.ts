@@ -2,10 +2,12 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { getCategory } from '@/lib/catalog'
+import { christmasDetailGuides } from '@/lib/gift-guides/copy/christmas-detail'
 import { GIFT_GUIDES, getGiftGuide, giftGuideCards, giftGuidePath, giftGuidesFor } from '@/lib/gift-guides'
 import { giftGuideMetadata, giftGuideStaticParams, resolveGiftGuide } from '@/lib/gift-guides/routes'
 import { LANGUAGES, LOCALE_LIMITED_SECTIONS, switchLocalePath } from '@/lib/i18n'
 import { BASE_URL } from '@/lib/seo'
+import { DESCRIPTION_MAX } from '@/lib/seo-length'
 
 // Prices, discounts, urgency and test claims: tests/lib/black-friday.test.ts
 // (its visible copy includes every gift guide).
@@ -86,5 +88,21 @@ describe('gift guide on the home page', () => {
     expect(homeGiftGuidesFor('es', now).map((g) => g.slug)).toEqual(['regalos-de-reyes'])
     expect(homeGiftGuidesFor('fr', now)).toEqual([])
     expect(homeGiftGuidesFor('es', new Date('2027-01-07T08:00:00Z'))).toEqual([])
+  })
+})
+
+describe('christmas detail guides', () => {
+  it('never cuts a meta description with an ellipsis, in any edition', () => {
+    // Arrange
+    const guides = LANGUAGES.flatMap((lang) => christmasDetailGuides(lang))
+
+    // Act
+    const cut = guides
+      .filter(({ metaDescription }) => metaDescription.length > DESCRIPTION_MAX || metaDescription.includes('…'))
+      .map(({ lang, slug }) => `${lang}/${slug}`)
+
+    // Assert
+    expect(guides.length).toBeGreaterThan(0)
+    expect(cut).toEqual([])
   })
 })
