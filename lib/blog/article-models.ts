@@ -402,6 +402,7 @@ export const ARTICLE_MODELS: Record<string, readonly string[]> = {
   "guide-purificateur-air-2026": [
     "Levoit Core 300S",
     "Xiaomi Smart Air Purifier 4",
+    "Xiaomi Smart Air Purifier 4 Lite",
     "Philips AC2939/10",
     "Levoit Core 400S",
     "Blueair Blue Pure 411i Max"
