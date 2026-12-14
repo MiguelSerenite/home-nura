@@ -3,6 +3,7 @@ import { CHRISTMAS_GUIDES, CHRISTMAS_PATH } from './christmas-gifts'
 import type { GiftGuide, GiftGuideCard } from '../types'
 
 import { CHRISTMAS_BUDGET_LIMITS, CHRISTMAS_DETAIL_LOCALES } from '@/lib/i18n'
+import { fitDescription } from '@/lib/seo-length'
 
 export { CHRISTMAS_DETAIL_LOCALES, CHRISTMAS_DETAIL_SLUGS } from '@/lib/i18n'
 export const CHRISTMAS_DETAIL_DATE = '2026-12-09'
@@ -110,7 +111,7 @@ export function christmasDetailGuides(lang: string) {
     categories.flatMap((category) => hub.cards.find((card) => card.category === category) ?? [])
   const guide = (slug: string, title: string, intro: string, section: EditorialSection, faq: EditorialSection, categories: readonly string[], cap?: number) => ({
     lang: locale, slug: CHRISTMAS_PATH.slice(1) + '/' + slug, label: title, h1: title, metaTitle: title,
-    metaDescription: intro.length > 155 ? intro.slice(0, 152).replace(/\s+\S*$/, '') + '…' : intro,
+    metaDescription: fitDescription(intro, locale),
     intro, eventDateISO: hub.eventDateISO, categoriesTitle: local.categories, cards: cardList(categories),
     faq: [{ question: faq[0], answer: faq[1] }],
     selection: local.picks, fallback: local.unavailable, section, cap, categories,
