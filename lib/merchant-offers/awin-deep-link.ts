@@ -1,4 +1,4 @@
-import { DECEMBER_PRODUCTS, DECEMBER_PROGRAMMES, decemberProductPath, FRENCH_CHRISTMAS_OFFER_PAGES, FRENCH_CHRISTMAS_PROGRAMMES } from './december-programmes'
+import { BEATBOT_FR_PAGES, DECEMBER_PRODUCTS, DECEMBER_PROGRAMMES, decemberProductPath, FRENCH_CHRISTMAS_OFFER_PAGES, FRENCH_CHRISTMAS_PROGRAMMES } from './december-programmes'
 import { ARLO_FR_MODELS, ARLO_FR_PROGRAMME } from './arlo-fr'
 import { ARLO_UK_MODELS, ARLO_UK_PROGRAMME } from './arlo-uk'
 import { SHELLY_UK_PROGRAMME, shellyUkProductsFor } from './shelly-uk'
@@ -19,6 +19,8 @@ export function awinDeepLinkFor(advertiserId: string, lang: string, pagePath: st
   if (market && (DECEMBER_PROGRAMMES[market].locale !== lang ||
     !DECEMBER_PRODUCTS[market].some((product) => destination.pathname + destination.search === decemberProductPath(product)) ||
     destination.hash)) return null
+  if (advertiserId === DECEMBER_PROGRAMMES.beatbotFr.advertiserId &&
+      !BEATBOT_FR_PAGES.some((path) => path === pagePath)) return null
   if (FRENCH_CHRISTMAS_PROGRAMMES.some((id) => id === advertiserId) &&
       (!FRENCH_CHRISTMAS_OFFER_PAGES.some((path) => path === pagePath) || placement !== 'gift_secondary')) return null
   if (advertiserId === BRAND_PROGRAMMES.ecovacsFr.advertiserId &&
