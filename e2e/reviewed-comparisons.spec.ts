@@ -25,6 +25,11 @@ for (const [path, expected] of cases) {
     for (const text of expected) await expect(page.locator('main')).toContainText(text)
     if (problem) {
       await expect(page.locator('#diagnostic a[href*="rowenta."]')).toHaveAttribute('href', /\/csp\/7211005469$/)
+      if (path.startsWith('/de/')) {
+        await expect(page.locator('nav[aria-label="Breadcrumb"] a[href="/de"]')).toHaveText('Startseite')
+        const trail = schemas.find(s => s['@type'] === 'BreadcrumbList')
+        expect(trail.itemListElement[0].name).toBe('Startseite')
+      }
       expect(article.description).toContain('Rowenta X-Force Flex')
     } else {
       const table = page.locator('article table').filter({ has: page.locator('th[scope="row"] a') }).first()

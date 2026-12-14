@@ -114,7 +114,7 @@ const uiStrings: Record<Lang, ProblemUi> = {
     relatedProblemsSubtitle: 'These incidents affect the same type of appliance — diagnosis and recommended procedure for each.',
   },
   de: {
-    home: 'Start',
+    home: 'Startseite',
     troubleshooting: 'Fehlerbehebung',
     diagnosisTitle: 'Diagnose',
     quickFixTitle: 'Empfohlene Vorgehensweise',
