@@ -11,7 +11,7 @@
  */
 import 'server-only'
 import { gunzipSync } from 'node:zlib'
-import { createAFeedUrl, feedListUrl, parseCoolblueFeed, parseFeedDate, parseFeedList, redactKey, type FeedListEntry, type FeedProduct } from './feed'
+import { awinFeedLastModified, createAFeedUrl, feedListUrl, parseCoolblueFeed, parseFeedDate, parseFeedList, redactKey, type FeedListEntry, type FeedProduct } from './feed'
 import { buildOfferIndex, closestProductName, matchProduct, matchProductByName, type ModelQuery, type OfferIndex } from './match'
 import { merchantById, merchantsForLang, type Merchant, type MerchantId } from './merchants'
 import { modelReferences, type ModelRef } from './references'
@@ -49,6 +49,7 @@ function decode(buffer: Buffer): string {
 
 interface Download {
   text: string
+  lastModified: string | null
   /** Bytes received (compressed): what Next's data cache stores. */
   bytes: number
 }
@@ -57,7 +58,7 @@ async function download(url: string): Promise<Download> {
   const response = await fetch(url, { next: { revalidate: FEED_REVALIDATE_SECONDS } })
   if (!response.ok) throw new Error(`HTTP ${response.status}`)
   const buffer = Buffer.from(await response.arrayBuffer())
-  return { text: decode(buffer), bytes: buffer.length }
+  return { text: decode(buffer), bytes: buffer.length, lastModified: awinFeedLastModified(response.headers) }
 }
 
 async function readFeedList(key: string): Promise<FeedListEntry[]> {
@@ -72,15 +73,16 @@ async function readFeedList(key: string): Promise<FeedListEntry[]> {
 interface ReadFeed {
   products: FeedProduct[]
   bytes: number
+  lastModified: string | null
 }
 
 async function readUrl(url: string, key: string, merchant: Merchant, feedId: string): Promise<ReadFeed> {
   try {
-    const { text, bytes } = await download(url)
-    return { products: parseCoolblueFeed(text, merchant), bytes }
+    const { text, bytes, lastModified } = await download(url)
+    return { products: parseCoolblueFeed(text, merchant), bytes, lastModified }
   } catch (error) {
     warn(`${merchant.id} feed ${feedId} unavailable (${(error as Error).message})`, key)
-    return { products: [], bytes: 0 }
+    return { products: [], bytes: 0, lastModified: null }
   }
 }
 
@@ -91,10 +93,15 @@ async function readUrl(url: string, key: string, merchant: Merchant, feedId: str
 async function readFeed(feedId: string, key: string, merchant: Merchant, feedList: () => Promise<FeedListEntry[]>): Promise<ReadFeed> {
   const primary = await readUrl(createAFeedUrl(key, feedId, merchant.feedLanguage), key, merchant, feedId)
   const needsDate = primary.products.some((product) => product.confirmedStock && !product.updatedAt)
-  if (primary.products.length > 0 && !needsDate) return primary
-  const listed = (await feedList()).find((entry) => entry.feedId === feedId && entry.advertiserId === merchant.advertiserId)
+  const listed = primary.products.length === 0 || needsDate
+    ? (await feedList()).find((entry) => entry.feedId === feedId && entry.advertiserId === merchant.advertiserId)
+    : undefined
   const loaded = primary.products.length === 0 && listed?.url ? await readUrl(listed.url, key, merchant, feedId) : primary
-  const importedAt = parseFeedDate(listed?.lastImported ?? '')
+  const listedImport = parseFeedDate(listed?.lastImported ?? '')
+  const importedAt = listedImport ?? loaded.lastModified
+  console.info(JSON.stringify({ event: 'awin_feed_import', programme: merchant.advertiserId, feed: feedId,
+    lastModified: loaded.lastModified, listedImport, products: loaded.products.length,
+    inStockWithPrice: loaded.products.filter(({ confirmedStock }) => confirmedStock).length }))
   return importedAt ? { ...loaded, products: loaded.products.map((product) =>
     product.updatedAt ? product : { ...product, updatedAt: importedAt }) } : loaded
 }

@@ -121,10 +121,18 @@ export function parsePrice(value: string): number | null {
 
 /** Awin timestamps ("2026-11-02 05:12:33", ISO) → ISO in UTC, or null. */
 export function parseFeedDate(value: string): string | null {
-  const match = value.trim().match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)(Z|[+-]\d{2}:?\d{2})?$/)
+  const match = value.trim().match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?)(Z|[+-]\d{2}:?\d{2})?$/)
   if (!match) return null
   const date = new Date(`${match[1]}T${match[2]}${match[3] ?? 'Z'}`)
   return Number.isNaN(date.getTime()) ? null : date.toISOString()
+}
+
+/** Evidence from Awin's feed response. A fetch time never refreshes this date. */
+export function awinFeedLastModified(headers: Headers): string | null {
+  const value = headers.get('last-modified')
+  if (!value || !/GMT$/.test(value)) return null
+  const milliseconds = Date.parse(value)
+  return Number.isFinite(milliseconds) ? new Date(milliseconds).toISOString() : null
 }
 
 const IN_STOCK = new Set(['1', 'yes', 'y', 'true', 'in stock'])

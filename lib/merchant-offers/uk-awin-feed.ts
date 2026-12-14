@@ -3,7 +3,7 @@ import 'server-only'
 import { gunzipSync } from 'node:zlib'
 import { connection } from 'next/server'
 import { parseCsvRecords } from './csv'
-import { createAFeedUrl, feedListUrl, parseFeedDate, parseFeedList } from './feed'
+import { awinFeedLastModified, createAFeedUrl, feedListUrl, parseFeedDate, parseFeedList } from './feed'
 import { freshMerchantDate } from './priority'
 
 const COLUMNS = ['merchant_product_id', 'mpn', 'ean', 'upc', 'product_name', 'merchant_deep_link', 'aw_deep_link', 'merchant_image_url', 'display_price', 'search_price', 'currency', 'stock_status', 'in_stock', 'last_updated']
@@ -131,7 +131,14 @@ export async function getUkAwinOffers(programme: UkAwinProgramme, requestTimeRen
         }
         const data = Buffer.from(await response.arrayBuffer())
         const csv = (data[0] === 0x1f && data[1] === 0x8b ? gunzipSync(data) : data).toString('utf8')
-        for (const [sku, product] of parseUkAwinOffers(csv, entry.lastImported, Date.now(), programme)) {
+        const lastModified = awinFeedLastModified(response.headers)
+        const listedImport = parseFeedDate(entry.lastImported ?? '')
+        const now = Date.now()
+        const rows = parseUkAwinOffers(csv, entry.lastImported ?? lastModified, now, programme)
+        console.info(JSON.stringify({ event: 'awin_feed_import', programme: programme.advertiserId,
+          feed: entry.feedId, lastModified, listedImport, matchedFresh: rows.size,
+          inStockWithPrice: [...rows.values()].filter((row) => row.stock === 'in' && Boolean(row.price)).length }))
+        for (const [sku, product] of rows) {
           const prior = products.get(sku)
           if (prior && (prior.name !== product.name || prior.image !== product.image ||
             prior.price !== product.price || prior.availability !== product.availability || prior.stock !== product.stock)) conflicts.add(sku)
