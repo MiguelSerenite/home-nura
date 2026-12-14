@@ -99,7 +99,7 @@ export function getArticleRecommendations(
   const l = resolveLang(lang)
   const models = isNorthAmericanMarket(l)
     ? marketCitedModels(article.slug, l)
-    : getArticleModels(article.slug).map((name) => {
+    : getArticleModels(article.slug, l).map((name) => {
         const { url } = resolveModelLink(name, lang)
         const photo = productPhoto({ name }, l)
         return { name, url, ...(photo ? { photo } : {}) }
@@ -188,9 +188,9 @@ export function getArticleAffiliateModels(
   article: { slug: string; pillar: string },
   lang: string,
 ): ArticleAffiliateModel[] {
-  const cited = getArticleModels(article.slug).map((name) => resolveModelLink(name, lang))
-  const source = articleProductSource(article)
   const l = resolveLang(lang)
+  const cited = getArticleModels(article.slug, l).map((name) => resolveModelLink(name, lang))
+  const source = articleProductSource(article)
   if (isNorthAmericanMarket(l)) {
     // Every catalog product of the topic, sold or not, so that a mention of
     // an unsold one is claimed by its own name and left unlinked.
