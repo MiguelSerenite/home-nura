@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 
+import reviews from '../data/editorial-reviews.json'
 import { PRIORITY_VERDICTS } from '../lib/blog/priority-verdicts'
 
 const countries: Record<string, string> = { en: 'GB', fr: 'FR', it: 'IT', de: 'DE', es: 'ES', nl: 'NL', sv: 'SE', us: 'US', ca: 'CA' }
@@ -97,9 +98,10 @@ test('Italian Ninja–Philips has an above-the-fold offer, revision date, conten
   const anchors = await toc.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
   expect(anchors).toHaveLength(6)
   for (const selector of anchors) await expect(page.locator(selector)).toHaveCount(1)
-  await expect(page.locator('header time[datetime="2026-12-07"]')).toBeInViewport()
+  const reviewed = reviews['/it/blog/ninja-vs-philips-quel-choisir']
+  await expect(page.locator('header time[datetime="' + reviewed + '"]')).toBeInViewport()
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((value) => JSON.parse(value))
-  expect(schemas.find((schema) => schema['@type'] === 'Article').dateModified).toBe('2026-12-07')
+  expect(schemas.find((schema) => schema['@type'] === 'Article').dateModified).toBe(reviewed)
   const products = schemas.find((schema) => schema['@type'] === 'ItemList').itemListElement.map((entry: { item: unknown }) => entry.item)
   expect(products).toMatchObject([
     { '@type': 'Product', name: expect.stringContaining('AF500EU'), brand: { name: 'Ninja' } },
@@ -114,9 +116,27 @@ test('English Ninja–Philips explains what to check and how the selection was m
   await expect(page.getByRole('heading', { name: /what to look for/i })).toBeVisible()
   await expect(page.getByRole('heading', { name: /how we choose/i })).toBeVisible()
   await expect(page.getByRole('link', { name: /how Home Nura compares/ })).toHaveAttribute('href', '/en/methodologie')
-  await expect(page.locator('header time[datetime="2026-12-07"]')).toBeInViewport()
+  const table = page.getByRole('table', { name: /Four UK air fryers/ })
+  await expect(table.getByRole('rowheader')).toHaveCount(4)
+  await expect(table.getByRole('link', { name: 'Ninja AF400UK' })).toHaveAttribute('href', /sharkninja\.co\.uk.*AF400UK\.html$/)
+  await expect(table.getByRole('row', { name: /NA352/ })).toContainText('6 L + 3 L')
+  await expect(page.locator('header h1 + p')).toContainText('AF400UK')
+  const reviewed = reviews['/en/blog/ninja-vs-philips-quel-choisir']
+  await expect(page.locator('header time[datetime="' + reviewed + '"]')).toBeInViewport()
 })
 
+
+for (const lang of ['en', 'fr']) {
+  test('Air fryer history answers the question before offers in ' + lang, async ({ page }) => {
+    await page.goto('/' + lang + '/blog/histoire-evolution-airfryer')
+    const answer = page.locator('article header h1 + p')
+    await expect(answer).toContainText('Fred van der Weij')
+    await expect(answer).toContainText('2010')
+    await expect(page.locator('article header > p')).toHaveCount(1)
+    await expect(page.locator('article a[href*="WO2007144432A1"]')).toBeVisible()
+    await expect(page.locator('article a[href*="PR_AirFryer-NL.pdf"]')).toHaveCount(0)
+  })
+}
 
 const firstScreen = { width: 390, height: 844 }
 const diagnosticPages = [

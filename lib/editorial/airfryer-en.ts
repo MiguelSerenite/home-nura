@@ -186,7 +186,7 @@ export const AIRFRYER_ARTICLE_FAQS_EN: Record<string, FAQItem[]> = {
         "en": "Is Ninja better than Philips for two dishes?"
       },
       "answer": {
-        "en": "Not as a blanket rule. Both brands offer two-zone appliances. Compare the exact model’s individual basket sizes, settings and coordinated-finish function."
+        "en": "Choose the Ninja AF400UK for two similar portions or the Philips NA352/00 for a larger main and a smaller side. Both let you finish two dishes together."
       }
     },
     {
@@ -283,7 +283,7 @@ export const AIRFRYER_ARTICLE_FAQS_EN: Record<string, FAQItem[]> = {
 }
 
 export const AIRFRYER_ARTICLE_LEADS_EN: Record<string, string> = {
-  "histoire-evolution-airfryer": "Fred van der Weij is credited with developing the modern air fryer in 2006; Philips brought its Airfryer to market in 2010. Groupe SEB also launched the different ActiFry design in 2006. These dates describe different milestones, so there is no useful single date unless you say which invention or launch you mean.",
-  "ninja-vs-philips-quel-choisir": "Choose by layout before choosing by brand. A Ninja FlexDrawer suits meals that alternate between one large space and two cooking zones. Philips offers both single- and dual-basket models, so ‘Ninja for two dishes, Philips for one’ is not a reliable rule. Compare the exact reference and the space it needs.",
+  "histoire-evolution-airfryer": "Tefal’s ActiFry also appeared in 2006. It used a stirring paddle. The Philips design circulated hot air around food in a basket. The two dates often cited for the modern air fryer refer to development and sale.",
+  "ninja-vs-philips-quel-choisir": "The Ninja AF400UK splits 9.5 L evenly. The Philips NA352/00 splits 9 L into 6 L and 3 L. If you need a single wide space instead, the Ninja AF500UK has a removable divider. For one batch with a viewing window, consider the Philips NA332/09.",
   "test-ninja-foodi-flexdrawer": "The FlexDrawer is worth considering if you alternate between one large cooking space and two separately set zones. Its key compromise is one shared drawer: you cannot remove one compartment independently. Check the opening space and how you will wash it before choosing this format over two separate baskets."
 }
