@@ -26,7 +26,7 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: "L’ingénieur néerlandais Fred van der Weij a mis au point l’airfryer à tiroir. Philips l’a lancé en 2010, quatre ans après l’ActiFry de Tefal.",
+    fr: "Qui a inventé l’airfryer et quand ?",
     en: "Who invented the air fryer and when?",
     de: "Geschichte des Airfryers: von ActiFry und Philips Airfryer bis zu den Modellen von 2026",
     es: "Historia de la freidora de aire: de la ActiFry y la Philips Airfryer a los modelos de 2026",
@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: "History of the Air Fryer: From ActiFry and the Philips Airfryer to 2026 Models",
   },
   excerpt: {
-    fr: "Qui a inventé l’airfryer ? De l’ActiFry de Tefal en 2006 à l’Airfryer de Philips imaginé par Fred van der Weij en 2010, puis la double zone de 2020 : les dates clés et ce qu’elles changent pour choisir en 2026.",
+    fr: "Fred van der Weij a conçu l’airfryer à tiroir. Philips l’a lancé en 2010, quatre ans après l’ActiFry de Tefal.",
     en: "Dutch engineer Fred van der Weij developed the modern air fryer in 2006, according to the BBC. Philips launched its Airfryer in 2010.",
     de: "Wer hat die Heißluftfritteuse erfunden? Von Tefals ActiFry (2006) über den Philips Airfryer, den Fred van der Weij 2010 entwickelte, bis zu den Doppelkammer-Modellen ab 2020: die wichtigsten Daten und was sie für Ihre Kaufentscheidung 2026 bedeuten.",
     es: "¿Quién inventó la freidora de aire? De la ActiFry de Tefal en 2006 a la Airfryer de Philips ideada por Fred van der Weij en 2010 y la doble zona de 2020: las fechas clave y qué cambian a la hora de elegir en 2026.",

@@ -129,6 +129,7 @@ test('English Ninja–Philips explains what to check and how the selection was m
 for (const lang of ['en', 'fr']) {
   test('Air fryer history answers the question before offers in ' + lang, async ({ page }) => {
     await page.goto('/' + lang + '/blog/histoire-evolution-airfryer')
+    await expect(page.locator('article h1')).toHaveText(lang === 'fr' ? 'Qui a inventé l’airfryer et quand ?' : 'Who invented the air fryer and when?')
     const answer = page.locator('article header h1 + p')
     await expect(answer).toContainText('Fred van der Weij')
     await expect(answer).toContainText('2010')
