@@ -29,6 +29,7 @@
  *     no dangling problem pages pointing to dead categories)
  */
 
+import { editorialModifiedIso } from '@/lib/editorial-dates'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -332,11 +333,11 @@ export default async function ProblemGuidePage({
     lang: safeLang,
     path: `/guides/probleme/${prob.slug}`,
     title: content.title,
-    description: content.diagnosis,
+    description: guide?.manual ? guide.intro : content.diagnosis,
     image: '/og-image.png',
     imageAlt: content.title,
     datePublished: '2026-02-01',
-    dateModified: SITE_LAST_UPDATED_ISO,
+    dateModified: editorialModifiedIso('/guides/probleme/' + prob.slug, safeLang, SITE_LAST_UPDATED_ISO),
     articleType: 'TechArticle',
     articleSection: ui.troubleshooting,
   })
@@ -448,6 +449,11 @@ export default async function ProblemGuidePage({
           </p>
           {guide && (
             <>
+              {guide.manual && (
+                <a className="mt-3 inline-block font-semibold text-brand-700 underline underline-offset-2" href={guide.manual.href}>
+                  {guide.manual.label}
+                </a>
+              )}
               <h3 className="mt-8 text-lg font-bold text-slate-900">{ui.causesTitle}</h3>
               <ul className="mt-3 space-y-2">
                 {guide.causes.map((cause) => (

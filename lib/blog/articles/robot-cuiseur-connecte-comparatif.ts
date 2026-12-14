@@ -26,8 +26,8 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Robot cuiseur connecté 2026 : comparatif Thermomix TM7, i-Companion, Cook Expert et rivaux',
-    en: 'Smart Cooking Food Processors 2026: Thermomix TM7 vs i-Companion vs Cook Expert and Rivals',
+    fr: 'Thermomix TM7 ou Companion XL pour six personnes ?',
+    en: 'Thermomix TM7 alternatives for UK kitchens',
     de: 'Küchenmaschine mit Kochfunktion 2026: Thermomix TM7, i-Companion, Cook Expert und Alternativen im Vergleich',
     es: 'Robot de cocina conectado 2026: comparativa de Thermomix TM7, i-Companion, Cook Expert y sus rivales',
     it: 'Robot da cucina smart 2026: Bimby (Thermomix) TM7, i-Companion, Cook Expert e concorrenti a confronto',
@@ -38,8 +38,8 @@ export const article: BlogArticle = {
     ca: 'Smart All-in-One Cooking Machines 2026: Thermomix TM7, i-Companion, Cook Expert and Rivals',
   },
   excerpt: {
-    fr: "Comparez Thermomix, Companion, Cook Expert, Cooking Chef et Mambo selon vos repas : capacité utile, pesée, accessoires, entretien et coût complet. Analyse des documentations fabricants.",
-    en: 'Thermomix TM7, Moulinex i-Companion Touch XL, Magimix Cook Expert Connect, Kenwood Cooking Chef XL and Cecotec Mambo Touch: our 2026 comparison of smart cooking food processors, based on manufacturer specs, independent reviews and buyer feedback.',
+    fr: "Pour six bols de soupe de 400 ml, il faut 2,4 L. Le TM7 est limité à 2,2 L. Le Companion Touch XL HF938E00 annonce 3 L utiles, selon la préparation.",
+    en: 'Compare the Magimix Cook Expert for soup, Kenwood Cooking Chef XL for dough and Moulinex Companion for guided cooking.',
     de: 'Thermomix TM7, Moulinex i-Companion Touch XL, Magimix Cook Expert Connect, Kenwood Cooking Chef XL und Cecotec Mambo Touch: unser Vergleich 2026 der Küchenmaschinen mit Kochfunktion und App, auf Basis von Datenblättern, unabhängigen Testberichten und Käuferbewertungen.',
     es: 'Thermomix TM7, Moulinex i-Companion Touch XL, Magimix Cook Expert Connect, Kenwood Cooking Chef XL y Cecotec Mambo Touch: nuestra comparativa 2026 de robots de cocina conectados, basada en fichas técnicas, análisis independientes y opiniones de compradores.',
     it: 'Bimby (Thermomix) TM7, Moulinex i-Companion Touch XL, Magimix Cook Expert Connect, Kenwood Cooking Chef XL e Cecotec Mambo Touch: il nostro confronto 2026 dei robot da cucina smart, basato su schede tecniche, recensioni indipendenti e opinioni degli acquirenti.',
@@ -50,8 +50,16 @@ export const article: BlogArticle = {
     ca: 'Thermomix TM7, Moulinex i-Companion Touch XL, Magimix Cook Expert Connect, Kenwood Cooking Chef XL and Cecotec Mambo Touch: our 2026 comparison of smart all-in-one cooking machines, based on manufacturer specs, independent reviews and buyer feedback.',
   },
   content: {
-    fr: `<p><strong>Choisissez le robot selon les repas que vous préparez réellement.</strong> Le Thermomix TM7 intéresse surtout les adeptes de recettes guidées ; le Moulinex i-Companion Touch XL permet de comparer une autre organisation du bol et des accessoires. Le Kenwood Cooking Chef XL vise davantage la pâtisserie, le Magimix Cook Expert Connect la préparation et la découpe, et le Cecotec Mambo Touch une première cuisine guidée. Aucun n’est le meilleur pour toutes les quantités et toutes les tâches.</p>
-<p>Cette révision documentaire du 5 décembre 2026 compare les notices et les caractéristiques des fabricants. Nous n’avons pas effectué d’essai de cuisson, de bruit ou de durée de vie sur ces appareils. Pour situer cette sélection, retrouvez notre dossier <a href="/fr/cuisine-connectee/robots-multifonctions">robots multifonctions : choisir selon les préparations</a> et notre <a href="/fr/methodologie">méthode éditoriale</a>.</p>
+    fr: `<h2>Quelle alternative au Thermomix TM7 pour une grande soupe ?</h2>
+<p>Multiplier le nombre de convives par le volume servi permet déjà d’écarter certaines options. Six entrées de 250 ml représentent 1,5 L. Six bols de 400 ml demandent 2,4 L. Ce calcul porte sur la soupe terminée. Les légumes avant mixage peuvent occuper davantage de place.</p>
+<table><caption>Six portions de 400 ml face aux limites indiquées par les fabricants</caption>
+<thead><tr><th scope="col">Robot et source</th><th scope="col">Limite indiquée</th><th scope="col">Pour 2,4 L</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.vorwerk.com/fr/fr/c/vorwerk/produits/thermomix/prix">Thermomix TM7</a></th><td>2,2 L maximum</td><td>Il manque 200 ml. Prévoir deux préparations ou des portions plus petites.</td></tr>
+<tr><th scope="row"><a href="https://www.moulinex.fr/notices/cuisson-electrique/robot-culinaire/i-companion-touch-xl/csp/8010000781">Companion Touch XL HF938E00</a></th><td>3 L utiles sur 4,5 L au total</td><td>600 ml de marge théorique. Vérifier la limite du programme soupe.</td></tr>
+<tr><th scope="row"><a href="https://www.storececotec.fr/fr/robot-de-cuisine/mambo-touch">Mambo Touch 04345</a></th><td>2,3 L utiles sur 3,3 L au total</td><td>Il manque 100 ml. Prévoir deux préparations ou réduire les portions.</td></tr>
+</tbody></table>
+<p>La quantité autorisée pour la recette et le repère du bol restent prioritaires. Pour le pain, comparez le poids maximal de pâte et l’outil de pétrissage. Un classement en litres ne suffit pas.</p>
+<p>Cette révision documentaire du 14 décembre 2026 compare les notices et les caractéristiques des fabricants. Nous n’avons pas effectué d’essai de cuisson, de bruit ou de durée de vie sur ces appareils. Pour situer cette sélection, retrouvez notre dossier <a href="/fr/cuisine-connectee/robots-multifonctions">robots multifonctions : choisir selon les préparations</a> et notre <a href="/fr/methodologie">méthode éditoriale</a>.</p>
 
 <h2>Robot cuiseur connecté : de quoi parle-t-on ?</h2>
 <p>Un robot cuiseur combine préparation et chauffe : hacher, mélanger ou pétrir selon ses outils, puis cuire. Un multicuiseur privilégie la cuisson et peut proposer la pression, sans remplacer le hachoir. Si votre besoin est surtout un plat mijoté sans mixage, consultez notre <a href="/fr/blog/comparatif-multicuiseur-connecte">comparatif des multicuiseurs connectés</a> et le dossier <a href="/fr/cuisine-connectee/multicuiseurs">multicuiseurs</a>.</p>
@@ -74,7 +82,7 @@ export const article: BlogArticle = {
 <p>Le Thermomix est vendu par Vorwerk. Si vous possédez déjà une balance et souhaitez comparer la pesée intégrée aux accessoires séparés, notre <a href="/fr/blog/balance-cuisine-connectee-comparatif">guide des balances de cuisine connectées</a> explique les fonctions à examiner.</p>
 
 <h3>2. Moulinex i-Companion Touch XL — vérifier le pack et la balance</h3>
-<p>Le <a href="https://www.moulinex.fr/notices/cuisson-electrique/robot-culinaire/i-companion-touch-xl/csp/8010000781">i-Companion Touch XL HF938E00</a> associe écran tactile, Wi-Fi et bol de 4,5 litres au total. Sa notice précise les quantités maximales par préparation : elles ne correspondent pas toutes au volume du récipient.</p>
+<p>Le <a href="https://www.moulinex.fr/notices/cuisson-electrique/robot-culinaire/i-companion-touch-xl/csp/8010000781">i-Companion Touch XL HF938E00</a> associe écran tactile, Wi-Fi et bol de 4,5 litres dont 3 litres utiles. Sa notice précise les quantités maximales par préparation : elles ne correspondent pas toutes au volume du récipient.</p>
 <p><strong>Point décisif :</strong> la notice décrit un <em>accessoire balance connectée</em>, fourni selon le modèle ou acheté séparément, à associer au robot. Il ne faut donc pas présenter toute la gamme Touch XL comme équipée d’une balance intégrée. Vérifiez le code complet et le contenu du carton, notamment lorsque l’offre porte le nom Touch Pro.</p>
 <p><strong>Pour qui :</strong> les foyers qui souhaitent préparer et cuire avec plusieurs outils dédiés. Comparez les recettes gratuites proposées et le rangement des accessoires ; un grand bol ne supprime pas les changements d’outil ou les rinçages entre étapes.</p>
 
@@ -119,7 +127,7 @@ export const article: BlogArticle = {
 <h2>Notre verdict</h2>
 <p>Commencez par trois préparations, les quantités nécessaires et les équipements déjà possédés. Comparez ensuite guidage, pesée, accessoires et nettoyage sur la référence exacte. Le choix reste documentaire : nous ne promettons ni gain de temps mesuré ni durée de vie supérieure. Pour organiser les autres équipements autour de ce besoin, consultez notre <a href="/fr/blog/guide-cuisine-connectee-2026">guide de la cuisine connectée</a>.</p>
 
-<h2>Sources de la révision du 5 décembre 2026</h2>
+<h2>Sources de la révision du 14 décembre 2026</h2>
 <ul>
 <li><a href="https://www.vorwerk.com/fr/fr/c/vorwerk/aide/thermomix/faq-produits/tm7">Vorwerk : modes et limites du TM7</a> et <a href="https://cookidoo.fr/foundation/fr-FR/thermomix-compatibility">Cookidoo : compatibilité détaillée par accessoire</a>.</li>
 <li><a href="https://dam.groupeseb.com/m/a098d4538fd4f474/original/8020007193-IFU.pdf">Moulinex : notice i-Companion Touch XL, quantités et accessoire balance</a>.</li>
@@ -129,8 +137,16 @@ export const article: BlogArticle = {
 </ul>
 `,
 
-    en: `<p><strong>The Thermomix TM7 is still the benchmark among smart cooking food processors in 2026, but the best alternative you can buy from mainstream retailers is the Moulinex i-Companion Touch XL</strong>, which combines a touchscreen, Wi-Fi, built-in scales and a large 4.5-litre bowl. On a tight budget, the Cecotec Mambo Touch covers the essentials (Wi-Fi, screen, guided recipes), while the Kenwood Cooking Chef XL is aimed at keen bakers and big batches.</p>
-<p>This comparison is based on manufacturer specifications, independent reviews and verified buyer feedback, and only includes models sold in Europe in 2026. For Cookeo-style electric pressure cookers, see our <a href="/en/blog/comparatif-multicuiseur-connecte">smart multicooker comparison</a> and our <a href="/en/cuisine-connectee/multicuiseurs">multicookers page</a> instead.</p>
+    en: `<h2>What can you make in one batch?</h2>
+<p>Six 400 ml soup bowls need 2.4 litres. That exceeds the TM7 mixing bowl limit by 200 ml. Magimix lists 2.5 litres for soup in the standard Cook Expert metal bowl, leaving 100 ml on paper. Check the recipe limit and the volume of the ingredients before blending. Neither a bowl’s overall size nor a serving estimate overrides its fill line.</p>
+<table><caption>UK cooking machines compared by the task each capacity describes</caption>
+<thead><tr><th scope="col">Model and source</th><th scope="col">Published limit</th><th scope="col">When it matters</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://vorwerk.co.uk/collections/thermomix-products/products/thermomix-tm7">Thermomix TM7</a></th><td>2.2 L maximum fill</td><td>Six 250 ml starters total 1.5 L. Check the recipe before scaling up.</td></tr>
+<tr><th scope="row"><a href="https://support.magimix.co.uk/hc/en-gb/articles/360012561859-What-are-the-Cook-Expert-s-maximum-processing-capacities">Magimix Cook Expert</a></th><td>2.5 L soup or stew, 0.8 kg bread dough</td><td>These limits apply to the standard metal bowl. Check the exact bundle and blade.</td></tr>
+<tr><th scope="row"><a href="https://www.kenwoodworld.com/en/p/cooking-chef-xl-cooking-chef-xl-kcl95.424si/KCL95.424SI.html?pid=0W20011360">Kenwood Cooking Chef XL KCL95.424SI</a></th><td>6.7 L bowl, 2.58 kg dough capacity</td><td>Consider this heated mixer for frequent kneading. The dough rating is for the mixture, not flour alone.</td></tr>
+</tbody></table>
+<p>For example, 600 g of flour and 390 g of water already weigh 990 g before salt and yeast. That exceeds the standard Cook Expert bread dough rating by 190 g. Split the dough or check a larger mixer’s recipe instructions. Capacity alone does not measure kneading quality.</p>
+<p>We compared manufacturer specifications on 14 December 2026 without running a cooking trial. See <a href="/en/methodologie">our review method</a>. If you want pressure cooking, see the <a href="/en/blog/comparatif-multicuiseur-connecte">smart multicooker comparison</a> and <a href="/en/cuisine-connectee/multicuiseurs">multicooker guide</a>.</p>
 
 <h2>What is a smart cooking food processor?</h2>
 <p>A cooking food processor is an appliance that <strong>blends, chops, kneads and heats in the same bowl</strong>. That sets it apart from a multicooker (which cooks but doesn’t blend) and from a standard stand mixer (which kneads but doesn’t heat). The smart version adds a Wi-Fi or Bluetooth link to an app: step-by-step guided recipes, settings sent straight to the machine, shopping lists and software updates.</p>
@@ -140,10 +156,10 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Heating method</strong>: induction (Magimix, Kenwood) heats up quickly and holds the temperature precisely; a conventional heating element is fine for soups, sauces and slow-cooked dishes.</li>
 <li><strong>Maximum temperature</strong>: above 120°C, you can brown onions and meat. Below that, the machine is mainly for soups, purées and steaming.</li>
-<li><strong>Usable bowl capacity</strong>: look at the <em>usable</em> volume, not just the total. A bowl with 2 to 3 litres of usable capacity serves four to six people.</li>
+<li><strong>Usable bowl capacity.</strong> Match the recipe limit to your batch, including any liquid added during cooking.</li>
 <li><strong>Connection type</strong>: with Wi-Fi, recipes download straight to the machine’s screen; with Bluetooth, your phone has to stay nearby.</li>
 <li><strong>The app and how you pay for it</strong>: some platforms charge a subscription for the full recipe library, others are free.</li>
-<li><strong>Built-in scales</strong>: no need to get the kitchen scales out at every step, which is a real plus with guided recipes.</li>
+<li><strong>Weighing.</strong> Check whether the scale is built in, bundled separately or sold as an accessory.</li>
 <li><strong>After-sales service and spare parts</strong>: on a premium appliance, the length of the warranty and the availability of parts matter as much as the features.</li>
 </ul>
 
@@ -154,8 +170,8 @@ export const article: BlogArticle = {
 <p><strong>Pros:</strong> unrivalled recipe ecosystem, very polished interface, strong resale value.<br><strong>Cons:</strong> you need a Cookidoo subscription for the full library, the 2.2-litre bowl is on the small side for big gatherings, and it sits at the very top of the price range.<br><strong>Best for:</strong> households that cook every day and want the most complete guided experience.</p>
 <p>Note that the Thermomix is sold by Vorwerk through its advisers and online shop, not through mainstream retailers. That’s why our buying picks focus on the alternatives.</p>
 
-<h3>2. Moulinex i-Companion Touch XL: the best alternative</h3>
-<p>The <strong>Moulinex i-Companion Touch XL</strong> is the closest in spirit to the Thermomix, with a built-in touchscreen and Wi-Fi. Its <strong>4.5-litre</strong> stainless steel bowl (about 3 litres usable) is bigger than the TM7’s, and the <strong>built-in scales</strong> let you weigh straight into the bowl. The Moulinex app gives you more than 3,000 guided recipes with no compulsory subscription, according to the manufacturer, plus a feature that suggests recipes based on the ingredients you have.</p>
+<h3>2. Moulinex i-Companion Touch XL for guided recipes</h3>
+<p>The <a href="https://www.moulinex.fr/notices/cuisson-electrique/robot-culinaire/i-companion-touch-xl/csp/8010000781" hreflang="fr">French i-Companion Touch XL HF938E00</a> has a touchscreen, Wi-Fi and 3 L of usable capacity in a 4.5 L bowl. The <a href="https://dam.groupeseb.com/m/a098d4538fd4f474/original/8020005891-IFU.pdf">Moulinex instructions</a> describe pairing a separate scale. Check the box contents, plug, recipe languages and UK support before ordering an imported model.</p>
 <p><strong>Pros:</strong> large capacity, lots of accessories (chopping blade, kneading tool, whisk, steam basket), free app.<br><strong>Cons:</strong> takes up a lot of worktop space; a smaller recipe library than Cookidoo.<br><strong>Best for:</strong> families who want a full guided experience without buying through direct sales.</p>
 
 <h3>3. Magimix Cook Expert Connect: built to last</h3>
@@ -177,10 +193,10 @@ export const article: BlogArticle = {
 </thead>
 <tbody>
 <tr><td>Thermomix TM7</td><td>Up to 160°C</td><td>2.2 L</td><td>Wi-Fi, 10" screen</td><td>Everyday guided cooking</td></tr>
-<tr><td>Moulinex i-Companion Touch XL</td><td>Heating element</td><td>4.5 L (≈ 3 L usable)</td><td>Wi-Fi, touchscreen</td><td>Families, Thermomix alternative</td></tr>
+<tr><td>Moulinex i-Companion Touch XL</td><td>Heating element</td><td>4.5 L total, 3 L usable on HF938E00</td><td>Wi-Fi, touchscreen</td><td>Families, Thermomix alternative</td></tr>
 <tr><td>Magimix Cook Expert Connect</td><td>Induction 30–160°C</td><td>3.5 L stainless steel + slicing bowl</td><td>Bluetooth</td><td>Durability, vegetable prep</td></tr>
 <tr><td>Kenwood Cooking Chef XL</td><td>Induction 20–180°C</td><td>6.7 L</td><td>Wi-Fi (Kenwood World)</td><td>Baking, large batches</td></tr>
-<tr><td>Cecotec Mambo Touch</td><td>37–120°C</td><td>3.3 L</td><td>Wi-Fi, 5" screen</td><td>Tight budgets</td></tr>
+<tr><td>Cecotec Mambo Touch</td><td>37–120°C</td><td><a href="https://www.storececotec.fr/fr/robot-de-cuisine/mambo-touch" hreflang="fr">3.3 L total, 2.3 L usable on 04345</a></td><td>Wi-Fi, 5" screen</td><td>Tight budgets</td></tr>
 </tbody>
 </table>
 
@@ -196,7 +212,7 @@ export const article: BlogArticle = {
 <p>Never fill above the maximum line, especially with hot liquids: at high speed, they can spray out. When blending hot soup, increase the speed gradually. The blades are very sharp, so hold them by their base and clean them with a brush. Stand the appliance on a stable surface away from the edge of the worktop, and keep the lid locked while the blades are turning. Check the manual to see which parts are dishwasher-safe.</p>
 
 <h2>Our verdict</h2>
-<p>If your budget allows and you cook every day, the <strong>Thermomix TM7</strong> is still the most polished option, thanks to Cookidoo. If you want a smart cooking food processor from a regular retailer, the <strong>Moulinex i-Companion Touch XL</strong> is the best all-rounder: a large bowl, Wi-Fi, a screen and a free app. The <strong>Magimix Cook Expert Connect</strong> is for anyone who wants a durable machine that’s very versatile for slicing and grating, the <strong>Kenwood Cooking Chef XL</strong> is for keen bakers, and the <strong>Cecotec Mambo Touch</strong> is for tight budgets. To see how these machines fit into a smart kitchen, read our <a href="/en/blog/guide-cuisine-connectee-2026">2026 smart kitchen guide</a>.</p>`,
+<p>For guided recipes, compare the cost of Cookidoo with the recipe selection for the <strong>Moulinex i-Companion Touch XL</strong>. For regular soup batches, start with the listed limits of the <strong>Magimix Cook Expert</strong>. For a weekly bread bake, weigh your usual dough before choosing the <strong>Kenwood Cooking Chef XL</strong>. Our <a href="/en/blog/guide-cuisine-connectee-2026">smart kitchen guide</a> covers the rest of the kitchen.</p>`,
 
     de: `<p><strong>Der Thermomix TM7 bleibt 2026 der Maßstab unter den Küchenmaschinen mit Kochfunktion und App, die beste Alternative aus dem regulären Handel ist jedoch der Moulinex i-Companion Touch XL</strong> mit Touchscreen, WLAN, integrierter Waage und großem 4,5-Liter-Topf. Bei knappem Budget bietet der Cecotec Mambo Touch das Wesentliche (WLAN, Display, geführte Rezepte), während sich die Kenwood Cooking Chef XL an Hobbybäcker und alle richtet, die große Mengen zubereiten.</p>
 <p>Dieser Vergleich stützt sich auf Herstellerangaben, unabhängige Testberichte und verifizierte Käuferbewertungen; berücksichtigt werden nur Modelle, die 2026 in Europa erhältlich sind. Für Schnellkochtöpfe nach Art des Cookeo lesen Sie besser unseren <a href="/de/blog/comparatif-multicuiseur-connecte">Vergleich der Multikocher mit App</a> und unsere Seite <a href="/de/cuisine-connectee/multicuiseurs">Multikocher</a>.</p>
@@ -788,7 +804,7 @@ export const article: BlogArticle = {
       },
       answer: {
         fr: "Ne le supposez pas à partir du nom de gamme. La notice liée au HF938E00 décrit un accessoire balance connectée, fourni selon le modèle ou acheté séparément. Vérifiez la référence complète, notamment Touch XL ou Touch Pro, et la liste des accessoires de l’offre.",
-        en: `The Moulinex i-Companion Touch XL is the most complete alternative: touchscreen, Wi-Fi, built-in scales, a large 4.5-litre bowl and a recipe app with no compulsory subscription. If durability matters most, the Magimix Cook Expert Connect is a very good choice; on a tight budget, the Cecotec Mambo Touch covers the essentials.`,
+        en: `The Magimix Cook Expert suits soup and slicing. The Kenwood Cooking Chef XL suits bread makers. For guided cooking, compare the Moulinex i-Companion Touch XL and check whether the separate scale is included.`,
         de: `Der Moulinex i-Companion Touch XL ist die umfassendste Alternative: Touchscreen, WLAN, integrierte Waage, großer 4,5-Liter-Topf und eine Rezept-App ohne Abopflicht. Steht Langlebigkeit im Vordergrund, ist der Magimix Cook Expert Connect eine sehr gute Wahl; bei kleinem Budget deckt der Cecotec Mambo Touch das Wesentliche ab.`,
         es: `El Moulinex i-Companion Touch XL es la alternativa más completa: pantalla táctil, wifi, báscula integrada, vaso grande de 4,5 litros y app de recetas sin suscripción obligatoria. Si lo que más te importa es la durabilidad, el Magimix Cook Expert Connect es muy buena opción; con poco presupuesto, el Cecotec Mambo Touch cubre lo esencial.`,
         it: `Il Moulinex i-Companion Touch XL è l’alternativa più completa: schermo touch, Wi-Fi, bilancia integrata, grande boccale da 4,5 litri e app di ricette senza abbonamento obbligatorio. Se ti interessa soprattutto la durata nel tempo, il Magimix Cook Expert Connect è un’ottima scelta; con un budget ridotto, il Cecotec Mambo Touch copre l’essenziale.`,
@@ -814,7 +830,7 @@ export const article: BlogArticle = {
       },
       answer: {
         fr: "Il faut partir du volume du plat et des quantités autorisées par la notice. Le TM7 accepte au maximum 2,2 litres dans le bol ; Cecotec annonce 2,3 litres utiles pour le Mambo Touch, malgré 3,3 litres de volume total. Pour une pâte, vérifiez une limite en farine ou en pâte plutôt que les seuls litres.",
-        en: `Look at the usable capacity. The Thermomix TM7’s 2.2-litre bowl sometimes means cooking a main course in two batches. The Moulinex i-Companion Touch XL (about 3 litres usable) copes better, and the Kenwood Cooking Chef XL, with its 6.7-litre bowl, is the best fit for doughs and large quantities.`,
+        en: `Six 400 ml portions total 2.4 L, above the 2.2 L TM7 maximum. Magimix gives 2.5 L for soup in the standard Cook Expert bowl. Always follow the specific recipe and fill limits.`,
         de: `Entscheidend ist das Nutzvolumen. Mit dem 2,2-Liter-Topf des Thermomix TM7 braucht ein Hauptgericht manchmal zwei Durchgänge. Der Moulinex i-Companion Touch XL (rund 3 Liter Nutzvolumen) bietet mehr Spielraum, und die Kenwood Cooking Chef XL mit ihrer 6,7-Liter-Schüssel eignet sich am besten für Teige und große Mengen.`,
         es: `Fíjate en la capacidad útil. Con el vaso de 2,2 litros del Thermomix TM7, un plato principal a veces requiere dos tandas. El Moulinex i-Companion Touch XL (unos 3 litros útiles) va más holgado, y el Kenwood Cooking Chef XL, con su bol de 6,7 litros, es el más indicado para masas y grandes cantidades.`,
         it: `Guarda la capacità utile. Con il boccale da 2,2 litri del Bimby TM7, a volte un piatto principale va preparato in due volte. Il Moulinex i-Companion Touch XL (circa 3 litri utili) ha più margine, e il Kenwood Cooking Chef XL, con la ciotola da 6,7 litri, è il più adatto a impasti e grandi quantità.`,
@@ -840,7 +856,7 @@ export const article: BlogArticle = {
       },
       answer: {
         fr: "Pour hacher, mixer ou pétrir puis cuire, examinez les outils du robot cuiseur. Pour cuire principalement des plats sous pression sans les mixer, regardez un multicuiseur équipé de cette fonction. Vérifiez aussi les appareils déjà présents afin de ne pas acheter deux machines pour le même besoin.",
-        en: `A cooking food processor blends, chops, kneads and cooks, replacing a blender, a chopper and kitchen scales. A multicooker cooks faster, often under pressure, but doesn’t blend. If you mostly make stews and casseroles for the family, a multicooker is enough; if you make soups, sauces, bread dough and desserts, a cooking food processor is more versatile.`,
+        en: `A cooking food processor can chop, blend and heat. A multicooker focuses on cooking, often under pressure. Weighing and blending depend on the exact model and accessories.`,
         de: `Eine Küchenmaschine mit Kochfunktion mixt, zerkleinert, knetet und gart: Sie ersetzt Standmixer, Zerkleinerer und Waage. Ein Multikocher gart schneller, oft unter Druck, mixt aber nicht. Wer vor allem Schmorgerichte für die Familie kocht, ist mit einem Multikocher gut bedient; wer Suppen, Saucen, Brotteig und Desserts zubereitet, hat mit einer Küchenmaschine mit Kochfunktion mehr Möglichkeiten.`,
         es: `Un robot de cocina tritura, pica, amasa y cocina: sustituye a la batidora de vaso, la picadora y la báscula. Una olla programable cocina más rápido, a menudo a presión, pero no tritura. Si preparas sobre todo guisos para la familia, te basta una olla programable; si haces sopas, salsas, masa de pan y postres, el robot de cocina es más versátil.`,
         it: `Un robot da cucina frulla, trita, impasta e cuoce: sostituisce frullatore, tritatutto e bilancia. Un multicooker cuoce più in fretta, spesso a pressione, ma non frulla. Se prepari soprattutto stufati e piatti a cottura lenta per la famiglia, basta un multicooker; se fai zuppe, salse, impasti per il pane e dolci, il robot da cucina è più versatile.`,

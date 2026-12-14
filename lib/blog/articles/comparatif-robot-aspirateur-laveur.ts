@@ -26,7 +26,7 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Comparatif Robot Aspirateur Laveur 2026 : les 5 meilleurs modèles',
+    fr: 'Quel robot aspirateur laveur choisir pour les tapis et les sols durs ?',
     en: 'Best Robot Vacuum and Mop 2026: The Top 5 Compared',
     de: 'Saugroboter mit Wischfunktion 2026: Die 5 besten Modelle im Vergleich',
     es: 'Mejor robot aspirador y fregasuelos 2026: 5 modelos comparados',
@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: 'Best Robot Vacuum and Mop Combos 2026: 5 Models Compared',
   },
   excerpt: {
-    fr: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra et Dreame L40 Ultra : notre comparatif 2026 des robots aspirateurs laveurs, entre serpillères rotatives et rouleaux, stations et navigation.',
+    fr: 'Pour les tapis épais, le Dreame X50 peut déposer ses serpillères. Sur le carrelage, comparez les rouleaux du Roborock Qrevo Curv 2 Flow et de l’Ecovacs X8 Pro Omni.',
     en: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra and Dreame L40 Ultra: our 2026 comparison of robot vacuum and mops, covering rotating pads versus roller mops, docking stations and navigation.',
     de: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra und Dreame L40 Ultra: Saugroboter mit Wischfunktion im Vergleich 2026, von Drehmopps bis Wischwalze, von der Station bis zur Navigation.',
     es: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra y Dreame L40 Ultra: nuestra comparativa 2026 de robots aspiradores y fregasuelos, con mopas giratorias o rodillo, bases y navegación.',
@@ -50,23 +50,31 @@ export const article: BlogArticle = {
     ca: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra and Dreame L40 Ultra: our 2026 comparison of robot vacuum and mop combos, from rotating pads to roller mops, docks and navigation.',
   },
   content: {
-    fr: `<p><strong>Le meilleur robot aspirateur laveur en 2026 pour la plupart des foyers est le Dreame X50 Ultra Complete</strong> : aspiration très puissante, serpillère et brosse extensibles pour les bords, lavage des serpillères à eau chaude et un châssis capable de franchir de hauts seuils. Si vous avez surtout des sols durs et des taches collantes, le Roborock Qrevo Curv 2 Flow et son rouleau laveur est l’alternative la plus intéressante, et le Dreame L40 Ultra reste le choix le plus raisonnable pour un équipement complet en milieu de gamme.</p>
-<p>Ce comparatif s’appuie sur les fiches techniques des fabricants, des avis indépendants publiés et les retours d’acheteurs vérifiés. Il ne retient que des modèles vendus en Europe en 2026. Les chiffres d’aspiration et de température sont ceux annoncés par les marques : ils servent à situer les modèles entre eux, pas à prédire le résultat exact chez vous. Retrouvez toute la sélection sur notre page <a href="/fr/entretien-maison/aspirateurs-robots">aspirateurs robots</a>.</p>
+    fr: `<h2>Rouleau ou serpillières rotatives pour passer du carrelage au tapis ?</h2>
+<p>Imaginez un couloir carrelé qui débouche sur un salon couvert d’un tapis épais. Si le robot doit traverser ce tapis pour atteindre une autre pièce, une zone interdite peut lui couper le passage. Dans ce cas, privilégiez une aspiration séparée avec les serpillères laissées à la station. Pour une grande cuisine carrelée, un rouleau rincé en continu limite la quantité d’eau sale que le robot transporte d’une zone à l’autre.</p>
+<table><caption>Passage du sol dur au tapis selon les notices des fabricants</caption>
+<thead><tr><th scope="col">Modèle et fiche</th><th scope="col">Gestion du lavage</th><th scope="col">À vérifier chez vous</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://fr.dreametech.com/products/dreame-x50-ultra-complete-robot-aspirateur-laveur">Dreame X50 Ultra Complete</a></th><td>Disques relevés de 10,5 mm ou déposés à la station</td><td>Le robot peut-il rejoindre la station avant de passer sur le tapis ?</td></tr>
+<tr><th scope="row"><a href="https://fr.roborock.com/pages/roborock-qrevo-curv-2-flow">Roborock Qrevo Curv 2 Flow</a></th><td>Rouleau relevé jusqu’à 15 mm</td><td>Les franges ou les bords du tapis se soulèvent-ils ?</td></tr>
+<tr><th scope="row"><a href="https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-x8-pro-omni">Ecovacs Deebot X8 Pro Omni</a></th><td>Rouleau relevé de 10 mm</td><td>Le réglage d’aspiration seule est-il adapté à chaque tapis ?</td></tr>
+</tbody></table>
+<p>Les 5 mm d’écart entre les deux rouleaux décrivent le mouvement du mécanisme. Ils ne donnent pas l’épaisseur de tapis admissible. Les roues s’enfoncent dans les fibres et un bord peut se relever. Pour le premier passage, observez la transition et vérifiez que le tapis reste sec.</p>
+<p>Cette <a href="/fr/methodologie">comparaison documentaire</a> utilise les données publiées par les fabricants. Nous n’avons pas mesuré la quantité de saleté retirée ni l’humidité résiduelle. Retrouvez les autres formats dans le <a href="/fr/entretien-maison/aspirateurs-robots">guide des aspirateurs robots</a>.</p>
 
 <h2>Comment choisir un robot aspirateur laveur en 2026</h2>
 <p>Presque tous les modèles haut de gamme aspirent et lavent désormais en un seul passage. Les vraies différences se jouent sur cinq points.</p>
 <ul>
 <li><strong>Le système de lavage.</strong> Deux familles coexistent. Les <strong>serpillères rotatives</strong> (deux disques qui tournent en appuyant sur le sol) sont la norme depuis plusieurs années et peuvent souvent être déposées à la station pour aspirer les tapis. Les <strong>rouleaux laveurs</strong>, plus récents, sont arrosés en continu d’eau propre pendant que l’eau sale est raclée : le sol est donc lavé avec un rouleau qui reste plus propre tout au long du cycle.</li>
 <li><strong>La station.</strong> Une station complète vide le bac à poussière, remplit le réservoir, lave la serpillère à l’eau chaude, la sèche à l’air chaud et dose parfois le détergent. L’eau chaude sert surtout à nettoyer la serpillère dans la station, ce qui limite les mauvaises odeurs.</li>
-<li><strong>La gestion des tapis.</strong> Vérifiez la hauteur de soulèvement de la serpillère et la possibilité de la laisser à la station. Un soulèvement de 10 à 12 mm suffit pour les tapis ras, pas pour les tapis épais.</li>
+<li><strong>La gestion des tapis.</strong> Vérifiez la hauteur de soulèvement de la serpillère et la possibilité de la laisser à la station. Sur un tapis à poils longs, privilégiez le retrait des patins ou une zone sans lavage.</li>
 <li><strong>La navigation et l’évitement d’obstacles.</strong> Le LiDAR assure la cartographie ; une caméra ou de la lumière structurée en 3D permet d’éviter câbles, chaussettes et déjections d’animaux.</li>
 <li><strong>La hauteur et le franchissement.</strong> Un robot de plus de 10 cm ne passe pas sous beaucoup de meubles bas. Certains modèles rétractent leur tourelle LiDAR ou soulèvent leur châssis pour franchir les seuils.</li>
 </ul>
 
-<h2>Les 5 meilleurs robots aspirateurs laveurs en 2026</h2>
+<h2>Cinq robots aspirateurs laveurs selon le type de sol</h2>
 
-<h3>1. Dreame X50 Ultra Complete : le meilleur choix global</h3>
-<p>Le Dreame X50 Ultra Complete annonce <strong>20 000 Pa d’aspiration</strong>, une brosse latérale et une serpillère rotative qui s’étendent vers les plinthes et sous les meubles, et une brosse principale conçue pour limiter l’enroulement des cheveux. Son système <strong>ProLeap</strong> lui permet, selon Dreame, de franchir des obstacles jusqu’à 6 cm, et sa tourelle LiDAR rétractable ramène sa hauteur à 8,9 cm pour passer sous les meubles bas.</p>
+<h3>1. Dreame X50 Ultra Complete pour alterner tapis et carrelage</h3>
+<p>Le Dreame X50 Ultra Complete annonce <strong>20 000 Pa d’aspiration</strong>, une brosse latérale et une serpillère rotative qui s’étendent vers les plinthes et sous les meubles, et une brosse principale conçue pour limiter l’enroulement des cheveux. Son système <strong>ProLeap</strong> lui permet, selon Dreame, de franchir jusqu’à <a href="https://fr.dreametech.com/products/dreame-x50-ultra-complete-black-robot-aspirateur-laveur">4,2 cm en une marche ou 6 cm en deux marches</a>. Une barre de seuil verticale de 5 cm dépasse donc la limite annoncée pour une marche, même si elle reste sous 6 cm. Mesurez chaque ressaut séparément.</p>
 <p><strong>Points forts :</strong> station très complète (vidage automatique, lavage des serpillères à 80 °C, séchage à air chaud), évitement d’obstacles par caméra RGB et lumière structurée 3D, autonomie annoncée jusqu’à 220 minutes. Les avis indépendants saluent surtout la couverture des bords et la polyvalence entre tapis et sols durs.</p>
 <p><strong>Limites :</strong> c’est un modèle premium, la station est volumineuse et l’application propose tant de réglages qu’elle demande un temps de prise en main.</p>
 <p><strong>Pour qui :</strong> les maisons avec seuils, tapis et sols durs mélangés, et ceux qui veulent un robot aussi autonome que possible.</p>
@@ -89,23 +97,23 @@ export const article: BlogArticle = {
 <p><strong>Limites :</strong> l’aspiration est en retrait des modèles précédents, ce qui compte sur les tapis épais ou avec beaucoup de poils d’animaux.</p>
 <p><strong>Pour qui :</strong> les logements surtout en sols durs, où le lavage compte plus que l’aspiration des tapis.</p>
 
-<h3>5. Dreame L40 Ultra : le meilleur rapport qualité-prix</h3>
+<h3>5. Dreame L40 Ultra pour le lavage en bordure</h3>
 <p>Le Dreame L40 Ultra reprend une grande partie de l’équipement des modèles premium dans une gamme plus accessible. Il annonce <strong>11 000 Pa</strong>, une serpillère extensible MopExtend RoboSwing, une brosse latérale extensible et la possibilité de laisser ses serpillères à la station pour aspirer les tapis.</p>
 <p><strong>Points forts :</strong> station complète (vidage, remplissage, lavage des serpillères à 65 °C, séchage à air chaud), navigation LiDAR avec caméra RGB et lumière structurée 3D, autonomie annoncée jusqu’à 194 minutes. Les avis indépendants relèvent une application intuitive et un bon évitement des obstacles.</p>
 <p><strong>Limites :</strong> le soulèvement de serpillère de 10,5 mm reste modeste, un cycle complet prend du temps et la station demande de la place.</p>
 <p><strong>Pour qui :</strong> un appartement ou une maison de taille moyenne, pour profiter d’une station complète sans viser le très haut de gamme.</p>
 
 <h2>Tableau comparatif des robots aspirateurs laveurs 2026</h2>
-<table>
+<table><caption>Cinq robots comparés sur les données des fabricants</caption>
 <thead>
 <tr><th>Modèle</th><th>Aspiration annoncée</th><th>Système de lavage</th><th>Lavage à la station</th><th>Point distinctif</th><th>Idéal pour</th></tr>
 </thead>
 <tbody>
-<tr><td>Dreame X50 Ultra Complete</td><td>20 000 Pa</td><td>Serpillères rotatives, extensibles</td><td>Eau chaude 80 °C + séchage</td><td>Franchit jusqu’à 6 cm, LiDAR rétractable</td><td>Maison polyvalente</td></tr>
+<tr><td>Dreame X50 Ultra Complete</td><td>20 000 Pa</td><td>Serpillères rotatives, extensibles</td><td>Eau chaude 80 °C + séchage</td><td>4,2 cm sur une marche, 6 cm sur deux</td><td>Maison polyvalente</td></tr>
 <tr><td>Roborock Qrevo Curv 2 Flow</td><td>20 000 Pa</td><td>Rouleau SpiraFlow 270 mm</td><td>Eau chaude jusqu’à 75 °C + séchage</td><td>Rouleau nettoyé en continu, Matter</td><td>Grands sols durs, cuisine</td></tr>
 <tr><td>Ecovacs Deebot X8 Pro Omni</td><td>18 000 Pa</td><td>Rouleau OZMO Roller</td><td>40 à 75 °C adaptatif + séchage</td><td>Dosage automatique du détergent</td><td>Sols durs étendus</td></tr>
 <tr><td>Narwal Freo Z Ultra</td><td>12 000 Pa</td><td>Serpillères triangulaires 12 N</td><td>Jusqu’à 75 °C + séchage 40 °C</td><td>DirtSense, double caméra</td><td>Priorité au lavage</td></tr>
-<tr><td>Dreame L40 Ultra</td><td>11 000 Pa</td><td>Serpillères rotatives, MopExtend</td><td>Eau chaude 65 °C + séchage</td><td>Équipement complet en milieu de gamme</td><td>Meilleur rapport qualité-prix</td></tr>
+<tr><td>Dreame L40 Ultra</td><td>11 000 Pa</td><td>Serpillères rotatives, MopExtend</td><td>Eau chaude 65 °C + séchage</td><td>Équipement complet en milieu de gamme</td><td>Plinthes et bords</td></tr>
 </tbody>
 </table>
 
@@ -127,7 +135,7 @@ export const article: BlogArticle = {
 </ul>
 
 <h2>Notre verdict</h2>
-<p>Pour la majorité des foyers, le <strong>Dreame X50 Ultra Complete</strong> est le robot aspirateur laveur le plus complet de 2026 : puissant, agile sur les seuils et très autonome. Si votre priorité est le lavage de grandes surfaces de sols durs, le <strong>Roborock Qrevo Curv 2 Flow</strong> et son rouleau nettoyé en continu sont plus adaptés, avec l’<strong>Ecovacs Deebot X8 Pro Omni</strong> comme alternative directe. Le <strong>Narwal Freo Z Ultra</strong> conviendra à ceux qui privilégient le lavage, et le <strong>Dreame L40 Ultra</strong> offre l’essentiel d’une station complète dans une gamme plus accessible.</p>
+<p>Si un tapis épais coupe le trajet, notre choix est le <strong>Dreame X50 Ultra Complete</strong> pour le retrait des patins. Pour des pièces carrelées, comparez les rouleaux du <strong>Roborock Qrevo Curv 2 Flow</strong> et de l’<strong>Ecovacs Deebot X8 Pro Omni</strong> selon le coût des pièces et la place disponible pour la station. Avant d’acheter, vérifiez aussi la hauteur de chaque seuil.</p>
 <p>Pour comprendre tous les critères de choix, y compris les robots sans fonction lavage, consultez notre <a href="/fr/blog/guide-robot-aspirateur-2026">guide complet du robot aspirateur 2026</a>.</p>`,
 
     en: `<p><strong>For most homes, the best robot vacuum and mop in 2026 is the Dreame X50 Ultra Complete</strong>: very strong suction, a mop and side brush that extend to reach the edges, hot-water mop washing and a chassis that can climb high thresholds. If you mostly have hard floors and sticky spills, the Roborock Qrevo Curv 2 Flow, with its roller mop, is the one to look at instead, and the Dreame L40 Ultra is still the sensible choice if you want a fully equipped mid-range robot.</p>
@@ -913,7 +921,7 @@ export const article: BlogArticle = {
         ca: 'Do you need to remove the mops before cleaning a rug?',
       },
       answer: {
-        fr: 'En général non : les modèles de ce comparatif soulèvent leur serpillère sur les tapis, et les Dreame peuvent aussi la laisser à la station. Pour un tapis épais à poils longs, créez une zone interdite au lavage dans l’application.',
+        fr: 'Pour un tapis épais, privilégiez une aspiration sans patins humides. Le Dreame X50 Ultra Complete peut les laisser à sa station. Sur les modèles à rouleau, le relevage annoncé ne garantit pas que les fibres resteront sèches.',
         en: 'Usually not: the models in this comparison lift their mop pads on rugs, and the Dreame models can also leave them at the dock. For a thick, deep-pile rug, set a no-mop zone in the app.',
         de: 'In der Regel nicht: Die Modelle in diesem Vergleich heben ihren Mopp auf Teppichen an, und die Dreame-Modelle können ihn auch in der Station lassen. Für einen dicken Hochflorteppich legen Sie in der App eine Wisch-Sperrzone fest.',
         es: 'Por lo general, no: los modelos de esta comparativa elevan la mopa al pasar por las alfombras, y los Dreame también pueden dejarla en la base. Si tienes una alfombra gruesa de pelo largo, marca en la app una zona en la que no friegue.',
