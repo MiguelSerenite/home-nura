@@ -27,7 +27,7 @@ export const article: BlogArticle = {
   ],
   title: {
     fr: 'Prise connectée avec mesure de consommation 2026 : comparatif des meilleurs modèles',
-    en: 'Best Smart Plugs with Energy Monitoring 2026: Top Picks',
+    en: "Smart plugs with energy monitoring in the UK",
     de: 'WLAN-Steckdose mit Energiemessung 2026: Die besten Modelle im Vergleich',
     es: 'Enchufe inteligente con medición de consumo 2026: comparativa de los mejores modelos',
     it: 'Presa smart con misurazione dei consumi: le migliori del 2026 a confronto',
@@ -39,7 +39,7 @@ export const article: BlogArticle = {
   },
   excerpt: {
     fr: 'TP-Link Tapo P115, Meross MSS310, Shelly Plug S Gen3 et Eve Energy : quelle prise connectée avec mesure de consommation choisir en 2026 ? Charge maximale, Wi-Fi ou Thread, Matter, Home Assistant et usages concrets pour traquer les appareils gourmands.',
-    en: 'TP-Link Tapo P115, Meross MSS310, Shelly Plug S Gen3 and Eve Energy: which energy-monitoring smart plug should you choose in 2026? Maximum load, Wi-Fi or Thread, Matter, Home Assistant and practical ways to track down power-hungry appliances.',
+    en: "For UK sockets, choose the Tapo P110 to track kWh or the P110M for Matter. The P100 is for switching only.",
     de: 'TP-Link Tapo P115, Meross MSS310, Shelly Plug S Gen3 und Eve Energy: Welche smarte Steckdose mit Energiemessung passt 2026 zu Ihnen? Maximale Last, WLAN oder Thread, Matter, Home Assistant und konkrete Tipps, um Stromfresser aufzuspüren.',
     es: 'TP-Link Tapo P115, Meross MSS310, Shelly Plug S Gen3 y Eve Energy: ¿qué enchufe inteligente con medición de consumo elegir en 2026? Carga máxima, wifi o Thread, Matter, Home Assistant y usos prácticos para dar con los aparatos que más consumen.',
     it: 'TP-Link Tapo P115, Meross MSS310, Shelly Plug S Gen3 ed Eve Energy: quale presa smart con misurazione dei consumi scegliere nel 2026? Carico massimo, Wi-Fi o Thread, Matter, Home Assistant e usi concreti per scovare gli apparecchi che consumano di più.',
@@ -184,8 +184,18 @@ export const article: BlogArticle = {
 <p><strong>Pour automatiser sans mesurer :</strong> le <strong>pack de 4 Tapo P100</strong>, en complément pour les petits appareils.</p>
 <p>Les utilisateurs de Home Assistant se tourneront vers le <strong>Shelly Plug S Gen3</strong>, et les foyers équipés en Thread vers l’<strong>Eve Energy</strong>. Retrouvez toute la sélection dans notre rubrique <a href="/fr/cuisine-connectee/prises-connectees">prises connectées</a>.</p>`,
 
-    en: `<p><strong>For most homes, the best energy-monitoring smart plug is the TP-Link Tapo P115: 16 A in its EU version, live and historical energy tracking, a simple app and a compact design.</strong> If you’re an Apple household, the Meross MSS310 (HomeKit version) or the Thread-based Eve Energy is a better fit, while the Shelly Plug S Gen3 is the pick for Home Assistant and fully local control.</p>
-<p>This comparison is based on manufacturer specifications, independent reviews and verified buyer feedback. We only cover models sold in Europe in 2026, and we clearly flag where versions differ from country to country, including for UK plugs.</p>
+    en: `<h2>Which Tapo smart plug measures electricity use in the UK?</h2>
+<p>Check the suffix and the socket on the box. In the UK, the P110 and P110M both record energy use. Choose the P110M if you also want to control the plug through a Matter platform.</p>
+<table>
+<caption>UK models and features listed by TP-Link</caption>
+<thead><tr><th scope="col">UK model</th><th scope="col">Energy readings</th><th scope="col">When to choose it</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.tp-link.com/uk/home-networking/smart-plug/tapo-p110/">Tapo P110</a></th><td>Yes, in the Tapo app</td><td>You need a history in kWh and scheduled switching.</td></tr>
+<tr><th scope="row"><a href="https://www.tp-link.com/uk/home-networking/smart-plug/tapo-p110m/">Tapo P110M</a></th><td>Yes, in the Tapo app</td><td>You also want Matter control. Check whether your controller displays energy readings.</td></tr>
+<tr><th scope="row"><a href="https://www.tp-link.com/uk/home-networking/smart-plug/tapo-p100/">Tapo P100</a></th><td>No energy history</td><td>You only need a timer or on/off control.</td></tr>
+</tbody>
+</table>
+<p>A constant 5 W load uses 43.8 kWh over a 365-day year. At an illustrative 25p per kWh, that costs £10.95. Switching it off for eight hours a day saves at most £3.65 a year before the plug’s own consumption. Use a representative week of readings below to estimate the bill.</p>
 
 <h2>Why monitor each appliance separately?</h2>
 <p>Your electricity meter gives you a total, not a breakdown. An energy-monitoring smart plug sits between the wall socket and the appliance and shows how much power it is drawing right now (in watts) and how much energy it uses (in kWh) over time. It’s the simplest way to answer practical questions:</p>
@@ -209,9 +219,9 @@ export const article: BlogArticle = {
 <h3>Size</h3>
 <p>A plug that is too wide blocks the next socket on an extension lead or a double wall socket. Mini plugs are more practical day to day.</p>
 
-<h2>The models compared</h2>
+<h2>European plug variants and alternatives</h2>
 
-<h3>TP-Link Tapo P115: the best choice for most homes</h3>
+<h3>TP-Link Tapo P115 for an EU socket</h3>
 <p>The Tapo P115 is a mini Wi-Fi plug rated 16 A / 3,680 W in its EU version. It shows live consumption and keeps a history in the Tapo app. It offers schedules, a timer and an away mode, and works with Alexa and Google Assistant.</p>
 <p><strong>Pros:</strong></p>
 <ul>
@@ -226,23 +236,11 @@ export const article: BlogArticle = {
 <li>No Matter on this model (go for the P115M if you want Apple Home via Matter)</li>
 <li>A Tapo account is needed for setup</li>
 </ul>
-<p><strong>Best for:</strong> beginners and anyone using Alexa or Google Home who wants a simple, reliable plug that can power the big appliances in the house.</p>
+<p>The ratings below refer to specific regional variants. Always check the model code and country on the product sheet.</p>
 
-<h3>Meross MSS310: the 16 A alternative for Apple users</h3>
-<p>The Meross MSS310 is a Wi-Fi plug rated 16 A / 3,680 W in its EU version, with live and historical energy tracking in the Meross app. The version listed in our catalogue is advertised as Apple HomeKit compatible, as well as working with Alexa, Google Home and SmartThings. Meross also sells a Matter version, the MSS315.</p>
-<p><strong>Pros:</strong></p>
-<ul>
-<li>16 A / 3,680 W for powerful appliances</li>
-<li>Control from Apple Home and Siri on the HomeKit version</li>
-<li>Built-in schedules and timer</li>
-</ul>
-<p><strong>Cons:</strong></p>
-<ul>
-<li>Bulkier body that can block the socket next to it</li>
-<li>Meross app less polished than Tapo’s</li>
-<li>HomeKit support depends on the version: check the product listing</li>
-</ul>
-<p><strong>Best for:</strong> iPhone users who want a 16 A plug in Apple Home without investing in a Thread network.</p>
+<h3>Meross MSS310 EU and MSS210</h3>
+<p>Meross lists power history for the <a href="https://www.meross.com/en-gc/product-detail/Smart%20Wi-Fi%20Plug%20with%20Energy%20Monitor/6">MSS310 EU</a>. The <a href="https://www.meross.com/en-gc/product-detail/Smart%20Wi-Fi%20Plug/3">MSS210 EU</a> is sold for switching and schedules. Check the full reference if a bundle mentions HomeKit and you need consumption data.</p>
+
 
 <h3>Shelly Plug S Gen3: the Home Assistant favourite</h3>
 <p>The Shelly Plug S Gen3 is a mini Wi-Fi and Bluetooth plug with power monitoring and built-in Matter. Its big strength is how open it is: a local API, scripts, scenes and local actions, with no reliance on the cloud. Its maximum load is 12 A, or 2,500 W.</p>
@@ -287,7 +285,7 @@ export const article: BlogArticle = {
 </thead>
 <tbody>
 <tr><td>TP-Link Tapo P115</td><td>16 A / 3,680 W (EU)</td><td>Yes, live and history</td><td>2.4 GHz Wi-Fi</td><td>Alexa, Google</td><td>Most homes</td></tr>
-<tr><td>Meross MSS310 (HomeKit)</td><td>16 A / 3,680 W (EU)</td><td>Yes, live and history</td><td>2.4 GHz Wi-Fi</td><td>HomeKit, Alexa, Google, SmartThings</td><td>Large appliances with an iPhone</td></tr>
+<tr><td>Meross MSS310 EU</td><td>16 A / 3,680 W (EU)</td><td>Yes, live and history</td><td>2.4 GHz Wi-Fi</td><td>Meross app</td><td>Monitoring on EU sockets</td></tr>
 <tr><td>Shelly Plug S Gen3</td><td>12 A / 2,500 W</td><td>Yes</td><td>Wi-Fi, Bluetooth, Matter</td><td>Matter, Home Assistant</td><td>Local smart home</td></tr>
 <tr><td>Eve Energy (Matter)</td><td>11 A / 2,500 W</td><td>Yes</td><td>Thread, Matter</td><td>Apple Home, Google, Alexa, SmartThings</td><td>Apple ecosystem</td></tr>
 <tr><td>TP-Link Tapo P100</td><td>10 A</td><td>No</td><td>2.4 GHz Wi-Fi</td><td>Alexa, Google</td><td>Scheduling small devices</td></tr>
@@ -313,8 +311,7 @@ export const article: BlogArticle = {
 </ul>
 
 <h2>Our verdict</h2>
-<p><strong>Best overall:</strong> the <strong>TP-Link Tapo P115</strong>, for its 16 A rating (EU version), live monitoring with history and ease of use.</p>
-<p><strong>Best for Apple users:</strong> the <strong>Meross MSS310</strong> in its HomeKit version, which keeps the 16 A rating and works with Apple Home.</p>
+<p>For UK energy readings, start with the <strong>Tapo P110</strong>. Choose the <strong>P110M</strong> if you also use Matter. For an EU socket, compare the P115 with the MSS310 EU.</p>
 <p><strong>For automation without monitoring:</strong> the <strong>Tapo P100 4-pack</strong>, as an extra for small devices.</p>
 <p>Home Assistant users should look at the <strong>Shelly Plug S Gen3</strong>, and homes with a Thread network at the <strong>Eve Energy</strong>. See all our picks in our <a href="/en/cuisine-connectee/prises-connectees">smart plugs</a> section.</p>`,
 

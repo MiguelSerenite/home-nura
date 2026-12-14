@@ -27,7 +27,7 @@ export const article: BlogArticle = {
   ],
   title: {
     fr: 'Sèche-Linge à Pompe à Chaleur 2026 : Comparatif de 6 Modèles (Nouvelle Étiquette A–G)',
-    en: 'Heat Pump Tumble Dryer Comparison 2026: 6 Models on the New A–G Label',
+    en: "Heat pump tumble dryers and running costs",
     de: 'Wärmepumpentrockner Vergleich 2026: 6 Modelle mit neuem Energielabel A–G',
     es: 'Secadora con bomba de calor 2026: comparativa de 6 modelos (nueva etiqueta A–G)',
     it: 'Asciugatrici a pompa di calore 2026: 6 modelli a confronto con la nuova etichetta A–G',
@@ -39,7 +39,7 @@ export const article: BlogArticle = {
   },
   excerpt: {
     fr: "Quel sèche-linge à pompe à chaleur choisir en 2026 ? Bosch Serie 8, Siemens iQ700, AEG 9000X, Samsung, Miele T2 et Beko comparés selon la nouvelle étiquette énergie A–G en vigueur depuis juillet 2025 : consommation, bruit, condensation, capacité et application.",
-    en: 'Which heat pump tumble dryer should you buy in 2026? Bosch Serie 8, Siemens iQ700, AEG 9000X, Samsung, Miele T2 and Beko compared using the new A–G energy label, in force since July 2025, on energy use, noise, condensation, capacity and app.',
+    en: "At 25p per kWh, 200 Eco cycles cost £39.50 on the Bosch WRB247C40 and £46 on the Miele TQ 1000 WP.",
     de: 'Welcher Wärmepumpentrockner lohnt sich 2026? Bosch Serie 8, Siemens iQ700, AEG 9000X, Samsung, Miele T2 und Beko im Vergleich nach dem neuen Energielabel A–G, das seit Juli 2025 gilt: Verbrauch, Lautstärke, Kondensationseffizienz, Fassungsvermögen und App.',
     es: '¿Qué secadora con bomba de calor elegir en 2026? Bosch Serie 8, Siemens iQ700, AEG 9000X, Samsung, Miele T2 y Beko comparadas según la nueva etiqueta energética A–G vigente desde julio de 2025: consumo, ruido, condensación, capacidad y app.',
     it: "Quale asciugatrice a pompa di calore scegliere nel 2026? Bosch Serie 8, Siemens iQ700, AEG 9000X, Samsung, Miele T2 e Beko a confronto secondo la nuova etichetta energetica A–G in vigore da luglio 2025: consumi, rumorosità, efficienza di condensazione, capacità e app.",
@@ -132,25 +132,36 @@ export const article: BlogArticle = {
 
 <h2>Verdict : quel sèche-linge à pompe à chaleur choisir ?</h2>
 <p>Le <strong>Bosch Serie 8 WRB247C40</strong> est le sèche-linge à pompe à chaleur le plus équilibré de 2026 : classe A, très silencieux, condensation A et quasiment sans entretien grâce au condenseur autonettoyant. Le <strong>Siemens iQ700 WR47B2C40</strong>, équipé de la même technologie, est une alternative équivalente. Pour la laine et le duvet, l'<strong>AEG 9000X</strong> a de vrais arguments, et pour les fans de maison connectée, le <strong>Samsung DV90F09F4SU2</strong>. Si vous misez sur la longévité et le soin du linge, choisissez le <strong>Miele TQ 1000 WP Nova Edition</strong> ; pour acheter malin, le <strong>Beko B7T88209</strong> est le bon choix. Dans tous les cas, comparez sur la nouvelle étiquette et regardez la consommation en kWh pour 100 cycles.</p>`,
-    en: `<p>The best heat pump tumble dryer in 2026, for most households, is the <strong>Bosch Serie 8 WRB247C40</strong>: 9 kg, energy class A on the new label, 57 dB, condensation efficiency A and a self-cleaning condenser. If you want to spend less, the <strong>Beko B7T88209</strong> (8 kg, class A) is the most efficient budget alternative, and if you want a machine built to last a very long time, the <strong>Miele TQ 1000 WP Nova Edition</strong> (9 kg, class B, steam function) is the most robust choice.</p>
-<p>This comparison is based on manufacturer spec sheets, the EU energy label and verified buyer feedback. One key point before you buy: since 1 July 2025, tumble dryers carry a new energy label on an A to G scale. Old ratings such as “A+++” can no longer be compared directly, which causes a lot of confusion in shops. You'll also find every model here in our <a href="/en/entretien-maison/lave-linge-connectes">smart washing machines and tumble dryers</a> section.</p>
+    en: `<h2>How much does a heat pump tumble dryer cost to run?</h2>
+<p>Multiply the label figure in kWh per 100 cycles by your annual loads, divide by 100 and multiply by the price per kWh. At four loads a week, use 208 loads. The table uses 200 for easy comparison and an illustrative flat rate of 25p.</p>
+<table>
+<caption>Manufacturer Eco figures and Home Nura estimates for 200 cycles</caption>
+<thead><tr><th scope="col">Model and product sheet</th><th scope="col">kWh per 100 cycles</th><th scope="col">Annual cost</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://media3.bosch-home.com/Documents/specsheet/de-DE/WRB247C40.pdf">Bosch WRB247C40</a></th><td>79</td><td>£39.50</td></tr>
+<tr><th scope="row"><a href="https://www.miele.co.uk/product/12699270/t2-heat-pump-dryer-tq-1000-wp-nova-edition">Miele TQ 1000 WP</a></th><td>92</td><td>£46.00</td></tr>
+<tr><th scope="row"><a href="https://media3.bosch-home.com/Documents/specsheet/en-IE/WQG245A0GB.pdf">Bosch WQG245A0GB</a></th><td>110</td><td>£55.00</td></tr>
+</tbody>
+</table>
+<p>The two Bosch model codes differ by £15.50 a year in this example. The Series 6 WQG245A0GB is an extra reference for UK shoppers alongside the six models below. Match the entire code on the retailer’s listing. A regional variant can have different consumption figures.</p>
+<p>Browse the full selection of <a href="/en/entretien-maison/lave-linge-connectes">smart washing machines and tumble dryers</a>.</p>
 
-<h2>The new tumble dryer energy label since July 2025</h2>
-<p>Washing machines and dishwashers moved to the A–G scale in 2021; tumble dryers followed on <strong>1 July 2025</strong>. The “plus” classes have gone, and the thresholds are so demanding that many machines once sold as A+++ now end up in <strong>class C</strong>. So a tumble dryer rated B or C isn't a bad appliance; it's simply graded under stricter rules. Very few models reach class A so far.</p>
+<h2>How to read an EU tumble dryer label</h2>
+<p>The six European models below use EU A–G figures. If a listing shows annual kWh from an older test, find the equivalent product sheet before comparing it with a figure per 100 cycles.</p>
 <p>The new label shows much more than the class:</p>
 <ul>
 <li><strong>Energy use in kWh per 100 cycles</strong> on the Eco programme (a weighted value of full and half loads). This is the best figure for comparing two models.</li>
 <li><strong>Rated capacity</strong> in kg and the <strong>Eco programme duration</strong> at full load, often three to four and a half hours on a heat pump tumble dryer.</li>
 <li>A <strong>condensation efficiency class</strong> (A to D): how much moisture ends up in the tank rather than in the room.</li>
 <li><strong>Noise</strong> in dB(A), with a noise class from A to D.</li>
-<li>A <strong>repairability class</strong> (A to E), showing how easy the appliance is to repair.</li>
+
 <li>A <strong>QR code</strong> linking to the product sheet in the EU's EPREL database.</li>
 </ul>
-<p>Stricter ecodesign requirements have also applied since July 2025. In practice, only heat pump models meet them easily, which is why conventional condenser dryers with a heating element are disappearing. Watch out for end-of-line stock and second-hand machines: they often still carry the old A+++ label, which can't be compared with the new one.</p>
+
 
 <h2>What really matters when buying</h2>
 <h3>Energy use in kWh, not just the class</h3>
-<p>Even within the same class, models differ. The class A models in this comparison use about 79 kWh per 100 cycles (Bosch, Siemens, AEG, Samsung), while the class B Miele uses 92 kWh. At 100 to 200 cycles a year, the difference between A and B is real but modest. The gap is far bigger against an old condenser dryer without a heat pump: Bosch claims energy savings of up to around three quarters for the WRB247C40 compared with conventional dryers.</p>
+<p>At 200 cycles and 25p per kWh, the 13 kWh difference per 100 cycles between the WRB247C40 and the TQ 1000 WP comes to £6.50 per year. Even over ten years that is only £65 at the same rate. Consider noise and the programmes you will use before spending more.</p>
 <h3>Capacity</h3>
 <p>For one or two people, 7 to 8 kg is enough; for a family, 9 kg is the right size. A simple rule: the tumble dryer should take at least the same load as your washing machine, or you'll have to split loads. A large drum that usually runs half empty is less efficient.</p>
 <h3>Noise and condensation efficiency</h3>
@@ -164,7 +175,7 @@ export const article: BlogArticle = {
 
 <h2>The 6 heat pump tumble dryers compared</h2>
 <h3>1. Bosch Serie 8 WRB247C40: best overall</h3>
-<p>The WRB247C40 is one of the few tumble dryers rated A on the new label: 79 kWh per 100 cycles, 57 dB(A) in noise class A, condensation efficiency A and, according to its spec sheet, repairability class A. Its self-cleaning condenser keeps the heat exchanger free of lint, and it uses the natural refrigerant R290.</p>
+<p>The WRB247C40 is one of the few tumble dryers rated A on the new label: 79 kWh per 100 cycles, 57 dB(A) in noise class A, condensation efficiency A. Its self-cleaning condenser keeps the heat exchanger free of lint, and it uses the natural refrigerant R290.</p>
 <p><strong>Pros:</strong> top marks in every label category, very quiet, almost no condenser maintenance, Home Connect with remote start and energy management.<br><strong>Cons:</strong> the Eco programme takes about four and a half hours at full load according to the spec sheet; priced at the premium end.<br><strong>Best for:</strong> families who dry a lot and want a quiet, efficient, low-maintenance machine.</p>
 <h3>2. Siemens iQ700 WR47B2C40: the same technology, different badge</h3>
 <p>Siemens and Bosch belong to the same group, and it shows in the spec sheet: the WR47B2C40 also reaches class A with 79 kWh per 100 cycles, 57 dB(A), condensation efficiency A and a self-cleaning condenser. The differences are mainly in design, interface and programme names.</p>
@@ -213,7 +224,7 @@ export const article: BlogArticle = {
 <p>If you prefer to air-dry your washing, a dehumidifier keeps the humidity in your home under control; see our <a href="/en/blog/deshumidificateur-connecte-guide">dehumidifier guide</a>. To pick a matching washing machine, read our <a href="/en/blog/lave-linge-connecte-guide">smart washing machine comparison</a>.</p>
 
 <h2>Our verdict: which heat pump tumble dryer should you choose?</h2>
-<p>The <strong>Bosch Serie 8 WRB247C40</strong> is the most balanced heat pump tumble dryer of 2026: class A, very quiet, condensation A and almost maintenance-free thanks to its self-cleaning condenser. The <strong>Siemens iQ700 WR47B2C40</strong>, built on the same technology, is an equally good alternative. For wool and down, the <strong>AEG 9000X</strong> makes a strong case, and smart home fans should look at the <strong>Samsung DV90F09F4SU2</strong>. If longevity and laundry care come first, choose the <strong>Miele TQ 1000 WP Nova Edition</strong>; for a shrewd buy on a budget, the <strong>Beko B7T88209</strong> is the one to get. Whatever you choose, compare models on the new label and check the energy use in kWh per 100 cycles.</p>`,
+<p>The <strong>Bosch Serie 8 WRB247C40</strong> is the most balanced heat pump tumble dryer of 2026: class A, very quiet, condensation A and equipped with a self-cleaning condenser. The <strong>Siemens iQ700 WR47B2C40</strong>, built on the same technology, is an equally good alternative. For wool and down, the <strong>AEG 9000X</strong> makes a strong case, and smart home fans should look at the <strong>Samsung DV90F09F4SU2</strong>. If longevity and laundry care come first, choose the <strong>Miele TQ 1000 WP Nova Edition</strong>; for a shrewd buy on a budget, the <strong>Beko B7T88209</strong> is the one to get. Whatever you choose, compare models on the new label and check the energy use in kWh per 100 cycles.</p>`,
     de: `<p>Der beste Wärmepumpentrockner 2026 ist für die meisten Haushalte der <strong>Bosch Serie 8 WRB247C40</strong>: 9 kg, Energieeffizienzklasse A nach dem neuen Label, 57 dB, Kondensationseffizienz A und ein selbstreinigender Kondensator. Wer weniger ausgeben möchte, findet im <strong>Beko B7T88209</strong> (8 kg, Klasse A) eine sparsame Alternative, und wer ein Gerät für sehr viele Jahre sucht, greift zum <strong>Miele TQ 1000 WP Nova Edition</strong> (9 kg, Klasse B, Dampffunktion).</p>
 <p>Dieser Vergleich stützt sich auf die Datenblätter der Hersteller, das EU-Energielabel und verifizierte Käuferbewertungen. Wichtig vorab: Seit dem 1. Juli 2025 gilt für Wäschetrockner ein neues Energielabel mit der Skala A bis G. Alte Angaben wie „A+++“ sind damit nicht mehr direkt vergleichbar, und genau das sorgt im Handel derzeit für viel Verwirrung. Alle vorgestellten Geräte finden Sie auch in unserer Rubrik <a href="/de/entretien-maison/lave-linge-connectes">smarte Waschmaschinen und Trockner</a>.</p>
 

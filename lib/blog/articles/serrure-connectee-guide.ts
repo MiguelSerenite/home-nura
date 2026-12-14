@@ -27,7 +27,7 @@ export const article: BlogArticle = {
   ],
   title: {
     fr: 'Serrure connectée 2026 : guide complet et 6 meilleurs modèles pour l’Europe',
-    en: 'Smart Lock Guide 2026: How to Choose and the 6 Best Models',
+    en: "Nuki Go vs Pro and four smart lock alternatives",
     de: 'Smart Lock 2026: Ratgeber und die 6 besten Modelle zum Nachrüsten',
     es: 'Cerradura inteligente 2026: guía completa y los 6 mejores modelos para Europa',
     it: 'Serratura smart 2026: guida completa e i 6 migliori modelli per l’Europa',
@@ -39,7 +39,7 @@ export const article: BlogArticle = {
   },
   excerpt: {
     fr: 'Comment choisir une serrure connectée pour un cylindre européen en 2026 : compatibilité, Matter et Thread, alimentation, clavier à empreinte. Nuki, Tedee, Aqara, Yale et SwitchBot comparées sur fiches techniques et avis d’acheteurs.',
-    en: 'How to choose a smart lock for a Euro-profile cylinder in 2026: compatibility, Matter and Thread, power options and fingerprint keypads. Nuki, Tedee, Aqara, Yale and SwitchBot compared on specs and buyer feedback.',
+    en: "Nuki Remote Access is included with the fifth-generation Pro. On the Go, budget for a separate upgrade if you need it.",
     de: 'So finden Sie 2026 das passende Smart Lock für Ihren Euro-Profilzylinder: Kompatibilität, Matter und Thread, Stromversorgung, Fingerabdruck-Keypad. Nuki, Tedee, Aqara, Yale und SwitchBot im Vergleich, anhand von Datenblättern und Käuferbewertungen.',
     es: 'Cómo elegir una cerradura inteligente para bombín de perfil europeo en 2026: compatibilidad, Matter y Thread, alimentación y teclado con huella. Comparamos Nuki, Tedee, Aqara, Yale y SwitchBot según sus fichas técnicas y las opiniones de compradores.',
     it: 'Come scegliere una serratura smart per cilindro europeo nel 2026: compatibilità, Matter e Thread, alimentazione, tastierino con impronta. Nuki, Tedee, Aqara, Yale e SwitchBot a confronto su schede tecniche e opinioni degli acquirenti.',
@@ -136,8 +136,19 @@ export const article: BlogArticle = {
 <h2>Notre verdict</h2>
 <p><strong>La Nuki Smart Lock Pro (5e génération) est la serrure connectée la plus équilibrée en 2026</strong> : pose sur le cylindre existant, Wi-Fi et Matter over Thread intégrés, batterie rechargeable et application complète. La <strong>Nuki Smart Lock Go</strong> offre les mêmes fondations à un tarif d’entrée de gamme. L’<strong>Aqara Smart Lock U200</strong> est la meilleure option si vous voulez un clavier à empreinte dès le départ, la <strong>Tedee GO 2</strong> la plus discrète, le <strong>Yale Linus L2</strong> la plus simple en Wi-Fi, et la <strong>SwitchBot Lock Ultra</strong> la plus endurante. Pour compléter votre entrée, consultez notre guide des <a href="/fr/blog/sonnette-video-sans-abonnement">sonnettes vidéo sans abonnement</a>.</p>`,
 
-    en: `<p><strong>The best smart lock for most European doors in 2026 is the Nuki Smart Lock Pro (5th generation)</strong>: it fits over your existing cylinder without replacing it, combines Wi-Fi, Bluetooth and Matter over Thread, and runs on a rechargeable battery. On a tighter budget, the Nuki Smart Lock Go keeps Wi-Fi and Matter; if you want a fingerprint keypad in the box, the Aqara Smart Lock U200 is the most complete package.</p>
-<p>This guide is based on manufacturer specifications, independent reviews and verified buyer feedback. It only covers models sold in Europe in 2026 that work with Euro-profile cylinders. See all our picks on our <a href="/en/securite-maison/serrures-connectees">smart locks</a> page.</p>
+    en: `<h2>What is included with Nuki Go and Pro?</h2>
+<p>Make two shopping lists. The first covers everyday access when you are at the door. The second covers what you want to do from elsewhere, such as granting a visitor access from the Nuki app.</p>
+<table>
+<caption>Nuki features and optional purchases</caption>
+<thead><tr><th scope="col">Model or service</th><th scope="col">Included</th><th scope="col">Extra to consider</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://nuki.io/en-gb/products/smart-lock-go">Nuki Smart Lock Go</a></th><td>Local Bluetooth control and Matter support</td><td>Nuki Remote Access is a separate one-off purchase on the standard Go.</td></tr>
+<tr><th scope="row"><a href="https://nuki.io/en-gb/products/smart-lock-pro-5th-gen">Nuki Smart Lock Pro (5th gen)</a></th><td>Nuki Remote Access and rechargeable battery</td><td>Check the bundle for a keypad if you need PIN entry.</td></tr>
+<tr><th scope="row"><a href="https://nuki.io/en-gb/campaigns/compare-our-smart-locks">Nuki feature comparison</a></th><td>Matter integration on both models</td><td>For Matter over Thread, check your controller and Thread border router. You can integrate the Go without buying Nuki Remote Access.</td></tr>
+</tbody>
+</table>
+<p>Compare the Go plus the upgrades you would actually buy with the full price of the Pro. If you already have a compatible hub, check which remote actions its app supports before paying for the Nuki service.</p>
+<p>Browse the full selection of <a href="/en/securite-maison/serrures-connectees">smart locks</a>.</p>
 
 <h2>How does a smart lock work on a European door?</h2>
 <p>In continental Europe, most front doors use a mortice lock with a <strong>Euro-profile cylinder</strong>. The locks in this guide are retrofit models: a motorised unit fits on the inside, over the cylinder, and turns the key or an adapter for you. Nothing changes on the outside, so your key still works.</p>
@@ -162,10 +173,10 @@ export const article: BlogArticle = {
 <p><strong>Best for</strong>: most households that want a long-lasting lock compatible with every major ecosystem, without touching the cylinder.</p>
 
 <h3>2. Nuki Smart Lock Go — best value</h3>
-<p>The Smart Lock Go is Nuki’s entry-level model, released alongside the fifth-generation Pro. It keeps the essentials: built-in Wi-Fi, Bluetooth and Matter over Thread, with the same app as the more expensive models.</p>
-<p><strong>Pros</strong>: one of the most affordable ways to get a Matter lock with remote access; no bridge to buy; the full Nuki ecosystem (access sharing, keypad, activity log).</p>
+<p>The Go supports local Bluetooth control and Matter over Thread. For remote control through the Nuki app, include the one-off activation fee in the total unless the seller bundles it.</p>
+<p><strong>Best value for local use.</strong> You can start with Bluetooth and add Nuki Remote Access later.</p>
 <p><strong>Cons</strong>: runs on alkaline batteries (an optional rechargeable Power Pack is available); a less advanced motor than the Pro; simpler finish.</p>
-<p><strong>Best for</strong>: a first smart lock, a flat, or a short-term let managed remotely.</p>
+
 
 <h3>3. Aqara Smart Lock U200 — most complete, keypad included</h3>
 <p>The U200 pairs a retrofit motor on the inside with an <strong>outdoor keypad in the box</strong>, with a fingerprint reader, an NFC reader and PIN entry. It uses Bluetooth and Thread, supports Matter over Thread and works without an Aqara hub for basic use. A U200 Lite version without the keypad is available for smaller budgets.</p>
@@ -198,7 +209,7 @@ export const article: BlogArticle = {
 </thead>
 <tbody>
 <tr><td>Nuki Smart Lock Pro (5th gen)</td><td>Wi-Fi + Bluetooth + Thread</td><td>Yes, native (Thread)</td><td>Rechargeable battery</td><td>Optional</td><td>Most households</td></tr>
-<tr><td>Nuki Smart Lock Go</td><td>Wi-Fi + Bluetooth + Thread</td><td>Yes, native (Thread)</td><td>Alkaline batteries (Power Pack optional)</td><td>Optional</td><td>Tighter budgets</td></tr>
+<tr><td>Nuki Smart Lock Go</td><td>Wi-Fi + Bluetooth + Thread</td><td>Yes, native (Thread)</td><td>Alkaline batteries (Power Pack optional)</td><td>Optional</td><td>Local use, paid Nuki Remote Access upgrade</td></tr>
 <tr><td>Aqara Smart Lock U200</td><td>Bluetooth + Thread</td><td>Yes, native (Thread)</td><td>Rechargeable battery</td><td>Included (fingerprint, NFC, PIN)</td><td>Phone-free entry</td></tr>
 <tr><td>Tedee GO 2</td><td>Bluetooth + Thread</td><td>Yes, native (Thread)</td><td>3 × CR123</td><td>Optional</td><td>Compact size</td></tr>
 <tr><td>Yale Linus Smart Lock L2</td><td>Wi-Fi + Bluetooth</td><td>Yes, over Wi-Fi</td><td>Rechargeable battery</td><td>Optional</td><td>Direct Wi-Fi</td></tr>
@@ -220,7 +231,7 @@ export const article: BlogArticle = {
 <p>A smart lock does not make the door physically stronger: the cylinder and the lock itself are what resist a break-in. For a front door, a certified cylinder (A2P-rated in France, for example) is still a sound starting point. On the digital side, choose a brand that ships regular updates, enable two-factor authentication on your account and revoke guest access you no longer need. For more, read our <a href="/en/blog/guide-securite-maison-connectee-2026">smart home security guide</a>.</p>
 
 <h2>Our verdict</h2>
-<p><strong>The Nuki Smart Lock Pro (5th generation) is the most balanced smart lock in 2026</strong>: it fits over your existing cylinder, has Wi-Fi and Matter over Thread built in, a rechargeable battery and a complete app. The <strong>Nuki Smart Lock Go</strong> offers the same foundations at an entry-level price. The <strong>Aqara Smart Lock U200</strong> is the best option if you want a fingerprint keypad from day one, the <strong>Tedee GO 2</strong> is the most discreet, the <strong>Yale Linus L2</strong> the simplest on Wi-Fi, and the <strong>SwitchBot Lock Ultra</strong> lasts longest between charges. To finish kitting out your front door, see our guide to <a href="/en/blog/sonnette-video-sans-abonnement">video doorbells with no subscription</a>.</p>`,
+<p><strong>The Nuki Smart Lock Pro (5th generation) is the most balanced smart lock in 2026</strong>: it fits over your existing cylinder, has Wi-Fi and Matter over Thread built in, a rechargeable battery and a complete app. The <strong>Nuki Smart Lock Go</strong> costs less up front, with Nuki Remote Access sold separately. The <strong>Aqara Smart Lock U200</strong> is the best option if you want a fingerprint keypad from day one, the <strong>Tedee GO 2</strong> is the most discreet, the <strong>Yale Linus L2</strong> the simplest on Wi-Fi, and the <strong>SwitchBot Lock Ultra</strong> lasts longest between charges. To finish kitting out your front door, see our guide to <a href="/en/blog/sonnette-video-sans-abonnement">video doorbells with no subscription</a>.</p>`,
 
     de: `<p><strong>Das beste smarte Türschloss für die meisten europäischen Türen ist 2026 das Nuki Smart Lock Pro (5. Generation)</strong>: Es wird auf den vorhandenen Zylinder gesetzt, ohne ihn zu tauschen, vereint WLAN, Bluetooth und Matter over Thread und läuft mit einem Akku. Wer weniger ausgeben möchte, bekommt mit dem Nuki Smart Lock Go ebenfalls WLAN und Matter; wer ein Fingerabdruck-Keypad gleich im Lieferumfang haben will, ist mit dem Aqara Smart Lock U200 am besten bedient.</p>
 <p>Dieser Ratgeber stützt sich auf Herstellerangaben, veröffentlichte unabhängige Testberichte und verifizierte Käuferbewertungen. Er berücksichtigt nur Modelle, die 2026 in Europa erhältlich sind und mit Euro-Profilzylindern funktionieren. Alle Empfehlungen finden Sie auf unserer Seite <a href="/de/securite-maison/serrures-connectees">Smarte Türschlösser</a>.</p>

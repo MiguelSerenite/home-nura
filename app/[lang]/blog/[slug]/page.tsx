@@ -31,6 +31,7 @@ import QuickAnswer from '@/components/QuickAnswer'
 import { getQuickAnswer, type QuickAnswer as ArticleVerdict } from '@/lib/blog/quick-answers'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { promotesVerdict } from '@/lib/blog/priority-verdicts'
+import RunningCost from '@/components/RunningCost'
 import ArticleCapacityComparison from '@/components/ArticleCapacityComparison'
 import { splitBeforeNthH2 } from '@/lib/blog/split-content'
 import { getMetaSilo } from '@/lib/catalog'
@@ -154,7 +155,14 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const ninjaPhilipsIt = lang === 'it' && slug === 'ninja-vs-philips-quel-choisir'
   // Put the editorial answer before the purchase cards on these reviewed pages.
   const historyAnswer = slug === 'histoire-evolution-airfryer' && (lang === 'en' || lang === 'fr')
-  const excerptFirst = historyAnswer
+  const costMode = lang !== 'en' ? null
+    : slug === 'waermepumpentrockner-vergleich' ? 'dryer'
+    : slug === 'comparatif-smart-plugs-mesure-energie' ? 'plug'
+    : null
+  const excerptFirst = historyAnswer || Boolean(costMode)
+    || (slug === 'station-meteo-connectee-comparatif' && ['fr', 'it', 'en', 'de'].includes(lang))
+    || (lang === 'fr' && ['capteur-sol-humidite-jardin', 'balance-cuisine-connectee-comparatif'].includes(slug))
+    || (lang === 'en' && slug === 'serrure-connectee-guide')
     || (lang === 'en' && ['ninja-vs-philips-quel-choisir', 'robot-cuiseur-connecte-comparatif'].includes(slug))
     || (slug === 'eclairage-connecte-comparatif' && (lang === 'fr' || lang === 'en'))
   const verdictBeforeImage = quickAnswer !== null && promotesVerdict(lang, slug)
@@ -428,6 +436,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
 
         {/* Article Content — product block after the 2nd h2, not after the FAQ */}
         <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentBeforeCta }} />
+        {costMode && <RunningCost mode={costMode} />}
         <RegionalArticleOffers groups={inlineOffers} placement="product_block" surface="after-h2">
           <ArticleModelLinks models={citedModels} lang={lang} offers={coolblue} id="article-products" />
           {topProducts.length > 0 && (

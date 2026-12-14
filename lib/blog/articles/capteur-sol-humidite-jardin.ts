@@ -26,7 +26,7 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Capteur d’humidité du sol connecté 2026 : guide et comparatif pour le jardin',
+    fr: "Capteur d’humidité du sol pour le jardin",
     en: 'Smart Soil Moisture Sensors 2026: Garden Buying Guide and Comparison',
     de: 'Smarter Bodenfeuchtesensor 2026: Ratgeber und Vergleich für den Garten',
     es: 'Sensor de humedad del suelo conectado 2026: guía y comparativa para el jardín',
@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: 'Smart Soil Moisture Sensor 2026: Buying Guide for Lawns and Gardens',
   },
   excerpt: {
-    fr: 'Gardena smart Sensor, Ecowitt WH51, ThirdReality Gen2 et Xiaomi Mi Flora : comment choisir un capteur d’humidité du sol connecté en 2026 selon votre arrosage, votre jardin et votre domotique.',
+    fr: "Gardena peut suspendre un arrosage programmé. Pour comparer plusieurs parcelles, prévoyez une sonde WH51 par zone.",
     en: 'Gardena smart Sensor, Ecowitt WH51, ThirdReality Gen2 and Xiaomi Mi Flora: how to choose a smart soil moisture sensor in 2026 to suit your watering system, your garden and your smart home.',
     de: 'Gardena smart Sensor, Ecowitt WH51, ThirdReality Gen2 und Xiaomi Mi Flora: So finden Sie 2026 den passenden smarten Bodenfeuchtesensor für Ihre Bewässerung, Ihren Garten und Ihr Smart Home.',
     es: 'Gardena smart Sensor, Ecowitt WH51, ThirdReality Gen2 y Xiaomi Mi Flora: cómo elegir un sensor de humedad del suelo conectado en 2026 según tu sistema de riego, tu jardín y tu domótica.',
@@ -50,8 +50,19 @@ export const article: BlogArticle = {
     ca: 'Gardena smart Sensor, Ecowitt WH51, ThirdReality Gen2 and Xiaomi Mi Flora: how to choose a smart soil moisture sensor in 2026 based on your watering setup, yard and smart home.',
   },
   content: {
-    fr: `<p><strong>Le meilleur capteur d’humidité du sol connecté en 2026 pour un jardin arrosé automatiquement est le Gardena smart Sensor</strong> : il mesure l’humidité au niveau des racines et suspend l’arrosage Gardena smart quand la terre est encore humide. Si vous voulez surveiller plusieurs zones à moindre coût, l’Ecowitt WH51 est le plus polyvalent, et si vous avez déjà une box domotique Zigbee, le ThirdReality Smart Soil Moisture Sensor Gen2 s’y intègre directement.</p>
-<p>Ce guide s’appuie sur les fiches techniques des fabricants, des avis indépendants et les retours d’acheteurs vérifiés. Il ne retient que des modèles vendus en Europe. Vous trouverez les programmateurs compatibles sur notre page <a href="/fr/outdoor-connecte/arrosage-connecte">arrosage connecté</a>.</p>
+    fr: `<h2>Quelle sonde fonctionne avec votre programmateur ?</h2>
+<p>Commencez par relever la référence du programmateur sur le robinet. Une entrée pour sonde filaire, une passerelle Gardena et une console Ecowitt correspondent à trois achats différents.</p>
+<table>
+<caption>Matériel à prévoir selon l’installation existante</caption>
+<thead><tr><th scope="col">Sonde et notice</th><th scope="col">Matériel à prévoir</th><th scope="col">Usage au jardin</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.gardena.com/ch-fr/outils-jardin/smart-system/smart-system/capteur-meteo-connecte-smart-sensor---gardena/967986501.html">Gardena smart Sensor 19040-20</a></th><td>Passerelle smart Gateway et commande d’arrosage Gardena smart compatible</td><td>Suspendre un cycle quand la terre est encore humide.</td></tr>
+<tr><th scope="row"><a href="https://www.gardena.com/fr/outils-jardin/arrosage/programmateurs/sonde-d-humidite---gardena/967926801.html">Gardena 1867-20</a></th><td>Programmateur avec entrée compatible et câble de 5 m fourni avec la sonde</td><td>Garder un programmateur filaire sans ajouter de passerelle.</td></tr>
+<tr><th scope="row"><a href="https://shop.ecowitt.com/en-gb/products/wh51">Ecowitt WH51</a></th><td>Passerelle GW1100 ou GW2000, jusqu’à 16 capteurs WH51 par passerelle</td><td>Suivre plusieurs zones. La commande des vannes demande une automatisation distincte.</td></tr>
+</tbody>
+</table>
+<p>Pour une serre et deux carrés potagers exposés différemment, comptez trois sondes pour trois relevés simultanés. Placez chacune près des racines et comparez la lecture avant et après arrosage. Pour connaître la pluie tombée sur le terrain, consultez le <a href="/fr/blog/station-meteo-connectee-comparatif">comparatif des stations météo</a>.</p>
+<p>Voir aussi · <a href="/fr/outdoor-connecte/arrosage-connecte">arrosage connecté</a></p>
 
 <h2>À quoi sert un capteur d’humidité du sol ?</h2>
 <p>Un programmateur d’arrosage classique arrose selon une horloge : tous les deux jours à 6 h, qu’il ait plu la veille ou non. Le capteur d’humidité ajoute ce qui manque à ce système : une mesure réelle de l’eau disponible dans la terre, là où se trouvent les racines. L’arrosage n’a lieu que si le sol en a besoin.</p>

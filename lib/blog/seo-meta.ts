@@ -687,7 +687,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Smart Irrigation 2026: Sprinkler and Hose Timer Guide", description: "Smart irrigation in 2026: GARDENA smart Water Control, Eve Aqua, LinkTap G2S and Hunter Pro-HC compared on connectivity, sensors and yard type." },
   },
   "balance-cuisine-connectee-comparatif": {
-    fr: { title: "Balance cuisine connectée 2026 : comparatif et avis", description: "Etekcity ESN00, Renpho, Beurer KS 34 XL et Acaia Pearl : quelle balance connectée choisir en 2026 pour le suivi nutritionnel, le café ou la pâtisserie ?" },
+    fr: { title: "Balance de cuisine connectée – Etekcity ou Renpho ?", description: "Quelle balance de cuisine connectée choisir pour vos recettes ? Comparez VeSync, Gennec et la Beurer de 15 kg en tenant compte du poids du saladier." },
     en: { title: "Best Smart Kitchen Scales 2026: 4 Models Compared", description: "Etekcity ESN00, Renpho, Beurer KS 34 XL and Acaia Pearl compared: which smart kitchen scales to choose in 2026 for nutrition tracking, coffee or baking." },
     de: { title: "Küchenwaage mit App 2026: die besten Modelle im Vergleich", description: "Etekcity ESN00, Renpho, Beurer KS 34 XL und Acaia Pearl im Vergleich: Welche Küchenwaage mit App 2026 für Nährwert-Tracking, Kaffee oder großen Mengen?" },
     es: { title: "Báscula de cocina inteligente 2026: comparativa", description: "Etekcity ESN00, Renpho, Beurer KS 34 XL y Acaia Pearl: qué báscula inteligente elegir en 2026 para el seguimiento nutricional, el café o la repostería." },
@@ -735,7 +735,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Super-Automatic Espresso Machines 2026: 6 Smart Picks", description: "Smart super-automatic espresso machines compared: 6 models from De'Longhi, Philips, Krups, Melitta and Jura. Is the app worth it? Top pick: Magnifica Evo." },
   },
   "capteur-sol-humidite-jardin": {
-    fr: { title: "Capteur d'humidité du sol connecté 2026 : 4 modèles", description: "Gardena smart Sensor, Ecowitt WH51, ThirdReality Gen2, Xiaomi Mi Flora : quel capteur d'humidité du sol connecté choisir en 2026 pour bien arroser ?" },
+    fr: { title: "Capteur d’humidité du sol – Gardena ou Ecowitt ?", description: "Comparez la sonde Gardena filaire, le smart Sensor et l’Ecowitt WH51. Vérifiez le programmateur, la passerelle et le nombre de capteurs utiles au jardin." },
     en: { title: "Smart Soil Moisture Sensor 2026: 4 Models Compared", description: "Gardena smart Sensor, Ecowitt WH51, ThirdReality Gen2 and Xiaomi Mi Flora: which smart soil moisture sensor to buy in 2026 so you only water when needed." },
     de: { title: "Bodenfeuchtesensor 2026: 4 vernetzte Modelle im Vergleich", description: "Gardena smart Sensor, Ecowitt WH51, ThirdReality Gen2 und Xiaomi Mi Flora: Welcher vernetzte Bodenfeuchtesensor passt 2026 zu Garten und Bewässerung?" },
     es: { title: "Sensor de humedad del suelo 2026: 4 modelos conectados", description: "Gardena smart Sensor, Ecowitt WH51, ThirdReality Gen2 y Xiaomi Mi Flora: qué sensor de humedad del suelo conectado elegir en 2026 para regar mejor." },
@@ -832,7 +832,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "comparatif-smart-plugs-mesure-energie": {
     fr: { title: "Prise connectée avec mesure de conso 2026 : comparatif", description: "Tapo P115, Meross MSS310, Shelly Plug S Gen3 ou Eve Energy : quelle prise connectée avec mesure de consommation choisir en 2026 ? 16 A, Matter, Thread." },
-    en: { title: "Best Smart Plug With Energy Monitoring 2026: 5 Compared", description: "Tapo P115 is our best smart plug with energy monitoring for 2026: 16 A, live usage history. Meross for Apple, Shelly for Home Assistant, Eve for Thread." },
+    en: { title: "Best UK Smart Plugs for Energy Monitoring – Tapo", description: "Compare the Tapo P110, P110M and P100 for UK sockets. Check which smart plugs measure energy, how Matter affects app choice and what standby power costs." },
     de: { title: "WLAN-Steckdose mit Energiemessung 2026: Vergleich", description: "Tapo P115, Meross MSS310, Shelly Plug S Gen3 und Eve Energy im Vergleich: Welche smarte Steckdose mit Strommessung passt 2026? Last, Matter, Thread." },
     es: { title: "Enchufe inteligente con medición de consumo 2026", description: "Tapo P115, Meross MSS310, Shelly Plug S Gen3 o Eve Energy: qué enchufe inteligente con medición de consumo elegir en 2026. 16 A, Matter, Thread y más." },
     it: { title: "Presa smart con misurazione dei consumi 2026: confronto", description: "Tapo P115, Meross MSS310, Shelly Plug S Gen3 ed Eve Energy a confronto: quale presa smart con misura dei consumi scegliere nel 2026? 16 A, Matter, Thread." },
@@ -940,7 +940,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "serrure-connectee-guide": {
     fr: { title: "Meilleure serrure connectée 2026 : 6 modèles comparés", description: "La Nuki Smart Lock Pro est notre meilleure serrure connectée 2026, la Nuki Go le meilleur rapport qualité-prix, l’Aqara U200 le choix à clavier." },
-    en: { title: "Best Smart Lock 2026: 6 Models for Euro Cylinder Doors", description: "Nuki Smart Lock Pro is our best smart lock of 2026, Nuki Go the best value, Aqara U200 the keypad pick. 6 retrofit locks compared: Matter, Thread, battery." },
+    en: { title: "Nuki Go vs Pro – Smart Locks for UK Doors", description: "Compare six smart locks for UK doors. Check Nuki Go and Pro remote access costs, Matter support, keypad options and how to assess a multipoint door." },
     de: { title: "Smart Lock Vergleich 2026: die 6 besten Türschlösser", description: "Das Nuki Smart Lock Pro ist 2026 unser bestes smartes Türschloss, das Nuki Go der Preis-Leistungs-Tipp, das Aqara U200 die Wahl mit Keypad. Matter, Thread." },
     es: { title: "Mejor cerradura inteligente 2026: 6 modelos comparados", description: "La Nuki Smart Lock Pro es nuestra cerradura inteligente favorita de 2026; la Nuki Go, la mejor en calidad-precio, y la Aqara U200, la opción con teclado." },
     it: { title: "Miglior serratura smart 2026: 6 modelli a confronto", description: "La Nuki Smart Lock Pro è la nostra miglior serratura smart del 2026, la Nuki Go il miglior rapporto qualità-prezzo, l’Aqara U200 la scelta con tastierino." },
@@ -951,11 +951,11 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Smart Lock 2026: 6 Models for Euro Cylinder Doors", description: "Nuki Smart Lock Pro is our best smart lock of 2026, Nuki Go the best value, Aqara U200 the keypad pick. 6 retrofit locks compared: Matter, Thread, battery." },
   },
   "station-meteo-connectee-comparatif": {
-    fr: { title: "Station météo connectée 2026 : comparatif des meilleures", description: "Quelle station météo connectée choisir en 2026 ? Ecowitt HP2551, Netatmo, Bresser ClearView et Davis Vantage Vue comparées : pluie, vent, CO2, domotique." },
-    en: { title: "Best Wi-Fi Weather Station 2026: Ecowitt, Netatmo, Davis", description: "Which Wi-Fi weather station to buy in 2026? Ecowitt HP2551, Netatmo, Bresser ClearView and Davis Vantage Vue compared on rain, wind, CO2 and smart home." },
-    de: { title: "WLAN-Wetterstation 2026: die besten Modelle im Vergleich", description: "Welche WLAN-Wetterstation passt 2026? Ecowitt HP2551, Netatmo, Bresser ClearView und Davis Vantage Vue im Vergleich: Regen, Wind, CO2, App und Smart Home." },
+    fr: { title: "Station météo connectée – Netatmo ou Ecowitt ?", description: "Comparez les capteurs de pluie et de vent des Ecowitt HP2551 et Wittboy Pro avec les modules Netatmo. Quel kit prévoir pour le jardin et le CO₂ intérieur ?" },
+    en: { title: "Home Weather Stations – Netatmo vs Ecowitt UK", description: "Compare the Ecowitt HP2551, Wittboy Pro and Netatmo for a UK garden. Check which kits include rain and wind sensors and where to place each instrument." },
+    de: { title: "WLAN-Wetterstation – Netatmo oder Ecowitt?", description: "Welche WLAN-Wetterstation misst Regen und Wind? Vergleichen Sie Ecowitt HP2551, Wittboy Pro und Netatmo nach Lieferumfang, Standort und Zubehör." },
     es: { title: "Estación meteorológica conectada 2026: las mejores", description: "¿Qué estación meteorológica conectada elegir en 2026? Comparamos Ecowitt HP2551, Netatmo, Bresser ClearView y Davis Vantage Vue: lluvia, viento y CO₂." },
-    it: { title: "Stazione meteo Wi-Fi 2026: le migliori a confronto", description: "Quale stazione meteo Wi-Fi scegliere nel 2026? Ecowitt HP2551, Netatmo, Bresser ClearView e Davis Vantage Vue a confronto: pioggia, vento, CO2 e domotica." },
+    it: { title: "Stazione meteo Wi-Fi – Ecowitt o Netatmo?", description: "Confronta Ecowitt HP2551, Wittboy Pro e Netatmo per misurare pioggia e vento. Scopri quali sensori sono inclusi e come valutare il costo del kit completo." },
     nl: { title: "Slim weerstation 2026: de beste modellen vergeleken", description: "Welk slim weerstation kies je in 2026? Ecowitt HP2551, Netatmo, Bresser ClearView en Davis Vantage Vue vergeleken op regen, wind, CO2 en domotica." },
     pl: { title: "Stacja pogodowa Wi-Fi 2026: porównanie najlepszych", description: "Jaką inteligentną stację pogodową wybrać w 2026? Ecowitt HP2551, Netatmo, Bresser ClearView i Davis Vantage Vue: deszcz, wiatr, CO2 i smart home." },
     sv: { title: "Bästa smarta väderstation 2026: Ecowitt, Netatmo, Davis", description: "Vilken smart väderstation ska du välja 2026? Ecowitt HP2551, Netatmo, Bresser ClearView och Davis Vantage Vue jämförda: regn, vind, CO₂, hemautomation." },
@@ -1240,7 +1240,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "waermepumpentrockner-vergleich": {
     fr: { title: "Sèche-linge pompe à chaleur 2026 : comparatif A à G", description: "Comparatif 2026 des sèche-linge à pompe à chaleur selon la nouvelle étiquette A–G : Bosch Serie 8, Siemens iQ700, AEG 9000X, Miele, Samsung et Beko." },
-    en: { title: "Best Heat Pump Tumble Dryer 2026: 6 Models Compared", description: "Heat pump tumble dryers compared on the new A–G energy label: Bosch Serie 8, Siemens iQ700, AEG 9000X, Miele, Samsung and Beko, with noise and kWh use." },
+    en: { title: "Heat Pump Tumble Dryer Running Costs – 6 Models", description: "Compare six heat pump tumble dryers by kWh per 100 cycles, noise and capacity. Calculate your annual power cost and check the exact Bosch or Miele model." },
     de: { title: "Wärmepumpentrockner Vergleich 2026: neues Label A–G", description: "Wärmepumpentrockner Vergleich 2026 nach dem neuen Energielabel A–G: Bosch Serie 8, Siemens iQ700, AEG 9000X, Miele, Samsung und Beko mit kWh und dB." },
     es: { title: "Secadoras con bomba de calor 2026: comparativa A–G", description: "Comparativa de secadoras con bomba de calor 2026 según la nueva etiqueta A–G: Bosch Serie 8, Siemens iQ700, AEG 9000X, Miele, Samsung y Beko, kWh y dB." },
     it: { title: "Asciugatrici a pompa di calore 2026: confronto A–G", description: "Confronto 2026 delle asciugatrici a pompa di calore con la nuova etichetta A–G: Bosch Serie 8, Siemens iQ700, AEG 9000X, Miele, Samsung e Beko, kWh e dB." },

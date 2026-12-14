@@ -26,7 +26,7 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Balance cuisine connectée 2026 : comparatif des meilleurs modèles',
+    fr: "Balance de cuisine connectée ou classique ?",
     en: 'Best Smart Kitchen Scales 2026: Top Models Compared',
     de: 'Küchenwaage mit App 2026: Die besten Modelle im Vergleich',
     es: 'Báscula de cocina inteligente 2026: comparativa de los mejores modelos',
@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: 'Best Smart Kitchen Scales 2026: 4 Food Scales Compared',
   },
   excerpt: {
-    fr: 'Etekcity ESN00, balance connectée Renpho, Beurer KS 34 XL et Acaia Pearl : notre comparatif 2026 des balances de cuisine, entre suivi nutritionnel par application, grande capacité et précision au dixième de gramme pour le café.',
+    fr: "L’Etekcity ESN00 suit les ingrédients dans VeSync. Avec un saladier lourd, vérifiez d’abord la capacité totale.",
     en: 'Etekcity ESN00, Renpho smart food scales, Beurer KS 34 XL and Acaia Pearl: our 2026 kitchen scales comparison, from app-based nutrition tracking to large capacity and 0.1 g precision for coffee.',
     de: 'Etekcity ESN00, die Renpho-Küchenwaage mit App, Beurer KS 34 XL und Acaia Pearl: unser Vergleich 2026, von Nährwert-Tracking per App über hohe Tragkraft bis zur Genauigkeit auf 0,1 g für Kaffee.',
     es: 'Etekcity ESN00, báscula inteligente Renpho, Beurer KS 34 XL y Acaia Pearl: nuestra comparativa 2026 de básculas de cocina, del seguimiento nutricional con app a la gran capacidad y la precisión de 0,1 g para café.',
@@ -50,8 +50,19 @@ export const article: BlogArticle = {
     ca: 'Etekcity ESN00, Renpho smart food scale, Beurer KS 34 XL and Acaia Pearl: our 2026 comparison of kitchen scales, from app-based nutrition tracking to large capacity and 0.1 g precision for coffee.',
   },
   content: {
-    fr: `<p><strong>La meilleure balance de cuisine connectée en 2026 pour la plupart des foyers est l’Etekcity Smart Nutrition Scale</strong> : elle pèse jusqu’à 5 kg au gramme près et son application VeSync calcule jusqu’à 19 nutriments pour chaque aliment pesé. La balance connectée de Renpho est l’alternative d’entrée de gamme, la Beurer KS 34 XL convient si vous voulez peser lourd sans application, et l’Acaia Pearl s’adresse aux amateurs de café qui veulent le dixième de gramme.</p>
-<p>Ce comparatif s’appuie sur les fiches techniques des fabricants, des avis indépendants et les retours d’acheteurs vérifiés. Il ne retient que des modèles vendus en Europe en 2026. Retrouvez toute la sélection sur notre page <a href="/fr/cuisine-connectee/balances">balances de cuisine connectées</a>.</p>
+    fr: `<h2>Le saladier compte-t-il dans la capacité de la balance ?</h2>
+<p>Oui. La tare remet l’affichage à zéro et le récipient continue de peser sur le plateau. Avec un bol de 1,2 kg sur une balance limitée à 5 kg, il reste 3,8 kg pour les ingrédients.</p>
+<table>
+<caption>Capacité restante avec un récipient de 1,2 kg</caption>
+<thead><tr><th scope="col">Référence et fiche</th><th scope="col">Charge encore disponible</th><th scope="col">Application et usage</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://etekcity.com/products/smart-nutrition-scale-esn00">Etekcity ESN00</a></th><td>3,8 kg sur 5 kg</td><td>VeSync permet de suivre jusqu’à 19 nutriments selon la fiche alimentaire choisie.</td></tr>
+<tr><th scope="row"><a href="https://renpho.com/pages/004">Renpho ES-SNS01</a></th><td>3,8 kg sur 5 kg</td><td>La notice de cette référence indique Gennec. Vérifiez le code sous la balance avant de télécharger une application.</td></tr>
+<tr><th scope="row"><a href="https://www.beurer.com/fr/p/70311/">Beurer KS 34</a></th><td>13,8 kg sur 15 kg</td><td>Sans application. La fonction de maintien affiche le poids une fois le grand récipient retiré.</td></tr>
+</tbody>
+</table>
+<p>Pour une soupe, saisissez les ingrédients un par un dans l’application. Si la préparation terminée pèse 1 800 g, une portion de 300 g représente un sixième de la recette homogène. Sélectionnez la fiche qui correspond à l’état de chaque aliment au moment de la pesée.</p>
+<p>Voir aussi · <a href="/fr/cuisine-connectee/balances">balances de cuisine connectées</a></p>
 
 <h2>Ce que fait (et ne fait pas) une balance connectée</h2>
 <p>Une balance connectée reste avant tout une balance : elle affiche le poids sur son écran, avec ou sans téléphone. La différence se joue dans l’application. Une fois la balance reliée en Bluetooth, vous indiquez l’aliment que vous pesez, et l’application multiplie le poids mesuré par les valeurs nutritionnelles de sa base de données : calories, protéines, glucides, lipides, et parfois fibres, sodium ou vitamines.</p>
@@ -71,14 +82,14 @@ export const article: BlogArticle = {
 
 <h3>1. Etekcity Smart Nutrition Scale : le meilleur choix global</h3>
 <p>L’Etekcity ESN00 est la balance nutritionnelle la plus aboutie de cette sélection. Elle pèse jusqu’à 5 kg par paliers de 1 g (ou 1 ml pour les liquides), sur un plateau en <strong>acier inoxydable 304</strong> de 23,5 × 16 cm, facile à essuyer. Elle fonctionne avec 3 piles AAA.</p>
-<p>Sa force est l’application <strong>VeSync</strong>, gratuite : elle suit jusqu’à <strong>19 nutriments</strong>, propose des rapports quotidiens, hebdomadaires et mensuels, et peut synchroniser vos données avec Apple Santé et Fitbit. Le rétroéclairage de l’écran se règle depuis l’application. Les retours d’acheteurs saluent surtout la stabilité de la connexion et la clarté des bilans.</p>
+<p>Sa force est l’application <strong>VeSync</strong>, gratuite : elle suit jusqu’à <strong>19 nutriments</strong>, propose des rapports quotidiens, hebdomadaires et mensuels, et peut synchroniser vos données avec Apple Santé et Fitbit. Le rétroéclairage de l’écran se règle depuis l’application.</p>
 <p><strong>Limites</strong> : la graduation au gramme ne convient pas aux pesées très fines, la connexion se fait uniquement en Bluetooth, et le suivi nutritionnel exige de saisir chaque aliment dans l’application.</p>
 <p><strong>Pour qui</strong> : toute personne qui veut suivre ses calories ou ses macronutriments au quotidien, préparer ses repas à l’avance ou simplement mieux connaître ce qu’elle mange.</p>
 
 <h3>2. Balance de cuisine connectée Renpho : l’alternative la plus accessible</h3>
-<p>Renpho, connue pour ses pèse-personnes connectés, propose aussi une balance alimentaire Bluetooth qui pèse jusqu’à 5 kg au gramme près. Elle se pilote avec l’application <strong>Renpho Health</strong>, la même que celle des pèse-personnes de la marque, avec une base alimentaire issue notamment des données de l’USDA, un lecteur de code-barres pour les produits emballés et une synchronisation avec Apple Santé. Elle dispose aussi d’une fonction de pesée pour le café.</p>
-<p><strong>Limites</strong> : la base alimentaire, d’origine américaine, est moins riche en produits européens génériques, et l’application demande la création d’un compte. Certains acheteurs trouvent l’application plus lente que celle d’Etekcity.</p>
-<p><strong>Pour qui</strong> : les budgets serrés et les personnes qui utilisent déjà un pèse-personne Renpho et veulent réunir poids corporel et alimentation dans une seule application.</p>
+<p>Pour la référence ES-SNS01, Renpho indique une capacité de 5 kg et une connexion Bluetooth à Gennec. Vérifiez le nom de l’application dans la notice du produit vendu. Deux balances de la même marque peuvent utiliser des applications différentes.</p>
+<p>Avant de saisir une recette entière, recherchez un aliment que vous achetez souvent et comparez la fiche proposée avec son étiquette.</p>
+
 
 <h3>3. Beurer KS 34 XL : la grande capacité, sans application</h3>
 <p>La Beurer KS 34 XL n’est pas connectée, mais elle répond à un besoin que les balances nutritionnelles couvrent mal : peser lourd. Elle accepte jusqu’à <strong>15 kg</strong> par paliers de 1 g, sur un grand plateau en verre de 20 × 26,3 cm. Son écran « Magic » n’apparaît que pendant la pesée, une fonction <em>hold</em> fige le poids quand un grand récipient masque l’écran, et la tare se commande par touches sensitives. Elle fonctionne avec 4 piles AAA, fournies.</p>
@@ -97,7 +108,7 @@ export const article: BlogArticle = {
 </thead>
 <tbody>
 <tr><td>Etekcity ESN00</td><td>5 kg, 1 g</td><td>Bluetooth, VeSync (19 nutriments)</td><td>3 piles AAA</td><td>Suivi nutritionnel au quotidien</td></tr>
-<tr><td>Renpho (balance alimentaire)</td><td>5 kg, 1 g</td><td>Bluetooth, Renpho Health</td><td>Selon version</td><td>Petit budget, écosystème Renpho</td></tr>
+<tr><td>Renpho ES-SNS01</td><td>5 kg, 1 g</td><td>Bluetooth, Gennec</td><td>Selon version</td><td>Petit budget, écosystème Renpho</td></tr>
 <tr><td>Beurer KS 34 XL</td><td>15 kg, 1 g</td><td>Aucune</td><td>4 piles AAA</td><td>Grandes quantités</td></tr>
 <tr><td>Acaia Pearl</td><td>2 kg, 0,1 g</td><td>Bluetooth, applications Acaia</td><td>Batterie USB-C</td><td>Café de spécialité</td></tr>
 </tbody>
@@ -115,7 +126,7 @@ export const article: BlogArticle = {
 <h2>Balance connectée ou balance classique avec une application ?</h2>
 <p>Une balance connectée n’est pas indispensable pour suivre son alimentation : on peut peser avec n’importe quelle balance au gramme, puis saisir le poids à la main dans une application de nutrition. La version connectée a surtout un avantage de confort. Le poids arrive directement dans l’application, sans recopie ni risque d’erreur de saisie, et chaque ingrédient d’un repas s’ajoute au total en quelques secondes.</p>
 <p>Ce confort compte si vous pesez plusieurs fois par jour, par exemple pour un suivi de macronutriments ou une préparation de repas à la semaine. Si vous pesez surtout pour la pâtisserie ou de temps en temps, une bonne balance classique comme la Beurer KS 34 XL fait parfaitement l’affaire et ne dépend d’aucun service en ligne.</p>
-<p>Avant d’acheter, vérifiez aussi la compatibilité avec votre téléphone : les applications VeSync, Renpho Health et Acaia existent sur iOS et Android, mais les fonctions de synchronisation (Apple Santé, Fitbit) varient selon la plateforme.</p>
+<p>Avant l’achat, vérifiez que la version de votre téléphone est compatible avec l’application du modèle et que les options de synchronisation voulues sont disponibles.</p>
 
 <h2>Les erreurs à éviter</h2>
 <ul>
