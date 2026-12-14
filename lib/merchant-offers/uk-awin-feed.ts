@@ -33,7 +33,7 @@ type FeedRow = Record<string, string>
 export interface UkAwinProgramme {
   advertiserId: string
   imageSources: readonly string[]
-  locale?: 'en' | 'de' | 'nl' | 'fr'
+  locale?: 'en' | 'de' | 'nl' | 'fr' | 'it' | 'es'
   feedId?: string
   currency?: 'GBP' | 'EUR' | 'CAD'
   match: (row: FeedRow) => string | undefined

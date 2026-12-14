@@ -44,8 +44,14 @@ export const ICI_PRESENT_PROGRAMME = {
   path: '/products/coffret-cadeau-decouverte-artisanat',
 } as const
 
+const XIAOMI_STORE = DECEMBER_PROGRAMMES.xiaomiNl.store
+
 /** Store host of each Awin advertiser of the merchant table. */
 export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
+  [DECEMBER_PROGRAMMES.xiaomiNl.advertiserId]: XIAOMI_STORE,
+  [DECEMBER_PROGRAMMES.xiaomiDe.advertiserId]: XIAOMI_STORE,
+  [DECEMBER_PROGRAMMES.xiaomiIt.advertiserId]: XIAOMI_STORE,
+  [DECEMBER_PROGRAMMES.xiaomiEs.advertiserId]: XIAOMI_STORE,
   [DECEMBER_PROGRAMMES.beatbotFr.advertiserId]: DECEMBER_PROGRAMMES.beatbotFr.store,
   [DECEMBER_PROGRAMMES.narwalFr.advertiserId]: DECEMBER_PROGRAMMES.narwalFr.store,
   [DECEMBER_PROGRAMMES.cosoriDe.advertiserId]: DECEMBER_PROGRAMMES.cosoriDe.store,
@@ -84,6 +90,7 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   [BRAND_PROGRAMMES.emmaIt.store]: ['it'],
   [BRAND_PROGRAMMES.ecovacsFr.store]: ['de', 'en', 'fr'],
   [DECEMBER_PROGRAMMES.narwalFr.store]: ['fr'],
+  [XIAOMI_STORE]: ['nl', 'de', 'it', 'es'],
   [DECEMBER_PROGRAMMES.beatbotFr.store]: ['fr'],
   [DECEMBER_PROGRAMMES.cosoriDe.store]: ['de'],
   [DECEMBER_PROGRAMMES.mibroFr.store]: ['fr'],
@@ -95,6 +102,9 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
 }
 
 export function awinProgrammeForStore(store: string, lang?: string): string | undefined {
+  if (store === XIAOMI_STORE) return [
+    DECEMBER_PROGRAMMES.xiaomiNl, DECEMBER_PROGRAMMES.xiaomiDe, DECEMBER_PROGRAMMES.xiaomiIt, DECEMBER_PROGRAMMES.xiaomiEs,
+  ].find((p) => p.locale === lang)?.advertiserId
   if (store === SHELLY_UK_PROGRAMME.store && lang === 'de') return DECEMBER_PROGRAMMES.shellyDe.advertiserId
   if (store === ARLO_UK_PROGRAMME.store) {
     if (lang === 'fr') return ARLO_FR_PROGRAMME.advertiserId
@@ -115,7 +125,7 @@ export function affiliateMerchantName(store: string) {
     'ecovacs.com': 'ecovacs', 'fr.eufy.com': 'eufy', 'sharkninja.it': 'sharkninja',
     'emma-materasso.it': 'emma', 'shelly.com': 'shelly', 'arlo.com': 'arlo',
     'levoit.de': 'levoit', 'eu.narwal.com': 'narwal', 'fr.narwal.com': 'narwal',
-    'fr.beatbot.com': 'beatbot',
+    'fr.beatbot.com': 'beatbot', [XIAOMI_STORE]: 'xiaomi',
     'yalehome.fr': 'yale', 'yalehome.co.uk': 'yale',
     'cosori.de': 'cosori', 'samsung.com': 'samsung', 'mibrofit.com': 'mibro', 'icipresent.com': 'ici_present',
   } as Record<string, string>)[store] ?? store

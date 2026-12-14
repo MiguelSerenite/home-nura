@@ -1,4 +1,11 @@
+const XIAOMI = { store: 'mi.com', host: 'www.mi.com', brand: 'Xiaomi', currency: 'EUR',
+  feedOnly: true, secondaryOnly: true, imageSources: [] } as const
+
 export const DECEMBER_PROGRAMMES = {
+  xiaomiNl: { ...XIAOMI, locale: 'nl', advertiserId: '23678', country: 'NL' },
+  xiaomiDe: { ...XIAOMI, locale: 'de', advertiserId: '23675', country: 'DE' },
+  xiaomiIt: { ...XIAOMI, locale: 'it', advertiserId: '23676', country: 'IT' },
+  xiaomiEs: { ...XIAOMI, locale: 'es', advertiserId: '23677', country: 'ES' },
   beatbotFr: { locale: 'fr', advertiserId: '123172', store: 'fr.beatbot.com', host: 'fr.beatbot.com', brand: 'Beatbot',
     country: 'FR', currency: 'EUR', feedOnly: true, imageSources: [] },
   narwalFr: { locale: 'fr', advertiserId: '114674', store: 'fr.narwal.com', host: 'fr.narwal.com', brand: 'Narwal', country: null, currency: 'EUR',
@@ -25,13 +32,30 @@ export const DECEMBER_PROGRAMMES = {
   yaleUk: { locale: 'en', advertiserId: '19571', store: 'yalehome.co.uk', host: 'yalehome.co.uk', brand: 'Yale', country: 'GB', currency: 'GBP', imageSources: [] },
 } as const
 
-type Product = { path: string; names: readonly string[]; variantId?: string; ean?: string; mpn?: string; feedVariant?: string }
+type Product = { path: string; names: readonly string[]; variantId?: string; ean?: string; mpn?: string; feedVariant?: string; titlePattern?: RegExp }
 
 export const BEATBOT_FR_PAGES = [
   '/fr/outdoor-connecte/robots-piscine', '/fr/blog/robot-piscine-comparatif', '/fr/blog/piscine-connectee-guide',
 ] as const
 
+function xiaomiProducts(locale: 'nl' | 'de' | 'it' | 'es'): readonly Product[] {
+  return [
+    { path: '/' + locale + '/product/xiaomi-robot-vacuum-e5/', names: ['Xiaomi Robot Vacuum E5'],
+      titlePattern: /\b(?:robot vacuum e5|robotstofzuiger e5|saugroboter e5|robot aspirapolvere e5|robot aspirador e5)\b/i },
+    { path: '/' + locale + '/product/xiaomi-smart-air-purifier-4/', names: ['Xiaomi Smart Air Purifier 4'],
+      titlePattern: /\bsmart air purifier 4(?!\s*(?:lite|pro|compact|filter))\b/i },
+    { path: '/' + locale + '/product/xiaomi-smart-air-purifier-4-lite/', names: ['Xiaomi Smart Air Purifier 4 Lite'],
+      titlePattern: /\bsmart air purifier 4 lite\b/i },
+    ...(locale === 'nl' || locale === 'it' ? [{ path: '/' + locale + '/mi-home-security-camera-360-1080P/',
+      names: ['Xiaomi Mi 360° Camera (1080p)'], titlePattern: /\b360[°\s]+.*\b1080p\b/i }] : []),
+  ]
+}
+
 export const DECEMBER_PRODUCTS = {
+  xiaomiNl: xiaomiProducts('nl'),
+  xiaomiDe: xiaomiProducts('de'),
+  xiaomiIt: xiaomiProducts('it'),
+  xiaomiEs: xiaomiProducts('es'),
   beatbotFr: [
     { path: '/products/aquasense-2-pro', names: ['Beatbot AquaSense 2 Pro'], mpn: 'PRCFDS02-EU-G', feedVariant: '46113663058145' },
   ],
