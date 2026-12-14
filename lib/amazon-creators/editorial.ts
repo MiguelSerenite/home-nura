@@ -53,6 +53,11 @@ const LOCAL_REFERENCES: Partial<Record<CreatorsMarket, Readonly<Record<string, G
     },
   },
   it: {
+    'Ecowitt HP2551': {
+      asin: 'B07XR745RH', reference: /\bHP2551\b/i,
+      variant: /(?:7\s*in\s*1|stazione meteo|weather station)/i,
+      exclude: /(?:solo|only) (?:console|sensor)|replacement|accessor|ricambio|915\s*MHz/i,
+    },
     'Moulinex i-Companion Touch XL': {
       asin: 'B0B295THZG', reference: /\bHF938(?:E00)?\b/i,
       variant: /\bHF938E00\b|\bTouch\s+XL\b/i, exclude: /\bHF938(?!E00\b)[A-Z0-9]+\b/i,
