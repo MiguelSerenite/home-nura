@@ -170,7 +170,7 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, in
   if (snapshot && now !== undefined) {
     // A named variation cannot be proved identical to a recommendation with no variation.
     const priorityAt = brandPrice?.checkedAt ?? (provedStock ? feedItem?.checkedAt : undefined)
-    const brandEpc = visibleOffer && !visibleOffer.variant
+    const brandEpc = visibleOffer && !visibleOffer.variant && !visibleOffer.secondaryOnly
       ? eligibleMerchantEpc(visibleOffer.advertiserId, priorityAt, now) : 0
     let bestEpc = expectedEpc('amazon', now)
     if (visibleOffer && brandEpc > bestEpc) {

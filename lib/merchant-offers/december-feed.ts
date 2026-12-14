@@ -27,10 +27,18 @@ export async function decemberFeedProducts(advertiser: string) {
       if (!url) return undefined
       const host = url.hostname.replace(/^www\./, '')
       if (host !== programme.store && !(key === 'samsungCa' && host === 'shop.samsung.com')) return undefined
-      const products: ReadonlyArray<{ path: string; names: readonly string[]; variantId?: string; ean?: string; mpn?: string; feedVariant?: string }> = DECEMBER_PRODUCTS[key]
-      const product = products.find(({ path, names, variantId, ean, mpn, feedVariant }) => {
+      const products: ReadonlyArray<{ path: string; names: readonly string[]; variantId?: string; ean?: string; mpn?: string; feedVariant?: string; titlePattern?: RegExp }> = DECEMBER_PRODUCTS[key]
+      const product = products.find(({ path, names, variantId, ean, mpn, feedVariant, titlePattern }) => {
         const feedPath = url.pathname.replace(/\/$/, '')
-        if (path.replace(/\/$/, '') !== feedPath && !(key === 'shellyDe' && path.slice('/de'.length) === feedPath)) return false
+        const officialPath = path.replace(/\/$/, '')
+        const samePage = officialPath === feedPath || (programme.store === 'mi.com' && officialPath + '/buy' === feedPath)
+        if (!samePage && !(key === 'shellyDe' && path.slice('/de'.length) === feedPath)) return false
+        if (programme.store === 'mi.com') {
+          const country = url.searchParams.get('country')
+          return !url.hash && !url.searchParams.has('variant') && (!country || country.toUpperCase() === programme.country) &&
+            !!titlePattern?.test(row.product_name) &&
+            !/\b(?:bundle|multipack|lot|accessor(?:io|ios|y|ies)|ersatz|spare|repuesto|ricambi[oi]|filter|filtro|filtre|recharge|replacement|kit)\b/i.test(row.product_name)
+        }
         if (feedOnly) {
           const variant = url.searchParams.get('variant')
           const country = url.searchParams.get('country')

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { decemberFeedProducts } from '@/lib/merchant-offers/december-feed'
 import { awinDeepLinkFor } from '@/lib/merchant-offers/awin-deep-link'
+import { brandOfferFor } from '@/lib/merchant-offers/brand-offers'
 import { affiliateProgramme } from '@/lib/affiliate-click'
 
 describe('December Awin offers', () => {
@@ -62,6 +63,37 @@ describe('December Awin offers', () => {
         },
       })
       expect(String(fetch.mock.calls[1][0])).toContain('https://productdata.awin.com/test-feed')
+    } finally {
+      vi.unstubAllEnvs()
+      vi.unstubAllGlobals()
+      vi.restoreAllMocks()
+    }
+  })
+
+  it.each([['23678', 'nl'], ['23675', 'de'], ['23676', 'it'], ['23677', 'es']])('matches only fresh Xiaomi %s listings of the local exact model', async (id, locale) => {
+    vi.stubEnv('AWIN_FEED_LIST_URL', 'https://ui.awin.com/test-feed-list')
+    vi.stubEnv('AWIN_DATAFEED_KEY', '')
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-14T17:00:00Z'))
+    const path = '/' + locale + '/product/xiaomi-robot-vacuum-e5/'
+    const href = 'https://www.mi.com' + path
+    let row = ''
+    vi.stubGlobal('fetch', vi.fn(async (url: URL) => new Response(url.hostname === 'ui.awin.com'
+      ? 'Advertiser ID,Feed ID,Last Imported,URL\n' + id + ',F123,2026-12-14 08:00:00,https://productdata.awin.com/test-feed'
+      : 'product_name,merchant_deep_link,currency,display_price,stock_status,last_updated\n' + row)))
+    const line = (name: string, url: string, stock: string, at: string) => [name, url, 'EUR', '100 EUR', stock, at].join(',')
+    try {
+      row = line('Xiaomi Robot Vacuum E5 replacement filter', href, 'in_stock', '2026-12-14 08:00:00')
+      expect(await decemberFeedProducts(id)).toEqual({})
+      row = line('Xiaomi Robot Vacuum E5', href.replace('/' + locale + '/', '/fr/'), 'in_stock', '2026-12-14 08:00:00')
+      expect(await decemberFeedProducts(id)).toEqual({})
+      row = line('Xiaomi Robot Vacuum E5', href, 'in_stock', '2026-12-13 17:00:00')
+      expect(await decemberFeedProducts(id)).toEqual({})
+      row = line('Xiaomi Robot Vacuum E5', href + 'buy/', 'in_stock', '2026-12-14 08:00:00')
+      expect((await decemberFeedProducts(id))[path]).toMatchObject({ price: '100 EUR', stock: 'in' })
+      const offer = brandOfferFor('Xiaomi Robot Vacuum E5', locale, '/' + locale + '/blog/model')
+      expect(offer).toMatchObject({ destination: href, secondaryOnly: true, feedOnly: true, advertiserId: id })
+      expect(affiliateProgramme('mi.com', 'awin-1255925', locale)).toEqual({ merchant: 'xiaomi', network: 'awin', program_id: id })
+      expect(awinDeepLinkFor(id, 'fr', '/fr/blog/model', 'card_1', new URL(href))).toBeNull()
     } finally {
       vi.unstubAllEnvs()
       vi.unstubAllGlobals()
