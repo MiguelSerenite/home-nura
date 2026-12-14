@@ -1,4 +1,6 @@
 export const DECEMBER_PROGRAMMES = {
+  beatbotFr: { locale: 'fr', advertiserId: '123172', store: 'fr.beatbot.com', host: 'fr.beatbot.com', brand: 'Beatbot',
+    country: 'FR', currency: 'EUR', feedOnly: true, imageSources: [] },
   narwalFr: { locale: 'fr', advertiserId: '114674', store: 'fr.narwal.com', host: 'fr.narwal.com', brand: 'Narwal', country: null, currency: 'EUR',
     imageSources: ['https://fr.narwal.com/cdn/shop/files/'] },
   cosoriDe: { locale: 'de', advertiserId: '112896', feedId: 'F1365', store: 'cosori.de', host: 'cosori.de', brand: 'COSORI', country: null, currency: 'EUR',
@@ -25,7 +27,14 @@ export const DECEMBER_PROGRAMMES = {
 
 type Product = { path: string; names: readonly string[]; variantId?: string; ean?: string; mpn?: string; feedVariant?: string }
 
+export const BEATBOT_FR_PAGES = [
+  '/fr/outdoor-connecte/robots-piscine', '/fr/blog/robot-piscine-comparatif', '/fr/blog/piscine-connectee-guide',
+] as const
+
 export const DECEMBER_PRODUCTS = {
+  beatbotFr: [
+    { path: '/products/aquasense-2-pro', names: ['Beatbot AquaSense 2 Pro'], mpn: 'PRCFDS02-EU-G', feedVariant: '46113663058145' },
+  ],
   narwalFr: [
     { path: '/products/narwal-freo-z-ultra-aspirateur', names: ['Narwal Freo Z Ultra'], variantId: '50528879935793', ean: '6972075734590' },
     { path: '/products/narwal-freo-z10-ultra-aspirateur-robot-laveur', names: ['Narwal Freo Z10 Ultra'], variantId: '51248857121073', ean: '6972075735092' },

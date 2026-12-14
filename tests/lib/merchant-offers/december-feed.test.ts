@@ -6,11 +6,12 @@ import { affiliateProgramme } from '@/lib/affiliate-click'
 describe('December Awin offers', () => {
   it.each([
     ['121792', 'de', 'shelly.com', '/de/products/shelly-1pm-gen4', '3800238070717', 'EUR'],
+    ['123172', 'fr', 'fr.beatbot.com', '/products/aquasense-2-pro', 'PRCFDS02-EU-G', 'EUR'],
     ['18530', 'ca', 'samsung.com', '/ca/vacuum-cleaners/stick/vc9700cl-stick-vacuum-jet-ai-ultra-400w-black-vs90f40dmk-aa/', 'VS90F40DMK/AA', 'CAD'],
   ])('binds programme %s to a fresh feed and exact product in its market', async (id, lang, host, path, code, currency) => {
     vi.stubEnv('AWIN_FEED_LIST_URL', 'https://ui.awin.com/test-feed-list')
     vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-11T12:00:00Z'))
-    const destination = new URL('https://www.' + host + path)
+    const destination = new URL('https://' + (host === 'fr.beatbot.com' ? host : 'www.' + host) + path)
     const row = (identity: string, money: string, at: string) =>
       ['Exact model', destination.href, identity, identity, money, '100 ' + money, 'in_stock', at].join(',')
     const header = 'product_name,merchant_deep_link,ean,mpn,currency,display_price,stock_status,last_updated\n'
@@ -27,8 +28,10 @@ describe('December Awin offers', () => {
       expect(await decemberFeedProducts(id)).toEqual({})
       csv = row(code, currency, '2026-12-11 08:00:00')
       expect((await decemberFeedProducts(id))[path]).toMatchObject({ price: '100 ' + currency, stock: 'in' })
-      expect(awinDeepLinkFor(id, lang, '/' + lang + '/blog/model', 'card_1', destination)).toContain('awinmid=' + id)
+      const page = id === '123172' ? '/fr/blog/robot-piscine-comparatif' : '/' + lang + '/blog/model'
+      expect(awinDeepLinkFor(id, lang, page, 'card_1', destination)).toContain('awinmid=' + id)
       expect(awinDeepLinkFor(id, 'en', '/en/blog/model', 'card_1', destination)).toBeNull()
+      if (id === '123172') expect(awinDeepLinkFor(id, 'fr', '/fr/blog/model', 'card_1', destination)).toBeNull()
       expect(affiliateProgramme(host, 'awin-1255925', lang).program_id).toBe(id)
     } finally {
       vi.unstubAllEnvs()
