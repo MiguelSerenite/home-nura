@@ -11,6 +11,7 @@ export interface ProblemGuide {
   causes: readonly string[]
   steps: readonly string[]
   replaceWhen: string
+  manual?: { label: string; href: string }
 }
 
 const PROBLEM_GUIDES: Record<string, Record<Lang, ProblemGuide>> = {
@@ -394,38 +395,44 @@ const PROBLEM_GUIDES: Record<string, Record<Lang, ProblemGuide>> = {
       "replaceWhen": "If the red flashing continues after cleaning and a full recharge, the battery or control board is the likely culprit. When a replacement battery costs nearly as much as a new vacuum, or is no longer available, replacing the whole unit makes more sense."
     },
     "de": {
-      "intro": "Blinkt die LED am Akku-Staubsauger rot, hat meist eine Schutzfunktion ausgelöst: wegen Überhitzung, einer blockierten Bürste, eines verstopften Filters oder eines Akkuproblems. Die genaue Bedeutung hängt vom Modell ab. Sehen Sie deshalb im Handbuch nach und suchen Sie zuerst nach Verstopfungen.",
+      "intro": "Blinkt Ihr Akku-Staubsauger rot? Beim Rowenta X-Force Flex zählen das Modell und der Zeitpunkt. Prüfen Sie, ob das Licht beim Laden, beim Start oder erst beim Saugen blinkt. Die Farbe allein belegt keinen Akkudefekt.",
+      "manual": {
+        "href": "https://www.rowenta.de/bedienungsanleitungen/staubsauger/akku-staubsauger/x-force-flex-1080-akku-staubsauger-muehelose-tiefenreinigung/csp/7211005469",
+        "label": "Rowenta X-Force Flex 10.80 RH7A35E0 – Anleitung und häufige Fragen"
+      },
       "causes": [
-        "Verstopfter Filter oder voller Staubbehälter – der Motor arbeitet gegen den Widerstand und wird heiß, der Überhitzungsschutz schaltet das Gerät ab, und die LED blinkt.",
-        "Bürstenwalze durch Haare oder Fremdkörper blockiert – der Bürstenmotor wird überlastet und löst bei vielen Modellen eine Sicherheitsabschaltung aus.",
-        "Akku nicht richtig eingesetzt oder Kontakte verschmutzt – die Stromversorgung ist instabil, und die Elektronik verweigert den Start.",
-        "Tiefentladener oder verschlissener Akku – er liefert nicht mehr genug Strom, und das Gerät meldet einen Akkufehler."
+        "Beim Laden kommen Akku, Ladegerät oder die Verbindung zur Ladestation infrage.",
+        "Stoppt nur die Bürste, können Haare oder Fäden die Walze blockieren.",
+        "Schaltet sich das ganze Gerät während des Saugens ab, prüfen Sie den Luftweg und die Filter nach Anleitung."
       ],
       "steps": [
-        "Nehmen Sie den Akku heraus, falls er abnehmbar ist, oder lassen Sie das Gerät mindestens dreißig Minuten abkühlen, bevor Sie es erneut versuchen.",
-        "Leeren Sie den Staubbehälter, reinigen oder ersetzen Sie den Filter laut Anleitung und lassen Sie ihn vollständig trocknen, bevor Sie ihn wieder einsetzen.",
-        "Nehmen Sie die Bürstenwalze laut Anleitung ab, entfernen Sie aufgewickelte Haare und Fäden und prüfen Sie, ob etwas im Rohr oder in der Düse klemmt.",
-        "Wischen Sie die Akkukontakte mit einem trockenen Tuch ab, schieben Sie den Akku bis zum Einrasten ein und laden Sie ihn mit dem Original-Ladegerät auf.",
-        "Testen Sie den Sauger ohne motorisierten Aufsatz. Blinkt die LED weiter, schlagen Sie den Code im Handbuch nach und wenden Sie sich an den Hersteller."
+        "Schalten Sie das Gerät aus und trennen Sie es vor der Kontrolle vom Ladegerät. Bei ungewöhnlicher Hitze, Verformung oder Geruch nicht weiter laden oder benutzen.",
+        "Notieren Sie die vollständige Modellnummer vom Typenschild. RH7A35E0 bezeichnet beispielsweise eine Variante des X-Force Flex 10.80.",
+        "Halten Sie fest, welche Anzeige blinkt, wie oft sie blinkt und ob der Motor oder nur die Bürste stoppt. Vergleichen Sie das Muster mit der Anleitung Ihres Modells.",
+        "Prüfen Sie bei ausgeschaltetem Gerät Behälter, Filter und Bürste nur wie in der Anleitung beschrieben. Öffnen Sie den Akku nicht.",
+        "Bleibt die Anzeige bestehen, geben Sie dem Kundendienst die Modellnummer und das Blinkmuster."
       ],
-      "replaceWhen": "Blinkt die LED nach Reinigung und vollständigem Laden weiter, sind Akku oder Steuerplatine wahrscheinlich defekt. Kostet ein Ersatzakku fast so viel wie ein neuer Staubsauger oder ist er nicht mehr lieferbar, ist ein Neukauf sinnvoller."
+      "replaceWhen": "Lassen Sie vor einem Akkukauf klären, ob der Fehler am Akku, am Ladegerät oder am Gerät liegt. Vergleichen Sie erst dann Ersatzteilpreis und Reparaturkosten."
     },
     "es": {
-      "intro": "Un piloto LED rojo que parpadea en una aspiradora sin cable suele indicar que ha saltado una protección: sobrecalentamiento, cepillo o filtro obstruido, o un problema de batería. El significado exacto cambia según el modelo, así que busca el código en el manual y empieza por comprobar que no haya atascos.",
+      "intro": "¿Parpadea una luz roja en tu aspiradora sin cable? En una Rowenta X-Force Flex, identifica el modelo y distingue si ocurre al cargar, al arrancar o al aspirar. El color por sí solo no confirma un fallo de la batería.",
+      "manual": {
+        "href": "https://www.rowenta.es/instrucciones-de-uso/limpieza-del-hogar/aspiradoras-escoba-sin-cable/x-force-flex-1080-de-rowenta-aspiradora-sin-cable-limpieza-profunda-120-aw-con-leds-azules-modelo-para-alergicos/csp/7211005469",
+        "label": "Manual y preguntas frecuentes de Rowenta X-Force Flex 10.80 RH7A35E0"
+      },
       "causes": [
-        "Filtro o depósito sucios: el motor se fuerza, se calienta y la protección térmica apaga la aspiradora mientras el piloto parpadea.",
-        "Cepillo bloqueado por pelos o por algún objeto: el motor del cepillo se fuerza y, en muchos modelos, salta un corte de seguridad.",
-        "Batería mal encajada o contactos sucios: la alimentación es inestable y la electrónica no deja que arranque.",
-        "Batería muy descargada o gastada: ya no da suficiente corriente y la aspiradora avisa de un fallo de carga."
+        "Si ocurre al cargar, puede estar relacionado con la batería, el cargador o la conexión a la base.",
+        "Si solo se para el cepillo, puede haber pelos o hilos en el rodillo.",
+        "Si se detiene toda la aspiradora durante el uso, comprueba el paso del aire y el filtro según el manual."
       ],
       "steps": [
-        "Quita la batería si es extraíble, o deja que la aspiradora se enfríe al menos treinta minutos antes de volver a probar.",
-        "Vacía el depósito, limpia o cambia el filtro como indica el manual y deja que se seque del todo antes de volver a colocarlo.",
-        "Desmonta el cepillo según las instrucciones, quita los pelos y los hilos enrollados y comprueba que nada atasca el tubo ni la boquilla.",
-        "Limpia los contactos de la batería con un paño seco, encájala a fondo hasta oír el clic y cárgala con el cargador original.",
-        "Prueba la aspiradora sin accesorios motorizados; si el piloto sigue parpadeando, apunta el código que indica el manual y ponte en contacto con el fabricante."
+        "Apaga la aspiradora y desconecta el cargador antes de revisarla. Si notas un calor anormal, deformación u olor extraño, deja de usarla y de cargarla.",
+        "Busca la referencia completa en la etiqueta. Por ejemplo, RH7A35E0 identifica una versión de la X-Force Flex 10.80.",
+        "Anota qué piloto parpadea, cuántas veces lo hace y si se para el motor o solo el cepillo. Busca esa secuencia en el manual de tu referencia.",
+        "Con el aparato apagado, revisa el depósito, el filtro y el rodillo según el manual. No abras la batería.",
+        "Si el aviso persiste, comunica la referencia y el patrón de parpadeo al servicio técnico."
       ],
-      "replaceWhen": "Si el parpadeo sigue después de limpiarla y cargarla por completo, lo más probable es que falle la batería o la placa electrónica. Cuando una batería de repuesto cuesta casi lo mismo que una aspiradora nueva, o ya no se vende, compensa más cambiar de aspiradora."
+      "replaceWhen": "Antes de comprar otra batería, pide que comprueben si el fallo está en la batería, el cargador o la aspiradora. Compara el coste de la pieza compatible con el presupuesto de reparación."
     },
     "it": {
       "intro": "Un LED rosso lampeggiante su una scopa elettrica indica di solito che è intervenuta una protezione: surriscaldamento, spazzola o filtro ostruiti, oppure un problema alla batteria. Il significato esatto cambia da modello a modello, quindi consulta il manuale e comincia cercando eventuali ostruzioni.",

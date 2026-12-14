@@ -2392,8 +2392,8 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Philips Hue White and Color Ambiance E27",
         "role": {
-          "fr": "Meilleur choix global",
-          "en": "Best overall",
+          "fr": "Pour plusieurs pièces",
+          "en": "For whole-home lighting",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
           "it": "La nostra scelta",
@@ -4986,7 +4986,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Dreame X50 Ultra Complete",
         "role": {
-          "fr": "Meilleur choix global",
+          "fr": "Pour tapis et sols durs",
           "en": "Best overall",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
@@ -4998,7 +4998,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best overall"
         },
         "why": {
-          "fr": "20 000 Pa annoncés, serpillère et brosse extensibles, lavage des serpillères à 80 °C et franchissement de seuils jusqu’à 6 cm.",
+          "fr": "Dreame annonce un franchissement maximal de 4,2 cm sur une marche et de 6 cm sur deux marches. Les patins peuvent rester à la station pour aspirer les tapis.",
           "en": "A claimed 20,000 Pa, an extending mop and side brush, 80°C mop washing and the ability to climb thresholds of up to 6 cm.",
           "de": "20.000 Pa laut Hersteller, ausfahrbarer Mopp und ausfahrbare Seitenbürste, Moppwäsche mit 80 °C und Schwellen bis 6 cm.",
           "es": "20.000 Pa anunciados, mopa y cepillo lateral extensibles, lavado de mopas a 80 °C y supera umbrales de hasta 6 cm.",
@@ -5013,7 +5013,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Dreame L40 Ultra",
         "role": {
-          "fr": "Meilleur rapport qualité-prix",
+          "fr": "Pour les bordures",
           "en": "Best value",
           "de": "Bestes Preis-Leistungs-Verhältnis",
           "es": "Mejor relación calidad-precio",
@@ -5930,7 +5930,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Moulinex i-Companion Touch XL",
         "role": {
           "fr": "Pour une cuisine guidée avec outils dédiés",
-          "en": "Best overall",
+          "en": "For guided cooking",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
           "it": "La nostra scelta",
@@ -5942,7 +5942,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Écran tactile et Wi-Fi ; vérifiez la référence et le pack : la notice du HF938E00 décrit un accessoire balance connectée, pas une balance intégrée à toute la gamme.",
-          "en": "Touchscreen, Wi-Fi, built-in scales and a 4.5 L bowl: the most complete Thermomix alternative, with a recipe app that needs no subscription.",
+          "en": "The HF938E00 has Wi-Fi, a touchscreen and 3 L of usable capacity. Check the bundle for the separate scale and confirm UK support.",
           "de": "Touchscreen, WLAN, integrierte Waage und 4,5-L-Topf: die am besten ausgestattete Thermomix-Alternative, mit Rezept-App ohne Abopflicht.",
           "es": "Pantalla táctil, wifi, báscula integrada y vaso de 4,5 L: la alternativa más completa a la Thermomix, con app de recetas sin suscripción obligatoria.",
           "it": "Schermo touch, Wi-Fi, bilancia integrata e boccale da 4,5 L: l’alternativa al Bimby (Thermomix) più completa, con app di ricette senza abbonamento obbligatorio.",

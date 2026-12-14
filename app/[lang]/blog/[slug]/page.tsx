@@ -154,7 +154,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const ninjaPhilipsIt = lang === 'it' && slug === 'ninja-vs-philips-quel-choisir'
   // Put the editorial answer before the purchase cards on these reviewed pages.
   const historyAnswer = slug === 'histoire-evolution-airfryer' && (lang === 'en' || lang === 'fr')
-  const excerptFirst = historyAnswer || (lang === 'en' && slug === 'ninja-vs-philips-quel-choisir')
+  const excerptFirst = historyAnswer
+    || (lang === 'en' && ['ninja-vs-philips-quel-choisir', 'robot-cuiseur-connecte-comparatif'].includes(slug))
+    || (slug === 'eclairage-connecte-comparatif' && (lang === 'fr' || lang === 'en'))
   const verdictBeforeImage = quickAnswer !== null && promotesVerdict(lang, slug)
   const updatedLabel = ({
     fr: 'Mis à jour le', de: 'Aktualisiert am', es: 'Actualizado el', it: 'Aggiornato il',

@@ -495,8 +495,8 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Smart Grill 2026: Pellet, Gas and Electric", description: "Weber Searwood, Traeger, Ninja Woodfire and Weber Genesis Smart compared: the best smart grills of 2026 for backyards and balconies, probes and Wi-Fi app." },
   },
   "eclairage-connecte-comparatif": {
-    fr: { title: "Éclairage connecté 2026 : Hue, IKEA, Tapo, Govee", description: "Philips Hue, IKEA KAJPLATS, Tapo L535E et Govee comparés : hub ou WiFi, Matter et Thread, ampoules, bandeaux LED. Notre choix selon votre usage." },
-    en: { title: "Govee vs Tapo vs Hue vs IKEA: Best Smart Lighting 2026", description: "Govee vs Tapo vs Philips Hue vs IKEA in 2026: Hue is the best whole-home system, Tapo L535E the best bulb without a hub, Govee the best RGB LED strip." },
+    fr: { title: "Ampoule connectée sans pont – Tapo ou Philips Hue ?", description: "Quelle ampoule connectée sans pont choisir ? Comparez Tapo L535E en Wi-Fi et Hue en Bluetooth selon le culot, la distance et les commandes souhaitées." },
+    en: { title: "Tapo vs Govee Smart Bulbs UK – B22, E27 and Hue", description: "Tapo L535B or Govee H6008 for a UK bayonet lamp? Compare lumens, B22 and E27 fittings, Wi-Fi and Matter, then see when a Hue Bridge is worth adding." },
     de: { title: "Smarte Beleuchtung 2026: Hue, IKEA, Tapo, Govee", description: "Philips Hue, IKEA KAJPLATS, Tapo L535E und Govee im Vergleich: Hub oder WLAN, Matter und Thread, Glühbirnen und LED-Strips. Unsere Empfehlung." },
     es: { title: "Iluminación inteligente 2026: Hue, IKEA, Tapo, Govee", description: "Philips Hue, IKEA KAJPLATS, Tapo L535E y Govee comparados: hub o wifi, Matter y Thread, bombillas y tiras LED. Nuestra elección según tu uso." },
     it: { title: "Illuminazione smart 2026: Hue, IKEA, Tapo e Govee", description: "Philips Hue, IKEA KAJPLATS, Tapo L535E e Govee a confronto: hub o Wi-Fi, Matter e Thread, lampadine e strisce LED. La nostra scelta per ogni uso." },
@@ -819,7 +819,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Air Purifiers for Allergies 2026: 5 Models Compared", description: "Air purifiers for allergies compared: Levoit Core 400S and 300S, Philips AC2939/10, Blueair 411i Max and Xiaomi 4 on HEPA filtration, CADR and night noise." },
   },
   "comparatif-robot-aspirateur-laveur": {
-    fr: { title: "Robot aspirateur laveur 2026 : comparatif des 5 meilleurs", description: "Dreame X50 Ultra, Roborock Qrevo Curv 2 Flow, Ecovacs X8 Pro Omni, Narwal et Dreame L40 Ultra : rouleau ou serpillères, station et choix du bon modèle." },
+    fr: { title: "Robot aspirateur laveur pour tapis et sols durs – 5 choix", description: "Dreame X50, Roborock Qrevo Curv 2 Flow ou Ecovacs X8 ? Comparez cinq robots selon vos tapis, les seuils à franchir et le lavage par rouleau ou patins." },
     en: { title: "Best Robot Vacuum and Mop 2026: The Top 5 Compared", description: "Dreame X50 Ultra, Roborock Qrevo Curv 2 Flow, Ecovacs X8 Pro Omni, Narwal and Dreame L40 Ultra compared: roller or pads, docks, rugs and the right choice." },
     de: { title: "Saugroboter mit Wischfunktion 2026: die 5 besten", description: "Dreame X50 Ultra, Roborock Qrevo Curv 2 Flow, Ecovacs X8 Pro Omni, Narwal und Dreame L40 Ultra im Vergleich: Walze oder Mopps, Station, Teppich und Fazit." },
     es: { title: "Robot aspirador y fregasuelos 2026: los 5 mejores", description: "Dreame X50 Ultra, Roborock Qrevo Curv 2 Flow, Ecovacs X8 Pro Omni, Narwal y Dreame L40 Ultra: rodillo o mopas, base, alfombras y cuál elegir en 2026." },
@@ -927,8 +927,8 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Ninja vs Philips Air Fryer (2026): Which Is Better?", description: "Ninja or Philips air fryer? 6 models compared. Verdict: Ninja FlexDrawer for families cooking two dishes, Philips 3000 XL for value, Combi XXL for app use." },
   },
   "robot-cuiseur-connecte-comparatif": {
-    fr: { title: "Robot cuiseur connecté 2026 : Thermomix et alternatives", description: "Thermomix TM7, Moulinex i-Companion Touch XL, Magimix Cook Expert Connect, Kenwood et Cecotec : quel robot cuiseur connecté choisir en 2026 et pour qui ?" },
-    en: { title: "Thermomix vs Alternatives 2026: Cooking Food Processors", description: "Thermomix TM7, Moulinex i-Companion Touch XL, Magimix Cook Expert Connect, Kenwood and Cecotec compared: which smart cooking food processor in 2026?" },
+    fr: { title: "Thermomix TM7 ou Companion XL pour six personnes ?", description: "Quel robot cuiseur pour six personnes ? Comparez la capacité utile du Thermomix TM7, du Companion Touch XL et du Mambo Touch pour six bols de soupe." },
+    en: { title: "Thermomix TM7 Alternatives UK – Soup, Dough and Prep", description: "Compare Thermomix TM7 alternatives for UK kitchens. Check the soup and dough limits of Magimix, Moulinex and Kenwood, plus scales and recipe subscriptions." },
     de: { title: "Küchenmaschine mit Kochfunktion: Thermomix & Alternativen", description: "Thermomix TM7, Moulinex i-Companion Touch XL, Magimix Cook Expert Connect, Kenwood und Cecotec: Welche Küchenmaschine mit Kochfunktion passt 2026?" },
     es: { title: "Robot de cocina conectado 2026: Thermomix y alternativas", description: "Thermomix TM7, Moulinex i-Companion Touch XL, Magimix Cook Expert Connect, Kenwood y Cecotec: qué robot de cocina conectado elegir en 2026 y para quién." },
     it: { title: "Robot da cucina smart 2026: Bimby TM7 e alternative", description: "Bimby (Thermomix) TM7, Moulinex i-Companion Touch XL, Magimix Cook Expert Connect, Kenwood e Cecotec: quale robot da cucina smart scegliere nel 2026?" },
