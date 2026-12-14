@@ -40,3 +40,14 @@ describe('article models', () => {
     expect(getArticleModels('meal-prep-airfryer-semaine')).toEqual([])
   })
 })
+
+
+it('adds the exact Xiaomi Lite as a sixth, distinct offer only in its four editions', () => {
+  const slug = 'guide-purificateur-air-2026'
+  const original = getArticleModels(slug)
+  for (const lang of ['nl', 'de', 'it', 'es']) {
+    expect(getArticleModels(slug, lang)).toEqual([...original, 'Xiaomi Smart Air Purifier 4 Lite'])
+  }
+  expect(getArticleModels(slug, 'fr')).toEqual(original)
+  expect(getArticleModels(slug, 'us')).toEqual(original)
+})

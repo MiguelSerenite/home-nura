@@ -641,6 +641,12 @@ export const ARTICLE_MODELS: Record<string, readonly string[]> = {
 
 const MAX_MODELS = 5
 
-export function getArticleModels(slug: string): readonly string[] {
-  return (ARTICLE_MODELS[slug] ?? []).slice(0, MAX_MODELS)
+const XIAOMI_LITE_EDITIONS: ReadonlySet<string> = new Set(['nl', 'de', 'it', 'es'])
+
+export function getArticleModels(slug: string, lang?: string): readonly string[] {
+  const cited = (ARTICLE_MODELS[slug] ?? []).slice(0, MAX_MODELS)
+  if (slug === 'guide-purificateur-air-2026' && lang && XIAOMI_LITE_EDITIONS.has(lang)) {
+    return [...cited, 'Xiaomi Smart Air Purifier 4 Lite']
+  }
+  return cited
 }
