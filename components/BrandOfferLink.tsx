@@ -65,7 +65,7 @@ function OfferButton({ offer, model, lang, position, placement, price, item, pri
   const date = dates[lang as keyof typeof dates] ?? dates.en
   const clickPlacement = /^sticky_bar(?:_|$)/.test(placement) ? 'sticky_bar' : 'brand_offer'
   return (
-    <div data-brand-offer={offer.store} data-merchant-primary={primary || undefined} className="mt-2 flex flex-col items-start gap-1">
+    <div data-brand-offer={offer.store} data-merchant-primary={primary || undefined} data-merchant-feed-checked-at={price?.checkedAt ?? (item?.stock === 'in' && !item.source && hasMerchantPrice(item.price) ? item.checkedAt : undefined)} className="mt-2 flex flex-col items-start gap-1">
       {item?.image && (
         // eslint-disable-next-line @next/next/no-img-element -- Show the original Awin feed photo.
         <img src={item.image} alt={item.name} loading="lazy" decoding="async" className="h-20 w-20 object-contain" />

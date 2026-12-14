@@ -2,7 +2,7 @@ import 'server-only'
 
 import { gunzipSync } from 'node:zlib'
 import { parseCsvRecords } from './csv'
-import { createAFeedUrl, feedListUrl, parseFeedDate, parseFeedList, parsePrice } from './feed'
+import { awinFeedLastModified, createAFeedUrl, feedListUrl, parseFeedDate, parseFeedList, parsePrice } from './feed'
 import { brandProductPaths, ECOVACS_PRODUCT_PATHS } from './brand-offers'
 import { BRAND_PROGRAMMES, merchantStoreOf } from './types'
 import { freshEcovacsPrice, type EcovacsPrice } from './ecovacs-price'
@@ -117,7 +117,11 @@ export async function brandFeedPrices(advertiser: string) {
         if (!feed.ok) continue
         const data = Buffer.from(await feed.arrayBuffer())
         const csv = (data[0] === 0x1f && data[1] === 0x8b ? gunzipSync(data) : data).toString('utf8')
-        const prices = parseBrandPrices(csv, Date.now(), programme.store, programme.host, validPaths, entry.lastImported ?? undefined)
+        const lastModified = awinFeedLastModified(feed.headers)
+        const listedImport = parseFeedDate(entry.lastImported ?? '')
+        const prices = parseBrandPrices(csv, Date.now(), programme.store, programme.host, validPaths, entry.lastImported ?? lastModified ?? undefined)
+        console.info(JSON.stringify({ event: 'awin_feed_import', programme: advertiser, feed: entry.feedId,
+          lastModified, listedImport, matchedFresh: Object.keys(prices).length, inStockWithPrice: Object.keys(prices).length }))
         for (const [path, price] of Object.entries(prices)) {
           if (conflicts.has(path)) continue
           if (result[path] && result[path].amount !== price.amount) {

@@ -32,3 +32,9 @@ Pour un export complet de la fenêtre voulue, exécuter `npx tsx scripts/analyti
 ## Directives publiques du 11 décembre
 
 Le fichier robots.txt autorise séparément les agents de recherche et déclare le refus d’utilisation pour l’entraînement. Les exceptions réseau de Meta Web Indexer et d’Applebot restent celles du pare-feu, distinctes des directives publiques. La présence d’un agent dans robots.txt décrit la politique du site. Pour vérifier le passage effectif au pare-feu, consulter les requêtes des agents vérifiés dans Vercel. [OpenAI](https://developers.openai.com/api/docs/bots) · [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) · [Apple](https://support.apple.com/en-ie/119829)
+
+### Contrôle quotidien des offres Awin
+
+Les journaux privés Vercel portant `awin_feed_import` donnent l'heure UTC du `Last-Modified` de la réponse Awin, la dernière importation déclarée par la liste et les volumes lus. Un horodatage absent reste inconnu. La date de lecture par Home Nura ne renouvelle jamais un prix. Une fiche affichée grâce à un flux n'exige plus de vérification HTTP chez un marchand qui bloque les contrôles automatisés.
+
+Exécuter `npx tsx scripts/analytics/awin-primary-audit.ts [instantane-de-la-veille.json]`. Le script lit les offres publiques déjà affichées sur un échantillon fixe, sans cliquer, en testant la visibilité par pays. Il compte par programme, marché et édition les boutons principaux dont le prix et le stock proviennent d'une preuve récente, y compris les liens Coolblue identifiés dans le flux par le rapprochement exact déjà utilisé au rendu. Une comparaison exige deux instantanés espacés de 18 h à 30 h et des pages accessibles. Les identifiants des comptes, URL de flux, clés et liens de suivi ne sont pas exportés. Contrôler séparément le statut officiel du compte et la redirection suivie selon les moyens de test autorisés.
