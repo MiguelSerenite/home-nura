@@ -1,7 +1,8 @@
 import Link from 'next/link'
+import CoolingCost from './CoolingCost'
 import { getUkSearchIntent, getUkSearchRelated } from '@/lib/editorial/uk-search-intents'
 
-export default function UkSearchIntent({ path, lang }: { path: string; lang: string }) {
+export default function UkSearchIntent({ path, lang, leadInHeader = false }: { path: string; lang: string; leadInHeader?: boolean }) {
   const section = getUkSearchIntent(path, lang)
   const related = getUkSearchRelated(path, lang)
   if (!section && !related.length) return null
@@ -10,8 +11,9 @@ export default function UkSearchIntent({ path, lang }: { path: string; lang: str
     <div className="mx-auto max-w-5xl space-y-8 px-4 pb-10 md:px-6">
       {section && (
         <section aria-labelledby="buying-checks" data-uk-search-guide>
-          <h2 id="buying-checks" className="text-2xl font-bold tracking-tight text-slate-900">{section.heading}</h2>
-          <p className="mt-3 leading-relaxed text-slate-700">{section.lead}</p>
+          <h2 id="buying-checks" className="scroll-mt-24 text-2xl font-bold tracking-tight text-slate-900">{section.heading}</h2>
+          {!leadInHeader && <p className="mt-3 leading-relaxed text-slate-700">{section.lead}</p>}
+          {path === '/confort-air/climatiseurs-mobiles' && <CoolingCost />}
           <div className="mt-5 overflow-x-auto">
             <table aria-labelledby="buying-checks" className="w-full min-w-[32rem] border-collapse text-left text-sm">
               <thead className="bg-slate-100">

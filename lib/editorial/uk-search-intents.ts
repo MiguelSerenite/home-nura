@@ -1,6 +1,7 @@
 import type { FaqItem } from '@/lib/seo'
 
 interface UkSearchIntent {
+  jumpLabel?: string
   heading: string
   lead: string
   detail: { heading: string; text: string }
@@ -40,17 +41,24 @@ const UK_SEARCH_INTENTS: Readonly<Record<string, UkSearchIntent>> = {
     sources: [{ label: 'Connectivity Standards Alliance: Matter', href: 'https://csa-iot.org/all-solutions/matter/' }],
   },
   [MOTION]: {
-    heading: 'PIR, presence sensor or door contact: which do you need?',
-    lead: 'Use a PIR sensor for someone walking through a hallway, a door contact to know when a particular door opens, and a presence detector where a person may sit still. Choose the event you want before comparing communications protocols.',
-    detail: { heading: 'Check the controller and the room together', text: 'Read the exact model’s pairing requirements, mounting height and detection pattern. Test where people really pass and whether pets or adjacent rooms should be excluded before committing to a permanent position.' },
+    jumpLabel: 'Compare P1, P2 and FP2 costs',
+    heading: 'Motion sensor price comparison for three Aqara models',
+    lead: 'For a hallway light, compare the P1 and P2 with the controller you already own. At a desk, consider the FP2 if the light goes out while you sit still. Include any new hub, border router or power supply in the price.',
+    detail: { heading: 'When does the cheaper sensor cost more?', text: 'Suppose two sensors cost £20 each and need a new £35 hub. The pair costs £75. Two £30 sensors that work with your existing controller cost £60. With a compatible hub already installed, the first pair costs £40. These are example prices, excluding batteries and electricity.' },
     rows: [
-      ['PIR motion', 'Lighting for a passage or stairs', 'Field of view, dead time and corridor placement'],
-      ['Presence radar', 'Keeping an office light on while someone sits still', 'Zone configuration and detection across light partitions'],
-      ['Door contact', 'Knowing whether one entrance opened', 'Mounting gap and compatibility with the controller'],
+      ['P1 for a hallway', 'PIR motion, Zigbee 3.0', 'Compatible Zigbee hub and two CR2450 batteries per sensor'],
+      ['P2 for a stair light', 'Motion and light level over Matter with Thread', 'Matter controller, Thread border router and two CR2450 batteries. One device may handle both controller roles.'],
+      ['FP2 for a desk or sofa', 'Radar presence with up to 30 zones', '2.4 GHz Wi-Fi and continuous USB-C power. No Aqara hub required.'],
+    ],
+    sources: [
+      { label: 'Aqara P1 specifications', href: 'https://www.aqara.com/en/product/motion-sensor-p1/specs/' },
+      { label: 'Aqara P2 specifications', href: 'https://www.aqara.com/en/motion-and-light-sensor-p2-specs/' },
+      { label: 'P2 controller requirements', href: 'https://eu.aqara.com/en-eu/products/aqara-motion-and-light-sensor-p2' },
+      { label: 'Aqara FP2 features', href: 'https://www.aqara.com/en/product/presence-sensor-fp2' },
     ],
     faq: [
       { question: 'Can one motion sensor tell whether a room is still occupied?', answer: 'A PIR detects movement. For someone sitting quietly, allow a longer lighting timeout or consider a presence sensor that supports zones for that room.' },
-      { question: 'Can I choose from a 2024 motion-sensor list?', answer: 'Use older lists for model names, then confirm current platform support, firmware, batteries and whether the model still pairs with your controller.' },
+      { question: 'Can I use a P2 with the same Zigbee hub as a P1?', answer: 'A Zigbee connection alone will not pair the P2. Check that your equipment also provides a Matter controller and a Thread border router before budgeting for a new hub.' },
     ],
     incoming: ['/blog/box-domotique-hub-comparatif', SMOKE],
   },
@@ -86,9 +94,11 @@ const UK_SEARCH_INTENTS: Readonly<Record<string, UkSearchIntent>> = {
     incoming: ['/cuisine-connectee/multicuiseurs'],
   },
   [PORTABLE_AC]: {
-    heading: 'Is a portable air conditioner right for your room?',
-    lead: 'Start with a window you can use for the exhaust hose and a workable seal for that window shape. Compare like-for-like cooling capacity, measured noise and power input in the documentation for the exact model. Older round-ups can identify models, but check whether the window kit and local warranty are still available.',
-    detail: { heading: 'Budget for the window kit and electricity', text: 'A sliding-window kit may not suit a hinged sash. Measure the opening, check the instructions for hose bends and length, and confirm whether condensate needs draining in the mode you plan to use.' },
+    jumpLabel: 'Calculate electricity cost',
+    heading: 'Portable air conditioner running costs and window fit',
+    lead: 'The MeacoCool MC Series Pro 9000 CH has a cooling power input of 1,005 W. At 25p per kWh, four hours at that input cost about £1.01. Use the electrical input in watts for your calculation. The 9,000 BTU rating describes cooling capacity.',
+    detail: { heading: 'Compare the full cost of the first summer', text: 'Add the unit price, any extra window seal and the electricity estimate. Check how the window opens and measure the gap for the exhaust kit. A sliding panel may not fit a hinged window. Check the permitted hose length and the drainage requirements in the manual.' },
+    sources: [{ label: 'MeacoCool MC Series Pro 9000 CH specifications', href: 'https://www.meaco.com/products/meacocool-mc-9000btu-portable-air-conditioner-heater-and-dehumidifier' }],
     rows: [
       ['One closed room with a suitable window', 'Hose and seal fit the opening', 'Measure worktop or floor space, power input and drainage clearance'],
       ['Bedroom or home office', 'Noise at a speed that still cools the room', 'Check the noise test method and whether the unit restarts overnight'],
@@ -101,13 +111,15 @@ const UK_SEARCH_INTENTS: Readonly<Record<string, UkSearchIntent>> = {
     incoming: ['/confort-air/ventilateurs', '/confort-air/deshumidificateurs'],
   },
   [SMOKE]: {
-    heading: 'Choose the right alarm for smoke, heat or carbon monoxide',
-    lead: 'Separate the hazards before choosing a model. A smoke alarm detects smoke, a heat alarm responds to rising temperature, and a CO alarm detects carbon monoxide. For a UK home, use the relevant fire service and fitting guidance for your rooms and address.',
-    detail: { heading: 'Check all the alarms as a system', text: 'If you need interlinking, check the exact compatible series and whether battery and mains units can be paired. Check the end-of-life replacement instructions. HSE advises choosing a CO alarm that complies with BS EN 50291 and following the manufacturer’s installation instructions.' },
+    jumpLabel: 'Check alarms by room',
+    heading: 'Which alarms need to sound together?',
+    lead: 'Check your local rules before choosing a model. In Scotland every home needs interlinked smoke and heat alarms. A phone notification alone cannot meet this requirement. In England the rules for landlords depend on the rooms used as living accommodation and the appliances in them.',
+    detail: { heading: 'How to compare quotes for the same home', text: 'List the rooms and the required alarm type in each. Ask which exact models sound together, how they are powered and whether the quote includes installation. Check the replacement date for each unit. A CO alarm needs its own assessment even if you already have smoke alarms.' },
     rows: [
-      ['Smoke alarm', 'Early warning for the relevant circulation or living area', 'Confirm location and interlinking with your local fire service'],
-      ['Heat alarm', 'Kitchen where cooking fumes may set off a smoke alarm', 'Confirm which units can be interlinked and where to position it'],
-      ['Carbon monoxide alarm', 'An additional precaution around relevant fuel-burning equipment', 'Follow the alarm instructions and continue regular appliance safety checks'],
+      ['Scottish living room, hallways and landings', 'Smoke alarm in the most used room and in every hallway and landing', 'Check the interlinked system against Scottish guidance, including the kitchen heat alarm.'],
+      ['Scottish kitchen', 'Heat alarm linked to the smoke alarms', 'Confirm the heat alarm is compatible with the exact smoke alarm series.'],
+      ['Rented home in England', 'For covered tenancies, a smoke alarm on each storey with living accommodation', 'Check the government guidance for exceptions and additional duties.'],
+      ['CO in English rented homes', 'For covered tenancies, a CO alarm in each living accommodation room with a fixed combustion appliance, excluding gas cookers', 'Check placement in the manufacturer’s instructions and keep appliances serviced.'],
     ],
     faq: [
       { question: 'Can a CO alarm replace a smoke alarm?', answer: 'No. Treat smoke and CO as separate hazards. A combined model must be suitable and positioned according to its instructions for both functions.' },
@@ -115,6 +127,8 @@ const UK_SEARCH_INTENTS: Readonly<Record<string, UkSearchIntent>> = {
     ],
     incoming: ['/blog/detecteur-fumee-connecte-comparatif', MOTION],
     sources: [
+      { label: 'Scottish Government guidance for homes', href: 'https://www.gov.scot/publications/fire-and-smoke-alarms-in-scottish-homes/pages/what-each-home-needs/' },
+      { label: 'GOV.UK guidance for landlords in England', href: 'https://www.gov.uk/government/publications/smoke-and-carbon-monoxide-alarms-explanatory-booklet-for-landlords/the-smoke-and-carbon-monoxide-alarm-england-regulations-2015-qa-booklet-for-the-private-rented-sector-landlords-and-tenants' },
       { label: 'London Fire Brigade: smoke and heat alarms', href: 'https://www.london-fire.gov.uk/safety/the-home/smoke-alarms-and-heat-alarms/' },
       { label: 'Health and Safety Executive: CO alarms', href: 'https://www.hse.gov.uk/gas/domestic/faqownerocc.htm' },
     ],
