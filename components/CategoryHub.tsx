@@ -240,7 +240,8 @@ export default async function CategoryHub({
   const localizeOffers = offerLang !== safeLang
   const answerFirst = getAnswerFirstHub(category.slug, offerLang)
   const showChecks = !!searchIntent?.jumpLabel
-  const earlyPicks = safeLang === 'en' && (category.slug === 'fers-centrales-vapeur' || showChecks) && !answerFirst
+  const earlyPicks = (safeLang === 'en' && (category.slug === 'fers-centrales-vapeur' || showChecks) && !answerFirst)
+    || (safeLang === 'pl' && category.slug === 'aspirateurs-robots')
   const hubModifiedIso = answerFirst?.modifiedIso ?? faqModifiedIso
   const modifiedIso = hasSearchUpdate ? editorialModifiedIso(path, safeLang, hubModifiedIso) : hubModifiedIso
   const ui = uiStrings[safeLang]
