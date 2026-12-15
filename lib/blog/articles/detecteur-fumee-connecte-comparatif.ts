@@ -27,7 +27,7 @@ export const article: BlogArticle = {
   ],
   title: {
     fr: 'Détecteur de fumée connecté 2026 : comparatif des 6 meilleurs modèles',
-    en: 'Best Smart Smoke Alarm 2026: 6 Models Compared',
+    en: "Smart smoke alarms compared for UK homes",
     de: 'Bester smarter Rauchmelder 2026: 6 Modelle im Vergleich',
     es: 'Detector de humo inteligente 2026: comparativa de los 6 mejores modelos',
     it: 'Rilevatore di fumo smart 2026: i 6 migliori modelli a confronto',
@@ -39,7 +39,7 @@ export const article: BlogArticle = {
   },
   excerpt: {
     fr: 'Netatmo, X-Sense, Bosch Twinguard, Aqara, Somfy et un détecteur de CO connecté : notre comparatif 2026 des détecteurs de fumée connectés vendus en Europe, norme EN 14604, interconnexion, hub et domotique.',
-    en: 'Netatmo, X-Sense, Bosch Twinguard, Aqara, Somfy and a smart CO alarm: our 2026 comparison of smart smoke alarms sold in Europe, covering EN 14604, interlinking, hubs and smart home compatibility.',
+    en: "Netatmo and X-Sense XS01-WX send phone alerts. Neither links its siren to other units. Compare five smoke alarms and a separate CO alarm.",
     de: 'Netatmo, X-Sense, Bosch Twinguard, Aqara, Somfy und ein smarter CO-Melder: Wir vergleichen die smarten Rauchmelder, die 2026 in Europa erhältlich sind – Norm EN 14604, Vernetzung der Melder, Hub und Smart-Home-Anbindung.',
     es: 'Netatmo, X-Sense, Bosch Twinguard, Aqara, Somfy y un detector de CO conectado: comparamos los detectores de humo inteligentes que se venden en Europa en 2026 según la norma EN 14604, la interconexión, el hub y la domótica.',
     it: 'Netatmo, X-Sense, Bosch Twinguard, Aqara, Somfy e un rilevatore di monossido smart: il nostro confronto 2026 dei rilevatori di fumo smart venduti in Europa, tra norma EN 14604, interconnessione, hub e domotica.',
@@ -139,12 +139,21 @@ export const article: BlogArticle = {
 <h2>Notre verdict</h2>
 <p>Pour la majorité des logements, le <strong>Netatmo Smart Smoke Alarm</strong> est le choix le plus simple : certifié, sans hub, sans pile à changer pendant 10 ans et compatible Apple Maison et Google Home. Le <strong>X-Sense XS01-WX</strong> est l’option économique pour équiper plusieurs pièces. Si vous avez un appareil à combustion, ajoutez le <strong>Netatmo Smart Carbon Monoxide Alarm</strong>. Enfin, si vous êtes déjà équipé Bosch, Aqara ou Somfy, restez dans votre écosystème avec le <strong>Twinguard</strong>, le <strong>détecteur Aqara</strong> ou le <strong>détecteur Somfy Protect</strong>.</p>`,
 
-    en: `<p><strong>For most homes, the best smart smoke alarm in 2026 is the Netatmo Smart Smoke Alarm</strong>: it is EN 14604 certified, still sounds if the internet is down, sends alerts to your phone and needs no hub. If you want an entry-level option, the X-Sense XS01-WX covers the essentials over Wi-Fi, and if you have a boiler, a stove or an open fire, add a smart carbon monoxide alarm such as the Netatmo Smart Carbon Monoxide Alarm.</p>
-<p>This comparison is based on manufacturer specifications, published certifications, independent reviews and verified buyer feedback. It only includes models currently sold in Europe. You can see all our picks on our <a href="/en/securite-maison/detecteurs-fumee-co">smoke and CO alarms</a> page.</p>
+    en: `<h2>Which smart smoke alarms sound together?</h2>
+<p>Check whether a warning in one room must sound throughout your home. Two alarms can share an app and still sound independently. We compared the manufacturers’ documentation for these three models. Follow the <a href="/en/securite-maison/detecteurs-fumee-co#buying-checks">room-by-room alarm guide</a> before selecting a system.</p>
+<table>
+<caption>Interlinking and phone alerts by model</caption>
+<thead><tr><th scope="col">Model and source</th><th scope="col">What happens in another room?</th><th scope="col">Before buying</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://helpcenter.netatmo.com/hc/en-us/articles/360021431671-Is-there-an-interconnection-feature-if-I-have-several-Netatmo-Smart-Smoke-Alarms">Netatmo Smart Smoke Alarm</a></th><td>Other Netatmo units do not sound together.</td><td>Separate units can appear in the same app.</td></tr>
+<tr><th scope="row"><a href="https://www.x-sense.com/products/xs01-wx-wi-fi-smoke-alarm">X-Sense XS01-WX</a></th><td>No alarm-to-alarm interconnection.</td><td>Direct Wi-Fi supports phone alerts. Check the WX suffix.</td></tr>
+<tr><th scope="row"><a href="https://www.aqara.com/en/product/smoke-detector/">Aqara Smoke Detector</a></th><td>Aqara describes grouped detectors sounding together.</td><td>Confirm hub compatibility and local requirements for the complete system.</td></tr>
+</tbody>
+</table>
 
-<h2>Smoke alarms and the law</h2>
-<p>In France, every home has had to have at least one smoke alarm (known there as a DAAF) since 8 March 2015. It must comply with <strong>NF EN 14604</strong> and carry the CE mark; in rented homes, the landlord supplies and fits it, and the tenant keeps it in working order. In England, landlords have had to fit a smoke alarm on every storey used as living accommodation, and a CO alarm in any room with a fixed combustion appliance (gas cookers excepted), since 1 October 2022. Other countries have their own rules.</p>
-<p>Neither set of rules requires a smart model, but a smart alarm adds two things a standard one can’t: an alert on your phone when you’re out, and battery and device status in an app. Carbon monoxide needs a different sensor and a different standard, <strong>EN 50291</strong>: a smoke alarm alone does not protect you from CO.</p>
+<h2>When do UK homes need interlinked alarms?</h2>
+<p>In Scotland, smoke and heat alarms must be interlinked. The <a href="https://www.gov.scot/publications/fire-and-smoke-alarms-in-scottish-homes/pages/what-each-home-needs/">Scottish Government room checklist</a> covers the main living room, halls, landings and kitchen. A set of standalone Wi-Fi smoke alarms would leave that requirement unmet.</p>
+<p>For tenancies covered by the <a href="https://www.gov.uk/government/publications/smoke-and-carbon-monoxide-alarms-explanatory-booklet-for-landlords/the-smoke-and-carbon-monoxide-alarm-england-regulations-2015-qa-booklet-for-the-private-rented-sector-landlords-and-tenants">English landlord guidance</a>, check smoke alarm provision on each storey with living accommodation. Rooms used as living accommodation with a fixed combustion appliance other than a gas cooker also require a carbon monoxide alarm. Check the rules for your location and property type with your local fire service.</p>
 
 <h2>How to choose</h2>
 <ul>
@@ -158,17 +167,17 @@ export const article: BlogArticle = {
 
 <h2>The 6 best smart smoke and CO alarms in 2026</h2>
 
-<h3>1. Netatmo Smart Smoke Alarm: best overall</h3>
-<p>The smart smoke alarm from Netatmo, part of the Legrand group, is still the easiest one to recommend. It uses a photoelectric sensor, an 85 dB siren and a <strong>built-in 10-year battery</strong> that lasts the device’s whole life. It connects over Wi-Fi and Bluetooth, with no hub or subscription, and sends a notification to your phone when it detects smoke.</p>
-<p><strong>Pros</strong>: detection and the siren keep working if your internet goes down; works with Apple Home and Google Home; wireless installation in minutes; certified to EN 14604 and to NF, the French safety mark.</p>
+<h3>1. Netatmo Smart Smoke Alarm for standalone alerts</h3>
+<p>The Netatmo model uses a photoelectric sensor, an 85 dB siren and a <strong>built-in 10-year battery</strong> that lasts the device’s whole life. It connects over Wi-Fi and Bluetooth, with no hub or subscription, and sends a notification to your phone when it detects smoke.</p>
+<p><strong>Pros</strong> The built-in siren works locally. The app can warn you when you are away and connected.</p>
 <p><strong>Cons</strong>: Netatmo alarms are <strong>not interlinked</strong>. Each one sounds on its own, even if they are all in the same app. You get an alert on your phone, but an alarm on the ground floor won’t set off the one upstairs. No CO detection.</p>
-<p><strong>Best for</strong>: flats and bungalows, and Apple or Google users who want a reliable alarm without battery changes.</p>
+<p><strong>Best for</strong> Phone alerts where a standalone smoke alarm is suitable.</p>
 
 <h3>2. X-Sense XS01-WX: best value</h3>
 <p>The XS01-WX is an EN 14604-certified photoelectric smoke alarm with 2.4 GHz Wi-Fi and an 85 dB siren. It is managed in the X-Sense Home Security app, which can handle lots of devices and be shared between several family members’ accounts.</p>
 <p><strong>Pros</strong>: entry-level, no hub needed, alerts on your phone, compact design.</p>
 <p><strong>Cons</strong>: according to the manufacturer, XS01-WX units do not link to each other wirelessly; if your Wi-Fi goes down they still sound, but you won’t get notifications. No native Apple Home support and no CO detection.</p>
-<p><strong>Best for</strong>: covering several rooms on a tight budget while keeping remote alerts.</p>
+<p><strong>Best for</strong> A standalone Wi-Fi alert where interlinking is unnecessary.</p>
 
 <h3>3. Bosch Smart Home Twinguard: best for indoor air monitoring</h3>
 <p>The Twinguard combines a dual optical (Dual-Ray) smoke detector with an <strong>air-quality sensor</strong> that measures temperature, humidity and volatile organic compounds. It can sound a discreet pre-alarm and offers sensitivity settings for each type of room to cut false alarms.</p>
@@ -185,7 +194,7 @@ export const article: BlogArticle = {
 <h3>5. Aqara Smoke Detector: best for a Zigbee home</h3>
 <p>The Aqara Smoke Detector (model SD-S01D) is an EN 14604-compliant Zigbee 3.0 alarm with an 85 dB siren and a battery rated for up to 10 years. It works through a compatible <strong>Aqara hub</strong>, which brings it into Apple Home, Google Home and Alexa, and into Matter via the hub’s bridge function.</p>
 <p><strong>Pros</strong>: works very well in automations (turning lights on, switching ventilation off), can be silenced remotely from the app, low power use.</p>
-<p><strong>Cons</strong>: won’t work without an Aqara hub; no CO detection.</p>
+<p><strong>Cons</strong>: confirm the compatible hub required for smart features; no CO detection.</p>
 <p><strong>Best for</strong>: homes that already have an Aqara hub or a Zigbee set-up.</p>
 
 <h3>6. Somfy Protect Smoke Detector: best with a Somfy alarm</h3>
@@ -200,14 +209,14 @@ export const article: BlogArticle = {
 <h2>Comparison table</h2>
 <table>
 <thead>
-<tr><th>Model</th><th>Detects</th><th>Connectivity</th><th>Hub required</th><th>Interlinked</th><th>Best for</th></tr>
+<tr><th>Model</th><th>Detects</th><th>Connectivity</th><th>Hub required</th><th>Linked warnings to check</th><th>Best for</th></tr>
 </thead>
 <tbody>
-<tr><td>Netatmo Smart Smoke Alarm</td><td>Smoke</td><td>Wi-Fi + Bluetooth</td><td>No</td><td>No</td><td>Most homes</td></tr>
+<tr><td>Netatmo Smart Smoke Alarm</td><td>Smoke</td><td>Wi-Fi + Bluetooth</td><td>No</td><td>No</td><td>Standalone alerts</td></tr>
 <tr><td>X-Sense XS01-WX</td><td>Smoke</td><td>2.4 GHz Wi-Fi</td><td>No</td><td>No</td><td>Tight budgets</td></tr>
 <tr><td>Bosch Smart Home Twinguard</td><td>Smoke + air quality</td><td>Bosch Smart Home</td><td>Yes (Controller)</td><td>Via the Bosch system</td><td>Indoor air monitoring</td></tr>
 <tr><td>Netatmo Smart Carbon Monoxide Alarm</td><td>CO</td><td>Wi-Fi</td><td>No</td><td>No</td><td>Combustion appliances</td></tr>
-<tr><td>Aqara Smoke Detector</td><td>Smoke</td><td>Zigbee 3.0</td><td>Yes (Aqara hub)</td><td>Via automations</td><td>Zigbee / Matter homes</td></tr>
+<tr><td>Aqara Smoke Detector</td><td>Smoke</td><td>Zigbee 3.0</td><td>Yes (Aqara hub)</td><td>Compatible detector groups</td><td>Zigbee / Matter homes</td></tr>
 <tr><td>Somfy Protect Smoke Detector</td><td>Smoke</td><td>868 MHz radio</td><td>Yes (Somfy panel)</td><td>Yes</td><td>Somfy alarm owners</td></tr>
 </tbody>
 </table>
@@ -222,11 +231,11 @@ export const article: BlogArticle = {
 </ul>
 
 <h2>Installation and maintenance</h2>
-<p>Fit at least one smoke alarm in the hallway or landing that serves the bedrooms, ideally one per floor and one per bedroom. Mount it on the ceiling, preferably near the centre of the room and away from walls, air vents and light fittings. Place the CO alarm in the room with the combustion appliance and in bedrooms, following the manufacturer’s instructions.</p>
-<p>Press the test button once a month, vacuum off any dust with your vacuum cleaner on its lowest setting and replace the batteries as soon as the low-battery warning appears. Smoke alarms generally need replacing after 10 years, so make a note of when you fitted yours. For more, see our <a href="/en/blog/guide-securite-maison-connectee-2026">smart home security guide</a>.</p>
+<p>Check the instructions for the exact alarm and the advice of your local fire service. Include the power supply, alarm locations, replacement date and regular checks in your plan. Ask a qualified installer to confirm compatibility before changing an existing system.</p>
+<p>The <a href="https://www.london-fire.gov.uk/safety/the-home/smoke-alarms-and-heat-alarms/">London Fire Brigade guide</a> explains smoke and heat alarms. For CO alarms, see the <a href="https://www.hse.gov.uk/gas/domestic/faqownerocc.htm">Health and Safety Executive guidance</a>.</p>
 
 <h2>Our verdict</h2>
-<p>For most homes, the <strong>Netatmo Smart Smoke Alarm</strong> is the simplest choice: certified, no hub, no battery change for 10 years and compatible with Apple Home and Google Home. The <strong>X-Sense XS01-WX</strong> is the budget option for covering several rooms. If you have a combustion appliance, add the <strong>Netatmo Smart Carbon Monoxide Alarm</strong>. Finally, if you already use Bosch, Aqara or Somfy, stick with your existing system: the <strong>Twinguard</strong>, the <strong>Aqara detector</strong> or the <strong>Somfy Protect detector</strong>.</p>`,
+<p>For a standalone phone alert, compare the Netatmo Smart Smoke Alarm with the X-Sense XS01-WX. If the alarms must sound together, ask for a documented compatible system that covers the necessary rooms and alarm types. Check CO protection separately.</p>`,
 
     de: `<p><strong>Der beste smarte Rauchmelder 2026 für die meisten Haushalte ist der Netatmo Smart Smoke Alarm</strong>: Er ist nach EN 14604 zertifiziert, alarmiert auch ohne Internet, benachrichtigt Ihr Smartphone und braucht keinen Hub. Wer ein Einstiegsmodell sucht, bekommt mit dem X-Sense XS01-WX das Wichtigste per WLAN. Und wer eine Gastherme, einen Ofen oder einen Kamin hat, sollte zusätzlich einen smarten CO-Melder wie den Netatmo Smart Carbon Monoxide Alarm anbringen.</p>
 <p>Dieser Vergleich stützt sich auf Herstellerangaben, veröffentlichte Zertifizierungen, unabhängige Testberichte und verifizierte Käuferbewertungen. Berücksichtigt werden nur Modelle, die aktuell in Europa erhältlich sind. Alle Modelle finden Sie in unserer Übersicht <a href="/de/securite-maison/detecteurs-fumee-co">Rauch- und CO-Melder</a>.</p>
@@ -952,7 +961,7 @@ export const article: BlogArticle = {
       },
       answer: {
         fr: 'Oui, à condition qu’il soit certifié NF EN 14604 et porte le marquage CE, comme tous les détecteurs de fumée de ce comparatif. La connexion est un plus, pas une exigence : c’est la certification qui compte.',
-        en: 'Yes, as long as it is certified to EN 14604 and carries the CE mark, as every smoke alarm in this comparison does. Being smart is a bonus, not a requirement: certification is what counts.',
+        en: "Smart features alone cannot establish compliance. Check the relevant standards, power supply, room coverage and interlinking for your property. In Scotland, for example, the smoke and heat alarms must be interlinked. Ask your local fire service if in doubt.",
         de: 'Ja, sofern er nach DIN EN 14604 zertifiziert ist und das CE-Kennzeichen trägt, wie alle Rauchmelder in diesem Vergleich. Die App-Anbindung ist ein Zusatz, keine Pflicht: Entscheidend ist die Zertifizierung.',
         es: 'Sí, siempre que tenga la certificación EN 14604 y el marcado CE, como todos los detectores de humo de esta comparativa. La conectividad es un extra, no un requisito: lo que cuenta es la certificación.',
         it: 'Sì, purché sia certificato EN 14604, come tutti i rilevatori di fumo di questo confronto. La connettività è un vantaggio in più, non un requisito: quello che conta è la certificazione.',
@@ -1082,7 +1091,7 @@ export const article: BlogArticle = {
       },
       answer: {
         fr: 'Oui pour l’essentiel : la détection et la sirène sont autonomes sur tous les modèles certifiés EN 14604. En revanche, sans internet, vous ne recevez plus les notifications sur votre smartphone.',
-        en: 'Yes, for the parts that matter: detection and the siren work independently on every EN 14604-certified model. Without the internet, though, you won\'t get notifications on your phone.',
+        en: "Check the manual for the exact model. A local siren, linked alarms and remote notifications may have different dependencies. Verify how each works during an outage before relying on the system.",
         de: 'Ja, das Wichtigste schon: Erkennung und Sirene funktionieren bei allen nach EN 14604 zertifizierten Modellen unabhängig vom Internet. Ohne Internet erhalten Sie allerdings keine Benachrichtigungen mehr aufs Smartphone.',
         es: 'Sí en lo esencial: la detección y la sirena funcionan de forma autónoma en todos los modelos certificados EN 14604. Sin internet, eso sí, dejas de recibir notificaciones en el móvil.',
         it: 'Sì, per le funzioni essenziali: rilevamento e sirena funzionano in autonomia su tutti i modelli certificati EN 14604. Senza internet, però, non ricevi più le notifiche sullo smartphone.',
