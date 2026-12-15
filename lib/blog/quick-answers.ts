@@ -6885,8 +6885,8 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best overall"
         },
         "why": {
-          "fr": "À 20 °C et 60 % d’humidité, Meaco indique 8,5 L par jour et 207 W. Bac de 4,8 L et commande Wi-Fi.",
-          "en": "Meaco lists 8.5 litres per day at 20°C and 60% humidity, using 207 W. Includes a 4.8 L tank and Wi-Fi.",
+          "fr": "Bac de 4,8 L et commande Wi-Fi. Pour le linge, comparez le débit à la température de la pièce.",
+          "en": "A 4.8 L tank and Wi-Fi control. For laundry, check the extraction rate at your room temperature.",
           "de": "20 L pro Tag, 4,8-L-Tank, HEPA-Filter, WLAN mit Alexa und Google Home sowie der Ruf, sparsam und leise zu sein.",
           "es": "20 L al día, depósito de 4,8 L, filtro HEPA, wifi con Alexa y Google Home, y fama de bajo consumo y funcionamiento silencioso.",
           "it": "20 L al giorno, serbatoio da 4,8 L, filtro HEPA, Wi-Fi con Alexa e Google Home e fama di bassi consumi e silenziosità.",
@@ -6939,8 +6939,8 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best for bedrooms"
         },
         "why": {
-          "fr": "13 L par jour à 30 °C et 80 % d’humidité. Mode nuit et réglages dans Xiaomi Home.",
-          "en": "Rated at 13 litres a day at 30°C and 80% humidity. Sleep mode and Xiaomi Home app control.",
+          "fr": "Mode nuit et réglages dans Xiaomi Home. Le débit annoncé de 13 L par jour correspond à une pièce chaude et très humide.",
+          "en": "Sleep mode and Xiaomi Home app control. The 13-litre daily rating assumes a hot, very humid room.",
           "de": "Kleines 13-L-Gerät mit leisem Schlafmodus und Steuerung per Xiaomi-Home-App, ideal für Schlafzimmer oder Bad.",
           "es": "Modelo pequeño de 13 L al día con modo noche silencioso y control desde la app Xiaomi Home, ideal para dormitorio o baño.",
           "it": "Modello compatto da 13 L al giorno con modalità notte silenziosa e controllo dall’app Xiaomi Home, ideale per la camera da letto o il bagno.",

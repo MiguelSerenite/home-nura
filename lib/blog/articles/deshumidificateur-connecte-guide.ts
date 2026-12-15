@@ -134,7 +134,7 @@ export const article: BlogArticle = {
 <p><strong>Pour qui</strong> : espaces non chauffés en hiver.</p>
 
 <h2>Tableau comparatif</h2>
-<table>
+<table data-hub-comparison>
 <thead>
 <tr><th>Modèle</th><th>Technologie</th><th>Capacité annoncée</th><th>Bac</th><th>Connectivité</th><th>Idéal pour</th></tr>
 </thead>
@@ -256,7 +256,7 @@ export const article: BlogArticle = {
 <p><strong>Best for</strong>: spaces that are unheated in winter.</p>
 
 <h2>Comparison table</h2>
-<table>
+<table data-hub-comparison>
 <thead>
 <tr><th>Model</th><th>Technology</th><th>Rated capacity</th><th>Tank</th><th>Connectivity</th><th>Best for</th></tr>
 </thead>

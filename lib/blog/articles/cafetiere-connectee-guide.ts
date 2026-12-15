@@ -124,7 +124,7 @@ export const article: BlogArticle = {
 <p><strong>Pour qui :</strong> les amateurs exigeants qui privilégient la qualité en tasse et la durabilité, et qui veulent pouvoir ajouter la connexion plus tard.</p>
 
 <h2>Tableau comparatif</h2>
-<table>
+<table data-hub-comparison>
 <thead>
 <tr><th>Modèle</th><th>Boissons</th><th>Système lait</th><th>Connectivité</th><th>Idéal pour</th></tr>
 </thead>
@@ -233,7 +233,7 @@ export const article: BlogArticle = {
 <p><strong>Best for:</strong> discerning coffee lovers who put taste and durability first, and want the option of adding connectivity later.</p>
 
 <h2>Comparison table</h2>
-<table>
+<table data-hub-comparison>
 <thead>
 <tr><th>Model</th><th>Drinks</th><th>Milk system</th><th>Connectivity</th><th>Best for</th></tr>
 </thead>
