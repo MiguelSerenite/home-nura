@@ -26,7 +26,7 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: "Sonnette Vidéo Sans Abonnement 2026 : les 5 Meilleures avec Stockage Local",
+    fr: "Sonnette vidéo sans abonnement et stockage local",
     en: "Best Video Doorbell With No Subscription 2026: Top 5 With Local Storage",
     de: "Video-Türklingel ohne Abo 2026: Die 5 besten Modelle mit lokalem Speicher",
     es: "Timbre con cámara sin suscripción 2026: los 5 mejores con grabación local",
@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: "Best Video Doorbell Without Subscription 2026: Top 5 with Local Storage",
   },
   excerpt: {
-    fr: "Les 5 meilleures sonnettes vidéo sans abonnement en 2026 : Eufy Video Doorbell E340, TP-Link Tapo D235, Aqara Video Doorbell G4, Reolink Video Doorbell WiFi et Reolink Battery Doorbell. Stockage local, batterie ou filaire, détection et vie privée comparés.",
+    fr: "L’Eufy E340 dispose de 8 Go intégrés. Pour la Tapo D235 et l’Aqara G4, prévoyez une carte microSD pour le stockage local.",
     en: "The 5 best video doorbells with no subscription in 2026: Eufy Video Doorbell E340, TP-Link Tapo D235, Aqara Video Doorbell G4, Reolink Video Doorbell WiFi and Reolink Battery Doorbell. Local storage, battery or wired power, detection and privacy compared.",
     de: "Die 5 besten Video-Türklingeln ohne Abo 2026: Eufy Video Doorbell E340, TP-Link Tapo D235, Aqara Video Doorbell G4, Reolink Video Doorbell WiFi und Reolink Battery Doorbell. Lokaler Speicher, Akku oder Kabel, Erkennung und Datenschutz im Vergleich.",
     es: "Los 5 mejores timbres con cámara sin suscripción de 2026: Eufy Video Doorbell E340, TP-Link Tapo D235, Aqara Video Doorbell G4, Reolink Video Doorbell WiFi y Reolink Battery Doorbell. Comparamos almacenamiento local, batería o cable, detección y privacidad.",
@@ -50,9 +50,19 @@ export const article: BlogArticle = {
     ca: "The 5 best video doorbells without a subscription in 2026: Eufy Video Doorbell E340, TP-Link Tapo D235, Aqara Video Doorbell G4, Reolink Video Doorbell WiFi and Reolink Battery Doorbell. Local storage, battery or wired power, detection and privacy compared.",
   },
   content: {
-    fr: `<p><strong>La meilleure sonnette vidéo sans abonnement en 2026 est l'Eufy Video Doorbell E340 : double caméra (visiteur et colis au sol), 8 Go de stockage intégré et fonctionnement sur batterie ou sur le câblage existant, sans aucun frais mensuel. Pour un budget plus serré, la TP-Link Tapo D235 offre une image 2K de 5 mégapixels, un enregistrement sur carte microSD et un carillon fourni.</strong></p>
-<p>Ce comparatif s'appuie sur les fiches techniques des fabricants, sur des essais publiés par la presse spécialisée et sur les retours d'acheteurs vérifiés. Toutes les sonnettes retenues enregistrent localement : les vidéos restent chez vous, sur une mémoire intégrée, une carte microSD ou un enregistreur. Les offres cloud des fabricants existent, mais elles restent facultatives.</p>
-<p>Pour voir l'ensemble des modèles disponibles, consultez notre <a href="/fr/securite-maison/sonnettes-video">sélection de sonnettes vidéo</a>.</p>
+    fr: `<h2>Que peut-on enregistrer sans abonnement ?</h2>
+<p>Eufy calcule ses 90 jours avec 30 clips de 20 secondes par jour. Cela représente 10 minutes par jour, soit 15 heures de vidéo en trois mois. Une entrée plus fréquentée peut remplir la mémoire plus vite.</p>
+<table>
+<caption>Stockage local et achats à prévoir</caption>
+<thead><tr><th scope="col">Sonnette et source</th><th scope="col">Stockage</th><th scope="col">Point à vérifier</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.eufy.com/eu-fr/products/t8214311">Eufy E340</a></th><td>8 Go intégrés</td><td>Pour enregistrer des clips, aucune carte supplémentaire à acheter.</td></tr>
+<tr><th scope="row"><a href="https://www.tp-link.com/fr/smart-home/smart-doorbell/tapo-d235/">Tapo D235</a></th><td>microSD jusqu’à 512 Go</td><td>Carte vendue séparément. TP-Link réserve l’enregistrement continu au mode filaire.</td></tr>
+<tr><th scope="row"><a href="https://www.aqara.com/us/product/smart-video-doorbell-g4/specs/">Aqara G4</a></th><td>microSD jusqu’à 512 Go</td><td>La carte se place dans le carillon intérieur. Vérifiez le contenu du coffret.</td></tr>
+</tbody>
+</table>
+<p>Pour conserver quelques passages quotidiens, comparez le coût du coffret et de la carte. Pour un historique continu, vérifiez le mode d’alimentation prévu par le fabricant et la durée de conservation souhaitée.</p>
+<p>Voir aussi · <a href="/fr/securite-maison/sonnettes-video">sélection de sonnettes vidéo</a></p>
 
 <h2>Pourquoi choisir une sonnette vidéo sans abonnement ?</h2>
 <p>Sur de nombreuses sonnettes connectées, l'achat de l'appareil ne suffit pas. Sans abonnement, une sonnette Ring permet de voir le direct, de recevoir les notifications et de parler au visiteur, mais elle n'enregistre aucune vidéo : impossible de revoir le passage d'un livreur en votre absence. La Google Nest Doorbell (batterie) conserve gratuitement 3 heures d'historique d'événements ; au-delà, il faut souscrire Nest Aware. Sur plusieurs années, ces frais finissent par dépasser le prix de la sonnette.</p>

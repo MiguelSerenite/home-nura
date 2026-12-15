@@ -26,8 +26,8 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Déshumidificateur connecté 2026 : guide complet pour bien choisir',
-    en: 'Dehumidifier Buying Guide 2026: Smart and Wi-Fi Models',
+    fr: "Déshumidificateur connecté pour le linge",
+    en: "Dehumidifiers for drying clothes indoors",
     de: 'Luftentfeuchter mit App 2026: Der große Kaufratgeber',
     es: 'Deshumidificador con wifi 2026: guía completa para elegir bien',
     it: 'Deumidificatore smart 2026: guida completa per scegliere bene',
@@ -38,8 +38,8 @@ export const article: BlogArticle = {
     ca: 'Best Smart Dehumidifier 2026: The Complete Buying Guide',
   },
   excerpt: {
-    fr: 'Quand faut-il un déshumidificateur connecté, comment choisir la capacité, compresseur ou dessiccant, et quels modèles Wi-Fi retenir en 2026 : Meaco, Comfee, Xiaomi, De’Longhi, Inventor.',
-    en: 'When you need a dehumidifier, how to choose the right capacity, compressor or desiccant, and the Wi-Fi models that stand out in 2026: Meaco, Comfee, Xiaomi, De’Longhi and Inventor.',
+    fr: "À 20 °C et 60 % d’humidité, Meaco annonce 8,5 L par jour pour son Arete Two 20L. La température change le résultat.",
+    en: "At 20°C and 60% humidity, the Meaco Arete Two 20L extracts 8.5 litres a day. Four hours at 207 W cost about 21p at 25p/kWh.",
     de: 'Wann sich ein smarter Luftentfeuchter lohnt, welche Entfeuchtungsleistung Sie brauchen, ob Kompressor oder Adsorption und welche WLAN-Modelle 2026 überzeugen: Meaco, Comfee, Xiaomi, De’Longhi und Inventor.',
     es: 'Cuándo necesitas un deshumidificador, qué capacidad elegir, si de compresor o desecante, y qué modelos con wifi destacan en 2026: Meaco, Comfee, Xiaomi, De’Longhi e Inventor.',
     it: 'Quando serve un deumidificatore smart, quanti litri scegliere, a compressore o a essiccante, e quali modelli Wi-Fi spiccano nel 2026: Meaco, Comfee, Xiaomi, De’Longhi e Inventor.',
@@ -50,8 +50,19 @@ export const article: BlogArticle = {
     ca: 'When you need a smart dehumidifier, how to size it, compressor or desiccant, and which Wi-Fi models stand out in 2026: Meaco, Comfee, Xiaomi, De’Longhi and Inventor.',
   },
   content: {
-    fr: `<p><strong>Un déshumidificateur connecté devient utile dès que l’humidité de votre logement dépasse régulièrement 60 %</strong> : il ramène l’air vers 45-55 %, s’arrête seul une fois la cible atteinte et vous prévient sur votre téléphone quand le bac est plein. Pour la plupart des logements, notre choix est le Meaco Arete Two 20L ; le Comfee MDDF-16DEN7-WF est l’option d’entrée de gamme la plus raisonnable, et le Xiaomi Smart Dehumidifier Lite convient bien à une chambre ou une petite pièce.</p>
-<p>Ce guide s’appuie sur les fiches techniques des fabricants, des avis indépendants et les retours d’acheteurs vérifiés ; il ne retient que des modèles vendus en Europe. Retrouvez toute la sélection sur notre page <a href="/fr/confort-air/deshumidificateurs">déshumidificateurs connectés</a>.</p>
+    fr: `<h2>Combien d’eau retire un modèle de 20 litres par jour ?</h2>
+<p>Meaco donne trois résultats pour son Arete Two 20L à 60 % d’humidité relative. Il retire 3,35 L par jour à 10 °C, 8,50 L à 20 °C et 13,90 L à 30 °C. La capacité du réservoir reste de 4,8 L. Dans une pièce fraîche, regardez la ligne du tableau la plus proche de votre température.</p>
+<table>
+<caption>Débits annoncés et conditions de mesure</caption>
+<thead><tr><th scope="col">Modèle et fiche</th><th scope="col">Conditions</th><th scope="col">Eau extraite par jour</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.meaco.com/products/meacodry-arete-two-20l-dual-dehumidifier-hepa-air-purifier">Meaco Arete Two 20L</a></th><td>20 °C et 60 %</td><td>8,50 L à 207 W. À 30 °C et 80 %, le fabricant indique 20,45 L.</td></tr>
+<tr><th scope="row"><a href="https://www.mi.com/fr/product/xiaomi-smart-dehumidifier-lite/specs/">Xiaomi Smart Dehumidifier Lite</a></th><td>30 °C et 80 %</td><td>13 L. À 27 °C et 60 %, la fiche donne 0,29 kg par heure.</td></tr>
+<tr><th scope="row"><a href="https://www.meaco.com/products/meaco-dd8l-zambezi-dehumidifier">Meaco DD8L Zambezi</a></th><td>20 °C et 60 %</td><td>3,9 L en vitesse 1, 8 L en vitesse 2 et 8,3 L en vitesse 3.</td></tr>
+</tbody>
+</table>
+<p>Pour estimer le coût de quatre heures à puissance constante, multipliez 0,207 kW par 4 h, soit 0,828 kWh. Multipliez ce résultat par votre prix du kWh. Les arrêts automatiques modifient la consommation réelle.</p>
+<p>Voir aussi · <a href="/fr/confort-air/deshumidificateurs">déshumidificateurs connectés</a></p>
 
 <h2>Quand avez-vous besoin d’un déshumidificateur ?</h2>
 <p>L’humidité relative idéale d’un logement se situe en général entre 40 et 60 %. Au-delà de 60 % de façon durable, les acariens se multiplient et les moisissures trouvent un terrain favorable, surtout sur les murs froids. L’Organisation mondiale de la santé considère l’humidité et les moisissures intérieures comme un facteur de risque pour les voies respiratoires, notamment chez les personnes asthmatiques ou allergiques.</p>
@@ -128,12 +139,12 @@ export const article: BlogArticle = {
 <tr><th>Modèle</th><th>Technologie</th><th>Capacité annoncée</th><th>Bac</th><th>Connectivité</th><th>Idéal pour</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Meaco Arete Two 20L</strong></td><td>Compresseur</td><td>20 L/jour</td><td>4,8 L</td><td>Wi-Fi, Alexa, Google Home</td><td>Appartement, maison, linge</td></tr>
+<tr><td><strong>Meaco Arete Two 20L</strong></td><td>Compresseur</td><td>8,5 L/jour à 20 °C et 60 %</td><td>4,8 L</td><td>Wi-Fi, Alexa, Google Home</td><td>Appartement, maison, linge</td></tr>
 <tr><td><strong>Comfee MDDF-16DEN7-WF</strong></td><td>Compresseur</td><td>16 L/jour</td><td>3 L</td><td>Wi-Fi, Alexa</td><td>Studio, pièce humide</td></tr>
-<tr><td><strong>Xiaomi Smart Dehumidifier Lite</strong></td><td>Compresseur</td><td>13 L/jour</td><td>3 L</td><td>Wi-Fi (Xiaomi Home)</td><td>Chambre, salle de bain</td></tr>
+<tr><td><strong>Xiaomi Smart Dehumidifier Lite</strong></td><td>Compresseur</td><td>13 L/jour à 30 °C et 80 %</td><td>3 L</td><td>Wi-Fi (Xiaomi Home)</td><td>Chambre, salle de bain</td></tr>
 <tr><td><strong>De’Longhi Tasciugo AriaDry Multi DDSX220WF</strong></td><td>Compresseur</td><td>Environ 20 L/jour</td><td>5 L</td><td>Wi-Fi</td><td>Humidité et filtration</td></tr>
 <tr><td><strong>Inventor EVA II PRO WiFi 20L</strong></td><td>Compresseur</td><td>20 L/jour</td><td>3 L</td><td>Wi-Fi (INVmate II)</td><td>Appartement humide</td></tr>
-<tr><td><strong>Meaco DD8L Zambezi</strong></td><td>Dessiccant</td><td>8 L/jour</td><td>3 L</td><td>Aucune</td><td>Garage, cave, bateau</td></tr>
+<tr><td><strong>Meaco DD8L Zambezi</strong></td><td>Dessiccant</td><td>8 L/jour en vitesse 2 à 20 °C et 60 %</td><td>3 L</td><td>Aucune</td><td>Garage, cave, bateau</td></tr>
 </tbody>
 </table>
 
@@ -161,8 +172,19 @@ export const article: BlogArticle = {
 <p><strong>Pour une chambre :</strong> le <strong>Xiaomi Smart Dehumidifier Lite</strong>, petit et doté d’un mode nuit discret.</p>
 <p>Pour un garage ou une cave non chauffés, préférez un dessiccant comme le <strong>Meaco DD8L Zambezi</strong>.</p>`,
 
-    en: `<p><strong>A smart dehumidifier earns its keep once the humidity in your home regularly goes above 60%</strong>: it brings the air back down to around 45 to 55%, switches itself off once it reaches the target and sends an alert to your phone when the tank is full. For most homes, our pick is the Meaco Arete Two 20L; the Comfee MDDF-16DEN7-WF is the most sensible entry-level option, and the Xiaomi Smart Dehumidifier Lite is a good fit for a bedroom or small room.</p>
-<p>This guide is based on manufacturer specifications, independent reviews and verified buyer feedback, and only covers models sold in Europe. You can see all our picks on our <a href="/en/confort-air/deshumidificateurs">dehumidifiers</a> page.</p>
+    en: `<h2>What does it cost to dry laundry with a dehumidifier?</h2>
+<p>At a steady 207 W for four hours, the Meaco Arete Two 20L uses 0.828 kWh. At an example rate of 25p per kWh, that costs 20.7p. The compressor can cycle on and off, so use a measured reading for your own laundry routine.</p>
+<table>
+<caption>Manufacturer extraction rates at the stated temperature and humidity</caption>
+<thead><tr><th scope="col">Model and source</th><th scope="col">Test conditions</th><th scope="col">Water collected per day</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.meaco.com/products/meacodry-arete-two-20l-dual-dehumidifier-hepa-air-purifier">Meaco Arete Two 20L</a></th><td>20°C and 60% RH</td><td>8.50 litres at 207 W. At 10°C and the same humidity this drops to 3.35 litres.</td></tr>
+<tr><th scope="row"><a href="https://www.mi.com/uk/product/xiaomi-smart-dehumidifier-lite/specs/">Xiaomi Smart Dehumidifier Lite</a></th><td>30°C and 80% RH</td><td>13 litres. At 27°C and 60% RH Xiaomi reports 0.29 kg per hour.</td></tr>
+<tr><th scope="row"><a href="https://www.meaco.com/products/meaco-dd8l-zambezi-dehumidifier">Meaco DD8L Zambezi</a></th><td>20°C and 60% RH</td><td>3.9 litres on fan speed 1, 8 litres on speed 2 and 8.3 litres on speed 3.</td></tr>
+</tbody>
+</table>
+<p>For a like-for-like comparison, use matching temperature and relative humidity (RH). The Arete Two reaches 20.45 litres at 30°C and 80% RH. Its 4.8-litre tank is a separate figure. Daily capacity alone cannot predict when a load will be dry.</p>
+<p>Related guides · <a href="/en/confort-air/deshumidificateurs">dehumidifiers</a></p>
 
 <h2>When do you need a dehumidifier?</h2>
 <p>The ideal relative humidity indoors is usually between 40 and 60%. If it stays above 60%, dust mites multiply and mould takes hold, especially on cold walls. The World Health Organization regards indoor damp and mould as a risk factor for respiratory health, particularly for people with asthma or allergies.</p>
@@ -239,12 +261,12 @@ export const article: BlogArticle = {
 <tr><th>Model</th><th>Technology</th><th>Rated capacity</th><th>Tank</th><th>Connectivity</th><th>Best for</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Meaco Arete Two 20L</strong></td><td>Compressor</td><td>20 L/day</td><td>4.8 L</td><td>Wi-Fi, Alexa, Google Home</td><td>Flat, house, laundry</td></tr>
+<tr><td><strong>Meaco Arete Two 20L</strong></td><td>Compressor</td><td>8.5 L/day at 20°C and 60% RH</td><td>4.8 L</td><td>Wi-Fi, Alexa, Google Home</td><td>Flat, house, laundry</td></tr>
 <tr><td><strong>Comfee MDDF-16DEN7-WF</strong></td><td>Compressor</td><td>16 L/day</td><td>3 L</td><td>Wi-Fi, Alexa</td><td>Studio, damp room</td></tr>
-<tr><td><strong>Xiaomi Smart Dehumidifier Lite</strong></td><td>Compressor</td><td>13 L/day</td><td>3 L</td><td>Wi-Fi (Xiaomi Home)</td><td>Bedroom, bathroom</td></tr>
+<tr><td><strong>Xiaomi Smart Dehumidifier Lite</strong></td><td>Compressor</td><td>13 L/day at 30°C and 80% RH</td><td>3 L</td><td>Wi-Fi (Xiaomi Home)</td><td>Bedroom, bathroom</td></tr>
 <tr><td><strong>De’Longhi Tasciugo AriaDry Multi DDSX220WF</strong></td><td>Compressor</td><td>About 20 L/day</td><td>5 L</td><td>Wi-Fi</td><td>Damp and filtration</td></tr>
 <tr><td><strong>Inventor EVA II PRO WiFi 20L</strong></td><td>Compressor</td><td>20 L/day</td><td>3 L</td><td>Wi-Fi (INVmate II)</td><td>Damp flat</td></tr>
-<tr><td><strong>Meaco DD8L Zambezi</strong></td><td>Desiccant</td><td>8 L/day</td><td>3 L</td><td>None</td><td>Garage, cellar, boat</td></tr>
+<tr><td><strong>Meaco DD8L Zambezi</strong></td><td>Desiccant</td><td>8 L/day on speed 2 at 20°C and 60% RH</td><td>3 L</td><td>None</td><td>Garage, cellar, boat</td></tr>
 </tbody>
 </table>
 

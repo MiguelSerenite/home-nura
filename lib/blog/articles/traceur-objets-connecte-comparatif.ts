@@ -26,7 +26,7 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Meilleur Traceur d’Objets 2026 : AirTag, SmartTag2, Chipolo et Alternatives',
+    fr: "Quel traceur Bluetooth pour vos clés sur Android ?",
     en: 'Best Bluetooth Tracker 2026: AirTag, SmartTag2, Chipolo and Alternatives',
     de: 'Bester Bluetooth-Tracker 2026: AirTag, SmartTag2, Chipolo und Alternativen',
     es: 'Mejor localizador bluetooth 2026: AirTag, SmartTag2, Chipolo y alternativas',
@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: 'Best Item Tracker 2026: AirTag, SmartTag2, Chipolo and Alternatives',
   },
   excerpt: {
-    fr: 'Clés, sac, valise ou portefeuille : quel traceur choisir en 2026 ? Comparatif de l’AirTag 2e génération, du Galaxy SmartTag2, du Chipolo POP, du Pebblebee Clip Universal, de l’Ugreen FineTrack Duo et du Tile Pro, selon votre smartphone.',
+    fr: "Un SmartTag2 demande un appareil Galaxy compatible. Sur un autre Android, vérifiez la prise en charge de Google Find Hub par le Chipolo POP.",
     en: 'Keys, bag, suitcase or wallet: which tracker should you choose in 2026? We compare the AirTag (2nd generation), Galaxy SmartTag2, Chipolo POP, Pebblebee Clip Universal, Ugreen FineTrack Duo and Tile Pro, depending on which phone you have.',
     de: 'Schlüssel, Tasche, Koffer oder Geldbörse: Welcher Tracker passt 2026? Vergleich von AirTag (2. Generation), Galaxy SmartTag2, Chipolo POP, Pebblebee Clip Universal, Ugreen FineTrack Duo und Tile Pro – passend zu Ihrem Smartphone.',
     es: 'Llaves, bolso, maleta o cartera: ¿qué localizador elegir en 2026? Comparamos el AirTag (2.ª generación), el Galaxy SmartTag2, el Chipolo POP, el Pebblebee Clip Universal, el Ugreen FineTrack Duo y el Tile Pro según el móvil que tengas.',
@@ -50,8 +50,19 @@ export const article: BlogArticle = {
     ca: 'Keys, bag, suitcase or wallet: which tracker should you choose in 2026? A comparison of the AirTag (2nd generation), Galaxy SmartTag2, Chipolo POP, Pebblebee Clip Universal, Ugreen FineTrack Duo and Tile Pro, by smartphone ecosystem.',
   },
   content: {
-    fr: `<p>Le meilleur traceur d’objets en 2026 dépend d’abord de votre téléphone : avec un iPhone, l’<strong>Apple AirTag (2e génération)</strong> reste le choix le plus complet, tandis qu’avec un Android, le <strong>Chipolo POP</strong> ou l’<strong>Ugreen FineTrack Duo</strong> exploitent le réseau Google Localiser (Find Hub). Les possesseurs d’un smartphone Samsung Galaxy ont, eux, intérêt à regarder le <strong>Galaxy SmartTag2</strong>, conçu pour SmartThings Find.</p>
-<p>Ce comparatif s’appuie sur les fiches techniques des fabricants, les analyses de la presse spécialisée et les avis d’acheteurs vérifiés. Il couvre les clés, les sacs, les valises et les portefeuilles, avec un point sur les alertes anti-pistage, désormais communes à iOS et Android. Pour l’ensemble de la gamme, consultez notre rayon <a href="/fr/securite-maison/trackers-objets">traceurs d’objets</a>.</p>
+    fr: `<h2>Peut-on utiliser un AirTag avec un téléphone Android ?</h2>
+<p>Pour configurer un AirTag de deuxième génération, Apple demande un iPhone ou un iPad compatible. Si vous utilisez Android, identifiez le téléphone qui servira à enregistrer le traceur avant de comparer la portée annoncée.</p>
+<table>
+<caption>Téléphone nécessaire pour enregistrer son propre traceur</caption>
+<thead><tr><th scope="col">Traceur et source</th><th scope="col">Configuration</th><th scope="col">À vérifier</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://chipolo.net/en-us/products/chipolo-pop">Chipolo POP</a></th><td>Google Find Hub ou Apple Localiser</td><td>Un seul réseau à la fois. Sur Android, vérifiez la présence des services Google Play.</td></tr>
+<tr><th scope="row"><a href="https://www.samsung.com/fr/mobile-accessories/galaxy-smarttag2-black-ei-t5600bbegeu/">Samsung SmartTag2</a></th><td>SmartThings sur Galaxy</td><td>Samsung indique Android 9 ou ultérieur et au moins 3 Go de mémoire vive sur un appareil Galaxy compatible.</td></tr>
+<tr><th scope="row"><a href="https://support.apple.com/fr-fr/101602">AirTag 2</a></th><td>Apple Localiser</td><td>L’ajout de la deuxième génération nécessite iOS ou iPadOS 26.2.1 ou ultérieur.</td></tr>
+</tbody>
+</table>
+<p>Si vous partagez un trousseau entre un iPhone et un Android, vérifiez les options de partage dans l’application choisie. La mention « compatible Apple et Google » ne garantit pas que les deux téléphones verront le même objet simultanément.</p>
+<p>Voir aussi · <a href="/fr/securite-maison/trackers-objets">traceurs d’objets</a></p>
 
 <h2>Comment fonctionne un traceur d’objets ?</h2>
 <p>Un traceur Bluetooth n’a ni GPS ni carte SIM. Il émet un signal que capte votre téléphone à quelques dizaines de mètres. Au-delà, il compte sur un <strong>réseau participatif</strong> : n’importe quel smartphone compatible qui passe à proximité relève anonymement sa position et la transmet de façon chiffrée à son propriétaire. Plus le réseau compte d’appareils, plus la localisation est fréquente.</p>
