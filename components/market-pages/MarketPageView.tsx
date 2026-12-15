@@ -44,7 +44,9 @@ interface MarketPageViewProps {
  * buy button there) → FAQ (FAQPage) → sources → related pages.
  */
 export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers, regional }: MarketPageViewProps) {
-  const featured = !regional && EARLY_MARKET_PICKS.has('/' + page.locale + page.path) ? page.picks[0] : undefined
+  const thermomixDuel = page.locale === 'de' && page.slug === 'thermomix-oder-monsieur-cuisine'
+  const featured = thermomixDuel ? page.picks.find((pick) => pick.asin)
+    : !regional && EARLY_MARKET_PICKS.has('/' + page.locale + page.path) ? page.picks[0] : undefined
   const name = featured ? pickName(featured) : ''
   const offer = featured ? amazonOffers?.get(pickId(featured)) : undefined
   const href = featured ? offer?.href ?? marketPickUrl(featured, page.locale) : ''
@@ -90,7 +92,7 @@ export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers,
         )}
         <Sources page={page} />
         <RelatedLinks page={page} links={relatedLinks(page)} />
-        {href && <ArticleStickyBuyBar lang={page.locale} product={{ title: name, url: href, asin }} />}
+        {href && !thermomixDuel && <ArticleStickyBuyBar lang={page.locale} product={{ title: name, url: href, asin }} />}
       </main>
       <SiteFooter currentLang={page.locale} />
     </div>

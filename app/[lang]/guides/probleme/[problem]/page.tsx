@@ -304,6 +304,10 @@ export default async function ProblemGuidePage({
     ? ['fr', 'es', 'de', 'it', 'en'].includes(safeLang)
     : prob.slug === 'tiroir-ne-ferme-pas' && safeLang === 'fr'
 
+  const replacement = prob.slug === 'balai-aspirateur-led-clignote' && (safeLang === 'de' || safeLang === 'es')
+    ? buyBox?.picks.find((pick) => pick.url) : undefined
+  const replacementQuestion = safeLang === 'de' ? 'Nur wenn eine Reparatur nicht mehr lohnt' : 'Solo si reparar ya no compensa'
+
   // Phase OO: sibling-problem cluster. Every problem on a given
   // category cross-links to its siblings so the troubleshooting
   // cluster is walkable from any entry point. Phase KK expanded
@@ -405,8 +409,8 @@ export default async function ProblemGuidePage({
                 {categoryTitle}
               </Link>
             </li>
-            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-slate-400" /></li>
-            <li className="text-slate-600 font-medium" aria-current="page">{content.title}</li>
+            <li aria-hidden="true" className={replacement ? 'hidden sm:list-item' : undefined}><ChevronRight className="h-3.5 w-3.5 text-slate-400" /></li>
+            <li className={replacement ? 'hidden font-medium text-slate-600 sm:list-item' : 'font-medium text-slate-600'} aria-current="page">{content.title}</li>
           </ol>
         </nav>
 
@@ -421,7 +425,7 @@ export default async function ProblemGuidePage({
               <a href="#diagnostic" className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white">
                 {ui.diagnosisTitle} →
               </a>
-              {(guide || buyBox) && (
+              {(guide || buyBox) && !replacement && (
                 <a href="#reparer-ou-remplacer" className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-4 text-sm font-semibold text-slate-800">
                   {ui.repairOrReplaceTitle}
                 </a>
@@ -429,6 +433,13 @@ export default async function ProblemGuidePage({
             </div>
           )}
         </SectionHero>
+
+        {replacement && (
+          <div className="mx-auto max-w-3xl px-6">
+            <QuickAnswer question={replacementQuestion} picks={[replacement]} lang={safeLang}
+              placement="quick_answer" location="category_picks" surface="problem_picks" priorityOffer headingId="replacement-pick-title" />
+          </div>
+        )}
 
         {/* Severity badge */}
         <section className="max-w-3xl mx-auto px-6 pb-6">
@@ -514,7 +525,7 @@ export default async function ProblemGuidePage({
                 <QuickAnswer
                   kicker={ui.buyBoxKicker}
                   question={ui.buyBoxQuestion(categoryTitle)}
-                  picks={buyBox.picks}
+                  picks={replacement ? buyBox.picks.filter((pick) => pick !== replacement) : buyBox.picks}
                   lang={safeLang}
                   placement="picks"
                   location="category_picks"

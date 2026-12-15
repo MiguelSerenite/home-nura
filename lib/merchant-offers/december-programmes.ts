@@ -2,6 +2,8 @@ const XIAOMI = { store: 'mi.com', host: 'www.mi.com', brand: 'Xiaomi', currency:
   feedOnly: true, secondaryOnly: true, imageSources: [] } as const
 
 export const DECEMBER_PROGRAMMES = {
+  ankerSolixDe: { locale: 'de', advertiserId: '32623', store: 'ankersolix.com', host: 'www.ankersolix.com',
+    brand: 'Anker SOLIX', country: 'DE', currency: 'EUR', imageSources: [] },
   xiaomiNl: { ...XIAOMI, locale: 'nl', advertiserId: '23678', country: 'NL' },
   xiaomiDe: { ...XIAOMI, locale: 'de', advertiserId: '23675', country: 'DE' },
   xiaomiIt: { ...XIAOMI, locale: 'it', advertiserId: '23676', country: 'IT' },
@@ -32,7 +34,7 @@ export const DECEMBER_PROGRAMMES = {
   yaleUk: { locale: 'en', advertiserId: '19571', store: 'yalehome.co.uk', host: 'yalehome.co.uk', brand: 'Yale', country: 'GB', currency: 'GBP', imageSources: [] },
 } as const
 
-type Product = { path: string; names: readonly string[]; variantId?: string; ean?: string; mpn?: string; feedVariant?: string; titlePattern?: RegExp }
+type Product = { path: string; names: readonly string[]; variantId?: string; query?: string; ean?: string; mpn?: string; feedVariant?: string; titlePattern?: RegExp }
 
 export const BEATBOT_FR_PAGES = [
   '/fr/outdoor-connecte/robots-piscine', '/fr/blog/robot-piscine-comparatif', '/fr/blog/piscine-connectee-guide',
@@ -52,6 +54,10 @@ function xiaomiProducts(locale: 'nl' | 'de' | 'it' | 'es'): readonly Product[] {
 }
 
 export const DECEMBER_PRODUCTS = {
+  ankerSolixDe: [
+    { path: '/de/products/c1000-gen2', names: ['Anker SOLIX C1000 Gen 2'], variantId: '62459674984797', mpn: 'A17633A1' },
+    { path: '/de/products/a17c5', names: ['Anker SOLIX Solarbank 3 E2700 Pro'], variantId: '62616631574877', query: '?o_c=de&s_main=A17C53Z1-20&varId=62616631574877&o_tab=1', mpn: 'A17C53Z1-20' },
+  ],
   xiaomiNl: xiaomiProducts('nl'),
   xiaomiDe: xiaomiProducts('de'),
   xiaomiIt: xiaomiProducts('it'),
@@ -126,7 +132,7 @@ export const DECEMBER_PRODUCTS = {
 } as const satisfies Record<keyof typeof DECEMBER_PROGRAMMES, readonly Product[]>
 
 export function decemberProductPath(product: Product) {
-  return product.path + (product.variantId ? '?variant=' + product.variantId : '')
+  return product.path + (product.query ?? (product.variantId ? '?variant=' + product.variantId : ''))
 }
 
 export const FRENCH_CHRISTMAS_PROGRAMMES = ['131783', '15685'] as const

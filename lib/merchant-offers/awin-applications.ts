@@ -76,7 +76,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['30099', 'Dyson'],
     ['76420', 'AEG'],
     ['76424', 'Electrolux'],
-    ['121794', 'Shelly'],
     ['130337', 'Miele'],
   ]),
   ...applications('ES', [
@@ -88,7 +87,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['12484', 'Dyson'],
     ['22918', "De'Longhi"],
     ['25799', 'KitchenAid'],
-    ['25898', 'Rowenta'],
     ['81677', 'SharkNinja'],
   ]),
   ...applications('BE', [
@@ -106,8 +104,13 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ]),
   // Awin publisher update, 8 December. Scope is independent from programme approval.
   ...Object.entries(AWIN_APPLICATIONS_DEC_08).flatMap(([market, rows]) =>
-    applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835' && id !== '18530' && !['123172', '26009', '122798', '11731', '11657', '74734'].includes(id)).map(([id, name]) => [id, name])),
+    applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835' && id !== '18530' && !['123172', '26009', '122798', '11731', '11657', '74734', '19790', '127655', '32623'].includes(id)).map(([id, name]) => [id, name])),
   ),
+  // Awin publisher report, 15 December at 10:45.
+  ...applications('DE', [['32623', 'Anker SOLIX DE']], 'joined'),
+  ...applications('GB', [['19790', 'Emma UK']], 'refused'),
+  ...applications('IT', [['121794', 'Shelly IT']], 'refused'),
+  ...applications('NL', [['127655', 'WMF NL'], ['25898', 'Rowenta NL']], 'refused'),
   // Awin publisher report, 14 December at 18:50.
   ...applications('NL', [['23678', 'Xiaomi NL']], 'joined'),
   ...applications('DE', [['23675', 'Xiaomi DE']], 'joined'),

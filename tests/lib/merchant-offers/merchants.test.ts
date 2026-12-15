@@ -80,7 +80,7 @@ describe('merchant table', () => {
   })
 
   it('maps stores and advertisers', () => {
-    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com', 'fr.narwal.com', 'mi.com', 'fr.beatbot.com', 'cosori.de', 'mibrofit.com', 'levoit.de', 'eu.narwal.com', 'yalehome.fr', 'yalehome.co.uk', 'samsung.com'])
+    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com', 'fr.narwal.com', 'mi.com', 'ankersolix.com', 'fr.beatbot.com', 'cosori.de', 'mibrofit.com', 'levoit.de', 'eu.narwal.com', 'yalehome.fr', 'yalehome.co.uk', 'samsung.com'])
     expect(langsOfStore('coolblue.be')).toEqual(['nl', 'fr'])
     expect(langsOfStore('coolblue.de')).toEqual(['de'])
     expect(langsOfStore('amazon.fr')).toEqual([])
@@ -128,10 +128,11 @@ describe('merchant table', () => {
       '128973': 'ES', '34689': 'DE', '11348': 'DE', '22897': 'FR', '121642': 'DE',
       '8330': 'NL', '11125': 'ES', '27381': 'SE', '23652': 'NL',
       '20823': 'GB', '25897': 'NL', '122798': 'FR', '11731': 'DE', '11657': 'DE', '74734': 'GB', '43489': 'GB', '18546': 'GB',
+      '19790': 'GB', '121794': 'IT', '127655': 'NL', '25898': 'NL',
       '77630': 'ES', '13301': 'FR', '23680': 'GB', '34687': 'GB', '115194': 'GB',
     })
-    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(126)
-    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '108890', '112896', '112902', '114674', '121792', '121796', '122884', '123172', '128137', '131578', '131716', '131783', '15685', '18530', '19571', '21198', '23675', '23676', '23677', '23678', '30761', '30763', '32299', '85161', '85165', '85171'])
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(121)
+    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '108890', '112896', '112902', '114674', '121792', '121796', '122884', '123172', '128137', '131578', '131716', '131783', '15685', '18530', '19571', '21198', '23675', '23676', '23677', '23678', '30761', '30763', '32299', '32623', '85161', '85165', '85171'])
   })
 
   it('records Vevor FR as joined and requires an exact product before authorizing links', () => {

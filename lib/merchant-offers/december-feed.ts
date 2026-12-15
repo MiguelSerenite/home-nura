@@ -27,12 +27,21 @@ export async function decemberFeedProducts(advertiser: string) {
       if (!url) return undefined
       const host = url.hostname.replace(/^www\./, '')
       if (host !== programme.store && !(key === 'samsungCa' && host === 'shop.samsung.com')) return undefined
-      const products: ReadonlyArray<{ path: string; names: readonly string[]; variantId?: string; ean?: string; mpn?: string; feedVariant?: string; titlePattern?: RegExp }> = DECEMBER_PRODUCTS[key]
+      const products: ReadonlyArray<{ path: string; names: readonly string[]; variantId?: string; query?: string; ean?: string; mpn?: string; feedVariant?: string; titlePattern?: RegExp }> = DECEMBER_PRODUCTS[key]
       const product = products.find(({ path, names, variantId, ean, mpn, feedVariant, titlePattern }) => {
         const feedPath = url.pathname.replace(/\/$/, '')
         const officialPath = path.replace(/\/$/, '')
         const samePage = officialPath === feedPath || (programme.store === 'mi.com' && officialPath + '/buy' === feedPath)
         if (!samePage && !(key === 'shellyDe' && path.slice('/de'.length) === feedPath)) return false
+        if (key === 'ankerSolixDe') {
+          // A product page may also sell panel kits, extensions or an Austrian VAT variant.
+          const selection = url.searchParams.get('s_main')
+          const variant = url.searchParams.get('varId') ?? url.searchParams.get('variant')
+          return !url.hash && (!selection || selection === mpn) &&
+            (!variant || variant === variantId) && (!url.searchParams.has('o_c') || url.searchParams.get('o_c') === 'de') &&
+            Boolean(mpn && ([row.mpn, row.merchant_product_id, selection].includes(mpn) || variant === variantId)) &&
+            !/\b(?:bundle|kit|set|solarpanel|erweiterungsakku|zubehör|ersatz)\b/i.test(row.product_name.replace(/ohne solarpanel/ig, ''))
+        }
         if (programme.store === 'mi.com') {
           const country = url.searchParams.get('country')
           return !url.hash && !url.searchParams.has('variant') && (!country || country.toUpperCase() === programme.country) &&

@@ -41,6 +41,45 @@ describe('December Awin offers', () => {
     }
   })
 
+  it('accepts fresh offers for the exact standalone German Anker SOLIX SKU', async () => {
+    vi.stubEnv('AWIN_FEED_LIST_URL', 'https://ui.awin.com/test-feed-list')
+    vi.stubEnv('AWIN_DATAFEED_KEY', '')
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-15T12:00:00Z'))
+    const path = '/de/products/c1000-gen2?variant=62459674984797'
+    const destination = 'https://www.ankersolix.com' + path
+    const name = 'Anker SOLIX C1000 Gen 2'
+    const row = (title: string, href: string, mpn: string, stock: string, at = '2026-12-15 08:00:00') =>
+      [title, href, mpn, 'EUR', '499 EUR', stock, at].join(',')
+    let csv = ''
+    vi.stubGlobal('fetch', vi.fn(async (url: URL) => new Response(url.hostname === 'ui.awin.com'
+      ? 'Advertiser ID,Feed ID,Last Imported,URL\n32623,F123,2026-12-15 08:00:00,https://productdata.awin.com/test-feed'
+      : 'product_name,merchant_deep_link,mpn,currency,display_price,stock_status,last_updated\n' + csv)))
+    try {
+      csv = [
+        row(name + ' mit Solarpanel', destination, 'A17633A1', 'in_stock'),
+        row(name, destination + '&o_c=at', 'A17633A1', 'in_stock'),
+        row(name, destination.replace('62459674984797', '123456789'), 'A17633A1', 'in_stock'),
+        row(name, destination, 'A17633A1', 'in_stock', '2026-12-14 08:00:00'),
+      ].join('\n')
+      expect(await decemberFeedProducts('32623')).toEqual({})
+      csv = row(name + ' ohne Solarpanel', destination, 'A17633A1', 'in_stock')
+      expect((await decemberFeedProducts('32623'))[path]).toMatchObject({ price: '499 EUR', stock: 'in' })
+      csv = row(name, destination, 'A17633A1', 'out_of_stock')
+      expect((await decemberFeedProducts('32623'))[path]).toMatchObject({ stock: 'out' })
+      expect(brandOfferFor(name, 'de', '/de/blog/station-electrique-portable-comparatif')).toMatchObject({
+        destination, advertiserId: '32623',
+      })
+      expect(brandOfferFor(name, 'en', '/en/blog/station-electrique-portable-comparatif')).toBeNull()
+      expect(affiliateProgramme('ankersolix.com', 'awin-1255925', 'de')).toEqual({
+        merchant: 'anker_solix', network: 'awin', program_id: '32623',
+      })
+    } finally {
+      vi.unstubAllEnvs()
+      vi.unstubAllGlobals()
+      vi.restoreAllMocks()
+    }
+  })
+
   it('uses the listed Google feed and matches the exact local variant and EAN', async () => {
     vi.stubEnv('AWIN_FEED_LIST_URL', 'https://ui.awin.com/test-feed-list')
     vi.stubEnv('AWIN_DATAFEED_KEY', 'test-key')

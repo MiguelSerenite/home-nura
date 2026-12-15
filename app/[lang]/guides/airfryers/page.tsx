@@ -633,8 +633,11 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
     products.map((p) => ({ name: p.title, asin: p.asin })),
   )
 
-  const englishPicks = lang === 'en' ? products.filter((product) => product.url).slice(0, 3) : []
-  const leading = englishPicks[0]
+  const earlyPicks = lang === 'en' || lang === 'de' ? products.filter((product) => product.url).slice(0, lang === 'de' ? 1 : 3) : []
+  const leading = earlyPicks[0]
+  const earlyQuestion = lang === 'de' ? 'Welche Heißluftfritteuse passt zu Ihnen?'
+    : offerMarket === 'ca' ? 'Which air fryer should you buy in Canada?'
+    : offerMarket === 'us' ? 'Which air fryer should you buy in the US?' : 'Which air fryer should you buy in the UK?'
 
   // BreadcrumbList Schema
   const breadcrumbSchema = {
@@ -745,11 +748,11 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
 
       {leading && (
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <QuickAnswer question={offerMarket ? "Which air fryer should you buy in the US?" : "Which air fryer should you buy in the UK?"} lang={lang} placement="quick_answer" priorityOffer
-            picks={englishPicks.map((product) => ({
+          <QuickAnswer question={earlyQuestion} lang={lang} placement="quick_answer" priorityOffer offers={lang === 'de' ? offers : undefined}
+            picks={earlyPicks.map((product) => ({
               model: product.title, role: product.badge, why: product.bestFor, url: product.url, amazonOffer: product.amazonOffer,
             }))} />
-          <ArticleStickyBuyBar lang={lang} product={{ title: leading.title, url: leading.url, asin: leading.amazonOffer?.asin ?? leading.asin }} />
+          {lang === 'en' && <ArticleStickyBuyBar lang={lang} product={{ title: leading.title, url: leading.url, asin: leading.amazonOffer?.asin ?? leading.asin }} />}
         </div>
       )}
 
