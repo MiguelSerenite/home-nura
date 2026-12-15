@@ -87,12 +87,9 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['12484', 'Dyson'],
     ['22918', "De'Longhi"],
     ['25799', 'KitchenAid'],
-    ['81677', 'SharkNinja'],
   ]),
   ...applications('BE', [
     ['12909', 'Dyson'],
-    ['81675', 'SharkNinja'],
-    ['12648', 'Fnac'],
     ['31173', 'Electro Depot'],
   ]),
   // Awin lists a single Tado programme for the Netherlands and Belgium.
@@ -104,8 +101,14 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ]),
   // Awin publisher update, 8 December. Scope is independent from programme approval.
   ...Object.entries(AWIN_APPLICATIONS_DEC_08).flatMap(([market, rows]) =>
-    applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835' && id !== '18530' && !['123172', '26009', '122798', '11731', '11657', '74734', '19790', '127655', '32623'].includes(id)).map(([id, name]) => [id, name])),
+    applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835' && id !== '18530' && !['123172', '26009', '122798', '11731', '11657', '74734', '19790', '127655', '32623', '9294', '9322', '19336', '6901', '21707'].includes(id)).map(([id, name]) => [id, name])),
   ),
+  // Awin publisher report, 15 December at 18:50.
+  ...applications('ES', [['9294', 'alternate ES'], ['21707', 'Samsung ES']], 'refused'),
+  ...applications('IT', [['9322', 'alternate IT']], 'refused'),
+  ...applications('FR', [['19336', 'Emma FR'], ['6901', 'RueDuCommerce FR']], 'refused'),
+  ...applications('BE', [['81675', 'SharkNinja BE'], ['12648', 'Fnac BE']], 'refused'),
+  ...applications('NL', [['81677', 'SharkNinja NL']], 'refused'),
   // Awin publisher report, 15 December at 10:45.
   ...applications('DE', [['32623', 'Anker SOLIX DE']], 'joined'),
   ...applications('GB', [['19790', 'Emma UK']], 'refused'),
