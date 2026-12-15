@@ -616,7 +616,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "detecteur-fumee-connecte-comparatif": {
     fr: { title: "Détecteur de fumée connecté 2026 : les 6 meilleurs", description: "Le Netatmo est notre meilleur détecteur de fumée connecté 2026 : EN 14604, sans hub, pile 10 ans. X-Sense pour plusieurs pièces, Netatmo CO en complément." },
-    en: { title: "Best Smoke Alarm UK 2026: 6 Smart Alarms Compared", description: "Netatmo is our best smart smoke alarm for 2026: EN 14604, no hub, 10-year battery. X-Sense is the value pick for several rooms; add the Netatmo CO alarm." },
+    en: { title: "Smart smoke alarms UK – which models sound together?", description: "Compare Netatmo, X-Sense, Bosch, Aqara and Somfy smoke alarms. Check which models can sound together, when you need a hub and what a phone alert does." },
     de: { title: "Rauchmelder mit App 2026: die 6 besten im Vergleich", description: "Der Netatmo ist 2026 unsere Empfehlung unter den Rauchmeldern mit App: EN 14604, ohne Hub, 10-Jahres-Batterie. X-Sense für mehrere Räume, dazu Netatmo CO." },
     es: { title: "Detector de humo inteligente 2026: los 6 mejores", description: "Netatmo, nuestro detector de humo inteligente favorito de 2026: EN 14604, sin hub y pila de 10 años. X-Sense para varias estancias y Netatmo CO como extra." },
     it: { title: "Rilevatore di fumo smart 2026: i 6 migliori modelli", description: "Netatmo è il nostro miglior rilevatore di fumo smart del 2026: EN 14604, senza hub, batteria da 10 anni. X-Sense per più stanze, Netatmo CO in aggiunta." },

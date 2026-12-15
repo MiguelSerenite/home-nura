@@ -239,7 +239,8 @@ export default async function CategoryHub({
   const offerLang = requestedOfferLang ?? safeLang
   const localizeOffers = offerLang !== safeLang
   const answerFirst = getAnswerFirstHub(category.slug, offerLang)
-  const earlyPicks = safeLang === 'en' && category.slug === 'fers-centrales-vapeur' && !answerFirst
+  const showChecks = !!searchIntent?.jumpLabel
+  const earlyPicks = safeLang === 'en' && (category.slug === 'fers-centrales-vapeur' || showChecks) && !answerFirst
   const hubModifiedIso = answerFirst?.modifiedIso ?? faqModifiedIso
   const modifiedIso = hasSearchUpdate ? editorialModifiedIso(path, safeLang, hubModifiedIso) : hubModifiedIso
   const ui = uiStrings[safeLang]
@@ -295,7 +296,7 @@ export default async function CategoryHub({
         lang: safeLang,
         path,
         title: hero.title,
-        description: hero.subtitle,
+        description: showChecks ? searchIntent.lead : hero.subtitle,
         image: '/og-image.png',
         imageAlt: hero.title,
         datePublished: '2026-02-01',
@@ -352,7 +353,7 @@ export default async function CategoryHub({
         </nav>
 
         {answerFirst || earlyPicks ? (
-          <HubHeader lang={safeLang} kicker={hero.kicker} h1={hero.title} subtitle={hero.subtitle} modifiedIso={modifiedIso} />
+          <HubHeader lang={safeLang} kicker={hero.kicker} h1={hero.title} subtitle={showChecks ? searchIntent.lead : hero.subtitle} modifiedIso={modifiedIso} />
         ) : (
           <>
             <SectionHero
@@ -364,6 +365,14 @@ export default async function CategoryHub({
 
             <AuthorByline lang={safeLang} className="justify-center max-w-3xl mx-auto px-4 md:px-6 -mt-6 mb-8 text-sm" />
           </>
+        )}
+
+        {showChecks && (
+          <nav aria-label="On this page" className="mx-auto mb-6 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 px-4 text-sm font-semibold text-brand-700 underline underline-offset-4">
+            <a href="#buying-checks">{searchIntent.jumpLabel}</a>
+            {articles.length > 0 && <a href="#guides">Buying guides</a>}
+            <a href="#faq">Common questions</a>
+          </nav>
         )}
 
         {review && (
@@ -413,6 +422,7 @@ export default async function CategoryHub({
           )
         )}
 
+        {showChecks && <UkSearchIntent path={path} lang={safeLang} leadInHeader />}
         {earlyPicks && <ProductSceneBanner photo={picks[0]?.photo} />}
         <BlackFridayHubLink lang={safeLang} categorySlug={category.slug} />
 
@@ -453,7 +463,7 @@ export default async function CategoryHub({
           </section>
         )}
 
-        <UkSearchIntent path={path} lang={safeLang} />
+        {!showChecks && <UkSearchIntent path={path} lang={safeLang} />}
         <MarketPagesHubList lang={safeLang} path={path} />
 
         <IndependentSources categorySlug={category.slug} categoryTitle={categoryTitle} lang={safeLang} />

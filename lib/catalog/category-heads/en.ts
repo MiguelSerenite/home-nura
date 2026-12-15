@@ -134,16 +134,16 @@ export const EN_HEADS: CategoryHeads = {
     description: "Protect your home without a monitoring contract: we compare Ajax, Somfy and Ring burglar alarms on sensors, siren and app alerts, with our 3 picks and FAQ.",
   },
   "detecteurs-fumee-co": {
-    keyword: "best smoke alarm",
-    title: "Best Smoke Alarm UK 2026: 3 Smart Smoke & CO Picks",
-    h1: "The best smoke alarms and carbon monoxide alarms of 2026, with phone alerts",
-    description: "A phone alert when you're out: we compare Netatmo and X-Sense smart smoke and CO alarms on EN 14604 or EN 50291 approval, battery and app, with 3 picks.",
+    keyword: "smoke alarm",
+    title: "Smoke alarms, heat and CO alarms UK 2026",
+    h1: "Which smoke, heat and carbon monoxide alarms do you need?",
+    description: "Choose UK smoke, heat and carbon monoxide alarms by room. Check interlinking, standards and the difference between phone alerts and a linked alarm.",
   },
   "detecteurs-mouvement": {
-    keyword: "smart motion sensor",
-    title: "Best Smart Motion Sensor 2026: PIR & Presence Picks",
-    h1: "The best smart motion and presence sensors of 2026",
-    description: "Lights that switch on when you walk in and off when you leave: we compare Aqara and IKEA sensors, PIR and mmWave, on range, hub and battery, with 3 picks.",
+    keyword: "motion sensor",
+    title: "Motion sensor price comparison 2026 – PIR or mmWave?",
+    h1: "Smart motion sensors for hallways and occupied rooms",
+    description: "Compare the cost of a PIR motion sensor and a radar presence sensor. Check the hub, batteries and power supply for the Aqara P1, P2 and FP2.",
   },
   "trackers-objets": {
     keyword: "best bluetooth tracker",
@@ -183,9 +183,9 @@ export const EN_HEADS: CategoryHeads = {
   },
   "climatiseurs-mobiles": {
     keyword: "portable air conditioner",
-    title: "Best Portable Air Conditioner 2026: Our 3 Picks Compared",
-    h1: "The best portable air conditioners of 2026 for bedrooms and flats",
-    description: "Cool a bedroom or flat without a fixed install: we compare Midea and Trotec portable air con on cooling power, noise and Wi-Fi, with our 3 picks and FAQ.",
+    title: "Portable air conditioner UK 2026 – running costs",
+    h1: "What does a portable air conditioner cost to run?",
+    description: "Estimate a portable air conditioner’s electricity cost in pounds. Compare window kits, power input and cooling capacity before choosing a unit.",
   },
   "ventilateurs": {
     keyword: "best smart fan",

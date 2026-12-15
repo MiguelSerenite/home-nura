@@ -3349,7 +3349,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   "detecteur-fumee-connecte-comparatif": {
     "question": {
       "fr": "Quel est le meilleur détecteur de fumée connecté en 2026 ?",
-      "en": "What is the best smart smoke alarm in 2026?",
+      "en": "Which smart alarms suit your home?",
       "de": "Welcher smarte Rauchmelder ist 2026 der beste?",
       "es": "¿Cuál es el mejor detector de humo inteligente en 2026?",
       "it": "Qual è il miglior rilevatore di fumo smart nel 2026?",
@@ -3364,7 +3364,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Netatmo Smart Smoke Alarm",
         "role": {
           "fr": "Meilleur choix global",
-          "en": "Best overall",
+          "en": "Standalone smoke alarm",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
           "it": "La nostra scelta",
@@ -3376,7 +3376,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Certifié EN 14604, sans hub et doté d’une pile de 10 ans, il sonne même sans internet et fonctionne avec Apple Maison et Google Home.",
-          "en": "Certified to EN 14604, it needs no hub and has a 10-year battery; it still sounds without the internet and works with Apple Home and Google Home.",
+          "en": "Sends phone alerts without a hub. Separate Netatmo smoke alarms do not sound together.",
           "de": "Nach EN 14604 zertifiziert, ohne Hub und mit 10-Jahres-Batterie: Er alarmiert auch ohne Internet und funktioniert mit Apple Home und Google Home.",
           "es": "Certificado EN 14604, sin hub y con batería de 10 años: suena aunque no haya internet y funciona con la app Casa de Apple y Google Home.",
           "it": "Certificato EN 14604, senza hub e con batteria da 10 anni, suona anche senza internet e funziona con Apple Casa e Google Home.",
@@ -3391,7 +3391,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "X-Sense XS01-WX",
         "role": {
           "fr": "Meilleur rapport qualité-prix",
-          "en": "Best value",
+          "en": "Direct Wi-Fi",
           "de": "Bestes Preis-Leistungs-Verhältnis",
           "es": "Mejor relación calidad-precio",
           "it": "Miglior rapporto qualità-prezzo",
@@ -3403,7 +3403,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Ce modèle Wi-Fi d’entrée de gamme certifié EN 14604 envoie les alertes sur smartphone sans hub, idéal pour équiper plusieurs pièces.",
-          "en": "An entry-level Wi-Fi alarm certified to EN 14604 that sends alerts to your phone without a hub: ideal for fitting in several rooms.",
+          "en": "The XS01-WX sends phone alerts over Wi-Fi. It cannot interlink with other alarms.",
           "de": "Ein WLAN-Einstiegsmodell nach EN 14604, das ohne Hub aufs Smartphone meldet – ideal, um mehrere Räume auszustatten.",
           "es": "Modelo básico con wifi y certificado EN 14604 que avisa al móvil sin hub: ideal para equipar varias habitaciones.",
           "it": "Modello Wi-Fi di fascia d’ingresso certificato EN 14604 che invia gli avvisi allo smartphone senza hub: ideale per proteggere più stanze.",
@@ -3418,7 +3418,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Netatmo Smart Carbon Monoxide Alarm",
         "role": {
           "fr": "Idéal contre le monoxyde de carbone",
-          "en": "Best for carbon monoxide",
+          "en": "Separate CO alarm",
           "de": "Ideal gegen Kohlenmonoxid",
           "es": "Ideal contra el monóxido de carbono",
           "it": "Ideale contro il monossido di carbonio",
@@ -3430,7 +3430,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Certifié EN 50291, il surveille le CO avec une pile de 10 ans et vous alerte sur smartphone : le complément indispensable avec chaudière ou poêle.",
-          "en": "Certified to EN 50291, it monitors CO with a 10-year battery and alerts your phone: the essential add-on if you have a boiler or a wood burner.",
+          "en": "Monitors carbon monoxide. You still need smoke detection and any required heat alarms.",
           "de": "Nach EN 50291 zertifiziert, überwacht er CO mit 10-Jahres-Batterie und meldet sich auf dem Handy: die wichtige Ergänzung bei Heizkessel oder Kaminofen.",
           "es": "Certificado EN 50291, vigila el CO con una batería de 10 años y avisa al móvil: el complemento imprescindible si tienes caldera o estufa.",
           "it": "Certificato EN 50291, controlla il CO con una batteria da 10 anni e ti avvisa sullo smartphone: il complemento indispensabile se hai una caldaia o una stufa.",
