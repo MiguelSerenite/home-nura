@@ -6,6 +6,7 @@
  * The US and Canadian versions show their market's own picks instead
  * (data/market-picks, lib/market-models).
  */
+import { amazonSearchUrl } from '@/lib/amazon'
 import type { Lang } from '@/lib/i18n'
 import { getArticleRecommendations } from '@/lib/blog/article-products'
 import { isNorthAmericanMarket, marketPicks, type NorthAmericanMarket } from '@/lib/market-models'
@@ -3958,7 +3959,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best budget pick"
         },
         "why": {
-          "fr": "Balance alimentaire Bluetooth d’entrée de gamme, avec scan de code-barres et l’application Renpho Health partagée avec les pèse-personnes de la marque.",
+          "fr": "La notice Renpho ES-SNS01 indique Gennec et une capacité de 5 kg. Vérifiez la référence proposée.",
           "en": "Entry-level Bluetooth food scales with barcode scanning and the Renpho Health app, which also works with the brand’s bathroom scales.",
           "de": "Günstige Bluetooth-Lebensmittelwaage mit Barcode-Scan und der Renpho-Health-App, die auch die Personenwaagen der Marke nutzen.",
           "es": "Báscula de alimentos Bluetooth de gama de entrada, con escáner de códigos de barras y la app Renpho Health, la misma de las básculas de baño de la marca.",
@@ -6066,7 +6067,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "L’entrée de gamme Nuki garde le Wi-Fi, Matter over Thread et la même application, sans bridge à acheter.",
-          "en": "Nuki’s entry model keeps Wi-Fi, Matter over Thread and the same app, with no bridge to buy.",
+          "en": "Bluetooth and Matter are included. Nuki Remote Access is a separate one-off upgrade on the standard Go.",
           "de": "Das Einstiegsmodell von Nuki bietet ebenfalls WLAN, Matter over Thread und dieselbe App, ohne dass Sie eine Bridge kaufen müssen.",
           "es": "El modelo básico de Nuki conserva el wifi, Matter over Thread y la misma app, sin tener que comprar el bridge.",
           "it": "Il modello d’ingresso di Nuki mantiene Wi-Fi, Matter over Thread e la stessa app, senza bridge da acquistare.",
@@ -8534,7 +8535,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Classe A sur la nouvelle étiquette (79 kWh/100 cycles), 57 dB, condensation A et condenseur autonettoyant : sobre, discret et presque sans entretien.",
-          "en": "Class A on the new energy label (79 kWh/100 cycles), 57 dB, condensation class A and a self-cleaning condenser: efficient, quiet and almost maintenance-free.",
+          "en": "79 kWh per 100 Eco cycles on the EU sheet, 57 dB and a self-cleaning condenser. Check the full model code.",
           "de": "Energieklasse A nach neuem Label (79 kWh/100 Zyklen), 57 dB, Kondensationsklasse A und selbstreinigender Kondensator: sparsam, leise und fast wartungsfrei.",
           "es": "Clase A en la nueva etiqueta (79 kWh/100 ciclos), 57 dB, condensación A y condensador autolimpiante: eficiente, silenciosa y casi sin mantenimiento.",
           "it": "Classe A sulla nuova etichetta (79 kWh/100 cicli), 57 dB, classe di condensazione A e condensatore autopulente: consuma poco, è silenziosa e quasi non richiede manutenzione.",
@@ -8625,11 +8626,25 @@ function getMarketQuickAnswer(slug: string, market: NorthAmericanMarket): QuickA
   return picks.length > 0 ? { question: data.question[market], picks } : null
 }
 
+// The European catalogue uses continental plug variants. Resolve the UK
+// verdict by exact model search until matching UK product IDs are verified.
+const UK_MONITORING_PLUGS = [
+  { model: 'TP-Link Tapo P110', role: 'Energy history', why: 'Use the Tapo app to compare weekly kWh for a UK socket.' },
+  { model: 'TP-Link Tapo P110M', role: 'Matter control', why: 'Adds Matter control. Use the Tapo app to check energy history.' },
+  { model: 'TP-Link Tapo P100', role: 'Timers only', why: 'For switching on a schedule. This model does not measure energy.' },
+]
+
 /** Localized verdict with each pick linked to the reader's Amazon market (see lib/amazon.ts). */
 export function getQuickAnswer(article: { slug: string; pillar: string }, lang: Lang): QuickAnswer | null {
   if (isNorthAmericanMarket(lang)) return getMarketQuickAnswer(article.slug, lang)
   const data = QUICK_ANSWERS[article.slug]
   if (!data) return null
+  if (lang === 'en' && article.slug === 'comparatif-smart-plugs-mesure-energie') {
+    return {
+      question: 'Which Tapo plug measures energy in the UK?',
+      picks: UK_MONITORING_PLUGS.map(pick => ({ ...pick, url: amazonSearchUrl(pick.model + ' UK 3 pin', lang) })),
+    }
+  }
   const rec = getArticleRecommendations(article, lang)
   // Picks name catalog products by their French title; titles are
   // localized, so match on the ASIN to resolve them in every locale.

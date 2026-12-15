@@ -26,11 +26,11 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Station météo connectée 2026 : comparatif Netatmo, Ecowitt, Davis et Bresser',
-    en: 'Best Weather Station 2026: Netatmo, Ecowitt, Davis and Bresser Compared',
-    de: 'WLAN-Wetterstation 2026: Netatmo, Ecowitt, Davis und Bresser im Vergleich',
+    fr: "Station météo connectée – Netatmo ou Ecowitt ?",
+    en: "Home weather stations for rain and wind",
+    de: "WLAN-Wetterstation mit Regen- und Windmesser",
     es: 'Estación meteorológica conectada 2026: comparativa Netatmo, Ecowitt, Davis y Bresser',
-    it: 'Stazione meteo Wi-Fi 2026: Netatmo, Ecowitt, Davis e Bresser a confronto',
+    it: "Stazione meteo Wi-Fi con pioggia e vento",
     nl: 'Slim weerstation 2026: Netatmo, Ecowitt, Davis en Bresser vergeleken',
     pl: 'Inteligentna stacja pogodowa 2026: porównanie Netatmo, Ecowitt, Davis i Bresser',
     sv: 'Smart väderstation 2026: Netatmo, Ecowitt, Davis och Bresser jämförda',
@@ -38,11 +38,11 @@ export const article: BlogArticle = {
     ca: 'Smart Weather Station 2026: Netatmo vs Ecowitt vs Davis vs Bresser Compared',
   },
   excerpt: {
-    fr: 'Quelle station météo connectée choisir en 2026 ? Ecowitt HP2551, Wittboy Pro, Netatmo, Bresser ClearView et Davis Vantage Vue comparées : capteurs, pluie et vent, CO2, applications et domotique.',
-    en: 'Which smart weather station should you buy in 2026? Ecowitt HP2551, Wittboy Pro, Netatmo, Bresser ClearView and Davis Vantage Vue compared on sensors, rain and wind, CO2, apps and smart home integration.',
-    de: 'Welche WLAN-Wetterstation passt 2026? Ecowitt HP2551, Wittboy Pro, Netatmo, Bresser ClearView und Davis Vantage Vue im Vergleich: Sensoren, Regen und Wind, CO2, Apps und Smart Home.',
+    fr: "La HP2551 mesure pluie et vent dès l’achat. Chez Netatmo, vérifiez les deux modules du pack.",
+    en: "Ecowitt includes rain and wind measurement with the HP2551. The standard Netatmo kit needs two extras.",
+    de: "Die Ecowitt HP2551 erfasst Regen und Wind ab Werk. Bei Netatmo sind dafür zwei Zusatzmodule nötig.",
     es: '¿Qué estación meteorológica conectada elegir en 2026? Comparamos Ecowitt HP2551, Wittboy Pro, Netatmo, Bresser ClearView y Davis Vantage Vue: sensores, lluvia y viento, CO₂, apps y domótica.',
-    it: 'Quale stazione meteo Wi-Fi scegliere nel 2026? Ecowitt HP2551, Wittboy Pro, Netatmo, Bresser ClearView e Davis Vantage Vue a confronto: sensori, pioggia e vento, CO2, app e domotica.',
+    it: "Ecowitt HP2551 include entrambi i sensori. Per Netatmo controlla se il kit comprende i due accessori.",
     nl: 'Welk slim weerstation kies je in 2026? Ecowitt HP2551, Wittboy Pro, Netatmo, Bresser ClearView en Davis Vantage Vue vergeleken op sensoren, regen en wind, CO2, apps en domotica.',
     pl: 'Jaką inteligentną stację pogodową wybrać w 2026 roku? Porównujemy Ecowitt HP2551, Wittboy Pro, Netatmo, Bresser ClearView i Davis Vantage Vue: czujniki, pomiar opadów i wiatru, CO2, aplikacje i integrację z inteligentnym domem.',
     sv: 'Vilken smart väderstation ska du välja 2026? Ecowitt HP2551, Wittboy Pro, Netatmo, Bresser ClearView och Davis Vantage Vue jämförda: givare, regn och vind, CO2, appar och smarta hem.',
@@ -50,8 +50,19 @@ export const article: BlogArticle = {
     ca: 'Which smart weather station should you buy in 2026? Ecowitt HP2551, Wittboy Pro, Netatmo, Bresser ClearView and Davis Vantage Vue compared on sensors, rain and wind, CO2, apps and smart home.',
   },
   content: {
-    fr: `<p>La meilleure station météo connectée pour la plupart des maisons en 2026 est l'<strong>Ecowitt HP2551</strong> : son capteur extérieur 7-en-1 mesure d'emblée la pluie, le vent, l'UV et la luminosité, et elle s'intègre en local à Home Assistant. Si vous cherchez plutôt un bel objet qui surveille aussi le CO2 de votre salon et fonctionne avec Apple Maison, la <strong>Netatmo Smart Weather Station</strong> reste la référence, même si la pluie et le vent demandent des modules en option.</p>
-<p>Ce comparatif s'appuie sur les fiches techniques des fabricants, sur des avis indépendants publiés par la presse spécialisée et sur les retours d'acheteurs vérifiés. Retrouvez tous les modèles de la catégorie sur notre page <a href="/fr/confort-air/stations-meteo">stations météo connectées</a>.</p>
+    fr: `<h2>Que faut-il acheter pour mesurer la pluie et le vent ?</h2>
+<p>Pour savoir si le jardin a reçu assez de pluie, regardez le cumul en millimètres. Pour décider d’arroser une jardinière abritée, vérifiez aussi la terre dans le pot. Le pluviomètre installé dans la pelouse ne mesure pas ce que reçoit le balcon.</p>
+<table>
+<caption>Équipement à comparer pour obtenir les deux mesures</caption>
+<thead><tr><th scope="col">Station</th><th scope="col">Pluie et vent</th><th scope="col">À vérifier dans le panier</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://shop.ecowitt.com/collections/weather-station/products/hp2551">Ecowitt HP2551</a></th><td>Module extérieur WS69 inclus</td><td>Une seule installation pour les deux mesures. Prévoyez un emplacement dégagé.</td></tr>
+<tr><th scope="row"><a href="https://shop.ecowitt.com/collections/starter-product/products/wittboy-pro-hp2564">Wittboy Pro HP2564</a></th><td>Capteur WS90 inclus</td><td>La pluie est détectée par les impacts des gouttes et le vent par ultrasons.</td></tr>
+<tr><th scope="row"><a href="https://helpcenter.netatmo.com/hc/en-us/articles/360020909012-How-many-modules-can-be-added-to-a-Smart-Home-Weather-Station">Netatmo</a></th><td>Pluviomètre et anémomètre en option</td><td>Ajoutez les deux au prix du kit de base si vous voulez aussi le CO₂ intérieur.</td></tr>
+</tbody>
+</table>
+<p>Pour 20 m² de potager, 5 mm de pluie représentent 100 litres tombés sur la parcelle avant ruissellement. Une <a href="/fr/blog/capteur-sol-humidite-jardin">sonde au niveau des racines</a> aide à savoir ce qui reste dans la terre.</p>
+<p>Voir aussi · <a href="/fr/confort-air/stations-meteo">stations météo connectées</a></p>
 
 <h2>À quoi sert une station météo connectée ?</h2>
 <p>Une station météo connectée relève les conditions <strong>chez vous</strong>, et non à la station officielle la plus proche, parfois située à plusieurs kilomètres. Elle mesure au minimum la température, l'humidité et la pression ; les modèles plus complets ajoutent la pluviométrie, la vitesse et la direction du vent, l'indice UV et l'ensoleillement. Les données remontent sur votre smartphone, s'archivent sur plusieurs années et peuvent déclencher des automatisations.</p>
@@ -145,8 +156,19 @@ export const article: BlogArticle = {
 <h2>Notre verdict</h2>
 <p>Pour la majorité des foyers, l'<strong>Ecowitt HP2551</strong> offre le meilleur équilibre : toutes les mesures utiles dès l'achat, un écran lisible et une intégration domotique locale. La <strong>Bresser Wi-Fi ClearView 7-en-1</strong> est l'alternative la plus accessible pour qui consulte surtout l'écran. La <strong>Netatmo Smart Weather Station</strong> s'impose si le CO2 intérieur et Apple Maison comptent davantage que la pluie et le vent. Les passionnés exigeants se tourneront vers la <strong>Davis Vantage Vue</strong>, et ceux qui veulent un capteur sans entretien vers l'<strong>Ecowitt Wittboy Pro HP2564</strong>. Toute la sélection est disponible sur notre page <a href="/fr/confort-air/stations-meteo">stations météo connectées</a>.</p>`,
 
-    en: `<p>The best Wi-Fi weather station for most homes in 2026 is the <strong>Ecowitt HP2551</strong>: its 7-in-1 outdoor sensor measures rain, wind, UV and light straight out of the box, and it integrates locally with Home Assistant. If you'd rather have a stylish device that also monitors CO2 in your living room and works with Apple Home, the <strong>Netatmo Smart Weather Station</strong> is still the benchmark, although you'll need optional modules for rain and wind.</p>
-<p>This comparison is based on manufacturer specifications, independent reviews from the specialist press and verified buyer feedback. You'll find every model in this category on our <a href="/en/confort-air/stations-meteo">weather stations</a> page.</p>
+    en: `<h2>Can one outdoor sensor cover your whole garden?</h2>
+<p>A rain gauge needs a clear view of the sky. A wind sensor tucked behind a shed may record sheltered conditions. Walk around the garden before deciding whether both readings should come from the same spot.</p>
+<table>
+<caption>Rain and wind equipment listed by each manufacturer</caption>
+<thead><tr><th scope="col">Station</th><th scope="col">In the box</th><th scope="col">Where it makes sense</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://shop.ecowitt.com/collections/weather-station/products/hp2551">Ecowitt HP2551</a></th><td>WS69 outdoor array</td><td>One open mounting point serves the rain collector and wind cups.</td></tr>
+<tr><th scope="row"><a href="https://shop.ecowitt.com/collections/starter-product/products/wittboy-pro-hp2564">Wittboy Pro HP2564</a></th><td>WS90 sensor</td><td>Ultrasonic wind and a rain sensor that detects droplet impacts share one unit.</td></tr>
+<tr><th scope="row"><a href="https://helpcenter.netatmo.com/hc/en-us/articles/360020909012-How-many-modules-can-be-added-to-a-Smart-Home-Weather-Station">Netatmo</a></th><td>Rain and wind gauges sold as add-ons to the base kit</td><td>You can position each gauge independently and keep the indoor CO₂ reading.</td></tr>
+</tbody>
+</table>
+<p>One millimetre of rain on a square metre is one litre. A reading of 8 mm over a 12 m² bed represents 96 litres before run-off. For a covered bed, check the soil itself before skipping irrigation.</p>
+<p>Browse the full selection of <a href="/en/confort-air/stations-meteo">weather stations</a>.</p>
 
 <h2>What does a Wi-Fi weather station do?</h2>
 <p>A Wi-Fi weather station records conditions <strong>where you live</strong>, rather than at the nearest official station, which may be several kilometres away. At the very least it measures temperature, humidity and pressure; more complete models add rainfall, wind speed and direction, UV index and sunlight. Readings are sent to your phone, stored for years and can trigger automations.</p>
@@ -240,8 +262,19 @@ export const article: BlogArticle = {
 <h2>Our verdict</h2>
 <p>For most households, the <strong>Ecowitt HP2551</strong> strikes the best balance: every useful reading from day one, a readable screen and local smart home integration. The <strong>Bresser Wi-Fi ClearView 7-in-1</strong> is the most affordable alternative if you'll mostly read the screen. The <strong>Netatmo Smart Weather Station</strong> is the one to choose if indoor CO2 and Apple Home matter more to you than rain and wind. Serious enthusiasts should look at the <strong>Davis Vantage Vue</strong>, while the <strong>Ecowitt Wittboy Pro HP2564</strong> suits anyone who wants a maintenance-free sensor. You'll find the full selection on our <a href="/en/confort-air/stations-meteo">weather stations</a> page.</p>`,
 
-    de: `<p>Die beste WLAN-Wetterstation für die meisten Haushalte ist 2026 die <strong>Ecowitt HP2551</strong>: Ihr 7-in-1-Außensensor misst ohne Zubehör Regen, Wind, UV und Helligkeit, und die Station lässt sich lokal in Home Assistant einbinden. Wer eher ein schön gestaltetes Gerät sucht, das zusätzlich den CO2-Gehalt im Wohnzimmer überwacht und mit Apple Home funktioniert, greift weiterhin zur <strong>Netatmo Smart Weather Station</strong> – Regen und Wind erfordern dort allerdings Zusatzmodule.</p>
-<p>Dieser Vergleich stützt sich auf Herstellerangaben, unabhängige Testberichte der Fachpresse und verifizierte Käuferbewertungen. Alle Modelle der Kategorie finden Sie auf unserer Seite <a href="/de/confort-air/stations-meteo">smarte Wetterstationen</a>.</p>
+    de: `<h2>Wann lohnen sich getrennte Regen- und Windmesser?</h2>
+<p>Unter dem Dachvorsprung erreicht zu wenig Regen den Auffangbehälter. Hinter einer Mauer kann der Wind deutlich schwächer sein. Prüfen Sie deshalb vor dem Kauf, ob ein einziger Standort beide Messungen zulässt.</p>
+<table>
+<caption>Regen und Wind nach Herstellerangaben</caption>
+<thead><tr><th scope="col">Station</th><th scope="col">Messung</th><th scope="col">Geeigneter Standort</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://shop.ecowitt.com/collections/weather-station/products/hp2551">Ecowitt HP2551</a></th><td>Außeneinheit WS69 im Lieferumfang</td><td>Freier Platz für Regenmesser und Windschalen am selben Mast.</td></tr>
+<tr><th scope="row"><a href="https://shop.ecowitt.com/collections/starter-product/products/wittboy-pro-hp2564">Wittboy Pro HP2564</a></th><td>WS90 mit Ultraschall und piezoelektrischer Regenmessung</td><td>Ein Standort für beide Messungen. Der Sensor erfasst die Tropfen beim Aufprall.</td></tr>
+<tr><th scope="row"><a href="https://helpcenter.netatmo.com/hc/en-us/articles/360020909012-How-many-modules-can-be-added-to-a-Smart-Home-Weather-Station">Netatmo</a></th><td>Regenmesser und Windmesser als Zubehör</td><td>Beide Geräte lassen sich getrennt aufstellen. Das Basismodul misst auch den CO₂-Gehalt im Haus.</td></tr>
+</tbody>
+</table>
+<p>Wenn Sie nur den Niederschlag für die Gartenbewässerung erfassen möchten, reicht bei einer vorhandenen kompatiblen Netatmo-Station der Regenmesser. Rechnen Sie den Windmesser nur ein, wenn Sie auch Winddaten benötigen.</p>
+<p>Weitere Modelle · <a href="/de/confort-air/stations-meteo">smarte Wetterstationen</a></p>
 
 <h2>Was bringt eine smarte Wetterstation?</h2>
 <p>Eine smarte Wetterstation erfasst das Wetter <strong>bei Ihnen vor Ort</strong> und nicht an der nächsten offiziellen Messstation, die oft mehrere Kilometer entfernt liegt. Sie misst mindestens Temperatur, Luftfeuchtigkeit und Luftdruck; umfangreichere Modelle ergänzen Niederschlag, Windgeschwindigkeit und -richtung, UV-Index und Sonneneinstrahlung. Die Daten landen auf dem Smartphone, werden über Jahre archiviert und können Automationen auslösen.</p>
@@ -430,8 +463,19 @@ export const article: BlogArticle = {
 <h2>Nuestro veredicto</h2>
 <p>Para la mayoría de los hogares, la <strong>Ecowitt HP2551</strong> ofrece el mejor equilibrio: todas las mediciones útiles desde el primer día, una pantalla legible y una integración domótica local. La <strong>Bresser Wi-Fi ClearView 7 en 1</strong> es la alternativa más asequible para quien consulta sobre todo la pantalla. La <strong>Netatmo Smart Weather Station</strong> es la mejor elección si te importan más el CO₂ de casa y la app Casa de Apple que la lluvia y el viento. Los aficionados exigentes apostarán por la <strong>Davis Vantage Vue</strong>, y quien busque un sensor sin mantenimiento, por la <strong>Ecowitt Wittboy Pro HP2564</strong>. Toda la selección está en nuestra página de <a href="/es/confort-air/stations-meteo">estaciones meteorológicas conectadas</a>.</p>`,
 
-    it: `<p>Nel 2026 la migliore stazione meteo Wi-Fi per la maggior parte delle case è la <strong>Ecowitt HP2551</strong>: il suo sensore esterno 7-in-1 misura fin da subito pioggia, vento, UV e luminosità e si integra in locale con Home Assistant. Se preferisci un oggetto di design che controlli anche la CO2 del soggiorno e funzioni con Apple Casa, la <strong>Netatmo Smart Weather Station</strong> resta il riferimento, anche se per pioggia e vento servono moduli opzionali.</p>
-<p>Questo confronto si basa sulle schede tecniche dei produttori, sulle recensioni indipendenti della stampa specializzata e sulle recensioni verificate degli acquirenti. Trovi tutti i modelli della categoria nella nostra pagina dedicata alle <a href="/it/confort-air/stations-meteo">stazioni meteo Wi-Fi</a>.</p>
+    it: `<h2>Quale stazione misura la pioggia sul terrazzo?</h2>
+<p>Su un terrazzo coperto il pluviometro raccoglie solo una parte della pioggia. Prima di scegliere la centralina, cerca un punto a cielo aperto e valuta se nello stesso punto il vento incontra ostacoli.</p>
+<table>
+<caption>Cosa comprende il kit secondo il produttore</caption>
+<thead><tr><th scope="col">Stazione</th><th scope="col">Pioggia e vento</th><th scope="col">Scelta pratica</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://shop.ecowitt.com/collections/weather-station/products/hp2551">Ecowitt HP2551</a></th><td>Gruppo esterno WS69 incluso</td><td>Adatta a un giardino con un punto libero sia per la pioggia sia per il vento.</td></tr>
+<tr><th scope="row"><a href="https://shop.ecowitt.com/collections/starter-product/products/wittboy-pro-hp2564">Wittboy Pro HP2564</a></th><td>Sensore WS90 incluso</td><td>Misura il vento con ultrasuoni e rileva gli impatti delle gocce.</td></tr>
+<tr><th scope="row"><a href="https://helpcenter.netatmo.com/hc/en-us/articles/360020909012-How-many-modules-can-be-added-to-a-Smart-Home-Weather-Station">Netatmo</a></th><td>Pluviometro e anemometro opzionali</td><td>Puoi collocarli in due punti diversi. Aggiungili al preventivo se mancano nel kit.</td></tr>
+</tbody>
+</table>
+<p>Se hai già una stazione Netatmo e vuoi sapere solo quanta pioggia è caduta, verifica la compatibilità del pluviometro. Per questa misura puoi fare a meno dell’anemometro.</p>
+<p>Guarda anche · <a href="/it/confort-air/stations-meteo">stazioni meteo Wi-Fi</a></p>
 
 <h2>A cosa serve una stazione meteo Wi-Fi?</h2>
 <p>Una stazione meteo Wi-Fi rileva le condizioni <strong>a casa tua</strong>, non presso la stazione ufficiale più vicina, che può trovarsi a diversi chilometri. Misura almeno temperatura, umidità e pressione; i modelli più completi aggiungono precipitazioni, velocità e direzione del vento, indice UV e irraggiamento solare. I dati arrivano sullo smartphone, restano archiviati per anni e possono avviare automazioni.</p>
