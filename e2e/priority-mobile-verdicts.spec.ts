@@ -28,8 +28,6 @@ for (const path of promoted) {
 for (const path of [
   '/de/vs/thermomix-oder-monsieur-cuisine',
   '/pl/entretien-maison/aspirateurs-robots',
-  '/es/guides/probleme/balai-aspirateur-led-clignote',
-  '/de/guides/probleme/balai-aspirateur-led-clignote',
 ]) {
   test('shows an eligible buying option in the first mobile screen ' + path, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })

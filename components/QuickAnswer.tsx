@@ -61,7 +61,6 @@ export default function QuickAnswer({
   offers,
   regionalOffers,
   priorityOffer = false,
-  headingId = 'quick-answer-title',
 }: {
   question: string
   picks: QuickAnswerPick[]
@@ -77,15 +76,14 @@ export default function QuickAnswer({
   offers?: CoolblueOffers
   regionalOffers?: RegionalArticleOfferGroups
   priorityOffer?: boolean
-  headingId?: string
 }) {
   if (picks.length === 0) return null
   const labels = LABELS[lang] ?? LABELS.fr
   if (compact) return <CompactQuickAnswer {...{ question, picks, lang, kicker, placement, location, surface, labels, offers }} />
   const localOffers = regionalOffers && <RegionalArticleOffers groups={regionalOffers} placement={placement} surface={surface}>{null}</RegionalArticleOffers>
   return (
-    <section aria-labelledby={headingId} className={`not-prose rounded-2xl border-2 border-brand-600 bg-white md:p-6 ${priorityOffer ? 'my-4 p-3 sm:my-8 sm:p-5' : 'my-8 p-5'}`}>
-      <p id={headingId} className="text-xs font-bold uppercase tracking-widest text-brand-700">{kicker ?? labels.title}</p>
+    <section aria-labelledby="quick-answer-title" className={`not-prose rounded-2xl border-2 border-brand-600 bg-white md:p-6 ${priorityOffer ? 'my-4 p-3 sm:my-8 sm:p-5' : 'my-8 p-5'}`}>
+      <p id="quick-answer-title" className="text-xs font-bold uppercase tracking-widest text-brand-700">{kicker ?? labels.title}</p>
       <h2 className="mt-1 text-xl font-bold text-slate-900">{question}</h2>
       {priorityOffer && localOffers}
       <ol className={priorityOffer ? "mt-2 space-y-4 sm:mt-4" : "mt-4 space-y-4"}>
