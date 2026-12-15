@@ -109,3 +109,8 @@ export async function POST(request: Request) {
 export async function GET() {
   return NextResponse.json({ ok: false, error: 'method_not_allowed' }, { status: 405 })
 }
+
+/** Prepare BotID's browser proof without validating, recording or counting a click. */
+export function HEAD() {
+  return new NextResponse(null, { status: 204, headers: { 'cache-control': 'no-store' } })
+}
