@@ -1,6 +1,6 @@
 /**
  * The comparison table of an "answer first" hub, read from the hub's
- * primary guide (lib/catalog/category-guides.ts): the first table of the
+ * primary guide (lib/catalog/category-guides.ts): the marked or first table of the
  * guide's text in the reader's locale, already written and reviewed per
  * locale (Model | criteria… | Best for). Each row's model is matched with
  * the guide's own models (lib/blog/model-match.ts, the rule that links
@@ -88,7 +88,10 @@ function primaryGuide(categorySlug: string) {
 /** The primary guide's comparison table in `lang`, as written (no model matching). */
 export function guideTable(categorySlug: string, lang: Lang): RawTable | null {
   const html = primaryGuide(categorySlug)?.content[lang]
-  return html ? firstTable(html) : null
+  if (!html) return null
+  // A guide can lead with a manufacturer reference table before its full comparison.
+  const comparison = html.match(/<table\b[^>]*\bdata-hub-comparison\b[^>]*>[\s\S]*?<\/table>/i)
+  return firstTable(comparison?.[0] ?? html)
 }
 
 function linkOf(model: ArticleAffiliateModel | undefined): HubTableLink | null {

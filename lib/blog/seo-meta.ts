@@ -232,7 +232,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "centrale-vapeur-comparatif": {
     fr: { title: "Meilleure centrale vapeur 2026 : comparatif des 6 top", description: "Philips PerfectCare 8000, Calor Pro Express, Braun CareStyle 7 Pro, Laurastar Smart U : pression, vapeur, anticalcaire et vraie connectivité comparés." },
-    en: { title: "Best Steam Generator Iron 2026: 6 Models Compared", description: "Philips PerfectCare 8000, Calor Pro Express, Braun CareStyle 7 Pro, Laurastar Smart U: pressure, steam output, anti-scale and real connectivity compared." },
+    en: { title: "Steam Generator Irons – Philips vs Braun Compared", description: "Compare six ironing options, including Philips PerfectCare and Braun CareStyle. Check continuous steam output, tank size and the difference a boost makes." },
     de: { title: "Beste Dampfbügelstation 2026: 6 Modelle im Vergleich", description: "Philips PerfectCare 8000, Tefal Pro Express, Braun CareStyle 7 Pro, Laurastar Smart U: Druck, Dauerdampf, Entkalkung und echte Vernetzung im Vergleich." },
     es: { title: "Mejor centro de planchado 2026: 6 modelos comparados", description: "Philips PerfectCare 8000, Tefal Pro Express, Braun CareStyle 7 Pro, Laurastar Smart U: presión, vapor continuo, antical y conectividad real comparados." },
     it: { title: "Miglior ferro da stiro con caldaia 2026: 6 a confronto", description: "Philips PerfectCare 8000, Tefal Pro Express, Braun CareStyle 7 Pro e Laurastar Smart U a confronto: pressione, vapore, anticalcare e cosa fa davvero l'app." },
@@ -255,8 +255,8 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Sunrise Alarm Clock 2026: Wake-Up Lights Compared", description: "Philips HF3650 and HF3520, Lumie Shine 300, Beurer WL 75: sunrise length, lux, sunset mode, sounds, app control and how a 10,000-lux SAD lamp differs." },
   },
   "robot-lave-vitre-comparatif": {
-    fr: { title: "Meilleur robot lave-vitre 2026 : comparatif de 6 modèles", description: "Winbot W2 Omni, Hobot 2S, Cecotec WinDroid 1090… Aspiration, corde de sécurité, batterie de secours, vitres sans cadre : quel robot lave-vitre choisir ?" },
-    en: { title: "Best Window Cleaning Robot 2026: 6 Models Compared", description: "Winbot W2 Omni, Hobot 2S, Cecotec WinDroid 1090 and more: suction, safety rope, backup battery, spraying and frameless glass. Which one should you buy?" },
+    fr: { title: "Robot lave-vitre – quelle taille de vitre pour Winbot ?", description: "Comparez six robots lave-vitres. Mesurez chaque carreau pour vérifier les dimensions minimales des Winbot W1 Pro, W2 Omni et W2S Omni avant l’achat." },
+    en: { title: "Window Cleaning Robots – Winbot Minimum Pane Size", description: "Compare six window cleaning robots. Check the minimum pane size for the Winbot W1 Pro, W2 Omni and W2S Omni and see when a battery station is useful." },
     de: { title: "Bester Fensterputzroboter 2026: 6 Modelle im Vergleich", description: "Winbot W2 Omni, Hobot 2S, Cecotec WinDroid 1090 & Co.: Saugkraft, Sicherheitsseil, Notstrom-Akku, Sprühsystem und rahmenloses Glas im Überblick." },
     es: { title: "Mejor robot limpiacristales 2026: 6 modelos comparados", description: "Winbot W2 Omni, Hobot 2S, Cecotec WinDroid 1090 y más: succión, cuerda de seguridad, batería de emergencia y cristales sin marco. ¿Cuál elegir?" },
     it: { title: "Miglior robot lavavetri 2026: confronto tra 6 modelli", description: "Winbot W2 Omni, Hobot 2S, Cecotec WinDroid 1090 e altri: aspirazione, corda di sicurezza, batteria di emergenza e vetri senza telaio. Quale scegliere?" },
@@ -279,7 +279,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Home EV Charger 2026: 6 Smart Chargers Compared", description: "Wallbox Pulsar Max, Easee Charge Lite, Zaptec Go 2 and more: which home EV charger to buy in 2026? 7.4 to 22 kW, load balancing, solar, RFID and OCPP." },
   },
   "traceur-objets-connecte-comparatif": {
-    fr: { title: "Meilleur traceur d’objets 2026 : AirTag, Chipolo, SmartTag", description: "Clés, sac, valise : quel traceur choisir en 2026 ? AirTag 2, Galaxy SmartTag2, Chipolo POP, Ugreen FineTrack Duo comparés selon votre iPhone ou Android." },
+    fr: { title: "Traceur Bluetooth Android – Chipolo ou SmartTag2 ?", description: "Quel traceur choisir pour vos clés sur Android ? Vérifiez la compatibilité Samsung Galaxy, Chipolo POP et AirTag avant de choisir un porte-clés connecté." },
     en: { title: "Best Bluetooth Tracker 2026: AirTag vs Android Picks", description: "Keys, bags, luggage: which tracker should you buy in 2026? AirTag (2nd gen), Galaxy SmartTag2, Chipolo POP and Ugreen FineTrack Duo for iPhone or Android." },
     de: { title: "Bester Bluetooth-Tracker 2026: AirTag & Alternativen", description: "Schlüssel, Tasche, Koffer: Welcher Tracker passt 2026? AirTag (2. Gen.), Galaxy SmartTag2, Chipolo POP und Ugreen FineTrack Duo für iPhone oder Android." },
     es: { title: "Mejor localizador de objetos 2026: AirTag y más", description: "Llaves, bolso, maleta: ¿qué localizador elegir en 2026? AirTag 2, Galaxy SmartTag2, Chipolo POP y Ugreen FineTrack Duo comparados para iPhone y Android." },
@@ -723,8 +723,8 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Best Smart Meat Thermometers 2026: BBQ Buying Guide", description: "MEATER Pro, MEATER Plus, Pro XL, Inkbird IBT-4XS and IBBQ-4BW compared: probe count, range, Wi-Fi or Bluetooth and internal temperatures for perfect BBQ." },
   },
   "cafetiere-connectee-guide": {
-    fr: { title: "Cafetière connectée 2026 : guide et 6 machines à grain", description: "Cafetière connectée ou machine à grain classique ? Ce que l'app apporte vraiment, nos critères et 6 modèles De'Longhi, Philips, Krups, Melitta et Jura." },
-    en: { title: "Best Bean-to-Cup Coffee Machine 2026: 6 Smart Picks", description: "Smart bean-to-cup coffee machines compared: 6 models from De'Longhi, Philips, Krups, Melitta and Jura. Is the app worth it? Top pick: Magnifica Evo." },
+    fr: { title: "Machine à café connectée – Melitta, Jura ou Rivelia ?", description: "Comparez six machines à café à grain. Vérifiez le pilotage par application, les accessoires Jura et les réglages disponibles sur la De’Longhi Rivelia." },
+    en: { title: "Smart Coffee Machines – Melitta vs Jura vs Rivelia", description: "Compare six bean-to-cup coffee machines. Find out which work with a phone app, what Jura’s Wi-Fi module adds and how the Rivelia switches beans." },
     de: { title: "Kaffeevollautomat mit App 2026: Ratgeber und 6 Modelle", description: "Smarte Kaffeemaschine oder klassischer Vollautomat? Was die App bringt, Kaufkriterien und 6 Modelle von De'Longhi, Philips, Krups, Melitta und Jura." },
     es: { title: "Cafetera superautomática con app 2026: guía y 6 modelos", description: "¿Cafetera inteligente o superautomática sin app? Lo que aporta la app, cómo elegir y 6 modelos de De'Longhi, Philips, Krups, Melitta y Jura comparados." },
     it: { title: "Macchina da caffè superautomatica 2026: guida e 6 modelli", description: "Macchina da caffè con app o superautomatica classica? Cosa aggiunge davvero l'app, come scegliere e 6 modelli De'Longhi, Philips, Krups, Melitta e Jura." },
@@ -1047,8 +1047,8 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Robot Vacuum for Pet Hair 2026: Models Compared", description: "Which robot vacuum for pet hair? Compare suction in Pa, anti-tangle brushes, auto-empty stations and HEPA filters for dog and cat owners in 2026." },
   },
   "deshumidificateur-connecte-guide": {
-    fr: { title: "Déshumidificateur connecté 2026 : guide et modèles", description: "Déshumidificateur connecté : quand l’utiliser, quelle capacité, compresseur ou dessiccant, et les meilleurs modèles Wi-Fi 2026 : Meaco, Comfee, Xiaomi." },
-    en: { title: "Best Dehumidifier UK 2026: Smart Wi-Fi Models Compared", description: "When you need a smart dehumidifier, what capacity to choose, compressor or desiccant, and the best Wi-Fi models of 2026 from Meaco, Comfee and Xiaomi." },
+    fr: { title: "Déshumidificateur connecté – quel débit à 20 °C ?", description: "Comparez les déshumidificateurs Meaco et Xiaomi pour sécher le linge. Vérifiez le débit à 20 °C, la puissance et la capacité du bac avant l’achat." },
+    en: { title: "Dehumidifiers for Drying Clothes – UK Running Costs", description: "Compare Meaco and Xiaomi dehumidifiers for drying clothes. Check daily extraction at 20°C, tank size and electricity costs for a four-hour session." },
     de: { title: "Smarter Luftentfeuchter 2026: Ratgeber und Modelle", description: "Wann ein smarter Luftentfeuchter nötig ist, welche Leistung passt, Kompressor oder Adsorption und die besten WLAN-Modelle 2026: Meaco, Comfee und Xiaomi." },
     es: { title: "Deshumidificador con wifi 2026: guía y mejores modelos", description: "Cuándo necesitas un deshumidificador con wifi, qué capacidad elegir, compresor o desecante y los mejores modelos de 2026: Meaco, Comfee y Xiaomi." },
     it: { title: "Deumidificatore smart 2026: guida e migliori modelli", description: "Quando serve un deumidificatore smart, che capacità scegliere, compressore o essiccante e i migliori modelli Wi-Fi del 2026: Meaco, Comfee, Xiaomi e altri." },
@@ -1095,7 +1095,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Smart Solar Outdoor Lighting 2026: Buying Guide", description: "Solar or smart low-voltage? The eufy S120, Govee solar string, Philips Hue Lily and Calla and Steinel XSolar compared to choose outdoor lights in 2026." },
   },
   "sonnette-video-sans-abonnement": {
-    fr: { title: "Sonnette vidéo sans abonnement 2026 : les 5 meilleures", description: "Eufy E340, Tapo D235, Aqara G4 et Reolink comparées : stockage local sur mémoire ou microSD, batterie ou filaire, détection, vie privée, sans frais." },
+    fr: { title: "Sonnette vidéo sans abonnement – Eufy, Tapo ou Aqara ?", description: "Comparez cinq sonnettes vidéo sans abonnement. Vérifiez le stockage local inclus, le coût de la carte microSD et les conditions du mode continu." },
     en: { title: "Best Video Doorbell UK 2026: 5 With No Subscription", description: "Eufy E340, Tapo D235, Aqara G4 and two Reolink doorbells compared: local storage on built-in memory or microSD, battery or wired, detection, no fees." },
     de: { title: "Video-Türklingel ohne Abo 2026: Die 5 besten Modelle", description: "Eufy E340, Tapo D235, Aqara G4 und Reolink im Vergleich: lokaler Speicher intern oder per microSD, Akku oder Kabel, Erkennung, Datenschutz, ohne Abo." },
     es: { title: "Videoportero wifi sin cuotas 2026: los 5 mejores", description: "Eufy E340, Tapo D235, Aqara G4 y Reolink comparados: almacenamiento local en memoria o microSD, batería o cable, detección, privacidad, sin cuotas." },

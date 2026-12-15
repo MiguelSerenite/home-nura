@@ -27,7 +27,7 @@ export const article: BlogArticle = {
   ],
   title: {
     fr: 'Meilleure Centrale Vapeur 2026 : Comparatif Philips, Calor, Braun, Laurastar',
-    en: 'Best Steam Generator Iron 2026: Philips, Calor, Braun and Laurastar Compared',
+    en: "Steam generator irons for weekly laundry",
     de: 'Beste Dampfbügelstation 2026: Philips, Tefal, Braun und Laurastar im Vergleich',
     es: 'Mejor centro de planchado 2026: comparativa Philips, Tefal, Braun y Laurastar',
     it: 'Miglior ferro da stiro con caldaia 2026: Philips, Tefal, Braun e Laurastar a confronto',
@@ -39,7 +39,7 @@ export const article: BlogArticle = {
   },
   excerpt: {
     fr: 'Quelle centrale vapeur choisir en 2026 ? Comparatif de 6 modèles (Philips PerfectCare 8000 et 7000, Calor Pro Express Ultimate II, Braun CareStyle 7 Pro, Laurastar Smart U, défroisseur Philips 7000) : pression, vapeur continue, anticalcaire, réservoir et vraie connectivité.',
-    en: 'Which steam generator iron should you buy in 2026? We compare 6 models (Philips PerfectCare 8000 and 7000, Calor Pro Express Ultimate II, Braun CareStyle 7 Pro, Laurastar Smart U and the Philips 7000 garment steamer) on pressure, continuous steam, limescale protection, water tank and genuine connectivity.',
+    en: "Braun quotes 190 g/min of continuous steam for the IS7286BK. Philips lists 170 g/min for the PSG8160/30 and 120 g/min for the PSG7130/20.",
     de: 'Welche Dampfbügelstation lohnt sich 2026? 6 Modelle im Vergleich (Philips PerfectCare 8000 und 7000, Tefal Pro Express Ultimate II, Braun CareStyle 7 Pro, Laurastar Smart U, Steamer Philips 7000): Druck, Dauerdampf, Entkalkung, Wassertank und echte Vernetzung.',
     es: '¿Qué centro de planchado elegir en 2026? Comparamos 6 modelos (Philips PerfectCare 8000 y 7000, Tefal Pro Express Ultimate II, Braun CareStyle 7 Pro, Laurastar Smart U y el vaporizador Philips 7000): presión, vapor continuo, sistema antical, depósito y lo que aporta de verdad la conexión.',
     it: 'Quale ferro da stiro con caldaia scegliere nel 2026? Sei modelli a confronto (Philips PerfectCare 8000 e 7000, Tefal Pro Express Ultimate II, Braun CareStyle 7 Pro, Laurastar Smart U, stiratore Philips 7000): pressione, vapore continuo, anticalcare, serbatoio e quali hanno davvero un\'app.',
@@ -128,8 +128,19 @@ export const article: BlogArticle = {
 
 <h2>Notre verdict</h2>
 <p>Pour la plupart des foyers, la <strong>Philips PerfectCare 8000 Series (PSG8160)</strong> est la centrale vapeur la plus complète en 2026 : beaucoup de vapeur, un grand réservoir et aucune température à régler. La <strong>PerfectCare 7000 (PSG7130)</strong> offre l'essentiel à moindre coût. Les amateurs de linge très épais regarderont la <strong>Calor Pro Express Ultimate II</strong>, ceux qui veulent la plus grande autonomie la <strong>Braun CareStyle 7 Pro</strong>. Enfin, si vous cherchez vraiment un appareil connecté, la <strong>Laurastar Smart U</strong> est la seule à proposer une application utile, au prix d'un investissement haut de gamme. Ajoutez un défroisseur comme le <strong>Philips 7000 Series</strong> pour les retouches du matin.</p>`,
-    en: `<p><strong>In 2026, the best steam generator iron for most households is the Philips PerfectCare 8000 Series (PSG8160): 8.5 bar of pressure, 170 g/min of continuous steam, a 1.8-litre tank and OptimalTEMP technology, so you never have to set the temperature for each fabric.</strong> On a tighter budget, the PerfectCare 7000 (PSG7130) keeps the essentials, while the Laurastar Smart U is the only system here with genuine smart features: a Bluetooth app that guides you as you iron.</p>
-<p>One thing to say up front: the vast majority of irons and steam generators have no app and no Wi-Fi. Philips' “smart” sensors and Calor's automatic modes work entirely without them. This comparison is based on manufacturer specifications, independent tests published by consumer organisations and verified buyer feedback. To browse the full range, visit our <a href="/en/entretien-maison/fers-centrales-vapeur">irons and steam generators</a> section.</p>
+    en: `<h2>Which steam generator produces more continuous steam?</h2>
+<p>Braun rates the IS7286BK at up to 190 g/min. That is 20 g/min more than the Philips PSG8160/30 and 70 g/min more than the PSG7130/20. These are maximum rates from product sheets. They do not predict how long it takes to iron a shirt.</p>
+<table>
+<caption>Manufacturer figures for sustained steam and water capacity</caption>
+<thead><tr><th scope="col">Model and source</th><th scope="col">Continuous steam</th><th scope="col">Tank and boost</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.documents.philips.com/assets/20210528/8b3b847e94b548eb84e7ad3600eb1c43.pdf#page=2">Philips PSG8160/30</a></th><td>Up to 170 g/min</td><td>1.8 L tank and a separate 700 g boost.</td></tr>
+<tr><th scope="row"><a href="https://www.documents.philips.com/assets/20210906/0873039ecdd24d13981bad9b00e76cbe.pdf#page=3">Philips PSG7130/20</a></th><td>Up to 120 g/min</td><td>1.8 L tank and a separate 600 g boost.</td></tr>
+<tr><th scope="row"><a href="https://www.braunhousehold.com/en-gb/p/carestyle-7-pro-carestyle-7-pro-steam-generator-iron-is-7286-black/IS7286BK.html">Braun IS7286BK</a></th><td>Up to 190 g/min</td><td>2 L tank, 200 ml more than either Philips model.</td></tr>
+</tbody>
+</table>
+<p>For a weekly pile of sheets, compare continuous steam and refill capacity. For occasional shirt cuffs, check the separate burst rating. Philips lists the burst in grams and the sustained rate in grams per minute.</p>
+<p>Related guides · <a href="/en/entretien-maison/fers-centrales-vapeur">irons and steam generators</a></p>
 
 <h2>Steam generator, steam iron or garment steamer: which should you choose?</h2>
 <p>A <strong>conventional steam iron</strong> heats water directly in the soleplate: it's light and compact, but its steam output is limited. A <strong>steam generator iron</strong> produces pressurised steam in a separate base, connected to the iron by a hose. The result is far more steam, which gets through thick fabrics and several layers at once, plus a much bigger tank. It's the right choice if you get through a pile of ironing every week.</p>
@@ -139,7 +150,7 @@ export const article: BlogArticle = {
 <h3>Pressure (bar)</h3>
 <p>Pressure tells you how forcefully the steam is driven into the fibres. Between 6 and 8.5 bar, a consumer steam generator covers every household need. Bear in mind that the quoted figure is often the maximum pump pressure, so it doesn't tell the whole story. Laurastar ironing systems, for example, run at 3.5 bar but rely on very dry steam and an active board that draws the steam through the fabric.</p>
 <h3>Continuous steam and steam boost</h3>
-<p>Continuous steam output (in g/min) is the most useful figure day to day: above 120 g/min, ironing gets noticeably faster. The steam boost (600 to 700 g/min on the best models) is there for stubborn creases, jeans and linen.</p>
+<p>Compare the continuous rate in grams per minute for long passes. The separate steam boost is a short burst for stubborn creases.</p>
 <h3>Anti-calc system</h3>
 <p>Limescale is a steam generator's worst enemy. Recent models use a removable limescale collector that you rinse out regularly, with a light that reminds you when it's due. Check that the job takes only a few minutes and needs no tools: that's what will keep the appliance going for years.</p>
 <h3>Tank and refilling</h3>
@@ -153,7 +164,7 @@ export const article: BlogArticle = {
 
 <h2>The 6 best models in 2026</h2>
 <h3>1. Philips PerfectCare 8000 Series (PSG8160/30): best overall</h3>
-<p>The PerfectCare 8000 ticks nearly every box: <strong>8.5 bar maximum pressure, 170 g/min continuous steam, up to 700 g/min steam boost</strong> and a removable 1.8-litre tank you can top up while ironing. <strong>OptimalTEMP</strong> uses a single temperature suitable for all ironable fabrics, from silk to denim, so there's no need to sort your laundry first. Its DynamiQ motion sensor adjusts the amount of steam to the speed of the iron. The SteamGlide Elite soleplate glides easily, and descaling is handled by a limescale collector.</p>
+<p>The PerfectCare 8000 ticks nearly every box: <strong>8.5 bar maximum pressure, 170 g/min continuous steam, up to 700 g steam boost</strong> and a removable 1.8-litre tank you can top up while ironing. <strong>OptimalTEMP</strong> uses a single temperature suitable for all ironable fabrics, from silk to denim, so there's no need to sort your laundry first. Its DynamiQ motion sensor adjusts the amount of steam to the speed of the iron. The SteamGlide Elite soleplate glides easily, and descaling is handled by a limescale collector.</p>
 <p><strong>Pros:</strong> plenty of steam, no temperature to set, large tank, vertical steaming for curtains. <strong>Cons:</strong> bulky base, no app control. <strong>Best for:</strong> families who iron a lot and want it done quickly.</p>
 
 <h3>2. Philips PerfectCare 7000 Series (PSG7130/20): best value</h3>
@@ -166,7 +177,7 @@ export const article: BlogArticle = {
 <p><strong>Pros:</strong> powerful steam, smooth glide, simple modes. <strong>Cons:</strong> smaller tank, heavier iron. <strong>Best for:</strong> anyone who irons a lot of jeans, bed sheets and household linen.</p>
 
 <h3>4. Braun CareStyle 7 Pro (IS7286BK): the biggest tank</h3>
-<p>The CareStyle 7 Pro is built for long sessions, with a <strong>2-litre tank</strong>, <strong>8 bar</strong> of pressure and a claimed steam boost of up to 650 g/min. Its EloxalPlus FreeGlide 3D soleplate, with raised edges, moves easily over buttons and seams in any direction. It also has auto shut-off.</p>
+<p>The CareStyle 7 Pro is built for long sessions, with a <strong>2-litre tank</strong>, <strong>8 bar</strong> of pressure and a continuous output of up to 190 g/min for the IS7286BK. Its EloxalPlus FreeGlide 3D soleplate, with raised edges, moves easily over buttons and seams in any direction. It also has auto shut-off.</p>
 <p><strong>Pros:</strong> long sessions between refills, very manoeuvrable soleplate. <strong>Cons:</strong> bulky base, no app control. <strong>Best for:</strong> big weekly ironing sessions.</p>
 
 <h3>5. Laurastar Smart U: the only truly smart system</h3>
@@ -186,7 +197,7 @@ export const article: BlogArticle = {
 <tr><td>Philips PerfectCare 8000 (PSG8160)</td><td>Steam generator</td><td>8.5 bar</td><td>170 g/min</td><td>1.8 L</td><td>None</td><td>Families, large loads</td></tr>
 <tr><td>Philips PerfectCare 7000 (PSG7130)</td><td>Steam generator</td><td>8 bar</td><td>120 g/min</td><td>1.8 L</td><td>None</td><td>Best value</td></tr>
 <tr><td>Calor Pro Express Ultimate II (GV9721)</td><td>Steam generator</td><td>7.9 bar</td><td>170 g/min</td><td>1.2 L</td><td>None</td><td>Thick fabrics</td></tr>
-<tr><td>Braun CareStyle 7 Pro (IS7286)</td><td>Steam generator</td><td>8 bar</td><td>Not specified</td><td>2 L</td><td>None</td><td>Long sessions</td></tr>
+<tr><td>Braun CareStyle 7 Pro (IS7286BK)</td><td>Steam generator</td><td>8 bar</td><td>190 g/min</td><td>2 L</td><td>None</td><td>Long sessions</td></tr>
 <tr><td>Laurastar Smart U</td><td>Ironing system</td><td>3.5 bar</td><td>80 g/min (dry steam)</td><td>1.2 L</td><td>Bluetooth + app</td><td>Premium finish</td></tr>
 <tr><td>Philips 7000 Series (STH7040)</td><td>Handheld steamer</td><td>Unpressurised</td><td>28 g/min</td><td>100 + 200 ml</td><td>None</td><td>Touch-ups, travel</td></tr>
 </tbody>

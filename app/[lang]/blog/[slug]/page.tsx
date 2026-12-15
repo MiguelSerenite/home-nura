@@ -31,6 +31,7 @@ import QuickAnswer from '@/components/QuickAnswer'
 import { getQuickAnswer, type QuickAnswer as ArticleVerdict } from '@/lib/blog/quick-answers'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { promotesVerdict } from '@/lib/blog/priority-verdicts'
+import WindowSizeCheck from '@/components/WindowSizeCheck'
 import RunningCost from '@/components/RunningCost'
 import ArticleCapacityComparison from '@/components/ArticleCapacityComparison'
 import { splitBeforeNthH2 } from '@/lib/blog/split-content'
@@ -159,7 +160,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     : slug === 'waermepumpentrockner-vergleich' ? 'dryer'
     : slug === 'comparatif-smart-plugs-mesure-energie' ? 'plug'
     : null
-  const excerptFirst = historyAnswer || Boolean(costMode)
+  const paneLocale = slug === 'robot-lave-vitre-comparatif' && (lang === 'en' || lang === 'fr') ? lang : null
+  const excerptFirst = Boolean(paneLocale) || historyAnswer || Boolean(costMode)
     || (slug === 'station-meteo-connectee-comparatif' && ['fr', 'it', 'en', 'de'].includes(lang))
     || (lang === 'fr' && ['capteur-sol-humidite-jardin', 'balance-cuisine-connectee-comparatif'].includes(slug))
     || (lang === 'en' && slug === 'serrure-connectee-guide')
@@ -436,6 +438,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
 
         {/* Article Content — product block after the 2nd h2, not after the FAQ */}
         <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentBeforeCta }} />
+        {paneLocale && <WindowSizeCheck lang={paneLocale} />}
         {costMode && <RunningCost mode={costMode} />}
         <RegionalArticleOffers groups={inlineOffers} placement="product_block" surface="after-h2">
           <ArticleModelLinks models={citedModels} lang={lang} offers={coolblue} id="article-products" />

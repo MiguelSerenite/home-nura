@@ -465,8 +465,8 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best overall"
         },
         "why": {
-          "fr": "Station-batterie portable, câble de sécurité auto-enroulé, pulvérisation à trois buses et détection des bords pour vitres sans cadre.",
-          "en": "Portable battery station, self-winding safety cable, three-nozzle spraying and edge detection for frameless glass.",
+          "fr": "Station sur batterie et câble rétractable. Mesurez au moins 30 × 40 cm de verre libre par carreau.",
+          "en": "Portable battery station and retractable cable. Each pane needs at least 30 × 40 cm of clear glass.",
           "de": "Tragbare Akku-Station, selbst aufrollendes Sicherheitskabel, Sprühsystem mit drei Düsen und Kantenerkennung für rahmenlose Scheiben.",
           "es": "Estación de batería portátil, cable de seguridad que se recoge solo, pulverización por tres boquillas y detección de bordes para cristales sin marco.",
           "it": "Stazione portatile con batteria, cavo di sicurezza autoavvolgente, spruzzo a tre ugelli e rilevamento dei bordi per vetri senza telaio.",
@@ -674,7 +674,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Chipolo POP",
         "role": {
-          "fr": "Meilleur pour Android et foyers mixtes",
+          "fr": "Pour Android ou iPhone",
           "en": "Best for Android and mixed households",
           "de": "Beste Wahl für Android und gemischte Haushalte",
           "es": "Mejor para Android y casas con iPhone y Android",
@@ -686,7 +686,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best for Android and mixed households"
         },
         "why": {
-          "fr": "Compatible Apple Localiser ou Google Find Hub, sonnerie d’environ 120 dB parmi les plus fortes, pile remplaçable et fabrication européenne.",
+          "fr": "Apple Localiser ou Google Find Hub, un seul réseau à la fois. Pile remplaçable.",
           "en": "Works with Apple Find My or Google Find Hub, with one of the loudest ringers at around 120 dB, a replaceable battery and European manufacturing.",
           "de": "Kompatibel mit Apple „Wo ist?“ oder Google Find Hub, Signalton mit rund 120 dB, austauschbare Batterie, in Europa gefertigt.",
           "es": "Compatible con Buscar de Apple o Google Find Hub, timbre de unos 120 dB, de los más potentes, pila reemplazable y fabricado en Europa.",
@@ -4196,8 +4196,8 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   },
   "cafetiere-connectee-guide": {
     "question": {
-      "fr": "Quelle cafetière à grain choisir en 2026, connectée ou non ?",
-      "en": "Which bean-to-cup coffee machine should you choose in 2026, smart or not?",
+      "fr": "Quelles machines choisir pour un café sans application ?",
+      "en": "Which bean-to-cup machines work well without an app?",
       "de": "Kaffeevollautomat mit oder ohne App: Welcher passt 2026?",
       "es": "¿Qué cafetera superautomática elegir en 2026: con app o sin ella?",
       "it": "Quale macchina da caffè superautomatica scegliere nel 2026, smart o no?",
@@ -6885,8 +6885,8 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best overall"
         },
         "why": {
-          "fr": "20 L par jour, bac de 4,8 L, filtre HEPA, Wi-Fi avec Alexa et Google Home, et une réputation de faible consommation et de discrétion.",
-          "en": "20 L a day, 4.8 L tank, HEPA filter, Wi-Fi with Alexa and Google Home, and a reputation for low energy use and quiet running.",
+          "fr": "Bac de 4,8 L et commande Wi-Fi. Pour le linge, comparez le débit à la température de la pièce.",
+          "en": "A 4.8 L tank and Wi-Fi control. For laundry, check the extraction rate at your room temperature.",
           "de": "20 L pro Tag, 4,8-L-Tank, HEPA-Filter, WLAN mit Alexa und Google Home sowie der Ruf, sparsam und leise zu sein.",
           "es": "20 L al día, depósito de 4,8 L, filtro HEPA, wifi con Alexa y Google Home, y fama de bajo consumo y funcionamiento silencioso.",
           "it": "20 L al giorno, serbatoio da 4,8 L, filtro HEPA, Wi-Fi con Alexa e Google Home e fama di bassi consumi e silenziosità.",
@@ -6939,8 +6939,8 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best for bedrooms"
         },
         "why": {
-          "fr": "Petit modèle de 13 L par jour avec mode nuit discret et pilotage dans l’application Xiaomi Home, parfait pour une chambre ou une salle de bain.",
-          "en": "A small 13 L/day unit with a quiet sleep mode and Xiaomi Home app control, ideal for a bedroom or bathroom.",
+          "fr": "Mode nuit et réglages dans Xiaomi Home. Le débit annoncé de 13 L par jour correspond à une pièce chaude et très humide.",
+          "en": "Sleep mode and Xiaomi Home app control. The 13-litre daily rating assumes a hot, very humid room.",
           "de": "Kleines 13-L-Gerät mit leisem Schlafmodus und Steuerung per Xiaomi-Home-App, ideal für Schlafzimmer oder Bad.",
           "es": "Modelo pequeño de 13 L al día con modo noche silencioso y control desde la app Xiaomi Home, ideal para dormitorio o baño.",
           "it": "Modello compatto da 13 L al giorno con modalità notte silenziosa e controllo dall’app Xiaomi Home, ideale per la camera da letto o il bagno.",

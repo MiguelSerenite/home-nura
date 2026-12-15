@@ -27,8 +27,8 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: "Cafetière connectée 2026 : guide pour bien choisir sa machine à grain",
-    en: "Smart Coffee Machine 2026: How to Choose a Bean-to-Cup Machine",
+    fr: "Machine à café connectée ou à écran tactile ?",
+    en: "Coffee machines with apps and bean hoppers",
     de: "Kaffeevollautomat mit App 2026: So wählen Sie das richtige Modell",
     es: "Cafetera inteligente 2026: guía para elegir tu cafetera superautomática",
     it: "Macchina da caffè smart 2026: come scegliere la superautomatica giusta",
@@ -39,8 +39,8 @@ export const article: BlogArticle = {
     ca: "Smart Coffee Maker 2026: How to Choose a Super-Automatic Espresso Machine",
   },
   excerpt: {
-    fr: "Cafetière connectée ou simple machine à grain ? Ce que l'application apporte vraiment, les critères de choix et six modèles comparés (De'Longhi, Philips, Krups, Melitta, Jura), d'après les fiches fabricants, des avis indépendants et les retours d'acheteurs.",
-    en: "Smart coffee machine or a plain bean-to-cup? What the app really adds, the buying criteria and six models compared (De'Longhi, Philips, Krups, Melitta, Jura), based on manufacturer specs, independent reviews and buyer feedback.",
+    fr: "Pour régler vos recettes par téléphone, regardez la Melitta Barista TS Smart. La Rivelia mise sur deux bacs à grains.",
+    en: "Choose Melitta for Bluetooth recipes. The Rivelia has two swappable hoppers and stores profiles on its touchscreen.",
     de: "Kaffeevollautomat mit App oder ohne? Was die App wirklich bringt, worauf es beim Kauf ankommt und sechs Modelle im Vergleich (De'Longhi, Philips, Krups, Melitta, Jura), auf Basis von Herstellerangaben, unabhängigen Testberichten und Käuferbewertungen.",
     es: "¿Cafetera inteligente o superautomática sin app? Lo que aporta de verdad la aplicación, los criterios de compra y seis modelos comparados (De'Longhi, Philips, Krups, Melitta, Jura), según las fichas de los fabricantes, análisis independientes y opiniones de compradores.",
     it: "Macchina da caffè smart o superautomatica classica? Cosa aggiunge davvero l'app, i criteri di scelta e sei modelli a confronto (De'Longhi, Philips, Krups, Melitta, Jura), in base alle schede tecniche dei produttori, a recensioni indipendenti e alle opinioni degli acquirenti.",
@@ -51,8 +51,19 @@ export const article: BlogArticle = {
     ca: "Smart coffee maker or a plain super-automatic espresso machine? What the app really adds, the buying criteria and six models compared (De'Longhi, Philips, Krups, Melitta, Jura), based on manufacturer specs, independent reviews and buyer reviews.",
   },
   content: {
-    fr: `<p><strong>En 2026, la plupart des machines à café à grain ne sont pas réellement connectées : pour lancer un café ou régler ses recettes depuis un smartphone, il faut viser des modèles précis comme la De'Longhi Rivelia, la Melitta Barista TS Smart ou une Jura E8 équipée de son module de connexion.</strong> Si l'application n'est pas indispensable, la De'Longhi Magnifica Evo ECAM290.51.B reste le meilleur choix global, la Philips 5500 LatteGo la plus simple à entretenir et la Krups Evidence One la plus adaptée aux familles.</p>
-<p>Ce guide s'appuie sur les fiches techniques des fabricants, des avis indépendants et les retours d'acheteurs vérifiés. Il ne retient que des machines vendues en Europe en 2026. Pour voir l'ensemble de la sélection, rendez-vous sur notre page <a href="/fr/cuisine-connectee/cafetieres">cafetières intelligentes</a>, et pour une vue d'ensemble de la cuisine équipée, sur notre <a href="/fr/blog/guide-cuisine-connectee-2026">guide de la cuisine connectée 2026</a>.</p>
+    fr: `<h2>Peut-on piloter la De’Longhi Rivelia avec Coffee Link ?</h2>
+<p>La Rivelia EXAM440.55.B ne figure pas dans la <a href="https://www.delonghi.com/en/e/app/coffee/availability">liste de compatibilité Coffee Link de De’Longhi</a>. Pour passer du café classique au décaféiné, ses deux bacs interchangeables sont utiles. Pour préparer une recette depuis le canapé, vérifiez plutôt la liaison au téléphone.</p>
+<table>
+<caption>Fonctions du modèle exact et accessoires à prévoir</caption>
+<thead><tr><th scope="col">Machine et source</th><th scope="col">Commande</th><th scope="col">Avant l’achat</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.melitta.fr/faq-product-connectapp">Melitta Barista TS Smart</a></th><td>Melitta Connect en Bluetooth</td><td>Le téléphone doit rester à portée. La machine propose 21 spécialités et huit profils.</td></tr>
+<tr><th scope="row"><a href="https://www.delonghi.com/en/p/rivelia-rivelia-automatic-coffee-maker-exam440.55.b/EXAM440.55.B.html">De’Longhi Rivelia EXAM440.55.B</a></th><td>Écran tactile de 3,5 pouces</td><td>Deux bacs de 250 g, 16 boissons et quatre profils sur la machine.</td></tr>
+<tr><th scope="row"><a href="https://www.jura.com/en/homeproducts/automatic-coffee-machines/e8-cosmic-black-ed-15749">Jura E8 ED</a></th><td>J.O.E. avec Wi-Fi Connect V2</td><td>Ajoutez le module au budget si le vendeur ne le fournit pas.</td></tr>
+</tbody>
+</table>
+<p>Pour deux personnes qui prennent le même grain avec des volumes différents, privilégiez les profils. Pour alterner deux cafés, comparez le système de changement de grain.</p>
+<p>Voir aussi · <a href="/fr/cuisine-connectee/cafetieres">cafetières intelligentes</a> · <a href="/fr/blog/guide-cuisine-connectee-2026">guide de la cuisine connectée 2026</a></p>
 
 <h2>Cafetière connectée : ce que l'application apporte vraiment</h2>
 <p>Le terme « cafetière connectée » recouvre des réalités très différentes. Sur une machine à grain, on parle de connexion lorsque l'appareil communique avec une application mobile, en Bluetooth ou en Wi-Fi. Cette application peut servir à :</p>
@@ -97,11 +108,8 @@ export const article: BlogArticle = {
 <p><strong>Limites :</strong> pas d'application, moins de finesse de réglage que la De'Longhi pour les puristes de l'espresso, tube à lait à rincer après chaque utilisation.</p>
 <p><strong>Pour qui :</strong> les familles et les foyers où l'on enchaîne plusieurs boissons le matin, buveurs de thé compris.</p>
 
-<h3>De'Longhi Rivelia EXAM440.55.B : la vraie machine connectée</h3>
-<p>La Rivelia est l'une des rares machines grand public réellement pilotables depuis un smartphone. L'application <strong>De'Longhi Coffee Link</strong> permet de lancer une boisson à distance, de créer ses recettes, de gérer les profils et de suivre l'entretien. La machine propose <strong>16 recettes personnalisables</strong> et <strong>4 profils</strong>. Sa particularité est le système <strong>Bean Switch</strong> : deux bacs à grains interchangeables, par exemple un café corsé et un décaféiné, et la fonction Bean Adapt qui suggère mouture, dose et température selon le grain.</p>
-<p><strong>Points forts :</strong> application complète, changement de grain sans vider la machine, grand écran tactile, carafe LatteCrema Hot.</p>
-<p><strong>Limites :</strong> machine plus haut de gamme, application qui demande un peu de configuration au départ.</p>
-<p><strong>Pour qui :</strong> ceux qui veulent une cafetière vraiment connectée et qui alternent plusieurs cafés, notamment un décaféiné le soir.</p>
+<h3>De'Longhi Rivelia EXAM440.55.B – deux bacs interchangeables</h3>
+<p>La Rivelia EXAM440.55.B permet de passer d’un grain à un autre avec deux bacs de 250 g. Les 16 boissons et les quatre profils se règlent directement sur son écran.</p>
 
 <h3>Melitta Barista TS Smart : la plus personnalisable</h3>
 <p>La Melitta Barista TS Smart se connecte en Bluetooth à l'application <strong>Melitta Connect</strong>. Elle propose <strong>21 spécialités</strong> et peut mémoriser jusqu'à <strong>8 profils utilisateurs</strong>, un record dans cette sélection. Le mode « freestyle » permet de composer sa propre recette en choisissant la quantité de café, de lait moussé et d'eau, ainsi que l'ordre de préparation.</p>
@@ -110,13 +118,13 @@ export const article: BlogArticle = {
 <p><strong>Pour qui :</strong> les grandes familles et les amateurs qui aiment affiner chaque détail de leur boisson.</p>
 
 <h3>Jura E8 : le haut de gamme compact</h3>
-<p>La Jura E8 propose <strong>17 spécialités</strong> d'une seule touche. Elle utilise le procédé d'extraction <strong>P.E.P.</strong> pour les cafés courts, le broyeur <strong>Professional Aroma Grinder</strong> et une technologie de mousse fine pour les boissons lactées. La connexion n'est pas intégrée d'origine : il faut ajouter le module <strong>Smart Connect</strong> (Bluetooth) ou WiFi Connect, vendus séparément, pour utiliser l'application J.O.E.</p>
+<p>Pour la Jura E8 ED, la fonction Coffee Timer de l’application J.O.E. nécessite le module Wi-Fi Connect V2 en option. Vérifiez le suffixe du modèle avant de commander un accessoire.</p>
 <p><strong>Points forts :</strong> qualité de fabrication réputée, espresso et ristretto très appréciés des propriétaires, programmes d'entretien complets.</p>
 <p><strong>Limites :</strong> positionnement premium, connexion en option, cartouche filtrante et produits d'entretien propres à la marque.</p>
 <p><strong>Pour qui :</strong> les amateurs exigeants qui privilégient la qualité en tasse et la durabilité, et qui veulent pouvoir ajouter la connexion plus tard.</p>
 
 <h2>Tableau comparatif</h2>
-<table>
+<table data-hub-comparison>
 <thead>
 <tr><th>Modèle</th><th>Boissons</th><th>Système lait</th><th>Connectivité</th><th>Idéal pour</th></tr>
 </thead>
@@ -124,16 +132,16 @@ export const article: BlogArticle = {
 <tr><td>De'Longhi Magnifica Evo ECAM290.51.B</td><td>7 recettes directes</td><td>LatteCrema Hot (carafe)</td><td>Aucune</td><td>Meilleur choix global</td></tr>
 <tr><td>Philips 5500 LatteGo EP5541/50</td><td>20 chaudes et glacées</td><td>LatteGo (2 pièces)</td><td>Pas de pilotage à distance</td><td>Entretien minimal</td></tr>
 <tr><td>Krups Evidence One EA895N10</td><td>12, dont eau chaude</td><td>Automatique avec tube</td><td>Aucune</td><td>Familles</td></tr>
-<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recettes</td><td>LatteCrema Hot (carafe)</td><td>Application Coffee Link</td><td>Connexion et deux grains</td></tr>
+<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recettes</td><td>LatteCrema Hot (carafe)</td><td>Écran tactile</td><td>Deux cafés en grains</td></tr>
 <tr><td>Melitta Barista TS Smart</td><td>21 spécialités</td><td>Automatique avec tube</td><td>Bluetooth, Melitta Connect</td><td>Personnalisation, 8 profils</td></tr>
-<tr><td>Jura E8</td><td>17 spécialités</td><td>Mousse fine automatique</td><td>En option (Smart Connect, WiFi Connect)</td><td>Qualité premium</td></tr>
+<tr><td>Jura E8 ED</td><td>27 spécialités</td><td>Mousse fine automatique</td><td>En option (Wi-Fi Connect V2)</td><td>Qualité premium</td></tr>
 </tbody>
 </table>
 
 <h2>Les erreurs à éviter</h2>
 <ul>
 <li><strong>Payer pour une application que l'on n'utilisera pas</strong> : beaucoup d'acheteurs l'ouvrent les premiers jours, puis reviennent aux boutons de la machine. Si vous lancez votre café en étant devant la machine, une Magnifica Evo ou une Philips 5500 suffit.</li>
-<li><strong>Croire que « connectée » veut dire Wi-Fi</strong> : sur la Melitta Barista TS Smart ou une Jura avec Smart Connect, la liaison est en Bluetooth et suppose d'être à proximité.</li>
+<li>Vérifiez la portée du Bluetooth de la Melitta avant de choisir son emplacement.</li>
 <li><strong>Négliger l'entretien du circuit lait</strong> : un système lait mal rincé encrasse la machine et altère le goût. Choisissez un système adapté à votre tolérance au nettoyage.</li>
 <li><strong>Utiliser des grains aromatisés ou très huileux</strong> : ils encrassent le broyeur. Préférez des grains nature, de torréfaction moyenne.</li>
 <li><strong>Oublier les dimensions</strong> : la hauteur, couvercle ouvert, et la profondeur, réservoir compris, posent souvent problème sous des meubles hauts.</li>
@@ -148,12 +156,23 @@ export const article: BlogArticle = {
 <li><strong>Meilleur choix global :</strong> De'Longhi Magnifica Evo ECAM290.51.B, pour son broyeur à 13 réglages, sa carafe LatteCrema Hot et sa grande simplicité.</li>
 <li><strong>Entretien le plus simple :</strong> Philips 5500 LatteGo Series EP5541/50, avec son système lait en deux pièces et ses 20 boissons dont des cafés glacés.</li>
 <li><strong>Idéale pour les familles :</strong> Krups Evidence One EA895N10, pour son réservoir de 2,3 litres et ses boissons lactées en double tasse.</li>
-<li><strong>Si vous voulez une vraie cafetière connectée :</strong> De'Longhi Rivelia pour l'application la plus complète, Melitta Barista TS Smart pour la personnalisation, Jura E8 avec son module pour le haut de gamme.</li>
+<li>Pour enregistrer des recettes sur votre téléphone, comparez la Melitta Barista TS Smart et la Jura E8 avec le module adapté.</li>
 </ul>
 <p>En résumé, commencez par choisir le système lait et la capacité qui vous conviennent ; la connexion ne doit venir qu'ensuite, si elle répond à un usage réel. Toutes nos sélections sont regroupées sur la page <a href="/fr/cuisine-connectee/cafetieres">cafetières intelligentes</a>.</p>`,
 
-    en: `<p><strong>In 2026, most bean-to-cup coffee machines still have no real app control: to start a coffee or adjust your recipes from your phone, you need a specific model such as the De'Longhi Rivelia, the Melitta Barista TS Smart or a Jura E8 fitted with its connectivity module.</strong> If you can do without the app, the De'Longhi Magnifica Evo ECAM290.51.B remains the best all-round choice, the Philips 5500 LatteGo is the easiest to keep clean and the Krups Evidence One is the best fit for families.</p>
-<p>This guide is based on manufacturer specifications, independent reviews and verified buyer feedback. It only covers machines on sale in Europe in 2026. To see all our picks, visit our <a href="/en/cuisine-connectee/cafetieres">coffee machines</a> page, and for an overview of the smart kitchen, our <a href="/en/blog/guide-cuisine-connectee-2026">2026 smart kitchen guide</a>.</p>
+    en: `<h2>Does the De’Longhi Rivelia work with Coffee Link?</h2>
+<p>De’Longhi does not list the Rivelia EXAM440.55.B on its <a href="https://www.delonghi.com/en/e/app/coffee/availability">Coffee Link compatibility chart</a>. Check the exact machine code before buying. The app being available in the UK tells you nothing about whether a particular machine can pair with it.</p>
+<table>
+<caption>How each machine handles a saved drink</caption>
+<thead><tr><th scope="col">Machine and source</th><th scope="col">Controls</th><th scope="col">What you need</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.melitta.co.uk/faq/bean-to-cup-machines/barista-ts-smart">Melitta Barista TS Smart</a></th><td>Melitta Connect over Bluetooth</td><td>Stay within range. The machine supports 21 drinks and eight profiles.</td></tr>
+<tr><th scope="row"><a href="https://www.delonghi.com/en/p/rivelia-rivelia-automatic-coffee-maker-exam440.55.b/EXAM440.55.B.html">De’Longhi Rivelia EXAM440.55.B</a></th><td>3.5-inch touchscreen</td><td>Four profiles and 16 drinks on the machine. Two interchangeable 250 g hoppers let you swap beans.</td></tr>
+<tr><th scope="row"><a href="https://www.jura.com/en/homeproducts/automatic-coffee-machines/e8-cosmic-black-ed-15749">Jura E8 ED</a></th><td>J.O.E. via Wi-Fi Connect V2</td><td>Check the bundle for the optional module if you want to use Coffee Timer.</td></tr>
+</tbody>
+</table>
+<p>For two people using the same beans at different strengths, saved profiles are useful. To switch between regular and decaf, look at how the machine changes beans and handles the grounds left in the grinder.</p>
+<p>Related guides · <a href="/en/cuisine-connectee/cafetieres">coffee machines</a> · <a href="/en/blog/guide-cuisine-connectee-2026">2026 smart kitchen guide</a></p>
 
 <h2>Smart coffee machines: what the app really adds</h2>
 <p>“Smart coffee machine” can mean very different things. On a bean-to-cup machine, it means the machine connects to a phone app over Bluetooth or Wi-Fi. The app can be used to:</p>
@@ -198,11 +217,8 @@ export const article: BlogArticle = {
 <p><strong>Cons:</strong> no app, fewer fine adjustments than the De'Longhi for espresso purists, and a milk tube to rinse after every use.</p>
 <p><strong>Best for:</strong> families and households where several drinks are made back to back in the morning, tea drinkers included.</p>
 
-<h3>De'Longhi Rivelia EXAM440.55.B: a genuinely smart machine</h3>
-<p>The Rivelia is one of the few mainstream machines that can really be controlled from a smartphone. The <strong>De'Longhi Coffee Link</strong> app lets you start a drink remotely, create recipes, manage profiles and track maintenance. The machine offers <strong>16 customisable recipes</strong> and <strong>4 profiles</strong>. Its standout feature is the <strong>Bean Switch</strong> system: two interchangeable bean hoppers, for example a strong roast and a decaf, plus Bean Adapt, which suggests the grind, dose and temperature to suit the beans.</p>
-<p><strong>Pros:</strong> a full-featured app, swapping beans without emptying the machine, a large touchscreen, the LatteCrema Hot carafe.</p>
-<p><strong>Cons:</strong> a pricier, more high-end machine; the app takes a little setting up at first.</p>
-<p><strong>Best for:</strong> anyone who wants a truly smart coffee machine and switches between several coffees, especially a decaf in the evening.</p>
+<h3>De'Longhi Rivelia EXAM440.55.B – two interchangeable hoppers</h3>
+<p>The Rivelia EXAM440.55.B has two interchangeable 250 g hoppers. You can choose from 16 drinks and set up four profiles on its touchscreen.</p>
 
 <h3>Melitta Barista TS Smart: the most customisable</h3>
 <p>The Melitta Barista TS Smart connects over Bluetooth to the <strong>Melitta Connect</strong> app. It offers <strong>21 coffee specialities</strong> and can store up to <strong>8 user profiles</strong>, the most in this round-up. Its freestyle mode lets you build your own recipe by choosing the amount of coffee, frothed milk and water, as well as the order in which they are poured.</p>
@@ -211,13 +227,13 @@ export const article: BlogArticle = {
 <p><strong>Best for:</strong> large families and enthusiasts who like to fine-tune every detail of their drink.</p>
 
 <h3>Jura E8: the compact premium choice</h3>
-<p>The Jura E8 offers <strong>17 one-touch specialities</strong>. It uses the <strong>P.E.P.</strong> extraction process for short coffees, the <strong>Professional Aroma Grinder</strong> and fine-foam technology for milk drinks. Connectivity isn't built in: you need to add the <strong>Smart Connect</strong> (Bluetooth) or WiFi Connect module, sold separately, to use the J.O.E. app.</p>
+<p>On the Jura E8 ED, Coffee Timer in the J.O.E. app requires the optional Wi-Fi Connect V2. Match the suffix of your machine before ordering an accessory.</p>
 <p><strong>Pros:</strong> renowned build quality, espresso and ristretto highly rated by owners, comprehensive maintenance programmes.</p>
 <p><strong>Cons:</strong> premium price, connectivity is an optional extra, and it needs Jura's own filter cartridges and cleaning products.</p>
 <p><strong>Best for:</strong> discerning coffee lovers who put taste and durability first, and want the option of adding connectivity later.</p>
 
 <h2>Comparison table</h2>
-<table>
+<table data-hub-comparison>
 <thead>
 <tr><th>Model</th><th>Drinks</th><th>Milk system</th><th>Connectivity</th><th>Best for</th></tr>
 </thead>
@@ -225,16 +241,16 @@ export const article: BlogArticle = {
 <tr><td>De'Longhi Magnifica Evo ECAM290.51.B</td><td>7 one-touch recipes</td><td>LatteCrema Hot (carafe)</td><td>None</td><td>Best all-round</td></tr>
 <tr><td>Philips 5500 LatteGo EP5541/50</td><td>20 hot and iced</td><td>LatteGo (2 parts)</td><td>No remote brewing</td><td>Easy cleaning</td></tr>
 <tr><td>Krups Evidence One EA895N10</td><td>12, including hot water</td><td>Automatic with tube</td><td>None</td><td>Families</td></tr>
-<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recipes</td><td>LatteCrema Hot (carafe)</td><td>Coffee Link app</td><td>App control, two bean types</td></tr>
+<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recipes</td><td>LatteCrema Hot (carafe)</td><td>Touchscreen</td><td>Two types of beans</td></tr>
 <tr><td>Melitta Barista TS Smart</td><td>21 specialities</td><td>Automatic with tube</td><td>Bluetooth, Melitta Connect</td><td>Customisation, 8 profiles</td></tr>
-<tr><td>Jura E8</td><td>17 specialities</td><td>Automatic fine foam</td><td>Optional (Smart Connect, WiFi Connect)</td><td>Premium quality</td></tr>
+<tr><td>Jura E8 ED</td><td>27 specialities</td><td>Automatic fine foam</td><td>Optional (Wi-Fi Connect V2)</td><td>Premium quality</td></tr>
 </tbody>
 </table>
 
 <h2>Mistakes to avoid</h2>
 <ul>
 <li><strong>Paying for an app you won't use</strong>: many buyers open it in the first few days, then go back to the machine's buttons. If you are standing at the machine when you make your coffee anyway, a Magnifica Evo or a Philips 5500 will do.</li>
-<li><strong>Assuming “smart” means Wi-Fi</strong>: on the Melitta Barista TS Smart or a Jura with Smart Connect, the link is Bluetooth and you need to be close by.</li>
+<li>Check the Bluetooth range of the Melitta where you plan to use the app.</li>
 <li><strong>Neglecting milk-circuit cleaning</strong>: a poorly rinsed milk system clogs the machine and spoils the taste. Choose a system that matches how much cleaning you are willing to do.</li>
 <li><strong>Using flavoured or very oily beans</strong>: they clog the grinder. Stick to plain, medium-roast beans.</li>
 <li><strong>Forgetting the dimensions</strong>: height with the lid open and depth including the tank often cause problems under wall cupboards.</li>
@@ -249,11 +265,11 @@ export const article: BlogArticle = {
 <li><strong>Best all-round choice:</strong> De'Longhi Magnifica Evo ECAM290.51.B, for its 13-setting grinder, LatteCrema Hot carafe and sheer simplicity.</li>
 <li><strong>Easiest to keep clean:</strong> Philips 5500 LatteGo Series EP5541/50, with its two-part milk system and 20 drinks including iced coffees.</li>
 <li><strong>Best for families:</strong> Krups Evidence One EA895N10, for its 2.3-litre tank and double-cup milk drinks.</li>
-<li><strong>If you want a genuinely smart machine:</strong> De'Longhi Rivelia for the most complete app, Melitta Barista TS Smart for customisation, Jura E8 with its add-on module at the premium end.</li>
+<li>For app control, compare the Melitta Barista TS Smart with a compatible Jura E8 and the required module.</li>
 </ul>
 <p>In short, start by choosing the milk system and capacity that suit you; connectivity comes second, and only if you will genuinely use it. You'll find all our picks on the <a href="/en/cuisine-connectee/cafetieres">coffee machines</a> page.</p>`,
 
-    de: `<p><strong>2026 sind die meisten Kaffeevollautomaten nicht wirklich vernetzt: Wer einen Kaffee per Smartphone starten oder Rezepte am Handy einstellen möchte, braucht gezielt Modelle wie den De'Longhi Rivelia, den Melitta Barista TS Smart oder eine Jura E8 mit Verbindungsmodul.</strong> Ist die App kein Muss, bleibt der De'Longhi Magnifica Evo ECAM290.51.B die beste Gesamtwahl, der Philips 5500 LatteGo der pflegeleichteste und der Krups Evidence One der familientauglichste Vollautomat.</p>
+    de: `<p><strong>Für die Bedienung per App kommen die Melitta Barista TS Smart und die Jura E8 mit passendem Modul infrage.</strong></p>
 <p>Dieser Ratgeber stützt sich auf Herstellerangaben, veröffentlichte unabhängige Testberichte und verifizierte Käuferbewertungen. Er berücksichtigt nur Geräte, die 2026 in Europa erhältlich sind. Die komplette Auswahl finden Sie auf unserer Seite <a href="/de/cuisine-connectee/cafetieres">Kaffeevollautomaten</a>, den Überblick über die ganze Küche in unserem <a href="/de/blog/guide-cuisine-connectee-2026">Ratgeber smarte Küche 2026</a>.</p>
 
 <h2>Smarte Kaffeemaschine: was die App wirklich bringt</h2>
@@ -299,11 +315,9 @@ export const article: BlogArticle = {
 <p><strong>Grenzen:</strong> keine App, für Espresso-Puristen weniger fein einstellbar als die De'Longhi-Modelle, Milchschlauch muss nach jeder Nutzung gespült werden.</p>
 <p><strong>Für wen:</strong> Familien und Haushalte, in denen morgens mehrere Getränke nacheinander zubereitet werden, Teetrinker eingeschlossen.</p>
 
-<h3>De'Longhi Rivelia EXAM440.55.B: ein wirklich vernetzter Vollautomat</h3>
-<p>Der Rivelia gehört zu den wenigen Geräten für Privathaushalte, die sich tatsächlich per Smartphone steuern lassen. Mit der App <strong>De'Longhi Coffee Link</strong> starten Sie Getränke aus der Ferne, erstellen Rezepte, verwalten Profile und behalten die Pflege im Blick. Die Maschine bietet <strong>16 anpassbare Rezepte</strong> und <strong>4 Profile</strong>. Die Besonderheit ist das <strong>Bean-Switch</strong>-System: zwei austauschbare Bohnenbehälter, etwa für eine kräftige Röstung und entkoffeinierten Kaffee, dazu die Funktion Bean Adapt, die Mahlgrad, Menge und Temperatur je nach Bohne vorschlägt.</p>
-<p><strong>Stärken:</strong> umfassende App, Bohnenwechsel ohne Leeren der Maschine, großes Touch-Display, LatteCrema-Hot-Karaffe.</p>
-<p><strong>Grenzen:</strong> oberes Preissegment, die App muss anfangs eingerichtet werden.</p>
-<p><strong>Für wen:</strong> alle, die einen wirklich vernetzten Vollautomaten wollen und öfter die Sorte wechseln, etwa abends zu entkoffeiniertem Kaffee.</p>
+<h3>De'Longhi Rivelia EXAM440.55.B – zwei austauschbare Bohnenbehälter</h3>
+<p>Die Rivelia <a href="https://www.delonghi.com/en/p/rivelia-rivelia-automatic-coffee-maker-exam440.55.b/EXAM440.55.B.html">EXAM440.55.B</a> hat zwei wechselbare Bohnenbehälter für je 250 g. Auf dem Touchscreen lassen sich 16 Getränke und vier Profile auswählen.</p>
+<p>De’Longhi führt dieses Modell nicht in der Liste der mit <a href="https://www.delonghi.com/en/e/app/coffee/availability">Coffee Link</a> kompatiblen Maschinen.</p>
 
 <h3>Melitta Barista TS Smart: am individuellsten einstellbar</h3>
 <p>Der Melitta Barista TS Smart verbindet sich per Bluetooth mit der App <strong>Melitta Connect</strong>. Er bietet <strong>21 Kaffeespezialitäten</strong> und speichert bis zu <strong>8 Benutzerprofile</strong> – so viele wie kein anderes Gerät in dieser Auswahl. Im Freestyle-Modus stellen Sie Ihr eigenes Rezept zusammen und legen Kaffee-, Milchschaum- und Wassermenge sowie die Reihenfolge fest.</p>
@@ -326,7 +340,7 @@ export const article: BlogArticle = {
 <tr><td>De'Longhi Magnifica Evo ECAM290.51.B</td><td>7 Direktwahl-Rezepte</td><td>LatteCrema Hot (Karaffe)</td><td>Keine</td><td>Beste Gesamtwahl</td></tr>
 <tr><td>Philips 5500 LatteGo EP5541/50</td><td>20, heiß und kalt</td><td>LatteGo (2 Teile)</td><td>Kein Fernstart</td><td>Wenig Pflegeaufwand</td></tr>
 <tr><td>Krups Evidence One EA895N10</td><td>12, inkl. Heißwasser</td><td>Automatisch mit Schlauch</td><td>Keine</td><td>Familien</td></tr>
-<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 Rezepte</td><td>LatteCrema Hot (Karaffe)</td><td>App Coffee Link</td><td>Vernetzung und zwei Bohnensorten</td></tr>
+<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 Rezepte</td><td>LatteCrema Hot (Karaffe)</td><td>Touchscreen</td><td>Zwei Bohnensorten</td></tr>
 <tr><td>Melitta Barista TS Smart</td><td>21 Spezialitäten</td><td>Automatisch mit Schlauch</td><td>Bluetooth, Melitta Connect</td><td>Individuelle Rezepte, 8 Profile</td></tr>
 <tr><td>Jura E8</td><td>17 Spezialitäten</td><td>Automatischer Feinschaum</td><td>Optional (Smart Connect, WiFi Connect)</td><td>Premiumqualität</td></tr>
 </tbody>
@@ -350,11 +364,11 @@ export const article: BlogArticle = {
 <li><strong>Beste Gesamtwahl:</strong> De'Longhi Magnifica Evo ECAM290.51.B – dank Mahlwerk mit 13 Stufen, LatteCrema-Hot-Karaffe und sehr einfacher Bedienung.</li>
 <li><strong>Am pflegeleichtesten:</strong> Philips 5500 LatteGo Series EP5541/50 – mit zweiteiligem Milchsystem und 20 Getränken inklusive Eiskaffee.</li>
 <li><strong>Ideal für Familien:</strong> Krups Evidence One EA895N10 – mit 2,3-Liter-Tank und zwei Milchgetränken auf einmal.</li>
-<li><strong>Wenn es wirklich smart sein soll:</strong> De'Longhi Rivelia für die umfassendste App, Melitta Barista TS Smart für individuelle Rezepte, Jura E8 mit Modul für die Oberklasse.</li>
+<li>Wer Rezepte per App anpassen möchte, sollte die Melitta Barista TS Smart und die Jura E8 mit passendem Modul vergleichen.</li>
 </ul>
 <p>Kurz gesagt: Wählen Sie zuerst das Milchsystem und die Kapazität, die zu Ihnen passen; die Vernetzung kommt erst danach, wenn sie einen echten Nutzen hat. Alle unsere Empfehlungen finden Sie auf der Seite <a href="/de/cuisine-connectee/cafetieres">Kaffeevollautomaten</a>.</p>`,
 
-    es: `<p><strong>En 2026, la mayoría de las cafeteras superautomáticas no tienen conexión de verdad: para preparar un café o ajustar tus recetas desde el móvil hay que ir a modelos concretos como la De'Longhi Rivelia, la Melitta Barista TS Smart o una Jura E8 equipada con su módulo de conexión.</strong> Si la app no es imprescindible, la De'Longhi Magnifica Evo ECAM290.51.B sigue siendo la mejor en general, la Philips 5500 LatteGo la más fácil de mantener y la Krups Evidence One la más adecuada para familias.</p>
+    es: `<p><strong>Para ajustar recetas desde el móvil, compara la Melitta Barista TS Smart con la Jura E8 y su módulo compatible.</strong></p>
 <p>Esta guía se basa en las fichas técnicas de los fabricantes, análisis independientes y opiniones verificadas de compradores. Solo incluye cafeteras que se venden en Europa en 2026. Puedes ver toda la selección en nuestra página de <a href="/es/cuisine-connectee/cafetieres">cafeteras inteligentes</a> y una visión de conjunto en nuestra <a href="/es/blog/guide-cuisine-connectee-2026">guía de la cocina conectada 2026</a>.</p>
 
 <h2>Cafetera inteligente: lo que aporta realmente la app</h2>
@@ -400,11 +414,9 @@ export const article: BlogArticle = {
 <p><strong>Puntos débiles:</strong> sin app, menos precisión de ajuste que la De'Longhi para los puristas del espresso, tubo de leche que hay que aclarar tras cada uso.</p>
 <p><strong>Para quién:</strong> familias y hogares donde se preparan varias bebidas seguidas por la mañana, incluidos quienes toman té.</p>
 
-<h3>De'Longhi Rivelia EXAM440.55.B: la cafetera conectada de verdad</h3>
-<p>La Rivelia es una de las pocas cafeteras domésticas que de verdad se controlan desde el móvil. La app <strong>De'Longhi Coffee Link</strong> permite preparar una bebida a distancia, crear recetas, gestionar perfiles y seguir el mantenimiento. La cafetera ofrece <strong>16 recetas personalizables</strong> y <strong>4 perfiles</strong>. Su rasgo distintivo es el sistema <strong>Bean Switch</strong>: dos tolvas de grano intercambiables, por ejemplo un tueste intenso y un descafeinado, junto con la función Bean Adapt, que sugiere molienda, dosis y temperatura según el grano.</p>
-<p><strong>Puntos fuertes:</strong> app completa, cambio de grano sin vaciar la cafetera, gran pantalla táctil, jarra LatteCrema Hot.</p>
-<p><strong>Puntos débiles:</strong> es de gama más alta y la app pide algo de configuración al principio.</p>
-<p><strong>Para quién:</strong> quienes quieren una cafetera conectada de verdad y alternan varios cafés, sobre todo un descafeinado por la noche.</p>
+<h3>De'Longhi Rivelia EXAM440.55.B – dos depósitos intercambiables</h3>
+<p>La Rivelia <a href="https://www.delonghi.com/en/p/rivelia-rivelia-automatic-coffee-maker-exam440.55.b/EXAM440.55.B.html">EXAM440.55.B</a> incluye dos depósitos intercambiables de 250 g. La pantalla táctil permite elegir entre 16 bebidas y cuatro perfiles.</p>
+<p>De’Longhi no incluye este modelo en su lista de cafeteras compatibles con <a href="https://www.delonghi.com/en/e/app/coffee/availability">Coffee Link</a>.</p>
 
 <h3>Melitta Barista TS Smart: la más personalizable</h3>
 <p>La Melitta Barista TS Smart se conecta por Bluetooth a la app <strong>Melitta Connect</strong>. Ofrece <strong>21 especialidades</strong> y puede guardar hasta <strong>8 perfiles de usuario</strong>, la cifra más alta de esta selección. Su modo «freestyle» permite crear tu propia receta eligiendo la cantidad de café, de leche espumada y de agua, así como el orden de preparación.</p>
@@ -427,7 +439,7 @@ export const article: BlogArticle = {
 <tr><td>De'Longhi Magnifica Evo ECAM290.51.B</td><td>7 recetas directas</td><td>LatteCrema Hot (jarra)</td><td>Ninguna</td><td>La mejor en general</td></tr>
 <tr><td>Philips 5500 LatteGo EP5541/50</td><td>20 calientes y frías</td><td>LatteGo (2 piezas)</td><td>Sin control a distancia</td><td>Mantenimiento mínimo</td></tr>
 <tr><td>Krups Evidence One EA895N10</td><td>12, con agua caliente</td><td>Automático con tubo</td><td>Ninguna</td><td>Familias</td></tr>
-<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recetas</td><td>LatteCrema Hot (jarra)</td><td>App Coffee Link</td><td>Conexión y dos granos</td></tr>
+<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recetas</td><td>LatteCrema Hot (jarra)</td><td>Pantalla táctil</td><td>Dos tipos de grano</td></tr>
 <tr><td>Melitta Barista TS Smart</td><td>21 especialidades</td><td>Automático con tubo</td><td>Bluetooth, Melitta Connect</td><td>Personalización, 8 perfiles</td></tr>
 <tr><td>Jura E8</td><td>17 especialidades</td><td>Espuma fina automática</td><td>Opcional (Smart Connect, WiFi Connect)</td><td>Calidad de gama alta</td></tr>
 </tbody>
@@ -451,11 +463,11 @@ export const article: BlogArticle = {
 <li><strong>La mejor en general:</strong> De'Longhi Magnifica Evo ECAM290.51.B, por su molinillo de 13 ajustes, su jarra LatteCrema Hot y su gran sencillez.</li>
 <li><strong>La más fácil de mantener:</strong> Philips 5500 LatteGo Series EP5541/50, con su sistema de leche de dos piezas y 20 bebidas, cafés helados incluidos.</li>
 <li><strong>Ideal para familias:</strong> Krups Evidence One EA895N10, por su depósito de 2,3 litros y sus bebidas con leche en doble taza.</li>
-<li><strong>Si quieres una cafetera realmente conectada:</strong> De'Longhi Rivelia por la app más completa, Melitta Barista TS Smart por la personalización y Jura E8 con su módulo para la gama alta.</li>
+<li>Si prefieres usar una aplicación, comprueba la conexión Bluetooth de la Melitta Barista TS Smart y el módulo de la Jura E8.</li>
 </ul>
 <p>En resumen, empieza por elegir el sistema de leche y la capacidad que te convienen; la conexión, después y solo si le vas a dar un uso real. Todas nuestras selecciones están en la página de <a href="/es/cuisine-connectee/cafetieres">cafeteras inteligentes</a>.</p>`,
 
-    it: `<p><strong>Nel 2026 la maggior parte delle macchine da caffè superautomatiche non è davvero smart: per avviare un caffè o regolare le ricette dallo smartphone bisogna scegliere modelli precisi, come la De'Longhi Rivelia, la Melitta Barista TS Smart o una Jura E8 con il suo modulo di connessione.</strong> Se l'app non ti serve, la De'Longhi Magnifica Evo ECAM290.51.B resta la migliore nel complesso, la Philips 5500 LatteGo la più facile da pulire e la Krups Evidence One la più adatta alle famiglie.</p>
+    it: `<p><strong>Per personalizzare le ricette dal telefono, confronta Melitta Barista TS Smart e Jura E8 con il modulo adatto.</strong></p>
 <p>Questa guida si basa sulle schede tecniche dei produttori, su recensioni indipendenti e sulle opinioni verificate degli acquirenti, e prende in considerazione solo macchine in vendita in Europa nel 2026. Trovi la selezione completa nella nostra pagina <a href="/it/cuisine-connectee/cafetieres">macchine da caffè automatiche</a> e una panoramica su tutta la cucina nella nostra <a href="/it/blog/guide-cuisine-connectee-2026">guida alla cucina smart 2026</a>.</p>
 
 <h2>Macchina da caffè smart: cosa aggiunge davvero l'app</h2>
@@ -501,11 +513,9 @@ export const article: BlogArticle = {
 <p><strong>Limiti:</strong> niente app, regolazioni meno fini rispetto alla De'Longhi per i puristi dell'espresso, tubo del latte da sciacquare dopo ogni uso.</p>
 <p><strong>Per chi:</strong> famiglie e case dove al mattino si preparano più bevande una dopo l'altra, tè compreso.</p>
 
-<h3>De'Longhi Rivelia EXAM440.55.B: la vera macchina da caffè smart</h3>
-<p>La Rivelia è una delle poche macchine per la casa che si comandano davvero dallo smartphone. Con l'app <strong>De'Longhi Coffee Link</strong> puoi avviare una bevanda a distanza, creare ricette, gestire i profili e tenere sotto controllo la manutenzione. La macchina offre <strong>16 ricette personalizzabili</strong> e <strong>4 profili</strong>. La sua particolarità è il sistema <strong>Bean Switch</strong>: due contenitori per chicchi intercambiabili, per esempio uno per un caffè intenso e uno per il decaffeinato, a cui si aggiunge la funzione Bean Adapt, che suggerisce macinatura, dose e temperatura in base ai chicchi.</p>
-<p><strong>Punti di forza:</strong> app completa, cambio di chicchi senza svuotare la macchina, grande display touch, caraffa LatteCrema Hot.</p>
-<p><strong>Limiti:</strong> si colloca in una fascia più alta; l'app richiede un po' di configurazione all'inizio.</p>
-<p><strong>Per chi:</strong> chi vuole una macchina da caffè davvero smart e alterna più tipi di caffè, per esempio un decaffeinato la sera.</p>
+<h3>De'Longhi Rivelia EXAM440.55.B – due contenitori intercambiabili</h3>
+<p>La Rivelia <a href="https://www.delonghi.com/en/p/rivelia-rivelia-automatic-coffee-maker-exam440.55.b/EXAM440.55.B.html">EXAM440.55.B</a> ha due contenitori intercambiabili da 250 g. Sullo schermo tattile si possono scegliere 16 bevande e quattro profili.</p>
+<p>De’Longhi non include questo modello tra le macchine compatibili con <a href="https://www.delonghi.com/en/e/app/coffee/availability">Coffee Link</a>.</p>
 
 <h3>Melitta Barista TS Smart: la più personalizzabile</h3>
 <p>La Melitta Barista TS Smart si collega via Bluetooth all'app <strong>Melitta Connect</strong>. Offre <strong>21 specialità</strong> e può memorizzare fino a <strong>8 profili utente</strong>, il numero più alto di questa selezione. Con la modalità «freestyle» puoi comporre la tua ricetta scegliendo le quantità di caffè, latte montato e acqua, oltre all'ordine di preparazione.</p>
@@ -528,7 +538,7 @@ export const article: BlogArticle = {
 <tr><td>De'Longhi Magnifica Evo ECAM290.51.B</td><td>7 ricette dirette</td><td>LatteCrema Hot (caraffa)</td><td>Nessuna</td><td>Migliore nel complesso</td></tr>
 <tr><td>Philips 5500 LatteGo EP5541/50</td><td>20 calde e fredde</td><td>LatteGo (2 pezzi)</td><td>Nessun comando a distanza</td><td>Pulizia ridotta al minimo</td></tr>
 <tr><td>Krups Evidence One EA895N10</td><td>12, acqua calda compresa</td><td>Automatico con tubo</td><td>Nessuna</td><td>Famiglie</td></tr>
-<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 ricette</td><td>LatteCrema Hot (caraffa)</td><td>App Coffee Link</td><td>App e due tipi di chicchi</td></tr>
+<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 ricette</td><td>LatteCrema Hot (caraffa)</td><td>Schermo tattile</td><td>Due tipi di chicchi</td></tr>
 <tr><td>Melitta Barista TS Smart</td><td>21 specialità</td><td>Automatico con tubo</td><td>Bluetooth, Melitta Connect</td><td>Personalizzazione, 8 profili</td></tr>
 <tr><td>Jura E8</td><td>17 specialità</td><td>Schiuma fine automatica</td><td>Opzionale (Smart Connect, WiFi Connect)</td><td>Qualità premium</td></tr>
 </tbody>
@@ -552,11 +562,11 @@ export const article: BlogArticle = {
 <li><strong>Migliore nel complesso:</strong> De'Longhi Magnifica Evo ECAM290.51.B, per il macinacaffè a 13 livelli, la caraffa LatteCrema Hot e la grande semplicità d'uso.</li>
 <li><strong>La più facile da pulire:</strong> Philips 5500 LatteGo Series EP5541/50, con il sistema latte in due pezzi e 20 bevande, caffè freddi compresi.</li>
 <li><strong>Ideale per le famiglie:</strong> Krups Evidence One EA895N10, per il serbatoio da 2,3 litri e le bevande al latte in doppia tazza.</li>
-<li><strong>Se vuoi una vera macchina da caffè smart:</strong> De'Longhi Rivelia per l'app più completa, Melitta Barista TS Smart per la personalizzazione, Jura E8 con il suo modulo per la fascia alta.</li>
+<li>Per usare lo smartphone, verifica il Bluetooth della Melitta Barista TS Smart e il modulo compatibile con la tua versione della Jura E8.</li>
 </ul>
 <p>In breve: scegli prima il sistema latte e la capacità giusti per te; alla connessione pensa solo dopo, e solo se ti serve davvero. Tutte le nostre selezioni sono raccolte nella pagina <a href="/it/cuisine-connectee/cafetieres">macchine da caffè automatiche</a>.</p>`,
 
-    nl: `<p><strong>De meeste koffiemachines met bonen zijn in 2026 nog niet echt slim: wil je koffie zetten of recepten instellen met je smartphone, dan kom je uit bij een paar specifieke modellen, zoals de De'Longhi Rivelia, de Melitta Barista TS Smart of een Jura E8 met verbindingsmodule.</strong> Heb je geen app nodig, dan blijft de De'Longhi Magnifica Evo ECAM290.51.B de beste allrounder, is de Philips 5500 LatteGo het makkelijkst te onderhouden en past de Krups Evidence One het best bij gezinnen.</p>
+    nl: `<p><strong>Wil je recepten met je telefoon aanpassen? Vergelijk de Melitta Barista TS Smart met de Jura E8 met een geschikte module.</strong></p>
 <p>Deze gids is gebaseerd op specificaties van fabrikanten, onafhankelijke reviews en ervaringen van geverifieerde kopers. We testen de machines niet zelf. We bespreken alleen machines die in 2026 in Europa te koop zijn. De volledige selectie vind je op onze pagina <a href="/nl/cuisine-connectee/cafetieres">koffiemachines met bonen</a>; het grote overzicht van de slimme keuken staat in onze <a href="/nl/blog/guide-cuisine-connectee-2026">gids slimme keuken 2026</a>.</p>
 
 <h2>Slimme koffiemachine: wat voegt de app echt toe?</h2>
@@ -602,11 +612,9 @@ export const article: BlogArticle = {
 <p><strong>Minpunten:</strong> geen app, minder fijn af te stellen dan de De'Longhi voor wie puur om espresso geeft, melkslangetje dat je na elk gebruik moet doorspoelen.</p>
 <p><strong>Voor wie:</strong> gezinnen en huishoudens waar ’s ochtends meerdere dranken achter elkaar worden gezet, ook voor theedrinkers.</p>
 
-<h3>De'Longhi Rivelia EXAM440.55.B: echt te bedienen met een app</h3>
-<p>De Rivelia is een van de weinige machines voor thuis die je echt met je smartphone bedient. Met de app <strong>De'Longhi Coffee Link</strong> start je op afstand een drank, maak je recepten, beheer je profielen en houd je het onderhoud bij. De machine biedt <strong>16 aanpasbare recepten</strong> en <strong>4 profielen</strong>. Bijzonder is het <strong>Bean Switch</strong>-systeem: twee verwisselbare bonenreservoirs, bijvoorbeeld een voor sterke koffie en een voor cafeïnevrij. Daarnaast stelt de functie Bean Adapt een maalgraad, dosis en temperatuur voor die bij de bonen passen.</p>
-<p><strong>Sterke punten:</strong> complete app, van bonen wisselen zonder de machine leeg te maken, groot touchscreen, LatteCrema Hot-melkkaraf.</p>
-<p><strong>Minpunten:</strong> duurder model, de app vraagt in het begin wat instelwerk.</p>
-<p><strong>Voor wie:</strong> wie een koffiemachine wil die je echt met een app bedient en vaak van koffie wisselt, bijvoorbeeld ’s avonds naar cafeïnevrij.</p>
+<h3>De'Longhi Rivelia EXAM440.55.B – twee verwisselbare bonenreservoirs</h3>
+<p>De Rivelia <a href="https://www.delonghi.com/en/p/rivelia-rivelia-automatic-coffee-maker-exam440.55.b/EXAM440.55.B.html">EXAM440.55.B</a> heeft twee verwisselbare bonenreservoirs van elk 250 g. Op het aanraakscherm kies je uit 16 dranken en vier profielen.</p>
+<p>De’Longhi vermeldt dit model niet in de lijst met machines die met <a href="https://www.delonghi.com/en/e/app/coffee/availability">Coffee Link</a> werken.</p>
 
 <h3>Melitta Barista TS Smart: de meeste instelmogelijkheden</h3>
 <p>De Melitta Barista TS Smart maakt via Bluetooth verbinding met de app <strong>Melitta Connect</strong>. Je kiest uit <strong>21 specialiteiten</strong> en hij onthoudt tot <strong>8 gebruikersprofielen</strong>, het hoogste aantal in deze selectie. In de modus “freestyle” stel je je eigen recept samen: je kiest de hoeveelheid koffie, melkschuim en water én de volgorde.</p>
@@ -629,7 +637,7 @@ export const article: BlogArticle = {
 <tr><td>De'Longhi Magnifica Evo ECAM290.51.B</td><td>7 recepten met één druk</td><td>LatteCrema Hot (melkkaraf)</td><td>Geen</td><td>Beste allrounder</td></tr>
 <tr><td>Philips 5500 LatteGo EP5541/50</td><td>20 warm en ijskoud</td><td>LatteGo (2 onderdelen)</td><td>Geen bediening op afstand</td><td>Minimaal onderhoud</td></tr>
 <tr><td>Krups Evidence One EA895N10</td><td>12, incl. heet water</td><td>Automatisch met slangetje</td><td>Geen</td><td>Gezinnen</td></tr>
-<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recepten</td><td>LatteCrema Hot (melkkaraf)</td><td>Coffee Link-app</td><td>App en twee soorten bonen</td></tr>
+<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recepten</td><td>LatteCrema Hot (melkkaraf)</td><td>Aanraakscherm</td><td>Twee soorten bonen</td></tr>
 <tr><td>Melitta Barista TS Smart</td><td>21 specialiteiten</td><td>Automatisch met slangetje</td><td>Bluetooth, Melitta Connect</td><td>Veel instelmogelijkheden, 8 profielen</td></tr>
 <tr><td>Jura E8</td><td>17 specialiteiten</td><td>Automatisch fijn melkschuim</td><td>Optioneel (Smart Connect, WiFi Connect)</td><td>Topkwaliteit</td></tr>
 </tbody>
@@ -653,10 +661,10 @@ export const article: BlogArticle = {
 <li><strong>Beste allrounder:</strong> De'Longhi Magnifica Evo ECAM290.51.B, dankzij de molen met 13 standen, de LatteCrema Hot-melkkaraf en de eenvoudige bediening.</li>
 <li><strong>Makkelijkst te onderhouden:</strong> Philips 5500 LatteGo Serie EP5541/50, met het tweedelige melksysteem en 20 dranken, waaronder ijskoffie.</li>
 <li><strong>Ideaal voor gezinnen:</strong> Krups Evidence One EA895N10, met het reservoir van 2,3 liter en twee melkdranken tegelijk.</li>
-<li><strong>Wil je echt een slimme koffiemachine:</strong> De'Longhi Rivelia voor de meest complete app, Melitta Barista TS Smart voor de meeste instelmogelijkheden, Jura E8 met module voor de topklasse.</li>
+<li>Voor bediening via een app kun je de Melitta Barista TS Smart vergelijken met de Jura E8 met de juiste module.</li>
 </ul>
 <p>Kortom: kies eerst het melksysteem en de capaciteit die bij je passen. Een app komt pas daarna, als je die echt gaat gebruiken. Al onze selecties staan op de pagina <a href="/nl/cuisine-connectee/cafetieres">koffiemachines met bonen</a>.</p>`,
-    pl: `<p><strong>W 2026 roku większość ekspresów automatycznych nadal nie łączy się ze smartfonem: jeśli chcesz zaparzać kawę albo ustawiać przepisy z poziomu telefonu, musisz sięgnąć po konkretne modele, takie jak De'Longhi Rivelia, Melitta Barista TS Smart lub Jura E8 z modułem łączności.</strong> Gdy aplikacja nie jest Ci potrzebna, najlepszym wyborem dla większości pozostaje De'Longhi Magnifica Evo ECAM290.51.B. Philips 5500 LatteGo najłatwiej utrzymać w czystości, a Krups Evidence One najlepiej sprawdzi się w rodzinie.</p>
+    pl: `<p><strong>Do sterowania z telefonu warto rozważyć ekspres Melitta Barista TS Smart lub Jura E8 z odpowiednim modułem.</strong></p>
 <p>Poradnik opiera się na kartach katalogowych producentów, niezależnych recenzjach i opiniach zweryfikowanych kupujących. Uwzględniamy w nim wyłącznie ekspresy sprzedawane w Europie w 2026 roku. Pełne zestawienie znajdziesz na stronie <a href="/pl/cuisine-connectee/cafetieres">inteligentne ekspresy do kawy</a>, a szerszy przegląd sprzętu kuchennego – w naszym <a href="/pl/blog/guide-cuisine-connectee-2026">przewodniku po inteligentnej kuchni 2026</a>.</p>
 
 <h2>Inteligentny ekspres do kawy: co naprawdę daje aplikacja</h2>
@@ -702,11 +710,9 @@ export const article: BlogArticle = {
 <p><strong>Ograniczenia:</strong> brak aplikacji; mniej możliwości precyzyjnej regulacji niż w ekspresie De'Longhi, co odczują puryści espresso; rurkę do mleka trzeba płukać po każdym użyciu.</p>
 <p><strong>Dla kogo:</strong> rodziny i domy, w których rano przygotowuje się kilka napojów jeden po drugim – także te, w których pije się herbatę.</p>
 
-<h3>De'Longhi Rivelia EXAM440.55.B: ekspres naprawdę sterowany z aplikacji</h3>
-<p>Rivelia to jeden z nielicznych domowych ekspresów, którymi naprawdę można sterować ze smartfona. Aplikacja <strong>De'Longhi Coffee Link</strong> pozwala zdalnie przygotować napój, tworzyć własne przepisy, zarządzać profilami i kontrolować konserwację. Ekspres oferuje <strong>16 przepisów do personalizacji</strong> i <strong>4 profile</strong>. Wyróżnia go system <strong>Bean Switch</strong>: dwa wymienne pojemniki na ziarna – na przykład na mocną kawę i na bezkofeinową – oraz funkcja Bean Adapt, która podpowiada stopień zmielenia, dawkę i temperaturę odpowiednie dla danych ziaren.</p>
-<p><strong>Mocne strony:</strong> rozbudowana aplikacja, zmiana ziaren bez opróżniania ekspresu, duży ekran dotykowy, dzbanek LatteCrema Hot.</p>
-<p><strong>Ograniczenia:</strong> model z wyższej półki cenowej, aplikację trzeba na początku trochę skonfigurować.</p>
-<p><strong>Dla kogo:</strong> osoby, które chcą ekspresu naprawdę sterowanego z aplikacji i piją na zmianę różne kawy, np. wieczorem bezkofeinową.</p>
+<h3>De'Longhi Rivelia EXAM440.55.B – dwa wymienne pojemniki na ziarna</h3>
+<p>Rivelia <a href="https://www.delonghi.com/en/p/rivelia-rivelia-automatic-coffee-maker-exam440.55.b/EXAM440.55.B.html">EXAM440.55.B</a> ma dwa wymienne pojemniki po 250 g. Na ekranie dotykowym można wybrać jeden z 16 napojów i jeden z czterech profili.</p>
+<p>De’Longhi nie wymienia tego modelu na liście ekspresów zgodnych z aplikacją <a href="https://www.delonghi.com/en/e/app/coffee/availability">Coffee Link</a>.</p>
 
 <h3>Melitta Barista TS Smart: najwięcej możliwości personalizacji</h3>
 <p>Melitta Barista TS Smart łączy się z aplikacją <strong>Melitta Connect</strong> przez Bluetooth. Przygotowuje <strong>21 napojów kawowych</strong> i zapamiętuje do <strong>8 profili użytkowników</strong> – najwięcej w tym zestawieniu. W trybie „freestyle” możesz skomponować własny przepis: wybrać ilość kawy, spienionego mleka i wody oraz kolejność ich dodawania.</p>
@@ -729,7 +735,7 @@ export const article: BlogArticle = {
 <tr><td>De'Longhi Magnifica Evo ECAM290.51.B</td><td>7 napojów na jedno dotknięcie</td><td>LatteCrema Hot (dzbanek)</td><td>Brak</td><td>Większość kupujących</td></tr>
 <tr><td>Philips 5500 LatteGo EP5541/50</td><td>20 na ciepło i na zimno</td><td>LatteGo (2 części)</td><td>Bez zdalnego sterowania</td><td>Osoby, które chcą jak najmniej czyścić</td></tr>
 <tr><td>Krups Evidence One EA895N10</td><td>12, w tym gorąca woda</td><td>Automatyczny z rurką</td><td>Brak</td><td>Rodziny</td></tr>
-<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 przepisów</td><td>LatteCrema Hot (dzbanek)</td><td>Aplikacja Coffee Link</td><td>Fani aplikacji i dwóch rodzajów ziaren</td></tr>
+<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 przepisów</td><td>LatteCrema Hot (dzbanek)</td><td>Ekran dotykowy</td><td>Dwa rodzaje ziaren</td></tr>
 <tr><td>Melitta Barista TS Smart</td><td>21 napojów kawowych</td><td>Automatyczny z rurką</td><td>Bluetooth, Melitta Connect</td><td>Miłośnicy personalizacji (8 profili)</td></tr>
 <tr><td>Jura E8</td><td>17 napojów</td><td>Automatyczny, drobna pianka</td><td>Opcjonalna (Smart Connect, WiFi Connect)</td><td>Wymagający kawosze</td></tr>
 </tbody>
@@ -753,10 +759,10 @@ export const article: BlogArticle = {
 <li><strong>Najlepszy wybór dla większości:</strong> De'Longhi Magnifica Evo ECAM290.51.B – za młynek z 13 stopniami zmielenia, dzbanek LatteCrema Hot i wyjątkowo prostą obsługę.</li>
 <li><strong>Najłatwiejszy w czyszczeniu:</strong> Philips 5500 LatteGo Series EP5541/50 – z dwuczęściowym systemem mlecznym i 20 napojami, w tym kawami mrożonymi.</li>
 <li><strong>Idealny dla rodzin:</strong> Krups Evidence One EA895N10 – za zbiornik 2,3 l i możliwość przygotowania dwóch kaw mlecznych naraz.</li>
-<li><strong>Jeśli chcesz ekspresu naprawdę sterowanego z aplikacji:</strong> De'Longhi Rivelia – za najbardziej rozbudowaną aplikację, Melitta Barista TS Smart – za możliwości personalizacji, Jura E8 z modułem łączności – jeśli szukasz modelu z wyższej półki.</li>
+<li>Jeśli zależy Ci na aplikacji, porównaj model Melitta Barista TS Smart z ekspresem Jura E8 z odpowiednim modułem.</li>
 </ul>
 <p>Krótko mówiąc: najpierw wybierz system mleczny i pojemność, które Ci odpowiadają; o łączności myśl dopiero potem – i tylko wtedy, gdy naprawdę z niej skorzystasz. Wszystkie polecane modele znajdziesz na stronie <a href="/pl/cuisine-connectee/cafetieres">inteligentne ekspresy do kawy</a>.</p>`,
-    sv: `<p><strong>2026 är de flesta helautomatiska kaffemaskiner inte uppkopplade på riktigt: vill du brygga en kopp eller justera recepten från mobilen behöver du välja vissa modeller, som De'Longhi Rivelia, Melitta Barista TS Smart eller en Jura E8 med tillhörande uppkopplingsmodul.</strong> Om appen inte är ett måste är De'Longhi Magnifica Evo ECAM290.51.B fortfarande bäst totalt, Philips 5500 LatteGo lättast att hålla ren och Krups Evidence One den som passar familjer bäst.</p>
+    sv: `<p><strong>För att ändra recept i mobilen kan du jämföra Melitta Barista TS Smart med Jura E8 med rätt modul.</strong></p>
 <p>Guiden bygger på tillverkarnas produktblad, oberoende utvärderingar och verifierade köparomdömen. Den tar bara upp maskiner som säljs i Europa 2026. Hela urvalet hittar du på vår sida om <a href="/sv/cuisine-connectee/cafetieres">smarta kaffemaskiner</a>, och en överblick över hela köket i vår <a href="/sv/blog/guide-cuisine-connectee-2026">guide till det smarta köket 2026</a>.</p>
 
 <h2>Smart kaffemaskin: det här tillför appen på riktigt</h2>
@@ -802,11 +808,9 @@ export const article: BlogArticle = {
 <p><strong>Svagheter:</strong> ingen app, mindre möjlighet till finjustering än De'Longhi för espressopuristen och en mjölkslang som måste sköljas efter varje användning.</p>
 <p><strong>Passar för:</strong> familjer och hushåll där det görs flera drycker i rad på morgonen, tedrickare inräknade.</p>
 
-<h3>De'Longhi Rivelia EXAM440.55.B: en uppkopplad maskin på riktigt</h3>
-<p>Rivelia är en av få konsumentmaskiner som verkligen går att styra från mobilen. Med appen <strong>De'Longhi Coffee Link</strong> kan du starta en dryck på distans, skapa recept, hantera profiler och hålla koll på skötseln. Maskinen har <strong>16 anpassningsbara recept</strong> och <strong>4 profiler</strong>. Det som utmärker den är <strong>Bean Switch</strong>-systemet: två utbytbara bönbehållare, t.ex. en kraftig rostning och ett koffeinfritt kaffe, och funktionen Bean Adapt som föreslår malningsgrad, mängd och temperatur utifrån bönorna.</p>
-<p><strong>Styrkor:</strong> en komplett app, byte av bönor utan att tömma maskinen, stor pekskärm och karaffen LatteCrema Hot.</p>
-<p><strong>Svagheter:</strong> en maskin i ett högre prissegment, och appen kräver lite inställningar i början.</p>
-<p><strong>Passar för:</strong> dig som vill ha en riktigt uppkopplad kaffemaskin och växlar mellan flera sorters kaffe, t.ex. koffeinfritt på kvällen.</p>
+<h3>De'Longhi Rivelia EXAM440.55.B – två utbytbara bönbehållare</h3>
+<p>Rivelia <a href="https://www.delonghi.com/en/p/rivelia-rivelia-automatic-coffee-maker-exam440.55.b/EXAM440.55.B.html">EXAM440.55.B</a> har två utbytbara bönbehållare på 250 g vardera. På pekskärmen kan du välja mellan 16 drycker och fyra profiler.</p>
+<p>De’Longhi tar inte upp modellen i listan över maskiner som fungerar med <a href="https://www.delonghi.com/en/e/app/coffee/availability">Coffee Link</a>.</p>
 
 <h3>Melitta Barista TS Smart: mest anpassningsbar</h3>
 <p>Melitta Barista TS Smart ansluts via Bluetooth till appen <strong>Melitta Connect</strong>. Den har <strong>21 specialiteter</strong> och kan spara upp till <strong>8 användarprofiler</strong>, flest i det här urvalet. I läget ”freestyle” komponerar du ditt eget recept: du väljer mängden kaffe, mjölkskum och vatten och i vilken ordning allt ska tillredas.</p>
@@ -829,7 +833,7 @@ export const article: BlogArticle = {
 <tr><td>De'Longhi Magnifica Evo ECAM290.51.B</td><td>7 direktval</td><td>LatteCrema Hot (karaff)</td><td>Ingen</td><td>Bäst totalt</td></tr>
 <tr><td>Philips 5500 LatteGo EP5541/50</td><td>20 varma och kalla</td><td>LatteGo (2 delar)</td><td>Ingen fjärrstyrning</td><td>Minimal skötsel</td></tr>
 <tr><td>Krups Evidence One EA895N10</td><td>12, inkl. hetvatten</td><td>Automatiskt med slang</td><td>Ingen</td><td>Familjer</td></tr>
-<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recept</td><td>LatteCrema Hot (karaff)</td><td>Appen Coffee Link</td><td>Uppkoppling och två bönsorter</td></tr>
+<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recept</td><td>LatteCrema Hot (karaff)</td><td>Pekskärm</td><td>Två sorters bönor</td></tr>
 <tr><td>Melitta Barista TS Smart</td><td>21 specialiteter</td><td>Automatiskt med slang</td><td>Bluetooth, Melitta Connect</td><td>Anpassning, 8 profiler</td></tr>
 <tr><td>Jura E8</td><td>17 specialiteter</td><td>Automatiskt finporigt skum</td><td>Tillval (Smart Connect, WiFi Connect)</td><td>Premiumkvalitet</td></tr>
 </tbody>
@@ -853,10 +857,10 @@ export const article: BlogArticle = {
 <li><strong>Bäst totalt:</strong> De'Longhi Magnifica Evo ECAM290.51.B, tack vare kvarnen med 13 malningsgrader, karaffen LatteCrema Hot och att den är så enkel att använda.</li>
 <li><strong>Lättast att sköta:</strong> Philips 5500 LatteGo Series EP5541/50, med sitt mjölksystem i två delar och 20 drycker, bland dem iskaffe.</li>
 <li><strong>Perfekt för familjer:</strong> Krups Evidence One EA895N10, tack vare tanken på 2,3 liter och mjölkdrycker i två koppar samtidigt.</li>
-<li><strong>Om du vill ha en riktigt uppkopplad kaffemaskin:</strong> De'Longhi Rivelia för den mest kompletta appen, Melitta Barista TS Smart för anpassningen och Jura E8 med sin modul i premiumsegmentet.</li>
+<li>För styrning via en app kan du jämföra Melitta Barista TS Smart med Jura E8 med rätt modul.</li>
 </ul>
 <p>Kort sagt: välj först det mjölksystem och den volym som passar dig. Uppkopplingen kommer i andra hand, och bara om den fyller ett verkligt behov. Alla våra val finns samlade på sidan <a href="/sv/cuisine-connectee/cafetieres">smarta kaffemaskiner</a>.</p>`,
-    us: `<p><strong>In 2026, most super-automatic espresso machines still aren't truly smart: to start a coffee or tweak recipes from your phone, you need specific models such as the De'Longhi Rivelia, the Melitta Barista TS Smart or a Jura E8 fitted with its connectivity module.</strong> If you can live without the app, the De'Longhi Magnifica Evo ECAM290.51.B remains the best all-around choice, the Philips 5500 LatteGo is the easiest to keep clean and the Krups Evidence One is the best fit for families.</p>
+    us: `<p><strong>For app control, check the Melitta Barista TS Smart or a compatible Jura E8 with the correct module.</strong></p>
 <p>This guide is based on manufacturer specs, independent reviews and verified owner feedback. It only covers machines sold in Europe in 2026. To see the full selection, visit our <a href="/us/cuisine-connectee/cafetieres">smart coffee makers</a> page, and for the bigger picture, our <a href="/us/blog/guide-cuisine-connectee-2026">smart kitchen guide 2026</a>.</p>
 
 <h2>Smart coffee makers: what the app really adds</h2>
@@ -902,11 +906,9 @@ export const article: BlogArticle = {
 <p><strong>Cons:</strong> no app, less fine-tuning than the De'Longhi for espresso purists, a milk tube to rinse after each use.</p>
 <p><strong>Best for:</strong> families and households that make several drinks back to back in the morning, tea drinkers included.</p>
 
-<h3>De'Longhi Rivelia EXAM440.55.B: a truly smart machine</h3>
-<p>The Rivelia is one of the few mainstream machines you can really control from a phone. The <strong>De'Longhi Coffee Link</strong> app lets you start a drink remotely, create recipes, manage profiles and track maintenance. The machine offers <strong>16 customizable recipes</strong> and <strong>4 profiles</strong>. Its standout feature is the <strong>Bean Switch</strong> system: two interchangeable bean hoppers, for example a bold roast and a decaf, plus Bean Adapt, which suggests the grind, dose and temperature for the beans you use.</p>
-<p><strong>Pros:</strong> a complete app, switching beans without emptying the machine, a large touchscreen, the LatteCrema Hot carafe.</p>
-<p><strong>Cons:</strong> a more upscale machine, and an app that takes a little setting up at first.</p>
-<p><strong>Best for:</strong> anyone who wants a truly smart coffee maker and switches between several coffees, especially a decaf in the evening.</p>
+<h3>De'Longhi Rivelia EXAM440.55.B – two interchangeable hoppers</h3>
+<p>The Rivelia <a href="https://www.delonghi.com/en/p/rivelia-rivelia-automatic-coffee-maker-exam440.55.b/EXAM440.55.B.html">EXAM440.55.B</a> has two interchangeable 250 g hoppers. You can choose from 16 drinks and set up four profiles on its touchscreen.</p>
+<p>De’Longhi does not list this model among the machines compatible with <a href="https://www.delonghi.com/en/e/app/coffee/availability">Coffee Link</a>.</p>
 
 <h3>Melitta Barista TS Smart: most customizable</h3>
 <p>The Melitta Barista TS Smart connects over Bluetooth to the <strong>Melitta Connect</strong> app. It offers <strong>21 specialty drinks</strong> and can store up to <strong>8 user profiles</strong>, the most in this lineup. Its freestyle mode lets you build your own recipe by choosing the amount of coffee, frothed milk and water, as well as the order in which they're poured.</p>
@@ -929,7 +931,7 @@ export const article: BlogArticle = {
 <tr><td>De'Longhi Magnifica Evo ECAM290.51.B</td><td>7 one-touch recipes</td><td>LatteCrema Hot (carafe)</td><td>None</td><td>Best overall</td></tr>
 <tr><td>Philips 5500 LatteGo EP5541/50</td><td>20 hot and iced</td><td>LatteGo (2 parts)</td><td>No remote control</td><td>Minimal maintenance</td></tr>
 <tr><td>Krups Evidence One EA895N10</td><td>12, including hot water</td><td>Automatic with tube</td><td>None</td><td>Families</td></tr>
-<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recipes</td><td>LatteCrema Hot (carafe)</td><td>Coffee Link app</td><td>App control, two bean hoppers</td></tr>
+<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recipes</td><td>LatteCrema Hot (carafe)</td><td>Touchscreen</td><td>Two types of beans</td></tr>
 <tr><td>Melitta Barista TS Smart</td><td>21 specialty drinks</td><td>Automatic with tube</td><td>Bluetooth, Melitta Connect</td><td>Customization, 8 profiles</td></tr>
 <tr><td>Jura E8</td><td>17 specialty drinks</td><td>Automatic fine foam</td><td>Optional (Smart Connect, WiFi Connect)</td><td>Premium quality</td></tr>
 </tbody>
@@ -953,10 +955,10 @@ export const article: BlogArticle = {
 <li><strong>Best overall:</strong> De'Longhi Magnifica Evo ECAM290.51.B, for its 13-setting grinder, LatteCrema Hot carafe and sheer simplicity.</li>
 <li><strong>Easiest to maintain:</strong> Philips 5500 LatteGo Series EP5541/50, with its two-part milk system and 20 drinks including iced coffees.</li>
 <li><strong>Best for families:</strong> Krups Evidence One EA895N10, for its 78 fl oz (2.3 L) tank and two-at-a-time milk drinks.</li>
-<li><strong>If you want a truly smart machine:</strong> De'Longhi Rivelia for the most complete app, Melitta Barista TS Smart for customization, Jura E8 with its module at the premium end.</li>
+<li>For app control, compare the Melitta Barista TS Smart with a compatible Jura E8 and the required module.</li>
 </ul>
 <p>In short, start by choosing the milk system and capacity that suit you; connectivity comes second, and only if it meets a real need. All our picks are gathered on the <a href="/us/cuisine-connectee/cafetieres">smart coffee makers</a> page.</p>`,
-    ca: `<p><strong>In 2026, most super-automatic espresso machines aren't truly smart: to start a coffee or tweak recipes from your phone, you need specific models such as the De'Longhi Rivelia, the Melitta Barista TS Smart or a Jura E8 equipped with its connectivity module.</strong> If the app isn't a must, the De'Longhi Magnifica Evo ECAM290.51.B remains the best all-round choice, the Philips 5500 LatteGo is the easiest to keep clean and the Krups Evidence One is the best fit for families.</p>
+    ca: `<p><strong>For app control, check the Melitta Barista TS Smart or a compatible Jura E8 with the correct module.</strong></p>
 <p>This guide is based on manufacturer specifications, independent reviews and verified buyer reviews. It only covers machines sold in Europe in 2026. Models and versions sold in Canada can differ from the European ones: check that the listing is for a 120 V North American model. To see the full selection, visit our <a href="/ca/cuisine-connectee/cafetieres">smart coffee makers</a> page, and for the bigger picture, our <a href="/ca/blog/guide-cuisine-connectee-2026">smart kitchen guide 2026</a>.</p>
 
 <h2>Smart coffee makers: what the app really adds</h2>
@@ -1002,11 +1004,9 @@ export const article: BlogArticle = {
 <p><strong>Limitations:</strong> no app, less fine-tuning than the De'Longhi for espresso purists, a milk tube to rinse after each use.</p>
 <p><strong>Who it's for:</strong> families and households where several drinks are made back to back in the morning, tea drinkers included.</p>
 
-<h3>De'Longhi Rivelia EXAM440.55.B: a genuinely smart machine</h3>
-<p>The Rivelia is one of the few mainstream machines you can really control from a phone. The <strong>De'Longhi Coffee Link</strong> app lets you start a drink remotely, create recipes, manage profiles and track maintenance. The machine offers <strong>16 customizable recipes</strong> and <strong>4 profiles</strong>. Its standout feature is the <strong>Bean Switch</strong> system: two interchangeable bean hoppers, for example a bold roast and a decaf, plus Bean Adapt, which suggests grind, dose and temperature depending on the beans.</p>
-<p><strong>Strengths:</strong> a complete app, switching beans without emptying the machine, large touchscreen, LatteCrema Hot carafe.</p>
-<p><strong>Limitations:</strong> a higher-end machine, and an app that takes a little setting up at first.</p>
-<p><strong>Who it's for:</strong> anyone who wants a truly smart coffee maker and switches between several coffees, especially a decaf in the evening.</p>
+<h3>De'Longhi Rivelia EXAM440.55.B – two interchangeable hoppers</h3>
+<p>The Rivelia <a href="https://www.delonghi.com/en/p/rivelia-rivelia-automatic-coffee-maker-exam440.55.b/EXAM440.55.B.html">EXAM440.55.B</a> has two interchangeable 250 g hoppers. You can choose from 16 drinks and set up four profiles on its touchscreen.</p>
+<p>De’Longhi does not list this model among the machines compatible with <a href="https://www.delonghi.com/en/e/app/coffee/availability">Coffee Link</a>.</p>
 
 <h3>Melitta Barista TS Smart: the most customizable</h3>
 <p>The Melitta Barista TS Smart connects over Bluetooth to the <strong>Melitta Connect</strong> app. It offers <strong>21 specialty drinks</strong> and can store up to <strong>8 user profiles</strong>, the most in this selection. Its freestyle mode lets you build your own recipe by choosing the amount of coffee, frothed milk and water, as well as the order in which they're poured.</p>
@@ -1029,7 +1029,7 @@ export const article: BlogArticle = {
 <tr><td>De'Longhi Magnifica Evo ECAM290.51.B</td><td>7 one-touch recipes</td><td>LatteCrema Hot (carafe)</td><td>None</td><td>Best all-round</td></tr>
 <tr><td>Philips 5500 LatteGo EP5541/50</td><td>20 hot and iced</td><td>LatteGo (2 parts)</td><td>No remote control</td><td>Minimal maintenance</td></tr>
 <tr><td>Krups Evidence One EA895N10</td><td>12, including hot water</td><td>Automatic with tube</td><td>None</td><td>Families</td></tr>
-<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recipes</td><td>LatteCrema Hot (carafe)</td><td>Coffee Link app</td><td>App control, two bean hoppers</td></tr>
+<tr><td>De'Longhi Rivelia EXAM440.55.B</td><td>16 recipes</td><td>LatteCrema Hot (carafe)</td><td>Touchscreen</td><td>Two types of beans</td></tr>
 <tr><td>Melitta Barista TS Smart</td><td>21 specialty drinks</td><td>Automatic with tube</td><td>Bluetooth, Melitta Connect</td><td>Customization, 8 profiles</td></tr>
 <tr><td>Jura E8</td><td>17 specialty drinks</td><td>Automatic fine foam</td><td>Optional (Smart Connect, WiFi Connect)</td><td>Premium quality</td></tr>
 </tbody>
@@ -1053,7 +1053,7 @@ export const article: BlogArticle = {
 <li><strong>Best all-round choice:</strong> De'Longhi Magnifica Evo ECAM290.51.B, for its 13-setting grinder, LatteCrema Hot carafe and sheer simplicity.</li>
 <li><strong>Easiest to maintain:</strong> Philips 5500 LatteGo Series EP5541/50, with its two-part milk system and 20 drinks including iced coffees.</li>
 <li><strong>Ideal for families:</strong> Krups Evidence One EA895N10, for its 2.3-litre tank and two-cup milk drinks.</li>
-<li><strong>If you want a genuinely smart machine:</strong> De'Longhi Rivelia for the most complete app, Melitta Barista TS Smart for customization, Jura E8 with its module for the premium end.</li>
+<li>For app control, compare the Melitta Barista TS Smart with a compatible Jura E8 and the required module.</li>
 </ul>
 <p>In short, start by choosing the milk system and capacity that suit you; connectivity should only come next, if it meets a real need. All our picks are gathered on the <a href="/ca/cuisine-connectee/cafetieres">smart coffee makers</a> page.</p>`,
   },

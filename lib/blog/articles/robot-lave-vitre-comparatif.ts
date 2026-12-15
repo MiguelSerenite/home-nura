@@ -26,8 +26,8 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Meilleur Robot Lave-Vitre 2026 : Comparatif des 6 Modèles à Connaître',
-    en: 'Best Window Cleaning Robot 2026: 6 Models Compared',
+    fr: "Quel robot lave-vitre pour les petits carreaux ?",
+    en: "Window cleaning robots for small panes",
     de: 'Bester Fensterputzroboter 2026: 6 Modelle im Vergleich',
     es: 'Mejor robot limpiacristales 2026: comparativa de 6 modelos',
     it: 'Miglior robot lavavetri 2026: i 6 modelli da conoscere',
@@ -38,8 +38,8 @@ export const article: BlogArticle = {
     ca: 'Best Window Cleaning Robot 2026: The 6 Models Worth Knowing',
   },
   excerpt: {
-    fr: 'Ecovacs Winbot W2 Omni et W2S Omni, Winbot W1 Pro, Hobot 2S, Cecotec Conga WinDroid 1090 et Mamibot W120-T comparés : aspiration, corde de sécurité, batterie de secours, pulvérisation, vitres sans cadre et lavage côté extérieur.',
-    en: 'Ecovacs Winbot W2 Omni and W2S Omni, Winbot W1 Pro, Hobot 2S, Cecotec Conga WinDroid 1090 and Mamibot W120-T compared on suction, safety rope, backup battery, spraying, frameless glass and cleaning the outside of windows.',
+    fr: "Les Winbot W1 Pro, W2 Omni et W2S Omni demandent au moins 30 × 40 cm de verre libre par carreau.",
+    en: "The Winbot W1 Pro, W2 Omni and W2S Omni need a clear pane of at least 30 × 40 cm. Measure between the glazing bars.",
     de: 'Ecovacs Winbot W2 Omni und W2S Omni, Winbot W1 Pro, Hobot 2S, Cecotec Conga WinDroid 1090 und Mamibot W120-T im Vergleich: Saugkraft, Sicherheitsseil, Notstrom-Akku, Sprühsystem, rahmenlose Scheiben und Außenreinigung.',
     es: 'Ecovacs Winbot W2 Omni y W2S Omni, Winbot W1 Pro, Hobot 2S, Cecotec Conga WinDroid 1090 y Mamibot W120-T comparados: succión, cuerda de seguridad, batería de emergencia, pulverización, cristales sin marco y limpieza de la cara exterior.',
     it: 'Ecovacs Winbot W2 Omni e W2S Omni, Winbot W1 Pro, Hobot 2S, Cecotec Conga WinDroid 1090 e Mamibot W120-T a confronto: aspirazione, corda di sicurezza, batteria di emergenza, spruzzo automatico, vetri senza telaio e pulizia del lato esterno.',
@@ -50,8 +50,19 @@ export const article: BlogArticle = {
     ca: 'Ecovacs Winbot W2 Omni and W2S Omni, Winbot W1 Pro, Hobot 2S, Cecotec Conga WinDroid 1090 and Mamibot W120-T compared: suction, safety rope, backup battery, spraying, frameless glass and cleaning the outside.',
   },
   content: {
-    fr: `<p><strong>En 2026, le robot lave-vitre le plus complet est l’Ecovacs Winbot W2 Omni (ou son successeur W2S Omni), grâce à sa station-batterie qui libère de la prise murale et à son câble de sécurité qui se range tout seul.</strong> Pour un budget plus serré, le Cecotec Conga WinDroid 1090 Double Spray Connected offre la double pulvérisation et une batterie de maintien, tandis que le Hobot 2S reste la référence compacte pour les vitres sans cadre grâce à ses buses à ultrasons.</p>
-<p>Un robot lave-vitre ne remplace pas totalement le nettoyage à la main : il excelle sur les grandes baies vitrées, les vérandas et les fenêtres difficiles d’accès, mais il demande un minimum de préparation et des précautions de sécurité, surtout côté extérieur. Ce comparatif s’appuie sur les fiches techniques des fabricants, des essais publiés par la presse spécialisée et les retours d’acheteurs vérifiés. Retrouvez toute la sélection dans notre rayon <a href="/fr/entretien-maison/laveurs-vitres">robots laveurs de vitres</a>.</p>
+    fr: `<h2>Un Winbot passe-t-il sur une fenêtre à croisillons ?</h2>
+<p>Mesurez le verre libre entre deux montants en relief. Une fenêtre de 90 cm divisée en quatre colonnes identiques laisse au maximum 22,5 cm de largeur par carreau. Les trois Winbot ci-dessous exigent au moins 30 cm sur le petit côté.</p>
+<table>
+<caption>Surface de verre libre demandée par Ecovacs</caption>
+<thead><tr><th scope="col">Modèle et fiche</th><th scope="col">Dimensions minimales</th><th scope="col">Alimentation et usage</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2-omni">Winbot W2 Omni</a></th><td>30 × 40 cm</td><td>La station alimente le robot sur batterie. Ecovacs annonce jusqu’à 110 minutes par charge.</td></tr>
+<tr><th scope="row"><a href="https://www.ecovacs.com/fr/shop/winbot-window-cleaning-robot/winbot-w2s-omni">Winbot W2S Omni</a></th><td>30 × 40 cm</td><td>La station offre environ 110 minutes d’autonomie annoncée. La taille minimale reste identique.</td></tr>
+<tr><th scope="row"><a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w1-pro">Winbot W1 Pro</a></th><td>30 × 40 cm</td><td>Le nettoyage se fait sur secteur. La batterie de secours ne remplace pas une station autonome.</td></tr>
+</tbody>
+</table>
+<p>Une poignée en saillie peut réduire l’espace disponible. Vérifiez dans la notice les contraintes de dégagement et de vitrage avant l’achat.</p>
+<p>Voir aussi · <a href="/fr/entretien-maison/laveurs-vitres">robots laveurs de vitres</a></p>
 
 <h2>Comment choisir un robot lave-vitre : les critères qui comptent</h2>
 <h3>Aspiration ou aimant : deux technologies très différentes</h3>
@@ -71,7 +82,7 @@ export const article: BlogArticle = {
 <p>Les robots <strong>carrés</strong>, à chenilles ou à roues, suivent un trajet en Z ou en N et atteignent mieux les angles : c’est le format de tous les modèles de ce comparatif. Les robots <strong>ronds ou ovales à deux disques rotatifs</strong> se déplacent en « marchant » sur leurs patins ; ils tolèrent bien les surfaces irrégulières mais laissent plus facilement un coin non lavé. Pour des fenêtres standard, le carré est le choix le plus polyvalent.</p>
 
 <h3>Taille minimale de vitre et autonomie</h3>
-<p>Un robot a besoin de place pour manœuvrer : comptez une surface minimale d’environ 40 × 40 cm pour le Hobot 2S, et à peu près 30 × 30 cm pour le Winbot W2 Omni selon les essais publiés. Les petits carreaux à croisillons restent l’affaire d’un nettoyage manuel.</p>
+<p>Mesurez séparément chaque carreau. Le Winbot W2 Omni nécessite une vitre libre d’au moins 30 × 40 cm selon Ecovacs.</p>
 
 <h2>Les 6 robots lave-vitre à connaître en 2026</h2>
 <h3>1. Ecovacs Winbot W2 Omni : le plus complet</h3>
@@ -138,8 +149,19 @@ export const article: BlogArticle = {
 <h2>Notre verdict</h2>
 <p>Pour la plupart des foyers équipés de grandes surfaces vitrées, l’<strong>Ecovacs Winbot W2 Omni</strong> est le choix le plus confortable : station-batterie, câble auto-enroulé et pulvérisation efficace. Le <strong>W2S Omni</strong> se justifie si vous tenez à des bords parfaitement nets. Le <strong>Cecotec Conga WinDroid 1090</strong> est l’entrée en matière la plus raisonnable avec double spray et batterie de maintien, et le <strong>Hobot 2S</strong> reste le spécialiste des vitres sans cadre. Quel que soit le modèle, la corde attachée et la surveillance restent obligatoires en hauteur. Pour automatiser aussi les sols, consultez notre <a href="/fr/blog/comparatif-robot-aspirateur-laveur">comparatif des robots aspirateurs laveurs</a>.</p>`,
 
-    en: `<p><strong>In 2026, the most complete window cleaning robot is the Ecovacs Winbot W2 Omni (or its successor, the W2S Omni), thanks to a battery station that means you’re not tied to a wall socket and a safety cable that winds itself back in.</strong> On a tighter budget, the Cecotec Conga WinDroid 1090 Double Spray Connected offers double spraying and a backup battery, while the Hobot 2S remains the compact go-to for frameless glass, with its ultrasonic nozzles.</p>
-<p>A window cleaning robot won’t completely replace cleaning by hand: it comes into its own on large patio doors, conservatories and hard-to-reach windows, but it needs a little preparation and proper safety precautions, especially on the outside. This comparison is based on manufacturer specifications, reviews published by the specialist press and verified buyer feedback. You’ll find all our picks in our <a href="/en/entretien-maison/laveurs-vitres">window cleaning robots</a> section.</p>
+    en: `<h2>Will a Winbot fit a window with glazing bars?</h2>
+<p>Measure the clear glass between raised bars. A 90 cm window split into four equal vertical sections gives each section at most 22.5 cm of width. Each of the three Winbots below needs at least 30 cm on the shorter side.</p>
+<table>
+<caption>Minimum glass dimensions published by Ecovacs</caption>
+<thead><tr><th scope="col">Model and source</th><th scope="col">Clear pane</th><th scope="col">Power and use</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2-omni">Winbot W2 Omni</a></th><td>30 × 40 cm</td><td>A portable battery station powers the robot. Ecovacs quotes up to 110 minutes per charge.</td></tr>
+<tr><th scope="row"><a href="https://www.ecovacs.com/fr/shop/winbot-window-cleaning-robot/winbot-w2s-omni">Winbot W2S Omni</a></th><td>30 × 40 cm</td><td>Battery station with a stated runtime of about 110 minutes. The newer model has the same minimum size.</td></tr>
+<tr><th scope="row"><a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w1-pro">Winbot W1 Pro</a></th><td>30 × 40 cm</td><td>Mains operation. Its backup battery serves a different purpose from an Omni station.</td></tr>
+</tbody>
+</table>
+<p>A fixed handle can reduce the usable width. Check the clearance and glass requirements in the manual for your model. The size check alone cannot confirm suitability.</p>
+<p>Related guides · <a href="/en/entretien-maison/laveurs-vitres">window cleaning robots</a></p>
 
 <h2>How to choose a window cleaning robot: the criteria that matter</h2>
 <h3>Suction or magnets: two very different technologies</h3>
@@ -159,7 +181,7 @@ export const article: BlogArticle = {
 <p><strong>Square</strong> robots, on tracks or wheels, follow a Z- or N-shaped path and get into corners better: every model in this comparison is square. <strong>Round or oval robots with two rotating discs</strong> “walk” on their pads; they cope well with uneven surfaces but are more likely to leave a corner untouched. For standard windows, square is the most versatile choice.</p>
 
 <h3>Minimum pane size and runtime</h3>
-<p>A robot needs room to manoeuvre: allow a minimum of about 40 × 40 cm for the Hobot 2S, and roughly 30 × 30 cm for the Winbot W2 Omni, according to published reviews. Small panes divided by glazing bars are still a job for cleaning by hand.</p>
+<p>Measure each pane separately. Ecovacs specifies a minimum clear glass size of 30 × 40 cm for the Winbot W2 Omni.</p>
 
 <h2>The 6 window cleaning robots worth considering in 2026</h2>
 <h3>1. Ecovacs Winbot W2 Omni: the most complete</h3>
@@ -247,7 +269,7 @@ export const article: BlogArticle = {
 <p><strong>Eckige</strong> Roboter mit Ketten oder Rädern fahren Z- oder N-Bahnen und erreichen Ecken besser – alle Modelle in diesem Vergleich sind eckig. <strong>Runde oder ovale Roboter mit zwei rotierenden Scheiben</strong> „laufen“ auf ihren Pads; sie kommen gut mit unebenen Flächen zurecht, lassen aber eher eine Ecke aus. Für Standardfenster ist die eckige Bauform am vielseitigsten.</p>
 
 <h3>Mindestgröße der Scheibe und Laufzeit</h3>
-<p>Ein Roboter braucht Platz zum Manövrieren: Rechnen Sie mit mindestens etwa 40 × 40 cm beim Hobot 2S und laut veröffentlichten Tests rund 30 × 30 cm beim Winbot W2 Omni. Kleine Sprossenfenster bleiben Handarbeit.</p>
+<p>Messen Sie jede Scheibe einzeln. Für den <a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2-omni">Winbot W2 Omni</a> gibt Ecovacs eine freie Glasfläche von mindestens 30 × 40 cm an.</p>
 
 <h2>Die 6 Fensterputzroboter, die Sie 2026 kennen sollten</h2>
 <h3>1. Ecovacs Winbot W2 Omni: das umfassendste Paket</h3>
@@ -335,7 +357,7 @@ export const article: BlogArticle = {
 <p>Los robots <strong>cuadrados</strong>, con orugas o con ruedas, siguen un recorrido en Z o en N y llegan mejor a las esquinas: es el formato de todos los modelos de esta comparativa. Los robots <strong>redondos u ovalados con dos discos giratorios</strong> avanzan «caminando» sobre sus paños; se adaptan bien a las superficies irregulares, pero es más fácil que se dejen una esquina sin limpiar. Para ventanas estándar, el cuadrado es la opción más versátil.</p>
 
 <h3>Tamaño mínimo del cristal y autonomía</h3>
-<p>Un robot necesita sitio para maniobrar: calcula una superficie mínima de unos 40 × 40 cm para el Hobot 2S y de unos 30 × 30 cm para el Winbot W2 Omni, según los análisis publicados. Las ventanas de cuarterones pequeños siguen siendo cosa de la limpieza a mano.</p>
+<p>Mide cada cristal por separado. Ecovacs indica un mínimo de 30 × 40 cm de cristal libre para el <a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2-omni">Winbot W2 Omni</a>.</p>
 
 <h2>Los 6 robots limpiacristales que conviene conocer en 2026</h2>
 <h3>1. Ecovacs Winbot W2 Omni: el más completo</h3>
@@ -423,7 +445,7 @@ export const article: BlogArticle = {
 <p>I robot <strong>quadrati</strong>, a cingoli o a ruote, seguono un percorso a Z o a N e arrivano meglio negli angoli: è la forma di tutti i modelli di questo confronto. I robot <strong>rotondi o ovali a due dischi rotanti</strong> avanzano «camminando» sui loro panni; si adattano bene alle superfici irregolari, ma lasciano più facilmente un angolo sporco. Per le finestre standard, quello quadrato è il formato più versatile.</p>
 
 <h3>Dimensione minima del vetro e autonomia</h3>
-<p>Un robot ha bisogno di spazio per manovrare: serve una superficie minima di circa 40 × 40 cm per l’Hobot 2S e, secondo le prove pubblicate, di circa 30 × 30 cm per il Winbot W2 Omni. I vetri piccoli con le inglesine vanno ancora puliti a mano.</p>
+<p>Misura ogni vetro separatamente. Per il <a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2-omni">Winbot W2 Omni</a> Ecovacs richiede una superficie libera di almeno 30 × 40 cm.</p>
 
 <h2>I 6 robot lavavetri da conoscere nel 2026</h2>
 <h3>1. Ecovacs Winbot W2 Omni: il più completo</h3>
@@ -511,7 +533,7 @@ export const article: BlogArticle = {
 <p><strong>Vierkante</strong> robots op rupsen of wielen rijden in een Z- of N-patroon en komen beter in de hoeken. Alle modellen in deze vergelijking zijn vierkant. <strong>Ronde of ovale robots met twee draaiende schijven</strong> ‘lopen’ op hun pads: ze kunnen goed overweg met oneffen oppervlakken, maar slaan sneller een hoek over. Voor gewone ramen is een vierkante robot de meest veelzijdige keuze.</p>
 
 <h3>Minimale ruitgrootte en accuduur</h3>
-<p>Een robot heeft ruimte nodig om te manoeuvreren: reken op een ruit van minimaal zo’n 40 × 40 cm voor de Hobot 2S en, volgens gepubliceerde tests, ongeveer 30 × 30 cm voor de Winbot W2 Omni. Kleine ruitjes met roedeverdeling blijven handwerk.</p>
+<p>Meet elke ruit apart. Ecovacs geeft voor de <a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2-omni">Winbot W2 Omni</a> een minimale vrije glasmaat van 30 × 40 cm op.</p>
 
 <h2>De 6 beste raamwasrobots van 2026</h2>
 <h3>1. Ecovacs Winbot W2 Omni: de meest complete</h3>
@@ -598,7 +620,7 @@ export const article: BlogArticle = {
 <p>Roboty <strong>kwadratowe</strong>, na gąsienicach lub kołach, jeżdżą po trasie w kształcie litery Z lub N i lepiej docierają do narożników – taki kształt mają wszystkie modele z tego porównania. Roboty <strong>okrągłe lub owalne z dwiema obrotowymi tarczami</strong> przemieszczają się, „krocząc” na swoich nakładkach; dobrze radzą sobie z nierównymi powierzchniami, ale łatwiej zostawiają niedomyty róg. Do standardowych okien najbardziej uniwersalny jest kształt kwadratowy.</p>
 
 <h3>Minimalny rozmiar szyby i czas pracy</h3>
-<p>Robot potrzebuje miejsca na manewry: licz się z minimalną powierzchnią około 40 × 40 cm w przypadku modelu Hobot 2S i – według opublikowanych testów – mniej więcej 30 × 30 cm w przypadku modelu Winbot W2 Omni. Małe szybki w oknach ze szprosami nadal trzeba myć ręcznie.</p>
+<p>Zmierz każdą szybę osobno. Według Ecovacs model <a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2-omni">Winbot W2 Omni</a> wymaga wolnej powierzchni szkła o wymiarach co najmniej 30 × 40 cm.</p>
 
 <h2>6 robotów do mycia okien, które warto znać w 2026 roku</h2>
 <h3>1. Ecovacs Winbot W2 Omni: najlepiej wyposażony</h3>
@@ -685,7 +707,7 @@ export const article: BlogArticle = {
 <p><strong>Fyrkantiga</strong> robotar, med larvband eller hjul, rör sig i Z- eller N-mönster och kommer bättre åt hörnen: det är formatet på alla modeller i jämförelsen. <strong>Runda eller ovala robotar med två roterande skivor</strong> ”går” fram på sina dukar; de klarar ojämna ytor bra men lämnar lättare ett hörn oputsat. För vanliga fönster är den fyrkantiga formen det mest mångsidiga valet.</p>
 
 <h3>Minsta rutstorlek och drifttid</h3>
-<p>En robot behöver utrymme att manövrera: räkna med minst cirka 40 × 40 cm för Hobot 2S och ungefär 30 × 30 cm för Winbot W2 Omni, enligt publicerade utvärderingar. Små spröjsade rutor är fortfarande ett jobb för handputsning.</p>
+<p>Mät varje ruta för sig. Ecovacs anger att <a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2-omni">Winbot W2 Omni</a> behöver en fri glasyta på minst 30 × 40 cm.</p>
 
 <h2>6 fönsterputsrobotar värda att känna till 2026</h2>
 <h3>1. Ecovacs Winbot W2 Omni: den mest kompletta</h3>
@@ -772,7 +794,7 @@ export const article: BlogArticle = {
 <p><strong>Square</strong> robots, on tracks or wheels, follow a Z- or N-shaped path and get into corners better: every model here uses that design. <strong>Round or oval robots with two spinning pads</strong> “walk” across the glass on their pads; they handle uneven surfaces well but are more likely to miss a corner. For standard windows, square is the most versatile choice.</p>
 
 <h3>Minimum pane size and runtime</h3>
-<p>A robot needs room to maneuver: plan on a pane of at least about 16 × 16 in (40 × 40 cm) for the Hobot 2S, and roughly 12 × 12 in (30 × 30 cm) for the Winbot W2 Omni, according to published reviews. Small divided panes, like windows with grilles, are still a job for cleaning by hand.</p>
+<p>Measure each pane separately. Ecovacs specifies a minimum clear glass size of 30 × 40 cm (about 12 × 16 in) for the <a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2-omni">Winbot W2 Omni</a>.</p>
 
 <h2>The 6 window cleaning robots worth knowing in 2026</h2>
 <h3>1. Ecovacs Winbot W2 Omni: the most complete</h3>
@@ -859,7 +881,7 @@ export const article: BlogArticle = {
 <p><strong>Square</strong> robots, on tracks or wheels, follow a Z or N path and reach corners better: that is the format of every model here. <strong>Round or oval robots with two rotating discs</strong> “walk” on their pads; they cope well with uneven surfaces but more easily leave a corner untouched. For standard windows, square is the most versatile choice.</p>
 
 <h3>Minimum pane size and runtime</h3>
-<p>A robot needs room to manoeuvre: allow a minimum of about 40 × 40 cm (16 × 16 in.) for the Hobot 2S, and roughly 30 × 30 cm (12 × 12 in.) for the Winbot W2 Omni according to published reviews. Small panes divided by grilles, as on colonial-style windows, are still a job for cleaning by hand.</p>
+<p>Measure each pane separately. Ecovacs specifies a minimum clear glass size of 30 × 40 cm (about 12 × 16 in) for the <a href="https://www.ecovacs.com/uk/shop/winbot-window-cleaning-robot/winbot-w2-omni">Winbot W2 Omni</a>.</p>
 
 <h2>The 6 window cleaning robots worth knowing in 2026</h2>
 <h3>1. Ecovacs Winbot W2 Omni: the most complete</h3>
