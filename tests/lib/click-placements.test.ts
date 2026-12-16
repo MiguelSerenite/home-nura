@@ -181,8 +181,15 @@ describe('placement in rendered blocks', () => {
     const pages = getMarketPages().filter((page) => page.picks.length > 0)
     expect(pages.length).toBeGreaterThan(0)
     for (const page of pages) {
-      expectAll(renderedPlacements(createElement(MarketPickCards, { page, buyLabel: 'Amazon' })), 'market_page')
-      expectAll(renderedPlacements(createElement(MarketComparisonTable, { page, buyLabel: 'Amazon' })), 'market_page')
+      const cards = renderedPlacements(createElement(MarketPickCards, { page, buyLabel: 'Amazon' }))
+      const table = renderedPlacements(createElement(MarketComparisonTable, { page, buyLabel: 'Amazon' }))
+      if (page.picks.every((pick) => pick.manufacturerOnly)) {
+        expect(cards).toEqual([])
+        expect(table).toEqual([])
+        continue
+      }
+      expectAll(cards, 'market_page')
+      expectAll(table, 'market_page')
     }
   })
 })

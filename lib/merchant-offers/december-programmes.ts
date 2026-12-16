@@ -2,6 +2,10 @@ const XIAOMI = { store: 'mi.com', host: 'www.mi.com', brand: 'Xiaomi', currency:
   feedOnly: true, secondaryOnly: true, imageSources: [] } as const
 
 export const DECEMBER_PROGRAMMES = {
+  goveeDe: { locale: 'de', advertiserId: '67898', store: 'eu.govee.com', host: 'eu.govee.com', brand: 'Govee',
+    country: 'DE', currency: 'EUR', imageSources: [] },
+  argendonUs: { locale: 'us', advertiserId: '126513', store: 'argendon.com', host: 'www.argendon.com', brand: 'Argendon',
+    country: null, currency: 'USD', feedLanguage: 'en', feedOnly: true, imageSources: [] },
   ankerSolixDe: { locale: 'de', advertiserId: '32623', store: 'ankersolix.com', host: 'www.ankersolix.com',
     brand: 'Anker SOLIX', country: 'DE', currency: 'EUR', imageSources: [] },
   xiaomiNl: { ...XIAOMI, locale: 'nl', advertiserId: '23678', country: 'NL' },
@@ -54,6 +58,15 @@ function xiaomiProducts(locale: 'nl' | 'de' | 'it' | 'es'): readonly Product[] {
 }
 
 export const DECEMBER_PRODUCTS = {
+  goveeDe: [
+    { path: '/de-de/products/govee-rgbic-wi-fi-bluetooth-led-strip-lights-with-protective-coating',
+      names: ['Govee RGBIC LED Strip H619A'], mpn: 'H619A3D1', variantId: '42304377946296' },
+  ],
+  argendonUs: [
+    { path: '/products/crawl-space-dehumidifier-shield-35p', names: ['Argendon Shield 35P'],
+      variantId: '45743354642729', feedVariant: '45743354642729',
+      titlePattern: /\bshield\s+35p\b/i },
+  ],
   ankerSolixDe: [
     { path: '/de/products/c1000-gen2', names: ['Anker SOLIX C1000 Gen 2'], variantId: '62459674984797', mpn: 'A17633A1' },
     { path: '/de/products/a17c5', names: ['Anker SOLIX Solarbank 3 E2700 Pro'], variantId: '62616631574877', query: '?o_c=de&s_main=A17C53Z1-20&varId=62616631574877&o_tab=1', mpn: 'A17C53Z1-20' },

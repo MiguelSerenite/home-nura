@@ -46,7 +46,12 @@ describe('market page Amazon links', () => {
   it('send every pick of every page to its locale market', () => {
     const problems = getMarketPages().flatMap((page) =>
       page.picks.flatMap((p) => {
-        const url = new URL(marketPickUrl(p, page.locale))
+        const href = marketPickUrl(p, page.locale)
+        if (p.manufacturerOnly) {
+          expect(href).toBe('')
+          return []
+        }
+        const url = new URL(href)
         const market = amazonMarket(page.locale)
         return url.origin === market.baseUrl && url.searchParams.get('tag') === market.tag ? [] : [`${marketPageHref(page)}: ${url.href}`]
       }),

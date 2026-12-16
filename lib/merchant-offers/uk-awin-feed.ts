@@ -35,7 +35,7 @@ export interface UkAwinProgramme {
   imageSources: readonly string[]
   locale?: 'en' | 'de' | 'nl' | 'fr' | 'it' | 'es'
   feedId?: string
-  currency?: 'GBP' | 'EUR' | 'CAD'
+  currency?: 'GBP' | 'EUR' | 'CAD' | 'USD'
   match: (row: FeedRow) => string | undefined
   diagnose?: (row: FeedRow, stage: 'currency' | 'identity' | 'date' | 'matched') => void
 }

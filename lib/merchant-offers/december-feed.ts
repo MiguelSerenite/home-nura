@@ -48,6 +48,19 @@ export async function decemberFeedProducts(advertiser: string) {
             !!titlePattern?.test(row.product_name) &&
             !/\b(?:bundle|multipack|lot|accessor(?:io|ios|y|ies)|ersatz|spare|repuesto|ricambi[oi]|filter|filtro|filtre|recharge|replacement|kit)\b/i.test(row.product_name)
         }
+        if (key === 'argendonUs') {
+          const variant = url.searchParams.get('variant')
+          return !url.hash && (!variant || variant === variantId) &&
+            !!titlePattern?.test(row.product_name) &&
+            (variant === variantId || /^(?:argendon)?shield35p$/i.test((row.mpn ?? '').replace(/[^a-z0-9]/gi, ''))) &&
+            !/\b(?:bundle|kit|pack|filter|parts|pre[- ]?order|back[- ]?order)\b/i.test(row.product_name)
+        }
+        if (key === 'goveeDe') {
+          const variant = url.searchParams.get('variant')
+          return !url.hash && (!variant || variant === variantId) &&
+            [row.mpn, row.merchant_product_id].some((code) => code === mpn) &&
+            !/\b(?:bundle|kit|set|pack|10\s*m|20\s*m)\b/i.test(row.product_name)
+        }
         if (feedOnly) {
           const variant = url.searchParams.get('variant')
           const country = url.searchParams.get('country')

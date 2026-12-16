@@ -19,6 +19,8 @@ export interface MarketPagePick {
   bestFor: string
   /** ASIN seen on this market's Amazon store, or null. Linked directly on amazon.fr / amazon.it only. */
   asin: string | null
+  /** An Amazon listing has not been verified for this model. */
+  manufacturerOnly?: boolean
   /** The model's page on the manufacturer's site for that market. */
   manufacturerUrl: string
   /** Spec name → value with the market's units, from the manufacturer. */

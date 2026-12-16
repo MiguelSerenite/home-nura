@@ -41,6 +41,34 @@ describe('December Awin offers', () => {
     }
   })
 
+  it.each([
+    ['67898', 'de', 'https://eu.govee.com', '/de-de/products/govee-rgbic-wi-fi-bluetooth-led-strip-lights-with-protective-coating?variant=42304377946296', 'Govee RGBIC LED Strip H619A', 'H619A3D1', 'EUR'],
+    ['126513', 'us', 'https://www.argendon.com', '/products/crawl-space-dehumidifier-shield-35p?variant=45743354642729', 'Argendon Shield 35P', 'Shield35P', 'USD'],
+  ])('checks exact standalone offers and locale for programme %s', async (id, lang, origin, path, name, mpn, currency) => {
+    vi.stubEnv('AWIN_FEED_LIST_URL', 'https://ui.awin.com/test-feed-list')
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-16T12:00:00Z'))
+    const row = (title: string, url: string, stock: string, at: string) =>
+      [title, url, mpn, currency, '100 ' + currency, stock, at].join(',')
+    let csv = ''
+    vi.stubGlobal('fetch', vi.fn(async (url: URL) => new Response(url.hostname === 'ui.awin.com'
+      ? 'Advertiser ID,Feed ID,Last Imported,URL\n' + id + ',F123,2026-12-16 08:00:00,https://productdata.awin.com/test-feed'
+      : 'product_name,merchant_deep_link,mpn,currency,display_price,stock_status,last_updated\n' + csv)))
+    try {
+      csv = row(name + ' bundle', origin + path, 'in_stock', '2026-12-16 08:00:00')
+      expect(await decemberFeedProducts(id)).toEqual({})
+      csv = row(name, origin + path, 'in_stock', '2026-12-15 08:00:00')
+      expect(await decemberFeedProducts(id)).toEqual({})
+      csv = row(name, origin + path, 'in_stock', '2026-12-16 08:00:00')
+      expect((await decemberFeedProducts(id))[path]).toMatchObject({ stock: 'in', price: '100 ' + currency })
+      expect(brandOfferFor(name, lang, '/' + lang + '/guides/model')).toMatchObject({ advertiserId: id, feedOnly: id === '126513' })
+      expect(brandOfferFor(name, 'en', '/en/guides/model')).toBeNull()
+    } finally {
+      vi.unstubAllEnvs()
+      vi.unstubAllGlobals()
+      vi.restoreAllMocks()
+    }
+  })
+
   it('accepts fresh offers for the exact standalone German Anker SOLIX SKU', async () => {
     vi.stubEnv('AWIN_FEED_LIST_URL', 'https://ui.awin.com/test-feed-list')
     vi.stubEnv('AWIN_DATAFEED_KEY', '')

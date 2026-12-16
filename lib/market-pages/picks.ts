@@ -19,6 +19,7 @@ import type { MarketPage, MarketPagePick } from './types'
  * the locale's link store with its tracking ID (lib/amazon.ts).
  */
 export function marketPickUrl(pick: MarketPagePick, locale: Lang): string {
+  if (pick.manufacturerOnly) return ''
   const model = pickName(pick)
   if (isNorthAmericanMarket(locale)) {
     if (Object.entries(pick.specs).some(([key, value]) => /voltage|tension/i.test(key) && isEuropeanVoltageModel(value))) return ''

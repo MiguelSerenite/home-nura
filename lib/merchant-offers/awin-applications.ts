@@ -44,7 +44,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['31113', 'Krups'],
     ['31123', 'Rowenta'],
     ['42901', 'Hoover'],
-    ['67898', 'Govee'],
     ['84283', 'Yale'],
     ['120567', 'Haier'],
   ]),
@@ -103,6 +102,9 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...Object.entries(AWIN_APPLICATIONS_DEC_08).flatMap(([market, rows]) =>
     applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835' && id !== '18530' && !['123172', '26009', '122798', '11731', '11657', '74734', '19790', '127655', '32623', '9294', '9322', '19336', '6901', '21707'].includes(id)).map(([id, name]) => [id, name])),
   ),
+  // Awin publisher report, 16 December at 11:00.
+  ...applications('DE', [['67898', 'Govee DE']], 'joined'),
+  ...applications('US', [['126513', 'Argendon US']], 'joined'),
   // Awin publisher report, 15 December at 18:50.
   ...applications('ES', [['9294', 'alternate ES'], ['21707', 'Samsung ES']], 'refused'),
   ...applications('IT', [['9322', 'alternate IT']], 'refused'),

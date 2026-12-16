@@ -1,0 +1,136 @@
+{
+  "locale": "us",
+  "type": "guide",
+  "slug": "crawl-space-dehumidifier",
+  "updated": "2026-12-16",
+  "metaTitle": "Crawl-Space and Basement Dehumidifier Buying Guide",
+  "metaDescription": "Compare Argendon Shield 35P, AprilAire E070 and Midea Cube by rated moisture removal, drainage and installation in a US crawl space or basement.",
+  "kicker": "Crawl spaces and basements",
+  "h1": "How to choose a crawl-space or basement dehumidifier",
+  "answer": "For a low, sealed crawl space with no downhill drain, consider the compact Argendon Shield 35P with a built-in pump. For a larger sealed space or a ducted installation, ask for an AprilAire E070 quote. The Midea Cube is a portable choice for an accessible basement. Investigate standing water and recurring leaks before buying any of them.",
+  "picks": [
+    {
+      "brand": "Argendon",
+      "model": "Argendon Shield 35P",
+      "role": "Low clearance with a condensate pump",
+      "why": "Argendon specifies 35 pints per day at AHAM conditions. Its 70-pint figure uses saturated air. The unit is 11.4 inches high before allowing space for drainage, airflow and maintenance.",
+      "bestFor": "A sealed crawl space where condensate must be lifted.",
+      "asin": null,
+      "manufacturerOnly": true,
+      "manufacturerUrl": "https://www.argendon.com/products/crawl-space-dehumidifier-shield-35p",
+      "specs": {
+        "Rated removal": "35 pints per day at AHAM conditions",
+        "Saturation rating": "70 pints per day, per Argendon",
+        "Drainage": "Gravity or built-in condensate pump",
+        "Rated supply": "115 V / 60 Hz"
+      }
+    },
+    {
+      "brand": "AprilAire",
+      "model": "AprilAire E070",
+      "role": "Ducted installation",
+      "why": "AprilAire supplies inlet and outlet collars and recommends professional installation. Ask the installer to specify the drain route and quote any condensate pump, electrical or ducting work.",
+      "bestFor": "A sealed crawl space or basement where an installer can design airflow.",
+      "asin": null,
+      "manufacturerOnly": true,
+      "manufacturerUrl": "https://shop.aprilaire.com/products/aprilaire-e070-70-pint-dehumidifier",
+      "specs": {
+        "Published removal": "70 pints per day, per AprilAire",
+        "Drainage": "Hose or placement over a drain",
+        "Height": "12.5 inches before installation clearance"
+      }
+    },
+    {
+      "brand": "Midea",
+      "model": "Midea Cube MAD50PS1QWT-A",
+      "role": "Accessible basement",
+      "why": "This portable 50-pint model has a built-in pump and a bucket. Keeping it in an accessible room makes cleaning the filter and checking the drain easier.",
+      "bestFor": "An accessible basement, laundry or utility room.",
+      "asin": null,
+      "manufacturerOnly": true,
+      "manufacturerUrl": "https://www.midea.com/us/store/cooling-and-heating/dehumidifiers/50-pt-cube-dehumidifier-built-in-pump-white.mad50ps1qwt-a",
+      "specs": {
+        "Published removal": "50 pints per day, per Midea",
+        "Drainage": "Bucket or built-in pump",
+        "Height": "14.76 inches, manufacturer specification"
+      }
+    }
+  ],
+  "comparison": {
+    "columns": [
+      "Model",
+      "Published removal",
+      "Drainage",
+      "Use case"
+    ],
+    "rows": [
+      [
+        "Argendon Shield 35P",
+        "35 pt/day AHAM",
+        "Gravity or built-in pump",
+        "Low sealed crawl space"
+      ],
+      [
+        "AprilAire E070",
+        "70 pt/day, manufacturer rating",
+        "Gravity drain",
+        "Ducted installation"
+      ],
+      [
+        "Midea Cube MAD50PS1QWT-A",
+        "50 pt/day, manufacturer rating",
+        "Bucket or pump",
+        "Accessible basement"
+      ]
+    ]
+  },
+  "criteria": [
+    {
+      "name": "Drainage",
+      "weight": 40,
+      "explanation": "Match gravity drainage or vertical lift to your actual outlet and the exact model manual."
+    },
+    {
+      "name": "Installation and service access",
+      "weight": 35,
+      "explanation": "Measure the access opening and the clearance needed for the hose, airflow and filter."
+    },
+    {
+      "name": "Published moisture removal",
+      "weight": 25,
+      "explanation": "Record the test conditions before comparing capacities and disregard the larger saturation figure for ordinary room conditions."
+    }
+  ],
+  "sections": [
+    {
+      "h2": "Work out where the water comes from",
+      "html": "<p>Look for plumbing leaks, poor grading and groundwater before sizing a unit. EPA guidance puts moisture control first and advises keeping indoor relative humidity below 60 percent, ideally between 30 and 50 percent where practical. Use a hygrometer to check trends away from the discharge air.</p>"
+    },
+    {
+      "h2": "Check the drain, access and installation cost",
+      "html": "<p>If there is a downhill route to an appropriate drain, a gravity hose avoids relying on a pump. For an uphill route, check the maximum lift in the manual and plan where you can inspect and clean the system. Include any electrical, drain and ducting work when comparing the purchase price with an installed quote. Product observations here come from public documentation and listings, without hands-on testing.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why does the Shield 35P also say 70 pints?",
+      "a": "Argendon lists 35 pints at AHAM conditions and 70 pints in saturated air. Ask which conditions apply to every model before comparing the label numbers."
+    },
+    {
+      "q": "Does a dehumidifier fix standing water?",
+      "a": "Find the source of standing water first. A dehumidifier controls moisture in the air. Address the water entry or drainage issue before expecting a unit to control humidity."
+    }
+  ],
+  "independentTesters": [],
+  "sources": [
+    "https://www.argendon.com/products/crawl-space-dehumidifier-shield-35p",
+    "https://shop.aprilaire.com/products/aprilaire-e070-70-pint-dehumidifier",
+    "https://www.midea.com/us/store/cooling-and-heating/dehumidifiers/50-pt-cube-dehumidifier-built-in-pump-white.mad50ps1qwt-a",
+    "https://www.walmart.com/ip/20081051256",
+    "https://www.lowes.com/pd/Aprilaire-E070-13-Inch-Wide-70-Pint-InLine-Dehumidifier-with-EZ-Kleen-Washable-Filter/8620332",
+    "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home"
+  ],
+  "related": [
+    "/us/confort-air/deshumidificateurs"
+  ]
+}
