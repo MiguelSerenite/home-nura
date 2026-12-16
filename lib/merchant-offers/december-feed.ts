@@ -55,6 +55,12 @@ export async function decemberFeedProducts(advertiser: string) {
             (variant === variantId || /^(?:argendon)?shield35p$/i.test((row.mpn ?? '').replace(/[^a-z0-9]/gi, ''))) &&
             !/\b(?:bundle|kit|pack|filter|parts|pre[- ]?order|back[- ]?order)\b/i.test(row.product_name)
         }
+        if (key === 'bissellUk') {
+          const exactModel = [row.mpn, row.merchant_product_id].some((code) => code?.trim().toUpperCase() === mpn) ||
+            (row.ean || row.upc || '').replace(/^0+/, '') === ean
+          return !url.hash && !url.searchParams.has('variant') && exactModel &&
+            !/\b(?:bundle|kit|pads?|filter|spare|replacement|formula|detergent|accessor(?:y|ies))\b/i.test(row.product_name)
+        }
         if (key === 'goveeDe') {
           const variant = url.searchParams.get('variant')
           return !url.hash && (!variant || variant === variantId) &&

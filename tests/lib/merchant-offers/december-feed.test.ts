@@ -42,6 +42,7 @@ describe('December Awin offers', () => {
   })
 
   it.each([
+    ['110966', 'en', 'https://www.bissell.co.uk', '/products/powerfresh-slimsteam', 'Bissell PowerFresh Slim Steam', '2234E', 'GBP'],
     ['67898', 'de', 'https://eu.govee.com', '/de-de/products/govee-rgbic-wi-fi-bluetooth-led-strip-lights-with-protective-coating?variant=42304377946296', 'Govee RGBIC LED Strip H619A', 'H619A3D1', 'EUR'],
     ['126513', 'us', 'https://www.argendon.com', '/products/crawl-space-dehumidifier-shield-35p?variant=45743354642729', 'Argendon Shield 35P', 'Shield35P', 'USD'],
   ])('checks exact standalone offers and locale for programme %s', async (id, lang, origin, path, name, mpn, currency) => {
@@ -61,7 +62,14 @@ describe('December Awin offers', () => {
       csv = row(name, origin + path, 'in_stock', '2026-12-16 08:00:00')
       expect((await decemberFeedProducts(id))[path]).toMatchObject({ stock: 'in', price: '100 ' + currency })
       expect(brandOfferFor(name, lang, '/' + lang + '/guides/model')).toMatchObject({ advertiserId: id, feedOnly: id === '126513' })
-      expect(brandOfferFor(name, 'en', '/en/guides/model')).toBeNull()
+      if (id === '110966') {
+        expect(brandOfferFor(name, 'en', '/en/guides/model')).toMatchObject({ country: 'GB' })
+        expect(brandOfferFor(name, 'us', '/us/guides/model')).toBeNull()
+        csv = row(name + ' replacement pads', origin + path, 'in_stock', '2026-12-16 08:00:00')
+        expect(await decemberFeedProducts(id)).toEqual({})
+      } else {
+        expect(brandOfferFor(name, 'en', '/en/guides/model')).toBeNull()
+      }
     } finally {
       vi.unstubAllEnvs()
       vi.unstubAllGlobals()
