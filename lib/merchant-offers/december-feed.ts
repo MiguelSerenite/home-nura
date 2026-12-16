@@ -55,11 +55,16 @@ export async function decemberFeedProducts(advertiser: string) {
             (variant === variantId || /^(?:argendon)?shield35p$/i.test((row.mpn ?? '').replace(/[^a-z0-9]/gi, ''))) &&
             !/\b(?:bundle|kit|pack|filter|parts|pre[- ]?order|back[- ]?order)\b/i.test(row.product_name)
         }
+        if (key === 'goveeDe') {
+          const variant = url.searchParams.get('variant')
+          return !url.hash && (!variant || variant === variantId) &&
+            [row.mpn, row.merchant_product_id].some((code) => code === mpn) &&
+            !/\b(?:bundle|kit|set|pack|10\s*m|20\s*m)\b/i.test(row.product_name)
+        }
         if (feedOnly) {
           const variant = url.searchParams.get('variant')
           const country = url.searchParams.get('country')
           if (url.hash || (variant && variant !== feedVariant) || (country && country !== programme.country)) return false
-          if (key === 'goveeDe' && /\b(?:bundle|kit|set|pack|10\s*m|20\s*m)\b/i.test(row.product_name)) return false
           if (mpn) return [row.mpn, row.merchant_product_id].some((code) =>
             code?.toUpperCase().replace(/[^A-Z0-9]/g, '') === mpn.replace(/[^A-Z0-9]/g, ''))
           return Boolean(ean && (row.ean || row.upc || '').replace(/^0+/, '') === ean)

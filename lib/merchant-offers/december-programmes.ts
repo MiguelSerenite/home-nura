@@ -3,7 +3,7 @@ const XIAOMI = { store: 'mi.com', host: 'www.mi.com', brand: 'Xiaomi', currency:
 
 export const DECEMBER_PROGRAMMES = {
   goveeDe: { locale: 'de', advertiserId: '67898', store: 'eu.govee.com', host: 'eu.govee.com', brand: 'Govee',
-    country: 'DE', currency: 'EUR', feedOnly: true, imageSources: [] },
+    country: 'DE', currency: 'EUR', imageSources: [] },
   argendonUs: { locale: 'us', advertiserId: '126513', store: 'argendon.com', host: 'www.argendon.com', brand: 'Argendon',
     country: null, currency: 'USD', feedLanguage: 'en', feedOnly: true, imageSources: [] },
   ankerSolixDe: { locale: 'de', advertiserId: '32623', store: 'ankersolix.com', host: 'www.ankersolix.com',
@@ -60,7 +60,7 @@ function xiaomiProducts(locale: 'nl' | 'de' | 'it' | 'es'): readonly Product[] {
 export const DECEMBER_PRODUCTS = {
   goveeDe: [
     { path: '/de-de/products/govee-rgbic-wi-fi-bluetooth-led-strip-lights-with-protective-coating',
-      names: ['Govee RGBIC LED Strip H619A'], mpn: 'H619A' },
+      names: ['Govee RGBIC LED Strip H619A'], mpn: 'H619A3D1', variantId: '42304377946296' },
   ],
   argendonUs: [
     { path: '/products/crawl-space-dehumidifier-shield-35p', names: ['Argendon Shield 35P'],
