@@ -59,7 +59,7 @@ const TOP_KEYS = [
   'locale', 'type', 'slug', 'updated', 'published', 'metaTitle', 'metaDescription', 'kicker', 'h1',
   'answer', 'picks', 'comparison', 'criteria', 'sections', 'faq', 'independentTesters', 'sources', 'related',
 ] as const
-const PICK_KEYS = ['brand', 'model', 'role', 'why', 'bestFor', 'asin', 'manufacturerUrl', 'specs'] as const
+const PICK_KEYS = ['brand', 'model', 'role', 'why', 'bestFor', 'asin', 'manufacturerOnly', 'manufacturerUrl', 'specs'] as const
 
 const ASIN = /^[A-Z0-9]{10}$/
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -120,6 +120,7 @@ function pick(value: unknown, path: string, fail: Fail): MarketPagePick {
   const at = (key: (typeof PICK_KEYS)[number]) => `${path}.${key}`
   const asin = p.asin === null || p.asin === undefined ? null : text(p.asin, at('asin'), fail)
   if (asin !== null && !ASIN.test(asin)) fail(at('asin'), `expected a 10-character ASIN seen on this market's Amazon store, or null; got ${quote(asin)}`)
+  if (p.manufacturerOnly !== undefined && typeof p.manufacturerOnly !== 'boolean') fail(at('manufacturerOnly'), 'expected a boolean')
   return {
     brand: noPrice(p.brand, at('brand'), fail),
     model: noPrice(p.model, at('model'), fail),
@@ -127,6 +128,7 @@ function pick(value: unknown, path: string, fail: Fail): MarketPagePick {
     why: noPrice(p.why, at('why'), fail),
     bestFor: noPrice(p.bestFor, at('bestFor'), fail),
     asin,
+    ...(p.manufacturerOnly === true ? { manufacturerOnly: true } : {}),
     manufacturerUrl: referenceUrl(p.manufacturerUrl, at('manufacturerUrl'), fail),
     specs: specs(p.specs, at('specs'), fail),
   }

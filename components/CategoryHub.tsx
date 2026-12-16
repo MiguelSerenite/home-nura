@@ -424,6 +424,14 @@ export default async function CategoryHub({
         )}
 
         {showChecks && <UkSearchIntent path={path} lang={safeLang} leadInHeader />}
+        {category.slug === 'deshumidificateurs' && offerLang === 'us' && (
+          <p className="mx-auto mb-6 max-w-3xl px-4 text-sm text-slate-700 md:px-6">
+            <Link href="/us/guides/crawl-space-dehumidifier" className="font-semibold text-brand-700 underline underline-offset-4">
+              Choosing a US crawl-space or basement dehumidifier
+            </Link>
+            {' · Compare drainage, installation and moisture removal.'}
+          </p>
+        )}
         {earlyPicks && <ProductSceneBanner photo={picks[0]?.photo} />}
         <BlackFridayHubLink lang={safeLang} categorySlug={category.slug} />
 

@@ -37,6 +37,7 @@ import page_it_scaldasonno_coperta_elettrica from '@/data/market-pages/it/scalda
 import page_pl_thermomix_czy_alternatywa from '@/data/market-pages/pl/thermomix-czy-alternatywa.json'
 import page_us_best_heated_blanket from '@/data/market-pages/us/best-heated-blanket.json'
 import page_us_breville_barista_express_vs_bambino from '@/data/market-pages/us/breville-barista-express-vs-bambino.json'
+import page_us_crawl_space_dehumidifier from '@/data/market-pages/us/crawl-space-dehumidifier.json'
 import page_us_ecobee_vs_nest from '@/data/market-pages/us/ecobee-vs-nest.json'
 import page_us_irobot_bankruptcy_roomba_owners from '@/data/market-pages/us/irobot-bankruptcy-roomba-owners.json'
 import page_us_levoit_core_300_vs_core_400s from '@/data/market-pages/us/levoit-core-300-vs-core-400s.json'
@@ -84,6 +85,7 @@ export const MARKET_PAGE_FILES: readonly RawMarketPageFile[] = [
   { locale: 'pl', slug: 'thermomix-czy-alternatywa', raw: page_pl_thermomix_czy_alternatywa },
   { locale: 'us', slug: 'best-heated-blanket', raw: page_us_best_heated_blanket },
   { locale: 'us', slug: 'breville-barista-express-vs-bambino', raw: page_us_breville_barista_express_vs_bambino },
+  { locale: 'us', slug: 'crawl-space-dehumidifier', raw: page_us_crawl_space_dehumidifier },
   { locale: 'us', slug: 'ecobee-vs-nest', raw: page_us_ecobee_vs_nest },
   { locale: 'us', slug: 'irobot-bankruptcy-roomba-owners', raw: page_us_irobot_bankruptcy_roomba_owners },
   { locale: 'us', slug: 'levoit-core-300-vs-core-400s', raw: page_us_levoit_core_300_vs_core_400s },

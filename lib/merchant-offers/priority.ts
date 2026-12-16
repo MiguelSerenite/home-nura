@@ -8,12 +8,14 @@ export function freshMerchantDate(checkedAt: string | undefined, now = Date.now(
 
 // Awin can supply a currency code before the amount without whitespace.
 export function hasMerchantPrice(price: string | undefined): boolean {
-  const match = /^(?:(?:EUR|GBP|CAD|[€£])\s*(\d[\d.,]*)|(\d[\d.,]*)\s*(?:EUR|GBP|CAD|[€£]))$/i.exec(price?.trim() ?? '')
+  const match = /^(?:(?:EUR|GBP|CAD|USD|[€£$])\s*(\d[\d.,]*)|(\d[\d.,]*)\s*(?:EUR|GBP|CAD|USD|[€£$]))$/i.exec(price?.trim() ?? '')
   return Boolean(match && /[1-9]/.test(match[1] ?? match[2]))
 }
 
 // Awin programme EPC, EUR per click, reported by Miguel on 8 December 2026.
 const NETWORK_EPC: Readonly<Record<string, number>> = {
+  // Argendon US: $1.60, normalized with the ECB reference rate for 15 December 2026.
+  '126513': 1.60 / 1.0733, '67898': 0.26,
   '85171': 2.44, '85165': 0.67, '85161': 0.59, '103269': 0.38, '32299': 0.35,
   '108890': 0.15, '112902': 0.31, '114674': 1.09, '112896': 0.87, '30763': 0.05,
   // Yale UK: £0.21, normalized with the 9 December 2026 ECB rate (0.83390 GBP/EUR).

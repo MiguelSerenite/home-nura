@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import AffiliateLink from '@/components/AffiliateLink'
+import BrandOfferLink from '@/components/BrandOfferLink'
 import AmazonDatedPrice from '@/components/AmazonDatedPrice'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
@@ -62,7 +63,8 @@ function Actions({ page, pick, position, buyLabel, amazonOffer, showAmazon }: Pi
   return (
     <div className="mt-auto flex flex-col gap-1.5 pt-3 md:gap-2 md:pt-4">
       <AmazonDatedPrice offer={amazonOffer} />
-      {showAmazon && <AffiliateLink
+      {pick.manufacturerOnly && <BrandOfferLink model={name} lang={page.locale} position={position} slot="market_page" />}
+      {showAmazon && !pick.manufacturerOnly && <AffiliateLink
         href={amazonOffer?.href ?? marketPickUrl(pick, page.locale)}
         amazonOffer={amazonOffer}
         manufacturerUrl={pick.manufacturerUrl}
