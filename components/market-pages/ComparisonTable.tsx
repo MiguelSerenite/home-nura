@@ -34,7 +34,8 @@ export default function ComparisonTable({ page, buyLabel, amazonOffers, showAmaz
   const ui = MARKET_PAGE_UI[page.locale]
   const rowPicks = rowsAreModels ? rows.map((row) => findPick(page.picks, row[0])) : []
   const columnPicks = rowsAreModels ? [] : columns.slice(1).map((column) => findPick(page.picks, column))
-  const withLinks = showAmazon && (rowPicks.some(Boolean) || columnPicks.some(Boolean))
+  const hasAmazonPick = (pick: MarketPagePick | undefined) => Boolean(pick && !pick.manufacturerOnly)
+  const withLinks = showAmazon && (rowPicks.some(hasAmazonPick) || columnPicks.some(hasAmazonPick))
   const amazonColumn = rowsAreModels && withLinks
 
   const modelRows: TableRow[] = rows.map((row, r) => {
