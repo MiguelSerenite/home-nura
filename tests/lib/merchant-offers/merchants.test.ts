@@ -80,7 +80,7 @@ describe('merchant table', () => {
   })
 
   it('maps stores and advertisers', () => {
-    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com', 'fr.narwal.com', 'mi.com', 'eu.govee.com', 'argendon.com', 'ankersolix.com', 'fr.beatbot.com', 'cosori.de', 'mibrofit.com', 'levoit.de', 'eu.narwal.com', 'yalehome.fr', 'yalehome.co.uk', 'samsung.com'])
+    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com', 'fr.narwal.com', 'mi.com', 'bissell.co.uk', 'eu.govee.com', 'argendon.com', 'ankersolix.com', 'fr.beatbot.com', 'cosori.de', 'mibrofit.com', 'levoit.de', 'eu.narwal.com', 'yalehome.fr', 'yalehome.co.uk', 'samsung.com'])
     expect(langsOfStore('coolblue.be')).toEqual(['nl', 'fr'])
     expect(langsOfStore('coolblue.de')).toEqual(['de'])
     expect(langsOfStore('amazon.fr')).toEqual([])
@@ -118,6 +118,7 @@ describe('merchant table', () => {
   it('records the refused programmes by advertiser and market', () => {
     const refused = AWIN_APPLICATIONS.filter(({ status }) => status === 'refused')
     expect(Object.fromEntries(refused.map(({ advertiserId, market }) => [advertiserId, market]))).toEqual({
+      '6948': 'FR', '6964': 'FR', '20612': 'DE', '6878': 'GB',
       '1599': 'GB', '7735': 'FR', '8059': 'GB', '12665': 'FR', '14336': 'DE',
       '17547': 'FR', '19810': 'DE', '22916': 'FR', '23309': 'IT', '25781': 'GB',
       '32297': 'ES', '33739': 'US', '33741': 'CA', '81679': 'SE', '103189': 'PL',
@@ -132,14 +133,19 @@ describe('merchant table', () => {
       '9294': 'ES', '9322': 'IT', '19336': 'FR', '6901': 'FR', '81675': 'BE', '81677': 'NL', '12648': 'BE', '21707': 'ES',
       '77630': 'ES', '13301': 'FR', '23680': 'GB', '34687': 'GB', '115194': 'GB',
     })
-    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(112)
-    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '108890', '112896', '112902', '114674', '121792', '121796', '122884', '123172', '126513', '128137', '131578', '131716', '131783', '15685', '18530', '19571', '21198', '23675', '23676', '23677', '23678', '30761', '30763', '32299', '32623', '67898', '85161', '85165', '85171'])
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(107)
+    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '108890', '110966', '112896', '112902', '114674', '121792', '121796', '122884', '123172', '126513', '128137', '131578', '131716', '131783', '15685', '18530', '19571', '21198', '23675', '23676', '23677', '23678', '30761', '30763', '32299', '32623', '67898', '85161', '85165', '85171'])
   })
 
   it('records Vevor FR as joined and requires an exact product before authorizing links', () => {
     expect(AWIN_APPLICATIONS).toContainEqual({ advertiserId: '28835', name: 'Vevor FR', market: 'FR', status: 'joined' })
     expect(ADVERTISER_STORES).not.toHaveProperty('28835')
     expect(awinDeepLinkFor('28835', 'fr', '/fr/guides/airfryers', 'card_1', new URL('https://vevor.fr/'))).toBeNull()
+  })
+
+  it('records Epeda France without authorizing Home Nura links', () => {
+    expect(AWIN_APPLICATIONS).toContainEqual({ advertiserId: '122802', name: 'Epeda FR', market: 'FR', status: 'joined' })
+    expect(ADVERTISER_STORES).not.toHaveProperty('122802')
   })
 
   it('keeps accepted AliExpress France disabled pending an exact listing', () => {

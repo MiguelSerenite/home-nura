@@ -2,6 +2,8 @@ const XIAOMI = { store: 'mi.com', host: 'www.mi.com', brand: 'Xiaomi', currency:
   feedOnly: true, secondaryOnly: true, imageSources: [] } as const
 
 export const DECEMBER_PROGRAMMES = {
+  bissellUk: { locale: 'en', advertiserId: '110966', store: 'bissell.co.uk', host: 'www.bissell.co.uk',
+    brand: 'BISSELL', country: 'GB', currency: 'GBP', imageSources: [] },
   goveeDe: { locale: 'de', advertiserId: '67898', store: 'eu.govee.com', host: 'eu.govee.com', brand: 'Govee',
     country: 'DE', currency: 'EUR', imageSources: [] },
   argendonUs: { locale: 'us', advertiserId: '126513', store: 'argendon.com', host: 'www.argendon.com', brand: 'Argendon',
@@ -58,6 +60,9 @@ function xiaomiProducts(locale: 'nl' | 'de' | 'it' | 'es'): readonly Product[] {
 }
 
 export const DECEMBER_PRODUCTS = {
+  bissellUk: [
+    { path: '/products/powerfresh-slimsteam', names: ['Bissell PowerFresh Slim Steam'], mpn: '2234E', ean: '11120242324' },
+  ],
   goveeDe: [
     { path: '/de-de/products/govee-rgbic-wi-fi-bluetooth-led-strip-lights-with-protective-coating',
       names: ['Govee RGBIC LED Strip H619A'], mpn: 'H619A3D1', variantId: '42304377946296' },

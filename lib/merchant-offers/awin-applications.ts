@@ -21,7 +21,6 @@ function applications(
 /** Operational registry of the applications supplied on 7 December 2026. */
 export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...applications('FR', [
-    ['6948', 'Cdiscount'],
     ['18009', 'Dyson'],
     ['18417', 'Samsung'],
     ['19556', 'KitchenAid'],
@@ -62,7 +61,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['82985', 'Tefal'],
     ['99139', 'Aqara'],
     ['107077', 'Meross'],
-    ['110966', 'BISSELL'],
     ['122208', 'Blueair'],
   ]),
   ...applications('IT', [
@@ -100,8 +98,14 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ]),
   // Awin publisher update, 8 December. Scope is independent from programme approval.
   ...Object.entries(AWIN_APPLICATIONS_DEC_08).flatMap(([market, rows]) =>
-    applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835' && id !== '18530' && !['123172', '26009', '122798', '11731', '11657', '74734', '19790', '127655', '32623', '9294', '9322', '19336', '6901', '21707'].includes(id)).map(([id, name]) => [id, name])),
+    applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835' && id !== '18530' && !['123172', '26009', '122798', '11731', '11657', '74734', '19790', '127655', '32623', '9294', '9322', '19336', '6901', '21707', '122802', '20612', '6878'].includes(id)).map(([id, name]) => [id, name])),
   ),
+  // Awin publisher report, 16 December at 18:45.
+  ...applications('GB', [['110966', 'BISSELL UK']], 'joined'),
+  ...applications('FR', [['122802', 'Epeda FR']], 'joined'),
+  ...applications('FR', [['6948', 'Cdiscount FR'], ['6964', 'Sephora FR']], 'refused'),
+  ...applications('DE', [['20612', 'Emma DE']], 'refused'),
+  ...applications('GB', [['6878', 'Simba UK']], 'refused'),
   // Awin publisher report, 16 December at 11:00.
   ...applications('DE', [['67898', 'Govee DE']], 'joined'),
   ...applications('US', [['126513', 'Argendon US']], 'joined'),
