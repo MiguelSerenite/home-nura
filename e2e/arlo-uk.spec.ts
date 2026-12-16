@@ -35,3 +35,25 @@ test('the UK security pillar still links to categories without Arlo purchase lin
   expect(page.ok()).toBe(true)
   expect(await page.text()).not.toContain('awinmid=122884')
 })
+
+test('starts the affiliate request before following a same-tab offer', async ({ page }) => {
+  const product = ARLO_UK_MODELS[0]
+  const neutral = '/__affiliate-navigation-fixture'
+  const sequence: string[] = []
+  await page.route('**/api/click', async (route) => {
+    if (route.request().method() === 'POST') sequence.push('beacon')
+    await route.fulfill({ status: 204 })
+  })
+  await page.route('**' + neutral, async (route) => {
+    sequence.push('navigation')
+    await route.fulfill({ contentType: 'text/html', body: '<p>Neutral destination</p>' })
+  })
+  // No test click may reach the affiliate network, even if the neutral link changes.
+  await page.route('https://www.awin1.com/**', (route) => route.abort())
+  await page.goto('/en/securite-maison/' + product.category)
+  const link = page.locator('a[href*="awinmid=122884"]')
+  await link.evaluate((a, path) => { a.setAttribute('href', path) }, neutral)
+  await link.click()
+  await expect(page.getByText('Neutral destination')).toBeVisible()
+  expect(sequence).toEqual(['beacon', 'navigation'])
+})

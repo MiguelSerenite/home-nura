@@ -190,7 +190,7 @@ export function trackAffiliateClick(input: {
   surface?: ClickSurface
   /** Outbound URL: the store and tracking ID of the click are read from it. */
   url: string
-}): void {
+}): Promise<void> | undefined {
   const market = amazonMarket(resolveLang(input.lang))
   const href = input.lang === 'en' && typeof document !== 'undefined' && document.documentElement.dataset.hnCountry === 'GB'
     ? britishAmazonDestination(input.url, input.productName)
@@ -221,7 +221,7 @@ export function trackAffiliateClick(input: {
   if (typeof window === 'undefined') return
   const path = window.location?.pathname ?? '/'
   if (process.env.NODE_ENV !== 'production') trackEvent(EVENTS.CLICK_AFFILIATE, properties)
-  sendClickBeacon({
+  return sendClickBeacon({
     path,
     lang: input.lang,
     placement: input.placement,
@@ -243,11 +243,11 @@ export function trackAffiliateClick(input: {
  * Keepalive lets the request survive navigation. On a production build,
  * BotID decorates the matching fetch request with a challenge proof.
  */
-export function sendClickBeacon(click: AffiliateClickBeacon, confirmed?: (country?: string) => void): void {
+export function sendClickBeacon(click: AffiliateClickBeacon, confirmed?: (country?: string) => void): Promise<void> | undefined {
   try {
     const body = JSON.stringify(click)
     if (process.env.NODE_ENV === 'production') {
-      void fetch(CLICK_ENDPOINT, {
+      return fetch(CLICK_ENDPOINT, {
         method: 'POST', body, keepalive: true, headers: { 'content-type': 'text/plain' },
       }).then((response) => {
         if (response.ok && response.headers.get('x-hn-click-accepted') === '1' &&
@@ -256,7 +256,6 @@ export function sendClickBeacon(click: AffiliateClickBeacon, confirmed?: (countr
           confirmed?.(country && /^[A-Z]{2}$/.test(country) ? country : undefined)
         }
       }).catch(() => {})
-      return
     }
     if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
       if (navigator.sendBeacon(CLICK_ENDPOINT, body)) return
