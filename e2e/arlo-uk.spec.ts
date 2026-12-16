@@ -51,7 +51,8 @@ test('starts the affiliate request before following a same-tab offer', async ({ 
   // No test click may reach the affiliate network, even if the neutral link changes.
   await page.route('https://www.awin1.com/**', (route) => route.abort())
   await page.goto('/en/securite-maison/' + product.category)
-  const link = page.locator('a[href*="awinmid=122884"]')
+  const link = page.getByRole('link', { name: 'View at Arlo UK' })
+  await expect(link).toHaveAttribute('href', /awinmid=122884/)
   await link.evaluate((a, path) => { a.setAttribute('href', path) }, neutral)
   await link.click()
   await expect(page.getByText('Neutral destination')).toBeVisible()
