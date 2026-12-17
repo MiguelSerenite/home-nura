@@ -23,7 +23,8 @@ import { assertMarketCoverage } from '@/lib/market-models/coverage'
 import ArticleModelLinks from '@/components/ArticleModelLinks'
 import RegionalArticleOffers from '@/components/RegionalArticleOffers'
 import { requestsBritishAmazon } from '@/lib/request-country'
-import { britishAmazonArticleHtml } from '@/lib/amazon-uk-routing'
+import { britishAmazonArticleHtml, ukAmazonSearch } from '@/lib/amazon-uk-routing'
+import AffiliateLink from '@/components/AffiliateLink'
 import { regionalArticleOffers } from '@/lib/blog/regional-article-offers'
 import { ARTICLE_OFFER_MARKETS, articleOfferVariant, parseArticleOfferVariant } from '@/lib/blog/article-market-route'
 import MarketAvailabilityNotice from '@/components/MarketAvailabilityNotice'
@@ -51,6 +52,30 @@ import AuthorByline from '@/components/AuthorByline'
 import { getAuthor } from '@/lib/authors'
 
 const BASE_URL = 'https://homenura.com'
+
+const LONG_GUIDE_NAV = {
+  '/fr/blog/comparatif-robot-aspirateur-laveur': {
+    label: 'Sommaire du comparatif', minutes: 14, sections: [
+      ['rouleau-ou-patins', 'Rouleau ou serpillières'],
+      ['mesures-avant-achat', 'Seuils, meubles et station'],
+      ['profils-de-logement', 'Quatre situations'],
+      ['cout-sur-deux-ans', 'Coût et variantes'],
+      ['narwal-alternatives', 'Offres Narwal'],
+    ],
+  },
+  '/en/blog/nettoyeur-vapeur-connecte': {
+    label: 'Guide contents', minutes: 13, sections: [
+      ['steam-cleaner-models', 'The five models'],
+      ['choose-format', 'Choose the format'],
+      ['measure-your-space', 'Room and storage checks'],
+      ['ownership-cost', 'Running costs'],
+      ['surface-routine', 'Cleaning routines'],
+    ],
+  },
+  '/it/blog/ninja-vs-philips-quel-choisir': {
+    label: 'Indice del confronto', minutes: 9, sections: NINJA_PHILIPS_IT_SECTIONS,
+  },
+} satisfies Record<string, { label: string; minutes: number; sections: readonly (readonly [string, string])[] }>
 
 const PROSE_CLASSES = `prose md:prose-lg prose-slate max-w-none
             prose-headings:font-bold prose-headings:tracking-tight
@@ -154,6 +179,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     }],
   } : null)
   const ninjaPhilipsIt = lang === 'it' && slug === 'ninja-vs-philips-quel-choisir'
+  const longGuideNav = (LONG_GUIDE_NAV as Partial<Record<string, typeof LONG_GUIDE_NAV[keyof typeof LONG_GUIDE_NAV]>>)[`/${lang}/blog/${slug}`]
   // Put the editorial answer before the purchase cards on these reviewed pages.
   const historyAnswer = slug === 'histoire-evolution-airfryer' && (lang === 'en' || lang === 'fr')
   const costMode = lang !== 'en' ? null
@@ -266,7 +292,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const bottomOffers = regionalGroups(ctaNames)
   const stickyOffers = (verdictBeforeImage && quickAnswerOffers?.some(({ offers }) => offers.length)) ? quickAnswerOffers : bottomOffers
   const affiliateContent = enrichArticleHtml(rawContent, affiliateModels, lang, market)
-  const enrichedContent = await requestsBritishAmazon(lang)
+  const britishAmazon = await requestsBritishAmazon(lang)
+  const enrichedContent = britishAmazon
     ? britishAmazonArticleHtml(affiliateContent, affiliateModels)
     : affiliateContent
   // US / Canada: some models the article discusses are sold in Europe only.
@@ -394,7 +421,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
             {!updatedInHeader && modifiedIso !== article.datePublished && (
               <span>{updatedLabel} <time dateTime={modifiedIso}>{modifiedFormatted}</time></span>
             )}
-            <span>{article.readingTime} min {lang === 'fr' ? 'de lecture' : lang === 'de' ? 'Lesezeit' : lang === 'es' ? 'de lectura' : lang === 'it' ? 'di lettura' : lang === 'nl' ? 'leestijd' : lang === 'pl' ? 'czytania' : lang === 'sv' ? 'läsning' : lang === 'us' ? 'read' : lang === 'ca' ? 'read' : 'read'}</span>
+            <span>{longGuideNav?.minutes ?? article.readingTime} min {lang === 'fr' ? 'de lecture' : lang === 'de' ? 'Lesezeit' : lang === 'es' ? 'de lectura' : lang === 'it' ? 'di lettura' : lang === 'nl' ? 'leestijd' : lang === 'pl' ? 'czytania' : lang === 'sv' ? 'läsning' : lang === 'us' ? 'read' : lang === 'ca' ? 'read' : 'read'}</span>
           </div>
         </header>
 
@@ -420,10 +447,10 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
 
         {!verdictBeforeImage && verdict}
         {availabilityNotice && <MarketAvailabilityNotice text={availabilityNotice} />}
-        {ninjaPhilipsIt && (
-          <nav aria-label="Indice del confronto" className="mb-8 rounded-xl border border-slate-200 bg-white p-4">
+        {longGuideNav && (
+          <nav aria-label={longGuideNav.label} className="mb-8 rounded-xl border border-slate-200 bg-white p-4">
             <ol className="grid gap-x-6 text-sm sm:grid-cols-2">
-              {NINJA_PHILIPS_IT_SECTIONS.map(([anchor, label]) => (
+              {longGuideNav.sections.map(([anchor, label]) => (
                 <li key={anchor}>
                   <a href={'#' + anchor} className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 underline-offset-2 hover:underline">
                     {label}
@@ -447,6 +474,18 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           )}
         </RegionalArticleOffers>
         {contentAfterCta && <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentAfterCta }} />}
+
+        {britishAmazon && slug === 'nettoyeur-vapeur-connecte' && (
+          <section aria-labelledby="steam-spot-cleaner" className="my-8 rounded-xl border border-slate-200 bg-white p-5">
+            <h2 id="steam-spot-cleaner" className="text-xl font-bold text-slate-950">For upholstery stains rather than whole floors</h2>
+            <p className="my-3 text-slate-700">The BISSELL SpotClean HydroSteam 3689E is a portable extractor. It collects dirty liquid in a separate tank and is intended for compatible upholstery and carpets, as described in the <a className="underline" href="https://www.bissell.co.uk/akeneo_cdn/BUN3689E/bis_user_guide#page=1">BISSELL manual</a>. Check the fabric care label and the instructions for the chosen mode.</p>
+            <AffiliateLink href={ukAmazonSearch('BISSELL SpotClean HydroSteam 3689E')} asin="" productName="BISSELL SpotClean HydroSteam 3689E"
+              lang="en" position={1} location="article_bottom" placement="product_block" surface="bottom" preserveLabel
+              className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white">
+              Search Amazon UK for the 3689E
+            </AffiliateLink>
+          </section>
+        )}
 
         <ChristmasGiftArticleLink lang={lang} slug={slug} />
 

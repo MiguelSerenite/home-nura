@@ -50,7 +50,7 @@ export const article: BlogArticle = {
     ca: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra and Dreame L40 Ultra: our 2026 comparison of robot vacuum and mop combos, from rotating pads to roller mops, docks and navigation.',
   },
   content: {
-    fr: `<h2>Rouleau ou serpillières rotatives pour passer du carrelage au tapis ?</h2>
+    fr: `<h2 id="rouleau-ou-patins">Rouleau ou serpillières rotatives pour passer du carrelage au tapis ?</h2>
 <p>Imaginez un couloir carrelé qui débouche sur un salon couvert d’un tapis épais. Si le robot doit traverser ce tapis pour atteindre une autre pièce, une zone interdite peut lui couper le passage. Dans ce cas, privilégiez une aspiration séparée avec les serpillères laissées à la station. Pour une grande cuisine carrelée, un rouleau rincé en continu limite la quantité d’eau sale que le robot transporte d’une zone à l’autre.</p>
 <table><caption>Passage du sol dur au tapis selon les notices des fabricants</caption>
 <thead><tr><th scope="col">Modèle et fiche</th><th scope="col">Gestion du lavage</th><th scope="col">À vérifier chez vous</th></tr></thead><tbody>
@@ -94,7 +94,7 @@ export const article: BlogArticle = {
 <h3>4. Narwal Freo Z Ultra : le spécialiste du lavage par serpillères</h3>
 <p>Narwal s’est fait connaître sur le lavage, et le Freo Z Ultra reste dans cette logique. Ses deux serpillères triangulaires appuient sur le sol avec une pression de 12 N à 180 tr/min, et sa technologie <strong>DirtSense</strong> analyse l’eau sale pour décider si une zone mérite un second passage. L’aspiration annoncée est de <strong>12 000 Pa</strong>.</p>
 <p><strong>Points forts :</strong> double caméra grand angle et double puce pour reconnaître environ 120 types d’obstacles, lavage des serpillères jusqu’à 75 °C puis séchage à 40 °C, soulèvement de la serpillère de 12 mm sur les tapis.</p>
-<p><strong>Limites :</strong> l’aspiration est en retrait des modèles précédents, ce qui compte sur les tapis épais ou avec beaucoup de poils d’animaux.</p>
+<p><strong>Limites :</strong> la valeur d’aspiration annoncée est inférieure à celle des modèles précédents. Elle ne suffit pas à prévoir le ramassage des poils sur un tapis épais.</p>
 <p><strong>Pour qui :</strong> les logements surtout en sols durs, où le lavage compte plus que l’aspiration des tapis.</p>
 
 <h3>5. Dreame L40 Ultra pour le lavage en bordure</h3>
@@ -119,7 +119,7 @@ export const article: BlogArticle = {
 
 <h2>Les erreurs à éviter</h2>
 <ul>
-<li><strong>Choisir sur les seuls pascals.</strong> Au-delà de 10 000 Pa, la brosse, l’étanchéité du robot et l’anti-enroulement comptent autant que la puissance annoncée.</li>
+<li><strong>Choisir sur les seuls pascals.</strong> La puissance annoncée se lit avec la conception de la brosse, la circulation de l’air et la facilité de retirer les cheveux enroulés. Les fiches ne permettent pas d’établir un seuil de performance commun.</li>
 <li><strong>Oublier la place de la station.</strong> Une station complète occupe un vrai volume au sol et doit rester accessible pour vider l’eau sale et remplacer le sac.</li>
 <li><strong>Négliger les tapis épais.</strong> Un soulèvement de 10 à 12 mm ne protège pas un tapis à poils longs : préférez un modèle qui dépose ses serpillères à la station, ou créez une zone interdite au lavage.</li>
 <li><strong>Utiliser n’importe quel produit.</strong> Les stations à dosage automatique sont conçues pour le détergent de la marque. Un produit moussant ou trop concentré peut encrasser les circuits.</li>
@@ -130,9 +130,44 @@ export const article: BlogArticle = {
 <ul>
 <li><strong>Parquet :</strong> réglez le débit d’eau au minimum sur un parquet vitrifié ou stratifié, et évitez le lavage sur un parquet huilé ou ciré sans l’accord du fabricant du revêtement.</li>
 <li><strong>Première cartographie :</strong> rangez câbles et petits objets, ouvrez les portes et laissez le robot cartographier tout le logement avant de définir pièces et zones interdites.</li>
-<li><strong>Hygiène :</strong> videz et rincez le bac d’eau sale régulièrement, même si la station sèche la serpillère. C’est la première source d’odeurs signalée par les utilisateurs.</li>
+<li><strong>Hygiène :</strong> videz et rincez le bac d’eau sale régulièrement, même si la station sèche la serpillère. Contrôlez aussi le plateau de lavage et la serpillière si une odeur persiste.</li>
 <li><strong>Sécurité :</strong> branchez la station sur une prise en bon état, sans multiprise surchargée, et tenez-la à l’écart des projections d’eau. Si vous avez des animaux, notre guide des <a href="/fr/blog/robot-aspirateur-poils-animaux">robots aspirateurs pour poils d’animaux</a> détaille les réglages utiles.</li>
 </ul>
+
+<h2>Le meilleur robot pour votre logement en trois décisions</h2>
+<p><strong>Le X50 Ultra Complete</strong> est le premier choix de ce comparatif si le trajet entre les pièces passe par un tapis que vous voulez garder sec ou par plusieurs seuils. La fonction déterminante est la possibilité de dissocier le lavage et l’aspiration, puis de laisser les patins à la station quand la configuration le permet. Dans une cuisine ouverte essentiellement carrelée, comparez d’abord le <strong>Roborock Qrevo Curv 2 Flow</strong> et l’<strong>Ecovacs Deebot X8 Pro Omni</strong> : le rouleau rincé en cours de passage répond mieux à la question de l’eau sale transportée d’une zone à l’autre. Pour un appartement majoritairement en sols durs et sans ressaut difficile, le <strong>Narwal Freo Z Ultra</strong> mérite une place sur la liste, à condition d’avoir prévu où vider l’eau sale et où acheter les consommables.</p>
+<p>Commencez par la pièce que vous nettoyez le plus souvent. Un robot qui laisse systématiquement une zone autour de la table sera peu utile si c’est là que s’accumulent les miettes. Suivez ensuite le chemin que le robot doit parcourir pour revenir à sa base. Un seul seuil inaccessible peut rendre toute une pièce dépendante d’un transport à la main. Décidez enfin du temps que vous acceptez de consacrer au bac, aux brosses et aux serpillières. C’est souvent le meilleur moyen de départager deux appareils dont les fiches promettent la même autonomie.</p>
+
+<h2 id="mesures-avant-achat">Relever les trois mesures qui évitent un mauvais achat</h2>
+<h3>Le seuil dans chaque sens, au point le plus haut</h3>
+<p>Mesurez le ressaut depuis le sol que le robot quitte. Entre un carrelage et un parquet, le profil peut être arrondi à l’aller puis presque vertical au retour. Notez également si un petit palier sépare deux marches. Un constructeur qui annonce une hauteur sur deux marches ne donne pas une garantie pour une seule arête de cette hauteur. Pour le Freo Z Ultra, l’<a href="https://fr.narwal.com/pages/product-help-freo-z-ultra">aide officielle Narwal</a> indique 18&nbsp;mm en aspiration et lavage. Si votre porte a une barre de cet ordre, gardez une marge et vérifiez le retour vers la station. Un retour bloqué empêche aussi le rinçage et la reprise du cycle.</p>
+<h3>La hauteur utile sous le meuble, sur tout le trajet</h3>
+<p>Passez le mètre sous l’arête du canapé puis sous sa traverse, souvent plus basse. Vérifiez le sol au milieu du meuble s’il présente un creux, une jonction ou un tapis. Une entrée qui semble libre sur les premiers centimètres peut se resserrer juste derrière. La question pratique est de savoir si le robot peut faire demi-tour et ressortir avec sa tourelle et ses accessoires dans le mode prévu. Si cette zone représente peu de surface, vous pouvez décider de la nettoyer vous-même et privilégier une station moins encombrante.</p>
+<h3>La place de la station en comptant les gestes du quotidien</h3>
+<p>Les dimensions de la station ne disent pas si le bac d’eau se sort par le haut ou si une porte de placard heurte la rampe. Reproduisez l’empreinte au sol avec du ruban de peintre. Ouvrez la porte, passez avec un seau et vérifiez que le robot peut reculer en ligne droite. Dans un couloir, comptez aussi le débattement de la porte et l’accès à une prise. Laissez le trajet dégagé comme l’exige la notice du modèle. Ce test prend quelques minutes et sert aussi à décider si vous êtes prêt à porter le bac jusqu’à l’évier plusieurs fois par semaine.</p>
+
+<h2 id="profils-de-logement">Quatre configurations, quatre priorités d’achat</h2>
+<h3>Enfants et repas fréquents sur un sol carrelé</h3>
+<p>Le problème habituel est la coexistence de miettes et de traces à table. Aspirez d’abord les morceaux visibles. Vous pourrez ensuite juger le lavage sur une trace réellement comparable d’un passage à l’autre. Le rouleau du Roborock ou de l’Ecovacs se justifie si ce nettoyage concerne régulièrement plusieurs mètres carrés. Pour une petite zone qu’un chiffon nettoie en quelques secondes, payez surtout pour la facilité d’accès au bac et pour un cycle par zone que vous pouvez lancer sans refaire tout l’étage.</p>
+<h3>Chat, chien et tapis dans la pièce principale</h3>
+<p>Examinez séparément la récupération des poils sur le tapis et le travail que vous devrez faire autour des axes de brosse. Des cheveux longs peuvent s’accumuler sur un embout même si la brosse paraît propre. Cherchez une vue du dessous dans la notice pour vérifier le démontage, puis le prix et la référence de la brosse complète. Lancez une première aspiration seule en surveillant les franges. Notre <a href="/fr/blog/robot-aspirateur-poils-animaux">guide pour les poils d’animaux</a> explique comment distinguer les contraintes de brosse de celles de navigation.</p>
+<h3>Petit appartement et parquet sensible à l’humidité</h3>
+<p>Demandez au fabricant du sol quelles méthodes il autorise sur votre finition exacte. Si l’entretien humide est autorisé, essayez une petite zone avec un débit bas et contrôlez les joints une fois le passage terminé. Séparez la cuisine du reste de l’appartement dans la carte pour conserver deux réglages distincts. Un quai discret et accessible peut compter davantage qu’une station à raccordement fixe, dont vous n’utiliserez peut-être jamais les fonctions supplémentaires.</p>
+<h3>Plusieurs étages ou pièces séparées par une marche hors capacité</h3>
+<p>Notez quelles fonctions restent disponibles quand vous déplacez le robot sans sa station. Il peut être possible de lancer une aspiration à l’étage sans pouvoir rincer le rouleau à mi-parcours. Si la pièce à problème est petite, un appareil simple et un complément manuel peuvent coûter moins cher et demander moins de manipulations. L’alternative est un <a href="/fr/blog/meilleur-aspirateur-laveur-2026">aspirateur-laveur tenu en main</a> si vous voulez choisir précisément où ramasser l’eau et garder la main sur chaque passage.</p>
+
+<h2 id="cout-sur-deux-ans">Comparer le coût sur deux ans et vérifier les variantes</h2>
+<p>Pour comparer deux paniers sur la même durée, additionnez le prix d’achat livré et les pièces que vous pensez réellement remplacer. Imaginons un robot A à 600&nbsp;€ et des consommables à 65&nbsp;€ par an, puis un robot B à 670&nbsp;€ et des consommables à 25&nbsp;€ par an. Les totaux sur deux ans sont respectivement de 730&nbsp;€ et 720&nbsp;€. Ce sont des montants fictifs pour montrer le calcul. Faites le même exercice avec les tarifs du jour, trois scénarios d’usage et les références exactes des sacs, filtres, brosses, rouleaux ou patins. Un kit de quatre articles peut paraître avantageux alors que vous n’en changerez qu’un régulièrement.</p>
+<p>Sur chaque fiche d’offre, vérifiez le nom complet et la station livrée, surtout si les variantes se distinguent par un suffixe comme Ultra, Complete ou Omni. La disponibilité d’une couleur ou d’un pack ne prouve rien pour les autres variantes. Les prix affichés dans les offres proviennent de relevés datés. Lisez le prix total et les conditions du vendeur au moment de commander, notamment si la sélection oppose une offre chez la marque à celle d’un revendeur.</p>
+
+<h2>Questions pratiques après l’achat</h2>
+<h3>Comment savoir si le rouleau vaut le surcoût ?</h3>
+<p>Tracez sur un plan la surface que vous lavez souvent et le trajet qui y mène. Si votre problème est principalement la fréquence de lavage d’une grande surface sans tapis, le rinçage au fil du passage est une différence pertinente. Si votre problème est la poussière sur deux tapis épais, testez surtout le trajet en aspiration seule et vérifiez que la serpillière reste sèche ou peut rester à la station.</p>
+<h3>Que vérifier pendant les premiers cycles ?</h3>
+<p>Utilisez les mêmes pièces sur deux passages. Notez où le robot s’interrompt, les zones oubliées, l’état de la bordure du tapis et le temps consacré à remettre la station en état de marche. Ce petit journal vous permet de garder les réglages qui apportent une différence chez vous.</p>
+
+<h2>Les variantes Narwal à comparer quand le Freo Z Ultra manque</h2>
+<p>Le <a href="https://fr.narwal.com/products/narwal-freo-z10-ultra-aspirateur-robot-laveur?variant=51248857121073">Freo Z10 Ultra</a> reste dans la famille des patins rotatifs. Il constitue une alternative à examiner lorsque vous recherchez cet agencement et comparez la disponibilité des patins et la taille de station. Le <a href="https://fr.narwal.com/products/narwal-flow-aspirateur-robot-laveur?variant=51730469355825">Narwal Flow avec station standard</a> propose un rouleau. Il entre donc dans la même décision de format que les modèles Roborock et ECOVACS de ce guide, notamment pour une grande surface carrelée. Comparez d’abord l’installation et la disponibilité des pièces. Une différence de prix ne compense pas une station que vous ne pouvez pas placer correctement. Les <a href="#narwal-alternatives">variantes Narwal et leurs offres</a> sont indiquées avec leur référence et leur prix daté lorsque l’offre le permet.</p>
 
 <h2>Notre verdict</h2>
 <p>Si un tapis épais coupe le trajet, notre choix est le <strong>Dreame X50 Ultra Complete</strong> pour le retrait des patins. Pour des pièces carrelées, comparez les rouleaux du <strong>Roborock Qrevo Curv 2 Flow</strong> et de l’<strong>Ecovacs Deebot X8 Pro Omni</strong> selon le coût des pièces et la place disponible pour la station. Avant d’acheter, vérifiez aussi la hauteur de chaque seuil.</p>
