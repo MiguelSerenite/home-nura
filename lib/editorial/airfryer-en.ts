@@ -223,10 +223,10 @@ export const AIRFRYER_ARTICLE_FAQS_EN: Record<string, FAQItem[]> = {
     },
     {
       "question": {
-        "en": "Should I choose the largest capacity?"
+        "en": "Which is narrower, Philips 4000 or Ninja Double Stack XL?"
       },
       "answer": {
-        "en": "Only if its usable cooking area suits your meals and it fits your worktop and washing space. A larger total capacity split into compartments may not hold a large item that fits in one continuous basket."
+        "en": "The Philips NA462/79 is 23.3 cm wide and the Ninja SL400UK is 28 cm wide. Both need roughly 47 cm of depth before allowing for ventilation and drawer access."
       }
     }
   ],
