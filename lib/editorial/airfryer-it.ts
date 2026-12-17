@@ -255,10 +255,10 @@ export const AIRFRYER_ARTICLE_FAQS_IT: Record<string, FAQItem[]> = {
     },
     {
       "question": {
-        "it": "HD9270/90 e NA332/00 sono lo stesso modello?"
+        "it": "Quale Philips Serie 3000 ha due cestelli?"
       },
       "answer": {
-        "it": "No. Le schede presentano entrambe come Serie 3000 da 6,2 L, ma NA332/00 è descritta con finestrella. Il nome della serie e la capacità non bastano a identificare la versione."
+        "it": "La NA352/00 ha due cestelli da 6 e 3 litri. Anche la NA330/00 appartiene alla Serie 3000, ma ha un solo cestello da 6,2 litri. Controlla il codice completo prima di ordinare."
       }
     },
     {
@@ -299,6 +299,6 @@ export const NINJA_PHILIPS_IT_SECTIONS = [
 
 export const NINJA_PHILIPS_IT_PRODUCTS: Readonly<Record<string, { brand: string; mpn: string }>> = {
   'Ninja Foodi FlexDrawer 10,4 L Dual Zone': { brand: 'Ninja', mpn: 'AF500EU' },
-  'Philips Airfryer Serie 3000 XL - 6,2 L': { brand: 'Philips', mpn: 'HD9270/90' },
-  'Philips Airfryer Combi XXL Connected – 8,3 L': { brand: 'Philips', mpn: 'HD9880/90' },
+  'Philips Airfryer Serie 3000 XL - 6,2 L': { brand: 'Philips', mpn: 'NA330/00' },
+  'Philips Airfryer Combi XXL Connected – 8,3 L': { brand: 'Philips', mpn: 'HD9876/90' },
 }

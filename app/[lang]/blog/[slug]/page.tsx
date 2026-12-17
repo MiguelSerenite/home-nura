@@ -165,7 +165,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     || (slug === 'station-meteo-connectee-comparatif' && ['fr', 'it', 'en', 'de'].includes(lang))
     || (lang === 'fr' && ['capteur-sol-humidite-jardin', 'balance-cuisine-connectee-comparatif'].includes(slug))
     || (lang === 'en' && slug === 'serrure-connectee-guide')
-    || (lang === 'en' && ['ninja-vs-philips-quel-choisir', 'robot-cuiseur-connecte-comparatif'].includes(slug))
+    || (slug === 'ninja-vs-philips-quel-choisir' && ['en', 'nl', 'sv'].includes(lang))
+    || (lang === 'en' && slug === 'robot-cuiseur-connecte-comparatif')
     || (slug === 'eclairage-connecte-comparatif' && (lang === 'fr' || lang === 'en'))
   const verdictBeforeImage = quickAnswer !== null && promotesVerdict(lang, slug)
   const updatedLabel = ({
