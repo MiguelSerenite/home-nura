@@ -142,7 +142,7 @@ export const article: BlogArticle = {
 <p>Pour l’entretien courant des sols à moindre coût, le <strong>Black+Decker BHSM1610DSM</strong> offre le meilleur équilibre, et le <strong>Bissell PowerFresh Slim Steam</strong> est le plus agréable dans un petit appartement. Si vous cherchez avant tout un appareil connecté, tournez-vous plutôt vers un <a href="/fr/blog/meilleur-aspirateur-laveur-2026">aspirateur-laveur</a>, et pour le linge, notre <a href="/fr/blog/centrale-vapeur-comparatif">comparatif des centrales vapeur</a>.</p>`,
 
     en: `<p>The best steam cleaner for most homes in 2026 is the <strong>Kärcher SC 5 EasyFix</strong>, a pressurised boiler unit (4.2 bar) that cleans floors, grout, kitchens and bathrooms without chemicals. On a tighter budget, a 2-in-1 steam mop such as the <strong>Black+Decker BHSM1610DSM</strong> handles everyday hard-floor cleaning, and the <strong>Bissell PowerFresh Slim Steam</strong> is the easiest to live with in a small flat.</p>
-<p>This guide compares five models that are actually on sale in Europe, based on manufacturer specifications, independent reviews and verified buyer feedback. It also explains what you can (and can’t) expect from a so-called “smart” steam cleaner.</p>
+<p>This UK guide compares what each format can do and the exact references you will see in shops. Check the listing when a model comes in several bundles, particularly the Polti Smart 100_T. The manufacturer still lists its manual, while the current UK range also features the Smart 100_B.</p>
 
 <h2>Smart steam cleaners: do they really exist?</h2>
 <p>Let’s be clear: in 2026, <strong>conventional steam cleaners have no smart features</strong>. Kärcher SC units, Polti Vaporetto models and Black+Decker or Bissell steam mops have no app, no Wi-Fi and no voice-assistant support. They’re purely mechanical: a heating element heats the water and a button releases the steam.</p>
@@ -159,7 +159,7 @@ export const article: BlogArticle = {
 <h3>Weight and storage</h3>
 <p>A cylinder boiler unit weighs 3 to 6 kg but rolls along the floor; with a steam mop, you hold the whole weight in your hand. In a small home, the height of the head and how easy it is to manoeuvre matter more than pressure.</p>
 
-<h2>The 5 best steam cleaners in 2026</h2>
+<h2 id="steam-cleaner-models">The 5 best steam cleaners in 2026</h2>
 <h3>1. Kärcher SC 5 EasyFix: the most complete</h3>
 <p>The <strong>Kärcher SC 5 EasyFix</strong> sits at the top of Kärcher’s SC series. According to the manufacturer, it pairs a 0.5-litre boiler with a 1.5-litre removable tank that can be refilled at any time, delivering 4.2 bar of steam pressure from 2,250 W. It’s ready in about 3 minutes.</p>
 <p><strong>Pros:</strong> the VapoHydro function, which adds hot water to the steam to rinse away stubborn dirt; the EasyFix floor nozzle with quick-fit cloths; a claimed coverage of about 150 m² per tankful; a socket for a steam iron (iron included with some versions).</p>
@@ -187,7 +187,7 @@ export const article: BlogArticle = {
 <h3>5. Bissell PowerFresh Slim Steam: best for flats</h3>
 <p>The <strong>Bissell PowerFresh Slim Steam</strong> is a 1,500 W steam mop designed to be easy to manoeuvre: a low, swivelling head, a 30-second heat-up and a 7.5 m cable. Its tank is compact (about 0.3 litres), which is enough for the floors of a small home.</p>
 <p><strong>Pros:</strong> slides under low furniture and into corners, easy to store, very simple to use every day.</p>
-<p><strong>Cons:</strong> smaller tank than the other models, hard floors only, no accessories for the kitchen or grout.</p>
+<p><strong>Cons:</strong> smaller tank than the other models, the compact tank needs more refills, and the handheld tools are less convenient for long runs of grout than a cylinder hose.</p>
 <p><strong>Best for:</strong> studios and flats, and anyone who wants a light steam mop they can grab in seconds.</p>
 
 <h2>Comparison table</h2>
@@ -206,12 +206,12 @@ export const article: BlogArticle = {
 <p>See every model in the category on our <a href="/en/entretien-maison/nettoyeurs-vapeur">steam cleaners</a> page.</p>
 
 <h2>What steam does (and doesn’t do)</h2>
-<p>Hot steam softens grease and limescale and kills a large share of germs and dust mites on contact. Manufacturers claim to eliminate around 99.9% to 99.99% of household bacteria, figures measured in the lab under specific conditions: a slow pass, the nozzle touching the surface and the unit at full temperature. In everyday use, the main rule is to <strong>move slowly</strong>: steam cools very quickly once it leaves the nozzle.</p>
+<p>Steam can loosen dirt on surfaces for which the manufacturer permits it. The cloth or brush then does the work of lifting and collecting the dirt. Laboratory hygiene claims depend on the surface, contact time and mode reported by the manufacturer. Follow the surface and appliance instructions, and use the relevant cleaning or disinfection guidance when a task requires it.</p>
 <p>Steam isn’t a cure-all: it won’t lift rust stains, remove paint marks or disinfect a surface you skim over in two seconds.</p>
 
 <h2>Surfaces you can steam, and those to avoid</h2>
 <ul>
-<li><strong>Safe to steam:</strong> ceramic and porcelain tiles, grout, good-quality vinyl and laminate (check the flooring manufacturer’s advice), well-sealed wood floors with tight-fitting boards (quick passes only), toilets, basins and baths, taps, windows, ceramic and induction hobs once cold, cooker hoods, and sturdy fabrics with the right accessory.</li>
+<li><strong>Check the surface instructions first:</strong> some ceramic and porcelain tiles and compatible fittings can be steamed. Vinyl, laminate, sealed wood, adhesives, coatings and grout can have different care requirements. Steam floors or fittings only where their manufacturer permits it.</li>
 <li><strong>Avoid:</strong> unsealed wood, poorly maintained oiled floors or boards with gaps, cheap laminate, painted or waxed surfaces, leather, thin plastics, screens and electrical appliances, untreated marble.</li>
 </ul>
 <p>If in doubt, test a hidden area first and check the flooring instructions.</p>
@@ -227,6 +227,41 @@ export const article: BlogArticle = {
 
 <h2>Safety and maintenance</h2>
 <p>Steam can burn: never point it at a person, a pet or a plug socket, and keep the appliance out of children’s reach. On boiler models, only open the safety cap when the unit is unplugged and has cooled down, as the manual says. Wash microfibre cloths regularly and empty the tank after use to limit limescale and smells.</p>
+
+<h2 id="choose-format">Choose the format before you choose a model</h2>
+<p>Start with the three places you expect to clean most often. For a sealed kitchen floor and small flat, the BISSELL PowerFresh SlimSteam 2234E is easier to store than a cylinder and detaches into a handheld unit for compatible surfaces. If the main job is grout between separate rooms, the Kärcher SC 3 EasyFix gives you a hose and a detail tool while the cylinder sits on the floor. If you regularly clean several tiled rooms in one session, compare the SC 5 and the Polti cylinder by refill access, tool changes and the distance between sockets. A larger machine earns its cupboard space when it removes enough interruptions to make you use it.</p>
+<p>Check the exact British model number when comparing offers. For example, the <a href="https://www.bissell.co.uk/products/powerfresh-slimsteam">BISSELL UK listing</a> identifies the PowerFresh SlimSteam as <strong>2234E</strong>. BLACK+DECKER lists the <a href="https://www.blackanddecker.co.uk/product/bhsm1610dsm-gb/1600w-2in1-steam-mop-delta-head-steamitt-and-15-accessories">BHSM1610DSM-GB</a> with the Delta Head and SteaMitt. Retailers also show the similarly named BHSM166DSM-GB, which has a different accessory list. Compare the tools you would use rather than the number of items on the front of the box.</p>
+
+<h2>A practical decision table for UK homes</h2>
+<table><caption>Which format is worth storing for your main cleaning job?</caption>
+<thead><tr><th scope="col">Your main task</th><th scope="col">Start with</th><th scope="col">Check before ordering</th></tr></thead>
+<tbody>
+<tr><th scope="row">Weekly kitchen floor in a small flat</th><td>BISSELL 2234E or BLACK+DECKER BHSM1610DSM-GB</td><td>Flooring permission, space under cabinets, pad costs and a safe place to cool the mop</td></tr>
+<tr><th scope="row">Tiles, grout and several bathroom fittings</th><td>Kärcher SC 3 EasyFix cylinder</td><td>Detail nozzle, brush, cloths and replacement descaling cartridge for the exact bundle</td></tr>
+<tr><th scope="row">Several tiled rooms in one session</th><td>Kärcher SC 5 EasyFix or Polti Vaporetto Smart 100_T</td><td>Refill access, hose and cord reach, water guidance and storage footprint</td></tr>
+<tr><th scope="row">Mud or pooled water that needs collecting</th><td>A suitable wet and dry floor cleaner</td><td>Recovery tank, surface compatibility and access to filters or rollers</td></tr>
+</tbody></table>
+<p>We compared UK manufacturer product pages and manuals against these common household jobs. The table is an editorial assessment of the formats. Heat-up times are the makers’ figures and will vary with the model and starting conditions. We have not measured heat-up, residue removal or drying time ourselves. Our <a href="/en/methodology">editorial methodology</a> explains how we separate published specifications from our recommendations.</p>
+
+<h2 id="measure-your-space">Measure the room, the socket reach and the cupboard</h2>
+<p>For a floor mop, check the tightest point it needs to turn through: the gap between the toilet and wall, the space behind the kitchen bin or the recess between chair legs. Measure height under the cabinet at the back as well as at the front. A low head can enter a recess while the joint behind it prevents a useful sweep. If that awkward area is a large part of the job, see how the handheld tools fit or whether a cylinder hose reaches it more naturally.</p>
+<p>Check the cleaning route from an existing socket with a tape measure. Measure around the island or doorway rather than across it. A cable length printed on a box assumes a straight line. Leave room to work and position the cable away from footsteps and damp areas. With a cylinder, the hose determines how much cleaning you can do before moving the machine. With a stick, it is the cord and how easily it hangs clear of the head. Move to a suitable socket instead of trying to stretch the lead.</p>
+<p>Think through storage at the end of the session. A cylinder needs room for its hose and floor head even when the tank fits. A detachable stick may fit in a narrow cupboard, but the damp cloth needs to come off and dry separately. If the cupboard shares space with coats or shoes, check that the unit can cool somewhere safe before you have to put it away. These details become important on a Tuesday evening, when the difference between cleaning now and postponing it is how quickly you can set up and clear away.</p>
+
+<h2 id="ownership-cost">What it costs to keep using each machine</h2>
+<p>Compare the delivered machine price, one spare set of suitable cloths or pads, and any maintenance parts the manufacturer specifies. Include the cartridge used by the SC 3 range if your selected model requires one. Read its manual for water and replacement guidance. If you use two pads in one session, one for the kitchen and one for the bathroom, check whether you can wash them in your normal laundry cycle and still have a dry set for next time.</p>
+<p>For a worked example, suppose a mop costs £120 delivered and you budget £18 per year for pads. A cylinder costs £160 delivered and you budget £12 per year for cloths and £10 per year for a cartridge. The illustrative two-year totals are £156 and £204. These are hypothetical prices. Use the live offers and the accessory prices for the exact model and put any discount on the correct side of the calculation. The cheaper machine may be all you need for one tiled room. Paying more makes sense if the tools handle jobs you do regularly and save buying a second device.</p>
+
+<h2 id="surface-routine">Cleaning sequences for tiles, grout and fittings</h2>
+<p>Start by removing crumbs and grit with a dry vacuum or brush. On suitable tiles, work on a small patch and check where loosened dirt goes. If a white pad becomes heavily soiled while the surface still looks streaked, swap the cloth and reassess the patch once it is dry. Steaming the same area for longer is of little use if the cloth has stopped picking up what you loosen.</p>
+<p>For grout, check its condition before using a detail brush and follow the surface and tool instructions. Work across a short run that you can wipe as you go. Loose, cracked or friable joints may need repair. At taps, identify the manufacturer’s care instructions for the fitting before choosing steam, particularly if it has a plated or coated finish. Use the right hand tool for surfaces the manufacturer permits. Keep steam away from electrical fittings, people and pets and follow the appliance’s cooling and refilling instructions.</p>
+<p>A steam mop is a poor match for a puddle of muddy water. It will loosen what remains after you remove the debris and liquid. If recovering dirty water is the whole job, compare a machine with a separate recovery tank in our <a href="/en/blog/meilleur-aspirateur-laveur-2026">guide to wet and dry floor cleaners</a>. Our selection of <a href="/en/entretien-maison/nettoyeurs-vapeur">steam cleaners by format</a> can help narrow the shortlist once you know which jobs are left.</p>
+
+<h2>Questions shoppers ask about steam cleaners</h2>
+<h3>Does “Smart” on the Polti box mean Wi-Fi?</h3>
+<p>On the Vaporetto Smart 100_T, Smart is the name of the range. Choose it for its cylinder format and refill design. Use the <a href="https://www.polti.co.uk/instructions-cylinder-steam-cleaners">Polti manual index</a> to match the exact suffix, especially when comparing the 100_T with a current British 100_B bundle.</p>
+<h3>Is the fastest heat-up always the biggest time saver?</h3>
+<p>It matters most for short, repeated jobs. On a longer session, the time it takes to reach the next room, refill and change tools can outweigh a difference of two minutes at the start. <a href="https://www.kaercher.com/gb/en/home-and-garden/products/steam-cleaners-c6869">Kärcher’s UK range comparison</a> lists a 30-second start for SC 3 EasyFix and three minutes for SC 5 EasyFix. Compare those figures alongside the way you plan to use the cleaner.</p>
 
 <h2>Our verdict</h2>
 <p>For cleaning the whole home, the <strong>Kärcher SC 5 EasyFix</strong> is the most versatile choice: pressurised boiler, VapoHydro and a continuously refillable tank. The <strong>Kärcher SC 3 EasyFix</strong> is an excellent alternative if you want a boiler that’s ready in 30 seconds, and the <strong>Polti Vaporetto Smart 100_T</strong> will suit anyone who wants a large tank.</p>

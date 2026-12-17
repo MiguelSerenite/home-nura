@@ -62,6 +62,7 @@ function xiaomiProducts(locale: 'nl' | 'de' | 'it' | 'es'): readonly Product[] {
 export const DECEMBER_PRODUCTS = {
   bissellUk: [
     { path: '/products/powerfresh-slimsteam', names: ['Bissell PowerFresh Slim Steam'], mpn: '2234E', ean: '11120242324' },
+    { path: '/products/spotclean-hydrosteam-3689e', names: ['BISSELL SpotClean HydroSteam 3689E'], mpn: '3689E', ean: '11120271850' },
   ],
   goveeDe: [
     { path: '/de-de/products/govee-rgbic-wi-fi-bluetooth-led-strip-lights-with-protective-coating',
