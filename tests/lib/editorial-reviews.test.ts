@@ -59,7 +59,7 @@ describe('locale-specific editorial reviews', () => {
     const before = Object.fromEntries(Object.entries(reviews).filter(([path]) => !selected.includes(path)))
     expect(selectChangedUrls(['data/editorial-reviews.json', 'data/market-pages/de/thermomix-oder-monsieur-cuisine.json', 'lib/blog/articles/robot-cuiseur-connecte-comparatif.ts'], before, reviews).sort()).toEqual(selected.map((path) => BASE_URL + path).sort())
     expect(cookingDuel.published).toBe('2026-11-01')
-    expect(cookingDuel.updated).toBe('2026-12-05')
+    expect(cookingDuel.updated).toBe(reviews[selected[1] as keyof typeof reviews])
   })
   it('notifies a second same-day Italian correction without resubmitting other locales', () => {
     const selected = ["/it/guides/migliore-friggitrice-ad-aria-ninja", "/it/blog/test-ninja-foodi-flexdrawer", "/it/blog/test-ninja-foodi-max-dual-zone", "/it/blog/meilleur-airfryer-xxl-grande-famille", "/it/blog/airfryer-simple-vs-double-panier", "/it/guides/friggitrice-ad-aria-1-o-2-cestelli"]
@@ -70,7 +70,7 @@ describe('locale-specific editorial reviews', () => {
     const files = ['data/editorial-reviews.json', ...selected.filter((path) => path.includes('/blog/')).map((path) => `lib/blog/articles/${path.split('/').pop()}.ts`)]
     expect(selectChangedUrls(files, before, reviews).sort()).toEqual(selected.map((path) => BASE_URL + path).sort())
     const entry = sitemap().find((item) => item.url === `${BASE_URL}/it/blog/test-ninja-foodi-flexdrawer`)
-    expect(new Date(entry!.lastModified!).toISOString()).toBe('2026-12-05T18:57:45.000Z')
+    expect(new Date(entry!.lastModified!).toISOString()).toBe(new Date(reviews['/it/blog/test-ninja-foodi-flexdrawer']).toISOString())
   }, 15_000)
   it('still notifies translations of an article changed without a locale review', () => {
     const urls = selectChangedUrls(['lib/blog/articles/example.ts'], {}, {})

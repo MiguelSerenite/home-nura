@@ -72,6 +72,26 @@ const LONG_GUIDE_NAV = {
       ['surface-routine', 'Cleaning routines'],
     ],
   },
+  '/it/blog/test-ninja-foodi-flexdrawer': {
+    label: 'Indice della recensione', minutes: 9, sections: [
+      ['scheda-af500eu', 'Specifiche del modello'],
+      ['ingombro-flexdrawer', 'Ingombro e ventilazione'],
+      ['settimana-reale', 'La prova della settimana'],
+      ['due-layout', 'FlexDrawer o Dual Zone'],
+      ['routine-pulizia', 'Pulizia e ricambi'],
+      ['controllo-offerta', 'Verificare il codice dell’offerta'],
+    ],
+  },
+  '/en/blog/ninja-vs-philips-quel-choisir': {
+    label: 'Guide contents', minutes: 10, sections: [
+      ['dual-basket', 'Four UK models compared'],
+      ['one-week-menu', 'Choose with a one-week menu'],
+      ['worktop-drawing', 'Worktop and storage'],
+      ['baskets-parts-and-running-cost', 'Parts and running costs'],
+      ['uk-listing-check', 'Check the UK listing'],
+      ['method-and-sources', 'Method and sources'],
+    ],
+  },
   '/it/blog/ninja-vs-philips-quel-choisir': {
     label: 'Indice del confronto', minutes: 9, sections: NINJA_PHILIPS_IT_SECTIONS,
   },

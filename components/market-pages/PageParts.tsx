@@ -74,13 +74,23 @@ export function Ranking({ page }: { page: MarketPage }) {
 }
 
 /** The writer's sections, those a template box shows apart (ranking, testers). */
-export function Sections({ page }: { page: MarketPage }) {
+export function Sections({ page, contentsLabel }: { page: MarketPage; contentsLabel?: string }) {
   const boxed = boxedSectionIndexes(page)
+  const sections = page.sections.flatMap((section, i) => boxed.has(i) ? [] : [{ ...section, id: `section-${i + 1}` }])
   return (
-    <div className="mx-auto max-w-3xl space-y-10 px-4 py-8 md:px-6 md:py-12">
-      {page.sections.map((section, i) => boxed.has(i) ? null : (
-        <section key={i} aria-labelledby={`section-${i + 1}`}>
-          <h2 id={`section-${i + 1}`} className={`mb-4 ${H2}`}>
+    <div data-market-page-sections className="mx-auto max-w-3xl space-y-10 px-4 py-8 md:px-6 md:py-12">
+      {contentsLabel && (
+        <nav aria-label={contentsLabel} className="rounded-xl border border-slate-200 bg-white p-4">
+          <ol className="grid gap-x-6 text-sm sm:grid-cols-2">
+            {sections.map(({ id, h2 }) => (
+              <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center font-semibold text-brand-700 underline-offset-2 hover:underline">{h2}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {sections.map((section) => (
+        <section key={section.id} aria-labelledby={section.id}>
+          <h2 id={section.id} className={`mb-4 scroll-mt-24 ${H2}`}>
             {section.h2}
           </h2>
           <RichText blocks={section.blocks} />
