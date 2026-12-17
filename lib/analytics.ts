@@ -63,12 +63,12 @@ export const VERCEL_MAX_PROPERTIES = 2
  * The properties sent to Vercel Web Analytics, per event. Never free text
  * typed by the reader (the search query stays out).
  *
- * click_affiliate records market and merchant on Vercel's two-property
+ * click_affiliate records market and placement on Vercel's two-property
  * plan. The browser supplies the page and country. The first-party click
- * log is the full record, including placement, country and both stores.
+ * log also records merchant, programme and both stores.
  */
 export const VERCEL_PROPERTIES: { readonly [E in EventName]: readonly string[] } = {
-  click_affiliate: ['market', 'merchant'],
+  click_affiliate: ['market', 'placement'],
   sticky_bar_view: [],
   newsletter_submit: [],
   newsletter_success: [],

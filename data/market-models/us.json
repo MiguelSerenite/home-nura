@@ -2,6 +2,13 @@
   "market": "us",
   "checkedOn": "2026-11-01",
   "models": {
+    "Snuggle Up Electric Warming Throw, Grey (also sold in six other colours)": {
+      "status": "substitute",
+      "name": "Westinghouse Heated Throw 50 x 60 in (KTHT-QCHVS-W)",
+      "asin": null,
+      "evidence": "https://www.newegg.com/westinghouse-ktht-qchvs-w-plain/p/0BZ-05Z0-003F9",
+      "note": "Local flannel-to-Sherpa heated throw in charcoal, checked 2026-12-17. This is a throw for one person, like the UK Snuggle Up, rather than a fitted underblanket. Use an exact model search because a unique ASIN for that colour and size was not confirmed."
+    },
     "Ninja Foodi MAX Double Stack XL Air Fryer - 9.5L": {
       "status": "regional",
       "name": "Ninja DoubleStack XL 2-Basket Air Fryer (SL401)",

@@ -73,10 +73,16 @@ export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers,
             </div>
           )}
         </AnswerBox>
-        {regional && regional.picks.length > 0 && (
+        {regional && (
           <div className="mx-auto max-w-6xl px-4 md:px-6" data-regional-market={regional.market}>
-            <QuickAnswer lang={page.locale} picks={regional.picks} placement="quick_answer" surface="market_page"
-              question={regional.market === 'us' ? 'Buying in the United States?' : 'Buying in Canada?'} />
+            {regional.picks.length > 0 ? (
+              <QuickAnswer lang={page.locale} picks={regional.picks} placement="quick_answer" surface="market_page"
+                question={regional.market === 'us' ? 'Buying in the United States?' : 'Buying in Canada?'} />
+            ) : (
+              <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+                The models compared below are UK versions. We have no verified buying option for this guide in {regional.market === 'us' ? 'the United States' : 'Canada'}.
+              </p>
+            )}
           </div>
         )}
         <PickCards page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} showAmazon={!regional} />

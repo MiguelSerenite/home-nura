@@ -118,6 +118,7 @@ describe('merchant table', () => {
   it('records the refused programmes by advertiser and market', () => {
     const refused = AWIN_APPLICATIONS.filter(({ status }) => status === 'refused')
     expect(Object.fromEntries(refused.map(({ advertiserId, market }) => [advertiserId, market]))).toEqual({
+      '16503': 'DE', '57165': 'GB', '25779': 'GB', '74372': 'GB', '31651': 'PL',
       '6948': 'FR', '6964': 'FR', '20612': 'DE', '6878': 'GB',
       '1599': 'GB', '7735': 'FR', '8059': 'GB', '12665': 'FR', '14336': 'DE',
       '17547': 'FR', '19810': 'DE', '22916': 'FR', '23309': 'IT', '25781': 'GB',
@@ -133,7 +134,7 @@ describe('merchant table', () => {
       '9294': 'ES', '9322': 'IT', '19336': 'FR', '6901': 'FR', '81675': 'BE', '81677': 'NL', '12648': 'BE', '21707': 'ES',
       '77630': 'ES', '13301': 'FR', '23680': 'GB', '34687': 'GB', '115194': 'GB',
     })
-    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(107)
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(102)
     expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '108890', '110966', '112896', '112902', '114674', '121792', '121796', '122884', '123172', '126513', '128137', '131578', '131716', '131783', '15685', '18530', '19571', '21198', '23675', '23676', '23677', '23678', '30761', '30763', '32299', '32623', '67898', '85161', '85165', '85171'])
   })
 
@@ -166,7 +167,7 @@ describe('merchant table', () => {
 
   it('stages all ten editions and matches only complete, consistent product identifiers', () => {
     expect(Object.values(AWIN_MARKET_LANGUAGES).sort()).toEqual([...LANGUAGES].sort())
-    expect(Object.values(AWIN_APPLICATIONS_DEC_08).flat()).toHaveLength(69)
+    expect(Object.values(AWIN_APPLICATIONS_DEC_08).flat()).toHaveLength(67)
     const product = { brand: 'Philips', mpn: 'EP3347/90' }
     expect(sameAwinProduct(product, { brand: 'PHILIPS', mpn: 'ep3347/90' })).toBe(true)
     expect(sameAwinProduct(product, { brand: 'Philips', mpn: 'EP3347/91' })).toBe(false)

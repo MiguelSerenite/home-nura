@@ -14,6 +14,7 @@ import { hasEditorialAmazonPrices } from '@/lib/amazon-creators/editorial-cohort
 import { getCategoryGuides } from '@/lib/catalog/category-guides'
 import { getCatalogEntries } from '@/lib/category-catalog/data'
 import { getStaticProducts } from '@/lib/products'
+import { hasMarketDecision, marketDecision, marketModelUrl } from '@/lib/market-models'
 import { northAmericanOfferMarket } from '@/lib/request-country'
 import { marketPageHref } from '@/lib/market-pages/data'
 import { marketPickUrl } from '@/lib/market-pages/picks'
@@ -51,12 +52,18 @@ export function marketPageRoute(type: MarketPageType) {
       const path = marketPageHref(page)
       const offerMarket = type === 'news' ? undefined : await northAmericanOfferMarket(page.locale)
       const category = REGIONAL_CATEGORIES[page.slug]
-      const regionalPicks = offerMarket && category ? (category === 'airfryers'
+      const localPicks = offerMarket ? page.picks.flatMap((pick) => {
+        if (!hasMarketDecision(offerMarket, pick.model)) return []
+        const { name } = marketDecision(offerMarket, pick.model)
+        return name ? [{ model: name, url: marketModelUrl(offerMarket, name) }] : []
+      }) : []
+      const categoryPicks = offerMarket && category ? (category === 'airfryers'
         ? getStaticProducts(offerMarket).map(({ title, url }) => ({ model: title, url }))
         : [...getCategoryGuides(category, offerMarket).picks,
-            ...getCatalogEntries(category, offerMarket).map(({ name, url }) => ({ model: name, url }))])
+            ...getCatalogEntries(category, offerMarket).map(({ name, url }) => ({ model: name, url }))]) : []
+      const regionalPicks = [...localPicks, ...categoryPicks]
         .filter((pick, index, picks) => pick.url && picks.findIndex(({ model }) => model === pick.model) === index)
-        .slice(0, 3) : []
+        .slice(0, 3)
       const models = !offerMarket && hasEditorialAmazonPrices(path) ? page.picks.map((pick) => ({
         id: pickId(pick), name: pickName(pick), url: marketPickUrl(pick, page.locale),
       })) : []
