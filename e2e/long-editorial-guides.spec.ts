@@ -11,8 +11,8 @@ const guides = [
 
 for (const [path, navigationName, tag, country] of guides) {
   test('renders a complete long guide with a working contents menu on ' + path, async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 })
     if (country) await page.setExtraHTTPHeaders({ 'x-vercel-ip-country': country, DNT: '1' })
+    await page.setViewportSize({ width: 390, height: 844 })
     const response = await page.goto(path)
     expect(response?.ok()).toBe(true)
     await expect(page.locator('h1')).toHaveCount(1)
