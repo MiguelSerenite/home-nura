@@ -1,3 +1,4 @@
+import { getMarketPages } from '@/lib/market-pages/data'
 import { describe, expect, it } from 'vitest'
 import {
   MarketDataError,
@@ -37,10 +38,15 @@ const pick = (fields: Record<string, unknown> = {}) => ({
 })
 
 describe('market data loader', () => {
-  it('loads both markets with one decision per European model the site names', () => {
-    const references = [...europeanModelReferences().keys()]
+  it('keeps decisions aligned across both markets and tied to a published model', () => {
+    const required = europeanModelReferences()
+    const englishPageModels = new Set(getMarketPages()
+      .filter(({ locale }) => locale === 'en')
+      .flatMap(({ picks }) => picks.map(({ model }) => model)))
+    const extraModels = marketModelKeys('us').filter((model) => !required.has(model))
+    expect(extraModels.filter((model) => !englishPageModels.has(model))).toEqual([])
     for (const market of NORTH_AMERICAN_MARKETS) {
-      expect(new Set(marketModelKeys(market)), market).toEqual(new Set(references))
+      expect(new Set(marketModelKeys(market)), market).toEqual(new Set([...required.keys(), ...extraModels]))
     }
   })
 
@@ -48,14 +54,14 @@ describe('market data loader', () => {
     expect(findMarketCoverageProblems()).toEqual([])
   })
 
-  it('keeps the counts of the 1 November 2026 reconciliation (French catalog titles, English twins merged)', () => {
+  it('keeps the reconciliation counts including later English guide decisions', () => {
     const count = (market: 'us' | 'ca') =>
       marketModelKeys(market).reduce<Record<string, number>>((acc, model) => {
         const { status } = marketDecision(market, model)
         return { ...acc, [status]: (acc[status] ?? 0) + 1 }
       }, {})
-    expect(count('us')).toEqual({ same: 88, regional: 59, substitute: 173, none: 5 })
-    expect(count('ca')).toEqual({ same: 83, regional: 56, substitute: 177, none: 9 })
+    expect(count('us')).toEqual({ same: 88, regional: 59, substitute: 174, none: 5 })
+    expect(count('ca')).toEqual({ same: 83, regional: 56, substitute: 178, none: 9 })
     expect(marketPickSlugs('us').reduce((n, slug) => n + marketPicks('us', slug).length, 0)).toBe(262)
     expect(marketPickSlugs('ca').reduce((n, slug) => n + marketPicks('ca', slug).length, 0)).toBe(260)
   })

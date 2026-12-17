@@ -33,7 +33,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ]),
   ...applications('DE', [
     ['12802', 'Dyson'],
-    ['16503', 'Tado'],
     ['22852', 'KitchenAid'],
     ['22915', "De'Longhi"],
     ['22919', 'Kenwood'],
@@ -51,12 +50,10 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['19526', 'AO.com'],
     ['23934', 'KitchenAid'],
     ['24881', 'Tado'],
-    ['25779', 'Braun'],
     ['25783', 'Kenwood'],
     ['26015', 'Russell Hobbs'],
     ['32559', 'Salter'],
     ['36326', 'Anker'],
-    ['74372', 'SMEG'],
     ['79056', 'VAX'],
     ['82985', 'Tefal'],
     ['99139', 'Aqara'],
@@ -100,6 +97,10 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...Object.entries(AWIN_APPLICATIONS_DEC_08).flatMap(([market, rows]) =>
     applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835' && id !== '18530' && !['123172', '26009', '122798', '11731', '11657', '74734', '19790', '127655', '32623', '9294', '9322', '19336', '6901', '21707', '122802', '20612', '6878'].includes(id)).map(([id, name]) => [id, name])),
   ),
+  // Awin publisher report, 17 December at 18:40.
+  ...applications('DE', [['16503', 'Tado']], 'refused'),
+  ...applications('GB', [['57165', 'Nutribullet'], ['25779', 'Braun Household UK'], ['74372', 'SMEG']], 'refused'),
+  ...applications('PL', [['31651', 'LG']], 'refused'),
   // Awin publisher report, 16 December at 18:45.
   ...applications('GB', [['110966', 'BISSELL UK']], 'joined'),
   ...applications('FR', [['122802', 'Epeda FR']], 'joined'),

@@ -14,7 +14,7 @@ describe('trackEvent → Vercel Web Analytics', () => {
 
   it('forwards only the listed properties that are defined', () => {
     trackEvent(EVENTS.CLICK_AFFILIATE, { asin: 'B0TEST', lang: 'fr', location: 'article_inline', placement: 'body_link', merchant: 'amazon', market: 'fr' })
-    expect(track).toHaveBeenCalledWith(EVENTS.CLICK_AFFILIATE, { market: 'fr', merchant: 'amazon' })
+    expect(track).toHaveBeenCalledWith(EVENTS.CLICK_AFFILIATE, { market: 'fr', placement: 'body_link' })
   })
 
   it('stays within the Pro plan property limit for every event', () => {
@@ -28,13 +28,13 @@ describe('trackEvent → Vercel Web Analytics', () => {
     expect(track).toHaveBeenCalledWith(EVENTS.SEARCH_QUERY, { results: 0 })
   })
 
-  it.each(CLICK_PLACEMENTS)('records market and merchant for placement %s', (placement) => {
+  it.each(CLICK_PLACEMENTS)('records market and placement for placement %s', (placement) => {
     vi.stubGlobal('navigator', { sendBeacon: () => true })
     trackAffiliateClick({
       asin: 'B0TEST', productName: 'Airfryer X', location: 'article_inline',
       placement, lang: 'fr', url: 'https://www.amazon.fr/dp/B0TEST?tag=homenuraen05-21',
     })
-    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { market: 'fr', merchant: 'amazon' })
+    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { market: 'fr', placement })
   })
 
   it.each([
@@ -42,10 +42,12 @@ describe('trackEvent → Vercel Web Analytics', () => {
     { lang: 'it', id: '32299', merchant: 'sharkninja', placement: 'quick_answer' },
     { lang: 'nl', id: '85161', merchant: 'coolblue', placement: 'coolblue_offer' },
   ] as const)('records the destination merchant $merchant from a tracked Awin link', ({ lang, id, merchant, placement }) => {
+    vi.stubGlobal('window', { dataLayer: [] })
     vi.stubGlobal('navigator', { sendBeacon: () => true })
     trackAffiliateClick({ asin: '', productName: 'Fixture', location: 'brand_offer', placement, lang,
       url: 'https://www.awin1.com/cread.php?awinaffid=1255925&awinmid=' + id })
-    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { market: lang, merchant })
+    expect(track).toHaveBeenLastCalledWith(EVENTS.CLICK_AFFILIATE, { market: lang, placement })
+    expect(window.dataLayer).toEqual([expect.objectContaining({ merchant, market: lang, placement })])
   })
 
   it.each([
@@ -71,7 +73,7 @@ describe('trackEvent → Vercel Web Analytics', () => {
       await Promise.resolve()
       expect(track).toHaveBeenCalledTimes(expected)
       if (expected) {
-        expect(track).toHaveBeenCalledWith('click_affiliate', { market: 'ca', merchant: 'amazon' })
+        expect(track).toHaveBeenCalledWith('click_affiliate', { market: 'ca', placement: 'picks' })
         expect(dataLayer).toEqual([expect.objectContaining({ country: 'CA', store: 'amazon.fr', targetStore: 'amazon.ca', placement: 'picks' })])
       }
     } finally {

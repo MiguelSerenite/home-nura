@@ -62,7 +62,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
     ['1751', 'Lakeland', 'cuisine'],
     ['6878', 'Simba', 'hors-catalogue'],
     ['31711', 'Meaco UK', 'meaco'],
-    ['57165', 'Nutribullet', 'nutribullet'],
     ['1528', 'Robert Dyas', 'multimarque'],
     ['26895', 'Decathlon UK', 'exterieur'],
   ],
@@ -108,7 +107,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
     ['9294', 'alternate', 'multimarque'],
   ],
   PL: [
-    ['31651', 'LG', 'lg'],
     ['21709', 'Samsung', 'samsung'],
   ],
   SE: [

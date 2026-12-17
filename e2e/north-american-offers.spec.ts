@@ -102,3 +102,56 @@ for (const market of ['ca', 'us'] as const) {
     await expect(page.locator('a[href*="B0CZPJ1HFP"], a[href*="B0CG6C26QW"]')).toHaveCount(0)
   })
 }
+
+const englishGuides = [
+  '/en/guides/airfryers',
+  '/en/guides/airfryer-vs-four',
+  '/en/guides/best-electric-blanket',
+  '/en/guides/best-electric-heaters-uk',
+  '/en/guides/best-heated-airer',
+  '/en/vs/ninja-vs-tower-air-fryer',
+  '/en/vs/shark-vs-dyson-cordless-vacuum',
+]
+
+function taggedAmazonLinks(html: string): URL[] {
+  return [...html.matchAll(/<a\b[^>]*\shref="(https:\/\/www\.amazon\.[^"]+)"/g)]
+    .map(([, href]) => new URL(href.replaceAll('&amp;', '&')))
+    .filter((url) => url.searchParams.has('tag'))
+}
+
+for (const market of ['us', 'ca'] as const) {
+  test(`English guides only serve verified ${market} affiliate offers`, async ({ request }) => {
+    const { baseUrl, tag } = amazonMarket(market)
+    const safeProducts = safeProductOffers(market)
+    for (const path of englishGuides) {
+      const response = await request.get(path, { headers: { 'x-vercel-ip-country': market.toUpperCase() } })
+      expect(response.ok(), path).toBe(true)
+      expect(response.headers()['cache-control'], path).toContain('no-store')
+      const html = await response.text()
+      const links = taggedAmazonLinks(html)
+      if (path.endsWith('/best-heated-airer')) {
+        expect(links, path).toHaveLength(0)
+        expect(html).toContain('We have no verified buying option for this guide')
+      } else {
+        expect(links.length, path).toBeGreaterThan(0)
+        expect(links.filter((url) => url.origin !== baseUrl || url.searchParams.get('tag') !== tag || !safeProducts.has(url.href)).map((url) => url.href), path).toEqual([])
+      }
+      if (path.endsWith('/best-electric-blanket')) {
+        expect(links.map((url) => url.searchParams.get('k'))).toContain('Westinghouse Heated Throw 50 x 60 in (KTHT-QCHVS-W)')
+      }
+    }
+  })
+}
+
+test('UK guide links are retained after a North American request', async ({ request }) => {
+  for (const slug of ['best-electric-blanket', 'best-heated-airer']) {
+    const path = '/en/guides/' + slug
+    const regional = await request.get(path, { headers: { 'x-vercel-ip-country': 'CA' } })
+    expect(regional.ok(), path).toBe(true)
+    const response = await request.get(path, { headers: { 'x-vercel-ip-country': 'GB' } })
+    expect(response.ok(), path).toBe(true)
+    const links = taggedAmazonLinks(await response.text())
+    expect(links.length, path).toBeGreaterThan(0)
+    expect(links.every((link) => link.hostname === 'www.amazon.co.uk' && link.searchParams.get('tag') === 'homenurauk-21'), path).toBe(true)
+  }
+})

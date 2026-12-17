@@ -84,8 +84,9 @@ describe('POST /api/click', () => {
     expect(response.status).toBe(204)
     expect(response.headers.get('x-hn-click-country')).toBe(country)
     expect(track).not.toHaveBeenCalled()
+    expect(console.log).toHaveBeenCalledOnce()
     expect(loggedLine()).toMatchObject({
-      path, country, market, store: destination.marketplace, targetStore, placement: 'picks', merchant: 'amazon',
+      event: 'affiliate_click', path, country, market, store: destination.marketplace, targetStore, placement: 'picks', merchant: 'amazon',
     })
   })
 
