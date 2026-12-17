@@ -27,7 +27,7 @@ export const article: BlogArticle = {
   ],
   title: {
     fr: "Sonnette vidéo sans abonnement et stockage local",
-    en: "Best Video Doorbell With No Subscription 2026: Top 5 With Local Storage",
+    en: "Which UK video doorbell records without a subscription?",
     de: "Video-Türklingel ohne Abo 2026: Die 5 besten Modelle mit lokalem Speicher",
     es: "Timbre con cámara sin suscripción 2026: los 5 mejores con grabación local",
     it: "Videocitofono Wi-Fi senza abbonamento 2026: i 5 migliori con archiviazione locale",
@@ -39,7 +39,7 @@ export const article: BlogArticle = {
   },
   excerpt: {
     fr: "L’Eufy E340 dispose de 8 Go intégrés. Pour la Tapo D235 et l’Aqara G4, prévoyez une carte microSD pour le stockage local.",
-    en: "The 5 best video doorbells with no subscription in 2026: Eufy Video Doorbell E340, TP-Link Tapo D235, Aqara Video Doorbell G4, Reolink Video Doorbell WiFi and Reolink Battery Doorbell. Local storage, battery or wired power, detection and privacy compared.",
+    en: "Choose Eufy E340 for parcel clips, Tapo D235 for wired recording or Aqara G4 for storage indoors.",
     de: "Die 5 besten Video-Türklingeln ohne Abo 2026: Eufy Video Doorbell E340, TP-Link Tapo D235, Aqara Video Doorbell G4, Reolink Video Doorbell WiFi und Reolink Battery Doorbell. Lokaler Speicher, Akku oder Kabel, Erkennung und Datenschutz im Vergleich.",
     es: "Los 5 mejores timbres con cámara sin suscripción de 2026: Eufy Video Doorbell E340, TP-Link Tapo D235, Aqara Video Doorbell G4, Reolink Video Doorbell WiFi y Reolink Battery Doorbell. Comparamos almacenamiento local, batería o cable, detección y privacidad.",
     it: "I 5 migliori videocampanelli senza abbonamento del 2026: Eufy Video Doorbell E340, TP-Link Tapo D235, Aqara Video Doorbell G4, Reolink Video Doorbell WiFi e Reolink Battery Doorbell. Archiviazione locale, alimentazione a batteria o via cavo, rilevamento e privacy a confronto.",
@@ -139,19 +139,29 @@ export const article: BlogArticle = {
 <h2>Verdict</h2>
 <p>L'<strong>Eufy Video Doorbell E340</strong> est le choix le plus complet : double caméra pour les colis, stockage intégré et double alimentation, sans frais mensuels. La <strong>TP-Link Tapo D235</strong> offre le meilleur rapport qualité-prix avec son image 5 mégapixels, sa grande batterie et son carillon fourni. Les foyers Apple se tourneront vers l'<strong>Aqara Video Doorbell G4</strong>, tandis que la <strong>Reolink Video Doorbell WiFi</strong> convient aux maisons déjà câblées et la <strong>Reolink Battery Doorbell</strong> à ceux qui veulent un cadrage de la tête aux pieds sur batterie.</p>`,
 
-    en: `<p><strong>The best video doorbell with no subscription in 2026 is the Eufy Video Doorbell E340: a dual camera (visitor and parcels on the ground), 8 GB of built-in storage and the choice of battery or existing doorbell wiring, with no monthly fee at all. On a tighter budget, the TP-Link Tapo D235 delivers 5-megapixel 2K video, microSD recording and an included chime.</strong></p>
-<p>This comparison is based on manufacturer specifications, reviews from the specialist press and verified buyer feedback. Every doorbell on our shortlist records locally: your footage stays at home, on built-in memory, a microSD card or a recorder. Manufacturers do sell cloud plans, but they are optional.</p>
-<p>To browse every model, see our <a href="/en/securite-maison/sonnettes-video">video doorbell picks</a>.</p>
+    en: `<h2 id="local-storage">Eufy E340 vs Tapo D235 vs Aqara G4 without a subscription</h2>
+<p>If you find a parcel missing on Friday, what will you want to see? A clip of the courier putting it down answers one question. A timeline showing what happened between delivery and your return answers another. A motion-triggered doorbell can miss part of that interval. Decide which record you need before comparing picture quality.</p>
+<table><caption>What you can record locally and what to buy separately</caption>
+<thead><tr><th scope="col">Model and source</th><th scope="col">Where the video goes</th><th scope="col">What to check</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.eufy.com/uk/products/t8214311">Eufy E340</a></th><td>Event clips on 8 GB in the doorbell.</td><td>The battery stays installed even when connected to compatible wiring.</td></tr>
+<tr><th scope="row"><a href="https://www.tp-link.com/uk/home-networking/cloud-camera/tapo-d235/">Tapo D235</a></th><td>microSD up to 512 GB.</td><td>For continuous recording check the wired supply and Always-On mode.</td></tr>
+<tr><th scope="row"><a href="https://www.aqara.com/en/product/smart-video-doorbell-g4/">Aqara G4</a></th><td>microSD up to 512 GB in the indoor chime.</td><td>Continuous recording needs wired power. Check whether a card is bundled.</td></tr>
+</tbody></table>
+<p>For a rented flat with permission to fit a battery doorbell, the E340 is a good starting point if you want to see the mat below the bell. If the device is within easy reach of passers-by and you want to keep the recording indoors, consider the G4. Decide where the chime will sit before buying. It needs power and a reliable connection to the doorbell.</p>
+<p>For a busy front path, imagine 40 events a day lasting 30 seconds each. That adds up to 20 minutes of footage daily, or 10 hours over 30 days. Continuous video over the same period would cover 720 hours. These figures illustrate recording time only. Video quality, compression and activity all affect how quickly a card fills. Check how the app handles older recordings and how to export a clip you want to keep.</p>
+<p>We compared manufacturer specifications and support notes. We have no side-by-side measurements of night vision, battery life or alert speed. See <a href="/en/methodologie">how we compare products</a> and our wider <a href="/en/securite-maison/sonnettes-video">video doorbell selection</a>.</p>
 
-<h2>Why choose a video doorbell with no subscription?</h2>
-<p>With many smart doorbells, buying the device is only the start. Without a subscription, a Ring doorbell shows you live view, sends notifications and lets you talk to visitors, but it records nothing: you cannot look back at a delivery that arrived while you were out. The Google Nest Doorbell (battery) keeps 3 hours of event history for free; beyond that, you need a Nest Aware subscription. Over a few years, these fees can end up costing more than the doorbell itself.</p>
-<p>A doorbell with local storage removes that recurring cost. It also limits how much of your footage travels to third-party servers, which is a real plus for your visitors' privacy as well as your own.</p>
-
+<h2 id="doorbell-cost">How much does local recording cost over two years?</h2>
+<p>Compare complete baskets for the same job. Start with the price of the exact UK model. Add a compatible card if needed, an indoor chime if the box lacks one and an installation quote if you want wired recording. For a battery model consider whether you need a spare battery when charging. Remove any accessories that your particular bundle already includes.</p>
+<p>For example, suppose a doorbell costs £110, the card costs £20 and the installer quotes £65. The total is £195. A £150 battery model that already includes storage would cost £45 less in that example. The comparison only works if event clips cover your needs. If you require a continuous timeline, first rule out any setup that cannot deliver it. These figures are illustrative and do not represent current shop prices.</p>
+<p>Already paying for a camera plan? Check whether your current tier covers an extra doorbell at the same address. For a separate service costing £4 a month, the extra cost over two years would be £96. If adding a doorbell costs nothing, the potential saving disappears. Compare the features you would actually give up, particularly off-site storage and access to older events.</p>
+<h3>Can you keep the original indoor chime?</h3>
+<p>For the D235, <a href="https://www.tp-link.com/uk/support/faq/4194/">TP-Link’s UK guidance on chimes</a> distinguishes the existing conventional chime from the paired Tapo chime. Using the conventional chime requires Always-On mode to be off. If you want both continuous recording and an audible ring inside, check what the supplied chime covers in the hallway and upstairs. Ask the installer to check the <a href="https://www.tp-link.com/uk/support/faq/4626/">Always-On requirements</a> against your existing equipment before you buy.</p>
 <h2>How to choose</h2>
 <h3>Type of local storage</h3>
 <p>There are three options. Built-in memory (8 GB on the Eufy E340) works straight away, with no card to buy. A microSD card, fitted in the doorbell or in the chime, offers more space: up to 512 GB depending on the model. Finally, some brands such as Reolink can record to a network video recorder (NVR) that brings all your cameras together. Always check that no essential feature (person detection, event history) is locked behind the paid plan.</p>
 <h3>Battery or existing wiring</h3>
-<p>A battery doorbell goes up in minutes with no cable to run, but it needs recharging regularly. The battery life quoted by manufacturers depends heavily on how often it is triggered, the temperature and the strength of your Wi-Fi. If you already have a wired doorbell, most models connect to the existing transformer (usually 8 to 24 V AC): the battery stays topped up and some features, such as pre-roll, which captures the few seconds before motion is detected, become available.</p>
+<p>A rechargeable model needs a practical charging routine. Think about whether you can reach the release catch next to the frame, how often people pass the entrance and whether you need cover while the battery charges. With a wired supply, ask an installer to check the transformer and chime against the manual for the exact UK kit. A power connection can keep a battery charged without enabling continuous recording.</p>
 <h3>Field of view and framing</h3>
 <p>A conventional doorbell films in landscape: you see the face, but not always the parcel left on the doorstep. Head-to-toe models (4:3 or 1:1 aspect ratio) or dual-camera models solve this. A 160 to 180° angle also covers the sides of the porch.</p>
 <h3>Smart detection</h3>
@@ -159,14 +169,14 @@ export const article: BlogArticle = {
 <h3>Smart home ecosystem</h3>
 <p>Check compatibility with your assistant: Amazon Alexa and Google Assistant are widely supported, Apple Home far less so. Think about the indoor chime too: some models include one, others sell it separately or rely on your existing chime.</p>
 
-<h2>The 5 best video doorbells with no subscription in 2026</h2>
-<h3>1. Eufy Video Doorbell E340: best overall</h3>
-<p>The <strong>Eufy Video Doorbell E340</strong> stands out with its dual camera: the main lens films the visitor while a second, downward-facing camera keeps an eye on parcels left at the door. The 8 GB of built-in memory stores clips without a microSD card or base station, and without a subscription. It runs on a rechargeable battery or on existing doorbell wiring.</p>
+<h2 id="five-doorbells">Five video doorbells with local storage compared</h2>
+<h3>1. Eufy Video Doorbell E340 for parcels</h3>
+<p>The <strong>Eufy Video Doorbell E340</strong> stands out with its dual camera: the main lens films the visitor while a second, downward-facing camera keeps an eye on parcels left at the door. The 8 GB of built-in memory stores clips without a microSD card or base station, and without a subscription. Compatible wiring tops up the installed battery.</p>
 <p>Colour night vision, two-way audio and person and parcel detection are all included. You control it through the eufy Security app, and its feed can be shown on Amazon Alexa and Google Assistant smart displays. For extra storage, it can be paired with a HomeBase S380.</p>
-<p><strong>Pros:</strong> the only dual-camera model in this guide, built-in storage ready to go, battery or wired power.<br><strong>Cons:</strong> no Apple Home support, fairly thick housing. Eufy was criticised in 2022 for sending thumbnails to its cloud; the brand has since changed its app and practices, but privacy-minded buyers may want to keep this in mind.<br><strong>Best for:</strong> most households that receive parcels and want a complete setup with nothing else to install.</p>
+<p><strong>Pros:</strong> the only dual-camera model in this guide, built-in storage ready to go, battery or wired power.<br><strong>Cons:</strong> no Apple Home support, fairly thick housing.<br><strong>Best for:</strong> most households that receive parcels and want a complete setup with nothing else to install.</p>
 
-<h3>2. TP-Link Tapo D235: best value</h3>
-<p>The <strong>TP-Link Tapo D235</strong> records 5-megapixel 2K video (2560 × 1920) with a 180° field of view that frames visitors from head to toe. Its 10,000 mAh battery is rated by TP-Link for up to 210 days, and it can also be wired to an 8 to 24 V supply. Footage is saved to a microSD card of up to 512 GB.</p>
+<h3>2. TP-Link Tapo D235 for a continuous timeline</h3>
+<p>The <strong>TP-Link Tapo D235</strong> records 5-megapixel 2K video (2560 × 1920) with a 180° field of view that frames visitors from head to toe. Its 10,000 mAh battery is rated by TP-Link for up to 210 days, and it can also use compatible wiring. Footage is saved to a microSD card of up to 512 GB.</p>
 <p>Person, vehicle, pet and parcel detection is free, as are notifications. The indoor chime comes in the box, colour night vision uses a built-in spotlight and the housing is rated IP66. It works with Alexa and Google Assistant.</p>
 <p><strong>Pros:</strong> very detailed image, long rated battery life, chime included, full detection with no subscription.<br><strong>Cons:</strong> microSD card sold separately, no Apple Home support, the app still pushes the Tapo Care plan.<br><strong>Best for:</strong> anyone who wants the essentials done well at an entry-level price.</p>
 
@@ -184,22 +194,23 @@ export const article: BlogArticle = {
 <p>The <strong>Reolink Battery Doorbell</strong>, launched in late 2024, records 4-megapixel 2K video in a square 1:1 format: visitors appear in full and parcels on the ground stay in shot. It records to a microSD card of up to 256 GB, connects over dual-band Wi-Fi and can be linked to an existing wired chime.</p>
 <p><strong>Pros:</strong> head-to-toe framing, 5 GHz Wi-Fi, no reliance on the cloud.<br><strong>Cons:</strong> microSD card needed, smaller smart home ecosystem than Eufy or Tapo.<br><strong>Best for:</strong> anyone who wants a wireless doorbell with tall framing and no base station.</p>
 
-<h2>Comparison table</h2>
+<h2 id="comparison">Comparison table</h2>
 <table>
 <thead>
 <tr><th>Model</th><th>Image</th><th>Local storage</th><th>Power</th><th>Compatibility</th><th>Best for</th></tr>
 </thead>
 <tbody>
 <tr><td>Eufy Video Doorbell E340</td><td>Dual camera (visitor + ground)</td><td>8 GB built in</td><td>Battery or wired</td><td>Alexa, Google Assistant</td><td>Parcels and all-round use</td></tr>
-<tr><td>TP-Link Tapo D235</td><td>2K 5 MP, 180°</td><td>microSD up to 512 GB</td><td>10,000 mAh battery or wired</td><td>Alexa, Google Assistant</td><td>Best value</td></tr>
+<tr><td>TP-Link Tapo D235</td><td>2K 5 MP, 180°</td><td>microSD up to 512 GB</td><td>10,000 mAh battery or wired</td><td>Alexa, Google Assistant</td><td>Wired continuous recording</td></tr>
 <tr><td>Aqara Video Doorbell G4</td><td>1080p, 162°</td><td>microSD in the chime</td><td>6 AA batteries or wired</td><td>Apple Home, Alexa, Google</td><td>Apple households</td></tr>
 <tr><td>Reolink Video Doorbell WiFi</td><td>5 MP, 180° diagonal</td><td>microSD up to 256 GB, NVR</td><td>Wired only</td><td>Alexa, Google Assistant</td><td>Homes with doorbell wiring</td></tr>
 <tr><td>Reolink Battery Doorbell</td><td>2K 4 MP, 1:1 format</td><td>microSD up to 256 GB</td><td>Battery</td><td>Reolink app</td><td>Head-to-toe framing</td></tr>
 </tbody>
 </table>
 
-<h2>What about Ring or Google Nest?</h2>
-<p>Ring and Google Nest are everywhere in shops, but they do not really deliver on the “no subscription” promise. Without a plan, a Ring doorbell gives you live view, alerts and two-way talk, but keeps no recordings. The Google Nest Doorbell (battery) keeps 3 hours of event history for free, after which you need Nest Aware. They still make sense if you already pay for a subscription and are firmly tied to the Alexa or Google ecosystem, but they are not on our shortlist.</p>
+<h2>Will a delivery show up in the clip?</h2>
+<p>Stand inside the doorway and identify where a courier is likely to leave a box. A deep step, low wall or recessed entrance can hide it from a lens at shoulder height. Check the vertical view in the manufacturer’s examples. If the visitor approaches from the side, check whether a compatible angled bracket comes in the box. A wider diagonal field of view alone does not tell you how much of the ground will be visible.</p>
+<p>After fitting, try a normal delivery with someone at home. Have them approach, set down a box without ringing and walk away. Play the recording back from the app using mobile data. Check when the clip starts, whether the box remains visible, and whether another household member can retrieve the same event with their own account.</p>
 
 <h2>Mistakes to avoid</h2>
 <ul>
@@ -210,13 +221,13 @@ export const article: BlogArticle = {
 <li><strong>Forgetting the chime:</strong> without an indoor chime, you only hear the doorbell on your phone.</li>
 </ul>
 
-<h2>Installation and privacy</h2>
-<p>A battery doorbell goes up with a bracket and two screws in about fifteen minutes. To connect to existing wiring, switch off the power at the consumer unit first, then check that the transformer voltage matches the range given by the manufacturer. If in doubt, or if a new transformer needs connecting to the 230 V mains, call a qualified electrician.</p>
-<p>On privacy, CNIL, France’s data protection authority, points out that households may only film their own property, not the street or a neighbouring property; other countries have their own rules. Point the camera at your doorstep, use privacy masks and let visitors know. Turn on two-factor authentication for your account and change any default password.</p>
+<h2 id="privacy">UK privacy checks before fitting a video doorbell</h2>
+<p>Frame the smallest area you need and check the actual recording, including audio. If images or sound extend beyond your property boundary, UK data protection rules can apply. The <a href="https://ico.org.uk/for-the-public/home-cctv-systems/">Information Commissioner’s Office guidance on domestic CCTV</a> covers the reasons for recording, limiting what you capture, making people aware of the camera, handling requests for footage and deleting old clips.</p>
+<p>For a shared landing, check the building rules before ordering. Ask whether you may attach a device to the frame. Review the view towards neighbouring doors and try privacy masking where available. If a conversation outside your entrance serves no purpose, check how to disable audio recording. Have a qualified installer assess any changes to fixed wiring.</p>
 <p>To round off your setup, see our comparison of <a href="/en/blog/interphone-video-connecte">smart video intercoms</a>, suited to gates and blocks of flats, and our pick of <a href="/en/blog/camera-interieure-sans-abonnement">indoor cameras with no subscription</a>.</p>
 
 <h2>Our verdict</h2>
-<p>The <strong>Eufy Video Doorbell E340</strong> is the most complete choice: a dual camera for parcels, built-in storage and battery or wired power, with no monthly fees. The <strong>TP-Link Tapo D235</strong> is the best value, with its 5-megapixel image, large battery and included chime. Apple households should look at the <strong>Aqara Video Doorbell G4</strong>, while the <strong>Reolink Video Doorbell WiFi</strong> suits homes with existing doorbell wiring and the <strong>Reolink Battery Doorbell</strong> anyone who wants head-to-toe framing on battery.</p>`,
+<p>For parcel clips with storage included, start with the E340. For a continuous timeline, price the wired D235 setup. For an indoor memory card and Apple Home integration, look at the G4. Compare the Reolink options if you already use a compatible recorder. <a href="#quick-answer-title">Return to the shortlisted doorbells</a> and check the model code and contents of the UK bundle before ordering.</p>`,
 
     de: `<p><strong>Die beste Video-Türklingel ohne Abo ist 2026 die Eufy Video Doorbell E340: Doppelkamera (Besucher und Pakete am Boden), 8 GB integrierter Speicher und Betrieb per Akku oder über die vorhandene Klingelleitung, ganz ohne monatliche Kosten. Wer weniger ausgeben möchte, bekommt mit der TP-Link Tapo D235 2K-Video mit 5 Megapixeln, Aufnahme auf microSD-Karte und einen mitgelieferten Gong.</strong></p>
 <p>Dieser Vergleich stützt sich auf Herstellerangaben, Testberichte der Fachpresse und Bewertungen verifizierter Käufer. Alle ausgewählten Klingeln speichern lokal: Ihre Videos bleiben bei Ihnen zu Hause, im internen Speicher, auf einer microSD-Karte oder auf einem Rekorder. Cloud-Tarife der Hersteller gibt es zwar, sie sind aber freiwillig.</p>
@@ -877,7 +888,7 @@ export const article: BlogArticle = {
     {
       question: {
         fr: "Que fait une sonnette Ring sans abonnement ?",
-        en: "What does a Ring doorbell do without a subscription?",
+        en: "Can I keep a traditional chime and record continuously on Tapo D235?",
         de: "Was kann eine Ring-Klingel ohne Abo?",
         es: "¿Qué hace un timbre Ring sin suscripción?",
         it: "Cosa fa un campanello Ring senza abbonamento?",
@@ -889,7 +900,7 @@ export const article: BlogArticle = {
       },
       answer: {
         fr: "Sans forfait, une sonnette Ring permet de voir le direct, de recevoir les alertes et de parler au visiteur, mais elle ne conserve aucune vidéo. Pour revoir un événement passé, il faut souscrire un abonnement Ring.",
-        en: "Without a plan, a Ring doorbell shows you live view, sends alerts and lets you talk to visitors, but it saves no video. To watch a past event again, you need a Ring subscription.",
+        en: "TP-Link specifies that the traditional chime requires Always-On mode to be disabled. For continuous recording, check the paired Tapo chime and wired requirements.",
         de: "Ohne Tarif bietet eine Ring-Klingel Livebild, Benachrichtigungen und Gegensprechen, speichert aber keine Videos. Um vergangene Ereignisse anzusehen, brauchen Sie ein Ring-Abo.",
         es: "Sin suscripción, un timbre Ring permite ver el directo, recibir alertas y hablar con el visitante, pero no guarda ningún vídeo. Para volver a ver algo que ya ha pasado, hay que contratar una suscripción de Ring.",
         it: "Senza abbonamento, un campanello Ring ti permette di vedere la diretta, ricevere gli avvisi e parlare con chi suona, ma non salva nessun video. Per rivedere un evento passato devi sottoscrivere un abbonamento Ring.",
@@ -915,7 +926,7 @@ export const article: BlogArticle = {
       },
       answer: {
         fr: "La batterie est idéale sans câblage existant : la pose prend un quart d'heure, mais il faut recharger. Si vous avez déjà une sonnette filaire, le raccordement garde la batterie chargée et active parfois la pré-capture. L'Eufy E340 et la Tapo D235 acceptent les deux modes.",
-        en: "Battery power is ideal if you have no existing wiring: fitting takes about fifteen minutes, but you will need to recharge it. If you already have a wired doorbell, connecting to that wiring keeps the battery charged and sometimes enables pre-roll. The Eufy E340 and Tapo D235 support both.",
+        en: "Choose battery power for event clips if charging is practical. For continuous recording on the D235 or G4, check compatible wired power before ordering.",
         de: "Ein Akku ist ideal, wenn keine Klingelleitung vorhanden ist: Die Montage dauert eine Viertelstunde, dafür müssen Sie regelmäßig nachladen. Haben Sie bereits eine kabelgebundene Klingel, hält der Anschluss den Akku geladen und ermöglicht teils die Voraufzeichnung. Eufy E340 und Tapo D235 unterstützen beide Varianten.",
         es: "La batería es ideal si no tienes cable de timbre: se instala en un cuarto de hora, pero hay que recargarla. Si ya tienes un timbre con cable, al conectarlo la batería se mantiene cargada y a veces se activa la pregrabación. El Eufy E340 y el Tapo D235 admiten las dos opciones.",
         it: "La batteria è l'ideale se non hai un impianto già predisposto: si monta in un quarto d'ora, ma va ricaricata. Se hai già un campanello cablato, collegandolo all'impianto la batteria resta sempre carica e a volte si attiva la preregistrazione. Eufy E340 e Tapo D235 funzionano in entrambi i modi.",
@@ -955,7 +966,7 @@ export const article: BlogArticle = {
     {
       question: {
         fr: "Ai-je le droit de filmer devant chez moi avec une sonnette vidéo ?",
-        en: "Is it legal to film outside my house with a video doorbell?",
+        en: "What if my UK video doorbell captures the pavement?",
         de: "Darf ich mit einer Video-Türklingel vor meinem Haus filmen?",
         es: "¿Puedo grabar delante de casa con un timbre con cámara?",
         it: "Posso filmare davanti a casa mia con un videocampanello?",
@@ -967,7 +978,7 @@ export const article: BlogArticle = {
       },
       answer: {
         fr: "Oui, mais uniquement votre propriété. La CNIL rappelle qu'un particulier ne doit filmer ni la voie publique ni la propriété voisine. Orientez la caméra vers votre seuil, utilisez les zones de confidentialité et informez vos visiteurs.",
-        en: "Yes, as long as you only film your own property. In France, the data protection authority CNIL points out that households must not film the street or a neighbour’s property; other countries have their own rules. Point the camera at your doorstep, use privacy zones and let visitors know.",
+        en: "UK data protection rules can apply to images or audio beyond your property. Limit the view, explain why you record, notify people and follow the ICO guidance on access and deletion.",
         de: "Ja, aber nur Ihr eigenes Grundstück. Gehweg und Nachbargrundstück dürfen nicht im Bild sein, sonst kann das Datenschutzrecht greifen, in der EU etwa die DSGVO. Richten Sie die Kamera auf Ihren Eingang, nutzen Sie Privatzonen und weisen Sie Besucher auf die Kamera hin.",
         es: "Sí, pero solo dentro de tu propiedad: un particular no debe grabar la vía pública ni la propiedad del vecino. Orienta la cámara hacia tu puerta, usa las zonas de privacidad e informa a tus visitas.",
         it: "Sì, ma solo la tua proprietà. Le autorità per la protezione dei dati personali (in Francia la CNIL) ricordano che un privato non deve riprendere né la strada pubblica né la proprietà dei vicini. Orienta la telecamera verso il tuo ingresso, usa le zone di privacy e informa i visitatori.",

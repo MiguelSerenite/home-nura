@@ -30,7 +30,7 @@ export const article: BlogArticle = {
     en: 'Best Robot Vacuum and Mop 2026: The Top 5 Compared',
     de: 'Saugroboter mit Wischfunktion 2026: Die 5 besten Modelle im Vergleich',
     es: 'Mejor robot aspirador y fregasuelos 2026: 5 modelos comparados',
-    it: 'Migliori robot aspirapolvere lavapavimenti 2026: i 5 modelli a confronto',
+    it: "Robot aspirapolvere lavapavimenti per tappeti e soglie",
     nl: 'Robotstofzuiger met dweilfunctie 2026: de 5 beste modellen vergeleken',
     pl: 'Robot sprzątający z mopem 2026: porównanie 5 najlepszych modeli',
     sv: 'Bästa robotdammsugare med mopp 2026: 5 modeller jämförda',
@@ -42,7 +42,7 @@ export const article: BlogArticle = {
     en: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra and Dreame L40 Ultra: our 2026 comparison of robot vacuum and mops, covering rotating pads versus roller mops, docking stations and navigation.',
     de: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra und Dreame L40 Ultra: Saugroboter mit Wischfunktion im Vergleich 2026, von Drehmopps bis Wischwalze, von der Station bis zur Navigation.',
     es: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra y Dreame L40 Ultra: nuestra comparativa 2026 de robots aspiradores y fregasuelos, con mopas giratorias o rodillo, bases y navegación.',
-    it: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra e Dreame L40 Ultra: i migliori robot aspirapolvere lavapavimenti del 2026 a confronto, tra panni rotanti e rulli, stazioni e navigazione.',
+    it: "Per i tappeti valuta Dreame X50 e L40. Per il gres confronta i rulli di Roborock ed Ecovacs.",
     nl: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra en Dreame L40 Ultra: we vergelijken de beste robotstofzuigers met dweilfunctie van 2026, van draaiende dweilpads tot dweilrollen, basisstations en navigatie.',
     pl: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra i Dreame L40 Ultra: nasze porównanie robotów sprzątających z mopem na 2026 rok – mopy obrotowe czy wałek, stacje i nawigacja.',
     sv: 'Dreame X50 Ultra Complete, Roborock Qrevo Curv 2 Flow, Ecovacs Deebot X8 Pro Omni, Narwal Freo Z Ultra och Dreame L40 Ultra: vår jämförelse 2026 av robotdammsugare med mopp – roterande moppar eller rullmopp, stationer och navigering.',
@@ -413,23 +413,35 @@ export const article: BlogArticle = {
 <p>Para la mayoría de los hogares, el <strong>Dreame X50 Ultra Complete</strong> es el robot aspirador y fregasuelos más completo de 2026: potente, ágil al salvar umbrales y muy autónomo. Si tu prioridad es fregar grandes superficies de suelo duro, el <strong>Roborock Qrevo Curv 2 Flow</strong>, con su rodillo que se limpia en continuo, encaja mejor, y el <strong>Ecovacs Deebot X8 Pro Omni</strong> es la alternativa directa. El <strong>Narwal Freo Z Ultra</strong> conviene a quien prioriza el fregado, y el <strong>Dreame L40 Ultra</strong> ofrece lo esencial de una base completa en una gama más accesible.</p>
 <p>Para entender todos los criterios de compra, incluidos los robots que solo aspiran, consulta nuestra <a href="/es/blog/guide-robot-aspirateur-2026">guía completa de robots aspiradores 2026</a>.</p>`,
 
-    it: `<p><strong>Nel 2026 il miglior robot aspirapolvere lavapavimenti per la maggior parte delle case è il Dreame X50 Ultra Complete</strong>: aspirazione molto potente, panno e spazzola laterale che si allungano verso i bordi, lavaggio dei panni con acqua calda e un telaio in grado di superare soglie alte. Se in casa hai soprattutto pavimenti duri e macchie appiccicose, l’alternativa più interessante è il Roborock Qrevo Curv 2 Flow con il suo rullo lavante, mentre il Dreame L40 Ultra resta la scelta più ragionevole per avere una dotazione completa in fascia media.</p>
-<p>Questo confronto si basa sulle schede tecniche dei produttori, sulle recensioni indipendenti pubblicate e sulle opinioni di acquirenti verificati. Prende in considerazione solo modelli in vendita in Europa nel 2026. I valori di aspirazione e di temperatura sono quelli dichiarati dai marchi: servono a confrontare i modelli tra loro, non a prevedere il risultato esatto a casa tua. Trovi tutta la selezione nella nostra pagina dedicata ai <a href="/it/entretien-maison/aspirateurs-robots">robot aspirapolvere</a>.</p>
+    it: `<h2 id="rullo-panni">Robot lavapavimenti con rullo o panni rotanti per tappeti e gres?</h2>
+<p>Immagina che il robot debba attraversare il tappeto del soggiorno per raggiungere la cucina. Se escludi il tappeto dalla mappa potresti bloccare anche l’unico accesso alla cucina. Per questa pianta conviene valutare un modello che possa lasciare i panni alla base, aspirare il tappeto e tornare a prendere i panni per il lavaggio. Se invece hai una cucina aperta sul soggiorno con un unico pavimento in gres, ha senso confrontare i rulli che si risciacquano durante il passaggio.</p>
+<table><caption>Dal pavimento duro al tappeto secondo i produttori</caption>
+<thead><tr><th scope="col">Modello e fonte</th><th scope="col">Soluzione</th><th scope="col">Controllo prima dell’acquisto</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://it.dreametech.com/products/l40-ultra">Dreame L40 Ultra</a></th><td>Può staccare i panni o sollevarli fino a 10,5 mm.</td><td>Il percorso di ritorno alla base rimane libero?</td></tr>
+<tr><th scope="row"><a href="https://it.roborock.com/pages/roborock-qrevo-curv-2-flow">Roborock Qrevo Curv 2 Flow</a></th><td>Il rullo si alza fino a 15 mm.</td><td>Il bordo del tappeto si arriccia sotto le ruote?</td></tr>
+<tr><th scope="row"><a href="https://www.ecovacs.com/it/shop/deebot-robotic-vacuum-cleaner/deebot-x8-pro-omni">Ecovacs Deebot X8 Pro Omni</a></th><td>Rullo OZMO alimentato con acqua pulita.</td><td>Quanto costa il ricambio per questa versione?</td></tr>
+</tbody></table>
+<p>I millimetri descrivono il movimento del dispositivo di lavaggio. Lo spessore di un tappeto da solo dice poco sul rischio di bagnarlo. Le ruote possono affondare nel pelo e una frangia può sollevarsi. Alla prima pulizia osserva il passaggio sul bordo e verifica che la superficie resti asciutta.</p>
+<p>Abbiamo confrontato i dati pubblicati dai produttori. Non abbiamo misurato in laboratorio la rimozione delle macchie o dei peli. Puoi consultare il <a href="/it/methodologie">metodo di confronto</a> e la selezione di <a href="/it/entretien-maison/aspirateurs-robots">robot aspirapolvere</a>.</p>
 
+<h2 id="soglie">Dreame X50 Ultra Complete o L40 Ultra per una casa con soglie?</h2>
+<p>Misura prima il dislivello più alto che separa la base dalle stanze da pulire. Appoggia un righello in verticale accanto al profilo, fotografa il bordo di lato e annota anche la profondità di ogni ripiano. Una guida con due gradini ravvicinati può sembrare un unico ostacolo vista dall’alto.</p>
+<p>Per il <a href="https://it.dreametech.com/products/dreame-x50-ultra-complete">Dreame X50 Ultra Complete</a> il produttore dichiara fino a <strong>4,2 cm su un singolo gradino verticale</strong>. I 6 cm complessivi si riferiscono a due gradini distanti più di 4 cm nelle prove di Dreame. Una soglia unica da 5 cm supera il limite dichiarato per quel caso. Se hai proprio quella soglia, considera due aree di pulizia separate prima di pagare di più per il sistema di sollevamento.</p>
+<p>In un appartamento in piano, il motivo per preferire la serie X potrebbe invece essere lo spazio sotto il divano. Misura il punto più basso lungo tutto il percorso, comprese le traverse interne. Se il passaggio è ampio e l’esigenza principale è lasciare i panni alla base, considera anche L40 Ultra. Verifica la sigla riportata nella pagina di vendita perché le varianti AE e Gen 2 hanno schede tecniche proprie.</p>
 <h2>Come scegliere un robot aspirapolvere lavapavimenti nel 2026</h2>
 <p>Ormai quasi tutti i modelli di fascia alta aspirano e lavano in un solo passaggio. Le vere differenze si giocano su cinque punti.</p>
 <ul>
 <li><strong>Il sistema di lavaggio.</strong> Le tecnologie sono due. I <strong>panni rotanti</strong> (due dischi che girano premendo sul pavimento) sono lo standard da anni e spesso si possono lasciare alla stazione quando il robot aspira i tappeti. I <strong>rulli lavanti</strong>, più recenti, vengono bagnati di continuo con acqua pulita mentre l’acqua sporca viene raschiata via: così il pavimento si lava con un rullo che resta più pulito per tutto il ciclo.</li>
 <li><strong>La stazione.</strong> Una stazione completa svuota il contenitore della polvere, riempie il serbatoio, lava il panno con acqua calda, lo asciuga ad aria calda e in alcuni casi dosa anche il detergente. L’acqua calda serve soprattutto a pulire il panno nella stazione, e così limita i cattivi odori.</li>
-<li><strong>La gestione dei tappeti.</strong> Controlla di quanto si solleva il panno e se si può lasciare alla stazione. Un sollevamento di 10-12 mm basta per i tappeti a pelo corto, non per quelli spessi.</li>
-<li><strong>Navigazione e riconoscimento degli ostacoli.</strong> Il LiDAR si occupa della mappatura; una telecamera o la luce strutturata 3D permettono di evitare cavi, calzini ed escrementi degli animali.</li>
+<li><strong>La gestione dei tappeti.</strong> Controlla di quanto si solleva il panno e se si può lasciare alla stazione. Per i tappeti delicati pianifica un percorso asciutto.</li>
+<li><strong>Navigazione e riconoscimento degli ostacoli.</strong> Il LiDAR si occupa della mappatura; una telecamera o la luce strutturata 3D possono aiutare a riconoscere ostacoli. Togli comunque cavi e piccoli oggetti da terra.</li>
 <li><strong>Altezza e superamento degli ostacoli.</strong> Un robot alto più di 10 cm non passa sotto molti mobili bassi. Alcuni modelli ritraggono la torretta LiDAR o sollevano il telaio per superare le soglie.</li>
 </ul>
 
-<h2>I 5 migliori robot aspirapolvere lavapavimenti del 2026</h2>
+<h2 id="cinque-robot">Cinque robot aspirapolvere lavapavimenti a confronto</h2>
 
-<h3>1. Dreame X50 Ultra Complete: la migliore scelta complessiva</h3>
-<p>Il Dreame X50 Ultra Complete dichiara <strong>20.000 Pa di aspirazione</strong>, una spazzola laterale e un panno rotante che si allungano verso i battiscopa e sotto i mobili, e una spazzola principale studiata per evitare che i capelli si attorciglino. Secondo Dreame, grazie al sistema <strong>ProLeap</strong> supera ostacoli fino a 6 cm, mentre la torretta LiDAR retrattile ne riduce l’altezza a 8,9 cm per passare sotto i mobili bassi.</p>
+<h3>1. Dreame X50 Ultra Complete: per soglie e mobili bassi</h3>
+<p>Il Dreame X50 Ultra Complete dichiara <strong>20.000 Pa di aspirazione</strong>, una spazzola laterale e un panno rotante che si allungano verso i battiscopa e sotto i mobili, e una spazzola principale studiata per evitare che i capelli si attorciglino. Secondo Dreame, grazie al sistema <strong>ProLeap</strong> può superare un gradino verticale fino a 4,2 cm nelle prove del produttore, mentre la torretta LiDAR retrattile ne riduce l’altezza a 8,9 cm per passare sotto i mobili bassi.</p>
 <p><strong>Punti di forza:</strong> stazione molto completa (svuotamento automatico, lavaggio dei panni a 80 °C, asciugatura ad aria calda), riconoscimento degli ostacoli con telecamera RGB e luce strutturata 3D, autonomia dichiarata fino a 220 minuti. Le recensioni indipendenti apprezzano soprattutto la pulizia lungo i bordi e la versatilità tra tappeti e pavimenti duri.</p>
 <p><strong>Limiti:</strong> è un modello premium, la stazione è ingombrante e l’app offre così tante impostazioni che serve un po’ di tempo per prenderci la mano.</p>
 <p><strong>Per chi:</strong> case con soglie, tappeti e pavimenti duri, e chi vuole un robot il più autonomo possibile.</p>
@@ -443,34 +455,39 @@ export const article: BlogArticle = {
 <h3>3. Ecovacs Deebot X8 Pro Omni: l’altro punto di riferimento con rullo</h3>
 <p>Anche l’Ecovacs Deebot X8 Pro Omni punta su un rullo, l’<strong>OZMO Roller</strong>, che ruota a 200 giri/min ed è bagnato con acqua pulita da 16 ugelli. Dichiara <strong>18.000 Pa</strong> di aspirazione e una spazzola anti-groviglio ZeroTangle 2.0.</p>
 <p><strong>Punti di forza:</strong> una stazione OMNI che regola la temperatura di lavaggio del rullo tra 40 e 75 °C in base alla stanza e a quanto è sporco il pavimento, asciugatura ad aria calda e dosaggio automatico del detergente. Secondo Ecovacs, la vaschetta di lavaggio può restare 150 giorni senza manutenzione.</p>
-<p><strong>Limiti:</strong> alcuni utenti trovano l’app ECOVACS HOME più macchinosa di quella Roborock, e i ricambi del rullo sono specifici del marchio.</p>
+<p><strong>Limiti:</strong> i ricambi del rullo sono specifici del marchio.</p>
 <p><strong>Per chi:</strong> chi cerca un rullo lavante con una stazione molto automatizzata, soprattutto per ampie superfici di pavimento duro.</p>
 
 <h3>4. Narwal Freo Z Ultra: lo specialista del lavaggio con panni</h3>
 <p>Narwal si è fatta conoscere per il lavaggio, e il Freo Z Ultra segue la stessa strada. I suoi due panni triangolari premono sul pavimento con una forza di 12 N e ruotano a 180 giri/min, mentre la tecnologia <strong>DirtSense</strong> analizza l’acqua sporca per capire se una zona ha bisogno di un secondo passaggio. L’aspirazione dichiarata è di <strong>12.000 Pa</strong>.</p>
 <p><strong>Punti di forza:</strong> doppia telecamera grandangolare e doppio chip per riconoscere circa 120 tipi di ostacoli, lavaggio dei panni fino a 75 °C seguito da asciugatura a 40 °C, sollevamento del panno di 12 mm sui tappeti.</p>
-<p><strong>Limiti:</strong> l’aspirazione è inferiore a quella dei modelli descritti sopra, e questo si sente sui tappeti spessi o pieni di peli di animali.</p>
+<p><strong>Limiti:</strong> i valori di aspirazione dichiarati non permettono di prevedere quanti peli raccoglierà sul tuo tappeto.</p>
 <p><strong>Per chi:</strong> case con pavimenti soprattutto duri, dove il lavaggio conta più dell’aspirazione dei tappeti.</p>
 
-<h3>5. Dreame L40 Ultra: il miglior rapporto qualità-prezzo</h3>
+<h3>5. Dreame L40 Ultra: per separare aspirazione e lavaggio</h3>
 <p>Il Dreame L40 Ultra porta gran parte della dotazione dei modelli premium in una fascia più accessibile. Dichiara <strong>11.000 Pa</strong>, un panno estensibile MopExtend RoboSwing, una spazzola laterale estensibile e la possibilità di lasciare i panni alla stazione per aspirare i tappeti.</p>
 <p><strong>Punti di forza:</strong> stazione completa (svuotamento, riempimento, lavaggio dei panni a 65 °C, asciugatura ad aria calda), navigazione LiDAR con telecamera RGB e luce strutturata 3D, autonomia dichiarata fino a 194 minuti. Le recensioni indipendenti segnalano un’app intuitiva e un buon riconoscimento degli ostacoli.</p>
 <p><strong>Limiti:</strong> il panno si solleva di soli 10,5 mm, un ciclo completo richiede tempo e la stazione occupa spazio.</p>
 <p><strong>Per chi:</strong> un appartamento o una casa di medie dimensioni, per avere una stazione completa senza puntare al top di gamma.</p>
 
-<h2>Tabella comparativa dei robot aspirapolvere lavapavimenti 2026</h2>
+<h2 id="confronto">Tabella comparativa dei robot aspirapolvere lavapavimenti 2026</h2>
 <table>
 <thead>
 <tr><th>Modello</th><th>Aspirazione dichiarata</th><th>Sistema di lavaggio</th><th>Lavaggio in stazione</th><th>Caratteristica distintiva</th><th>Ideale per</th></tr>
 </thead>
 <tbody>
-<tr><td>Dreame X50 Ultra Complete</td><td>20.000 Pa</td><td>Panni rotanti, estensibili</td><td>Acqua calda a 80 °C + asciugatura</td><td>Supera ostacoli fino a 6 cm, LiDAR retrattile</td><td>Case con superfici miste</td></tr>
+<tr><td>Dreame X50 Ultra Complete</td><td>20.000 Pa</td><td>Panni rotanti, estensibili</td><td>Acqua calda a 80 °C + asciugatura</td><td>Gradino singolo fino a 4,2 cm, LiDAR retrattile</td><td>Case con superfici miste</td></tr>
 <tr><td>Roborock Qrevo Curv 2 Flow</td><td>20.000 Pa</td><td>Rullo SpiraFlow da 270 mm</td><td>Acqua calda fino a 75 °C + asciugatura</td><td>Rullo pulito di continuo, Matter</td><td>Grandi pavimenti duri, cucina</td></tr>
 <tr><td>Ecovacs Deebot X8 Pro Omni</td><td>18.000 Pa</td><td>Rullo OZMO Roller</td><td>Da 40 a 75 °C in base allo sporco + asciugatura</td><td>Dosaggio automatico del detergente</td><td>Ampi pavimenti duri</td></tr>
 <tr><td>Narwal Freo Z Ultra</td><td>12.000 Pa</td><td>Panni triangolari, 12 N</td><td>Fino a 75 °C + asciugatura a 40 °C</td><td>DirtSense, doppia telecamera</td><td>Chi punta sul lavaggio</td></tr>
 <tr><td>Dreame L40 Ultra</td><td>11.000 Pa</td><td>Panni rotanti, MopExtend</td><td>Acqua calda a 65 °C + asciugatura</td><td>Dotazione completa in fascia media</td><td>Miglior rapporto qualità-prezzo</td></tr>
 </tbody>
 </table>
+
+<h2 id="costo-ricambi">Quanto costa il robot in due anni?</h2>
+<p>Apri due offerte e annota il contenuto delle scatole prima del prezzo. Per ogni robot cerca il costo di un set di sacchetti, del filtro e della parte che lava il pavimento. Dividi il prezzo della confezione per il numero di pezzi soltanto se li userai tutti. Se il rullo è venduto in coppia e te ne serve uno, il prezzo da pagare oggi rimane quello della coppia.</p>
+<p>Ecco un esempio ipotetico in euro. Immagina due offerte per lo stesso modello con accessori diversi. La prima costa 650 euro e richiede altri 95 euro di ricambi nel tuo scenario di utilizzo. La seconda costa 710 euro e comprende quasi tutti i ricambi previsti, quindi aggiungi solo 20 euro. Il costo in due anni è rispettivamente di 745 e 730 euro. La confezione più cara all’inizio fa risparmiare 15 euro. Se invece usi il robot soltanto nel fine settimana e non consumi i ricambi, il risultato può cambiare.</p>
+<p>Questi importi servono a mostrare il calcolo. Sostituiscili con i prezzi del venditore e con gli intervalli indicati nel manuale. Aggiungi le eventuali spese di consegna. Per un confronto tra marchi controlla anche quanto tempo richiede la pulizia del vassoio e se puoi raggiungere il serbatoio superiore senza spostare la base. Prima di ordinare, <a href="#quick-answer-title">ricontrolla i tre modelli consigliati</a> e la versione esatta selezionata dal negozio.</p>
 
 <h2>Errori da evitare</h2>
 <ul>
@@ -490,7 +507,7 @@ export const article: BlogArticle = {
 </ul>
 
 <h2>Il nostro verdetto</h2>
-<p>Per la maggior parte delle case, il <strong>Dreame X50 Ultra Complete</strong> è il robot aspirapolvere lavapavimenti più completo del 2026: potente, agile sulle soglie e molto autonomo. Se la tua priorità è lavare grandi superfici di pavimento duro, il <strong>Roborock Qrevo Curv 2 Flow</strong>, con il suo rullo pulito di continuo, è più adatto, e l’<strong>Ecovacs Deebot X8 Pro Omni</strong> è la sua alternativa diretta. Il <strong>Narwal Freo Z Ultra</strong> fa per chi mette il lavaggio al primo posto, mentre il <strong>Dreame L40 Ultra</strong> offre l’essenziale di una stazione completa in una fascia più accessibile.</p>
+<p>Per le soglie entro i limiti indicati considera il <strong>Dreame X50 Ultra Complete</strong>. Se la tua priorità è lavare grandi superfici di pavimento duro, il <strong>Roborock Qrevo Curv 2 Flow</strong>, con il suo rullo pulito di continuo, è più adatto, e l’<strong>Ecovacs Deebot X8 Pro Omni</strong> è la sua alternativa diretta. Il <strong>Narwal Freo Z Ultra</strong> fa per chi mette il lavaggio al primo posto, mentre il <strong>Dreame L40 Ultra</strong> offre l’essenziale di una stazione completa in una fascia più accessibile.</p>
 <p>Per conoscere tutti i criteri di scelta, compresi i robot che non lavano, leggi la nostra <a href="/it/blog/guide-robot-aspirateur-2026">guida completa ai robot aspirapolvere 2026</a>.</p>`,
 
     nl: `<p><strong>De beste robotstofzuiger met dweilfunctie in 2026 voor de meeste huishoudens is de Dreame X50 Ultra Complete</strong>: zeer sterke zuigkracht, een dweil en zijborstel die uitschuiven tot in de randen, dweilreiniging met heet water en een onderstel dat hoge drempels neemt. Heb je vooral harde vloeren en plakkerige vlekken, dan is de Roborock Qrevo Curv 2 Flow met zijn dweilrol het interessantste alternatief. Zoek je een volledig uitgerust model in het middensegment, dan blijft de Dreame L40 Ultra de verstandigste keuze.</p>
@@ -922,7 +939,7 @@ export const article: BlogArticle = {
         en: 'Can a robot vacuum and mop replace mopping by hand?',
         de: 'Kann ein Saugroboter mit Wischfunktion das Wischen von Hand ersetzen?',
         es: '¿Puede un robot aspirador y fregasuelos sustituir a la fregona?',
-        it: 'Un robot aspirapolvere lavapavimenti può sostituire il mocio?',
+        it: 'Dreame X50 Ultra Complete può superare una soglia di 5 cm?',
         nl: 'Kan een robotstofzuiger met dweilfunctie handmatig dweilen vervangen?',
         pl: 'Czy robot sprzątający z mopem zastąpi ręczne mycie podłóg?',
         sv: 'Kan en robotdammsugare med mopp ersätta moppning för hand?',
@@ -934,7 +951,7 @@ export const article: BlogArticle = {
         en: 'For day-to-day cleaning, yes, in most homes. Owner feedback shows that mopping by hand now and then is still worthwhile for dried-on stains, hard-to-reach corners and a deep clean.',
         de: 'Für die regelmäßige Reinigung ja, in den meisten Wohnungen. Käufererfahrungen zeigen aber, dass gelegentliches Wischen von Hand für eingetrocknete Flecken, schwer erreichbare Ecken und die Grundreinigung weiterhin sinnvoll ist.',
         es: 'Para la limpieza habitual, sí, en la mayoría de las casas. Según las opiniones de los usuarios, sigue siendo útil pasar la fregona de vez en cuando para las manchas incrustadas, los rincones a los que no llega y las limpiezas a fondo.',
-        it: 'Per la pulizia di tutti i giorni sì, nella maggior parte delle case. Le opinioni degli utenti indicano però che ogni tanto una passata a mano resta utile per le macchie incrostate, gli angoli irraggiungibili e la pulizia a fondo.',
+        it: 'Su un gradino verticale singolo Dreame indica un massimo di 4,2 cm. I 6 cm complessivi valgono per due gradini distanti più di 4 cm nelle prove del produttore.',
         nl: 'Ja, in de meeste woningen voor het gewone onderhoud. Uit ervaringen van gebruikers blijkt wel dat af en toe met de hand dweilen nuttig blijft voor ingedroogde vlekken, moeilijk bereikbare hoeken en een grondige schoonmaakbeurt.',
         pl: 'Przy regularnym sprzątaniu – w większości domów tak. Z opinii użytkowników wynika jednak, że od czasu do czasu warto umyć podłogę ręcznie: przy zaschniętych plamach, w trudno dostępnych zakamarkach i przy gruntownym sprzątaniu.',
         sv: 'För den löpande städningen, ja, i de flesta hem. Användarnas erfarenheter visar att det ändå är bra att moppa för hand då och då, för intorkade fläckar, svåråtkomliga hörn och en grundligare rengöring.',
@@ -1012,7 +1029,7 @@ export const article: BlogArticle = {
         en: 'Yes on sealed wood floors and laminate, on the lowest water setting. On oiled or waxed wood, follow the flooring manufacturer’s advice and mop sparingly, or turn mopping off in those rooms.',
         de: 'Ja, bei versiegeltem Parkett oder Laminat, wenn Sie die geringste Wassermenge einstellen. Bei geöltem oder gewachstem Holz halten Sie sich an die Empfehlungen des Bodenherstellers: Wischen Sie sparsam oder schalten Sie das Wischen in diesen Räumen ganz ab.',
         es: 'Sí, si es parquet barnizado o suelo laminado, con el caudal de agua al mínimo. En madera aceitada o encerada, sigue las recomendaciones del fabricante del suelo y friega lo justo, o desactiva el fregado en esas habitaciones.',
-        it: 'Sì, se il parquet è verniciato o laminato, impostando il flusso d’acqua al minimo. Su un parquet oliato o cerato segui le indicazioni del produttore del pavimento e limita il lavaggio, o disattivalo nelle stanze interessate.',
+        it: 'Segui le indicazioni di chi ha prodotto il pavimento. Se la finitura non consente il lavaggio umido, imposta la sola aspirazione e controlla che il robot non trascini i panni bagnati sul legno.',
         nl: 'Ja, bij gelakt parket of laminaat, op de laagste waterstand. Bij geolied of gewaxt hout volg je het advies van de vloerfabrikant: dweil minder vaak of zet het dweilen in die ruimtes uit.',
         pl: 'Tak, jeśli parkiet jest lakierowany albo masz panele laminowane – ustaw wtedy najmniejszy przepływ wody. W przypadku parkietu olejowanego lub woskowanego stosuj się do zaleceń producenta podłogi i ogranicz mopowanie albo całkiem je wyłącz w tych pomieszczeniach.',
         sv: 'Ja, på lackad parkett och laminat, med lägsta vattenflöde. På oljade eller vaxade trägolv följer du golvtillverkarens råd och begränsar moppningen, eller stänger av den helt i de rummen.',
