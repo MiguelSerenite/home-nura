@@ -96,7 +96,11 @@ test('Italian Ninja–Philips has an above-the-fold offer, revision date, conten
   expect(button!.y + button!.height).toBeLessThan(723)
   const toc = page.getByRole('navigation', { name: 'Indice del confronto' })
   const anchors = await toc.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
-  expect(anchors).toHaveLength(6)
+  expect(anchors).toEqual([
+    '#differenze-tra-modelli', '#scegliere-per-uso', '#codici-philips',
+    '#costo-totale', '#scheda-di-scelta', '#esempi-di-uso',
+    '#spazio-di-lavoro', '#esempio-di-costo', '#fonti-e-metodo',
+  ])
   for (const selector of anchors) await expect(page.locator(selector)).toHaveCount(1)
   const reviewed = reviews['/it/blog/ninja-vs-philips-quel-choisir']
   await expect(page.locator('header time[datetime="' + reviewed + '"]')).toBeInViewport()

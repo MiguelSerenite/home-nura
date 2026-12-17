@@ -294,6 +294,9 @@ export const NINJA_PHILIPS_IT_SECTIONS = [
   ['codici-philips', 'Codici Philips'],
   ['costo-totale', 'Consumi e costo totale'],
   ['scheda-di-scelta', 'Scheda di scelta'],
+  ['esempi-di-uso', 'Quattro esempi'],
+  ['spazio-di-lavoro', 'Spazio sul piano di lavoro'],
+  ['esempio-di-costo', 'Esempio di costo'],
   ['fonti-e-metodo', 'Fonti e metodo'],
 ] as const
 
