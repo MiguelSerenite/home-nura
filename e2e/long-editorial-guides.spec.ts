@@ -42,6 +42,10 @@ for (const [path, navigationName, tag] of guides) {
       const href = await (marketDuel ? page.locator('main') : answerBox).locator('a[href*="amazon."]:visible').first().getAttribute('href')
       expect(new URL(href!).searchParams.get('tag')).toBe(tag)
     }
+    if (marketDuel) {
+      await expect(page.locator('main a[href="https://www.vorwerk.com/de/de/s/shop/thermomix-tm7"]').first()).toBeVisible()
+      await expect(page.locator('main a[href*="amazon."][aria-label*="Thermomix TM7"]')).toHaveCount(0)
+    }
     if (britishDuel || marketDuel) {
       await expect(page.locator('main a[href*="awinmid=8059"], main a[href*="awinmid=13936"], main a[href*="awinmid=14937"]')).toHaveCount(0)
     }
