@@ -17,8 +17,8 @@ export const PRIORITY_VERDICTS: Partial<Record<Lang, readonly string[]>> = {
   fr: ['comparatif-robot-aspirateur-laveur', 'robot-cuiseur-connecte-comparatif', 'ninja-vs-philips-quel-choisir', 'robot-lave-vitre-comparatif', 'balance-cuisine-connectee-comparatif', 'station-meteo-connectee-comparatif', 'eclairage-connecte-comparatif', 'box-domotique-hub-comparatif', 'interrupteur-connecte-comparatif', 'capteur-sol-humidite-jardin', 'histoire-evolution-airfryer'],
   de: ['station-meteo-connectee-comparatif', 'histoire-evolution-airfryer'],
   es: ['histoire-evolution-airfryer', 'mejor-aire-acondicionado-bajo-consumo'],
-  nl: ['histoire-evolution-airfryer', 'robot-cuiseur-connecte-comparatif'],
-  sv: ['histoire-evolution-airfryer'],
+  nl: ['ninja-vs-philips-quel-choisir', 'histoire-evolution-airfryer', 'robot-cuiseur-connecte-comparatif'],
+  sv: ['ninja-vs-philips-quel-choisir', 'histoire-evolution-airfryer'],
   us: ['robot-lave-vitre-comparatif', 'comparatif-robot-aspirateur-laveur', 'robot-cuiseur-connecte-comparatif', 'rideau-motorise-connecte-guide'],
   ca: ['waermepumpentrockner-vergleich', 'comparatif-camera-surveillance-exterieure'],
 }

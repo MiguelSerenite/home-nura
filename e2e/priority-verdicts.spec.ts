@@ -109,8 +109,8 @@ test('Italian Ninja–Philips has an above-the-fold offer, revision date, conten
   const products = schemas.find((schema) => schema['@type'] === 'ItemList').itemListElement.map((entry: { item: unknown }) => entry.item)
   expect(products).toMatchObject([
     { '@type': 'Product', name: expect.stringContaining('AF500EU'), brand: { name: 'Ninja' } },
-    { '@type': 'Product', name: expect.stringContaining('HD9270/90'), brand: { name: 'Philips' } },
-    { '@type': 'Product', name: expect.stringContaining('HD9880/90'), brand: { name: 'Philips' } },
+    { '@type': 'Product', name: expect.stringContaining('NA330/00'), brand: { name: 'Philips' } },
+    { '@type': 'Product', name: expect.stringContaining('HD9876/90'), brand: { name: 'Philips' } },
   ])
   expect(products.some((item: Record<string, unknown>) => item.offers || item.review || item.aggregateRating || item.image)).toBe(false)
 })
