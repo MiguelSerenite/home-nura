@@ -70,7 +70,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
     ['121694', 'BRITA', 'brita'],
     ['79332', 'Coway', 'coway'],
     ['117193', 'DREO', 'dreo'],
-    ['131906', 'Dimplex', 'dimplex'],
     ['20612', 'Emma', 'hors-catalogue'],
     ['63126', 'LG', 'lg'],
     ['45487', 'Meaco', 'meaco'],

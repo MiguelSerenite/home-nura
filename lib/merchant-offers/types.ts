@@ -113,7 +113,10 @@ export function awinProgrammeForStore(store: string, lang?: string): string | un
   if (store === XIAOMI_STORE) return [
     DECEMBER_PROGRAMMES.xiaomiNl, DECEMBER_PROGRAMMES.xiaomiDe, DECEMBER_PROGRAMMES.xiaomiIt, DECEMBER_PROGRAMMES.xiaomiEs,
   ].find((p) => p.locale === lang)?.advertiserId
-  if (store === SHELLY_UK_PROGRAMME.store && lang === 'de') return DECEMBER_PROGRAMMES.shellyDe.advertiserId
+  if (store === SHELLY_UK_PROGRAMME.store) {
+    if (lang === 'de') return DECEMBER_PROGRAMMES.shellyDe.advertiserId
+    return lang === 'en' || !lang ? SHELLY_UK_PROGRAMME.advertiserId : undefined
+  }
   if (store === ARLO_UK_PROGRAMME.store) {
     if (lang === 'fr') return ARLO_FR_PROGRAMME.advertiserId
     return lang === 'en' || !lang ? ARLO_UK_PROGRAMME.advertiserId : undefined

@@ -22,7 +22,6 @@ function applications(
 export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...applications('FR', [
     ['18009', 'Dyson'],
-    ['18417', 'Samsung'],
     ['19556', 'KitchenAid'],
     ['22920', 'Kenwood'],
     ['23005', 'SharkNinja'],
@@ -58,7 +57,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['82985', 'Tefal'],
     ['99139', 'Aqara'],
     ['107077', 'Meross'],
-    ['122208', 'Blueair'],
   ]),
   ...applications('IT', [
     ['9450', 'Moulinex'],
@@ -73,7 +71,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['130337', 'Miele'],
   ]),
   ...applications('ES', [
-    ['20982', 'PcComponentes'],
     ['51549', 'KitchenAid'],
     ['128235', 'Miele'],
   ]),
@@ -97,6 +94,11 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...Object.entries(AWIN_APPLICATIONS_DEC_08).flatMap(([market, rows]) =>
     applications(market as keyof typeof AWIN_APPLICATIONS_DEC_08, rows.filter(([id]) => id !== '131578' && id !== '114674' && id !== '28835' && id !== '18530' && !['123172', '26009', '122798', '11731', '11657', '74734', '19790', '127655', '32623', '9294', '9322', '19336', '6901', '21707', '122802', '20612', '6878'].includes(id)).map(([id, name]) => [id, name])),
   ),
+  // Awin publisher report, 18 December at 20:20.
+  ...applications('FR', [['18417', 'Samsung FR']], 'refused'),
+  ...applications('GB', [['122208', 'Blueair UK']], 'refused'),
+  ...applications('ES', [['20982', 'PcComponentes ES']], 'refused'),
+  ...applications('DE', [['131906', 'Dimplex DE']], 'refused'),
   // Awin publisher report, 18 December at 10:45.
   ...applications('NL', [['104943', 'LG Electronics NL']], 'refused'),
   // Awin publisher report, 17 December at 18:40.
