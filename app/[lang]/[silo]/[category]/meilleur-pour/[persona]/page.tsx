@@ -54,6 +54,9 @@ import {
 } from '@/lib/seo'
 import { SectionHero, SiteFooter } from '@/components/ui'
 import FaqSection from '@/components/FaqSection'
+import RegionalFirstOffer from '@/components/RegionalFirstOffer'
+import { getCategoryGuides } from '@/lib/catalog/category-guides'
+import { northAmericanOfferMarket } from '@/lib/request-country'
 import {
   getCategory,
   getIndexableCategories,
@@ -276,6 +279,9 @@ export default async function BestForPage({
     .slice(0, 6)
 
   const categoryHref = `/${safeLang}/${silo}/${cat.slug}`
+  const localMarket = safeLang === 'en' && cat.slug === 'sonnettes-video' && p.slug === 'personne-agee'
+    ? await northAmericanOfferMarket(safeLang) : undefined
+  const localPick = localMarket ? getCategoryGuides(cat.slug, localMarket).picks.find(({ url }) => url) : undefined
 
   const breadcrumbSchema = buildBreadcrumbListSchema(safeLang, [
     { name: ui.home, path: '' },
@@ -380,7 +386,13 @@ export default async function BestForPage({
           title={hero.title}
           subtitle={hero.subtitle}
           intro={hero.intro}
-        />
+          padding={localPick ? 'sm' : undefined}
+        >
+          {localPick && localMarket && (
+            <RegionalFirstOffer pick={localPick} market={localMarket} surface="market_page"
+              advice="For an older family member, check that the indoor chime is audible and that a trusted person can help with setup." />
+          )}
+        </SectionHero>
 
         {/* Criteria list — axis-specific */}
         <section className="max-w-3xl mx-auto px-6 pb-12">

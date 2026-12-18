@@ -30,3 +30,23 @@ test('links the verified German and Dutch models and omits the refused advertise
   await page.goto('/fr' + comparison)
   await expect(page.locator('a[href*="awinmid=128037"], a[href*="awinmid=30761"]')).toHaveCount(0)
 })
+
+test('loads Beatbot when the French country becomes available after hydration', async ({ context, page, baseURL }) => {
+  const product = '/products/aquasense-2-pro'
+  const fresh = new Date().toISOString()
+  await context.addCookies([{ name: 'hn_country', value: 'ES', url: baseURL! }])
+  await page.route('**/api/merchant-offers/brand/123172', async (route) => {
+    await route.fulfill({ json: { [product]: { name: 'Beatbot AquaSense 2 Pro', price: 'EUR1899.00', stock: 'in', checkedAt: fresh } } })
+  })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/fr/outdoor-connecte/robots-piscine', { waitUntil: 'networkidle' })
+  const beatbot = page.locator('a[href*="awinmid=123172"]')
+  await expect(page.locator('html')).toHaveAttribute('data-hn-country', 'ES')
+  await expect(beatbot).toHaveCount(0)
+  await page.evaluate(() => { document.documentElement.dataset.hnCountry = 'FR' })
+  await expect(beatbot.first()).toBeVisible()
+  await expect(beatbot.first().locator('..')).toHaveAttribute('data-merchant-primary', 'true')
+  await expect(beatbot.first().locator('..')).toHaveAttribute('data-merchant-feed-checked-at', fresh)
+  await page.evaluate(() => { document.documentElement.dataset.hnCountry = 'ES' })
+  await expect(beatbot).toHaveCount(0)
+})

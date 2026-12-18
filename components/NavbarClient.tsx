@@ -8,7 +8,7 @@ import SearchBar from './SearchBar'
 import CountrySelector from './CountrySelector'
 import { Shield, Sparkles, Trees, Wind, Zap } from 'lucide-react'
 import { isLocaleHome, resolveLang } from '@/lib/i18n'
-import { CHRISTMAS_NAV_START, JANUARY_GUIDE_START, JANUARY_NAV_END, seasonalNavPhase } from '@/lib/gift-guides/seasonal-dates'
+import { seasonalNavPhase, subscribeToSeason } from '@/lib/gift-guides/seasonal-dates'
 
 /* ── i18n labels ─────────────────────────────────────────── */
 const t: Record<string, Record<string, string>> = {
@@ -45,29 +45,6 @@ const silos = [
 
 type SeasonalLink = { href: string; label: string }
 
-function subscribeToSeason(onChange: () => void) {
-  let timer: number | undefined
-  const refresh = () => {
-    onChange()
-    armTimer()
-  }
-  function armTimer() {
-    const currentTime = Date.now()
-    const boundary = [CHRISTMAS_NAV_START, JANUARY_GUIDE_START, JANUARY_NAV_END].find((date) => date > currentTime)
-    if (boundary !== undefined) timer = window.setTimeout(refresh, Math.min(boundary - currentTime, 2147483647))
-  }
-  armTimer()
-  window.addEventListener('focus', onChange)
-  return () => {
-    window.clearTimeout(timer)
-    window.removeEventListener('focus', onChange)
-  }
-}
-
-function currentSeason() {
-  return seasonalNavPhase()
-}
-
 interface NavbarProps {
   currentLang: string
   /** Market pages: their main category hub, where the country selector sends the other versions. */
@@ -81,7 +58,7 @@ interface NavbarProps {
 
 export default function Navbar({ currentLang, marketHub, seasonal }: NavbarProps) {
   const lang = currentLang
-  const phase = useSyncExternalStore(subscribeToSeason, currentSeason, () => seasonal.initialPhase)
+  const phase = useSyncExternalStore(subscribeToSeason, seasonalNavPhase, () => seasonal.initialPhase)
   const seasonalLink = phase ? seasonal[phase] : undefined
   // The language switcher keeps the reader on the same page.
   const pathname = usePathname()

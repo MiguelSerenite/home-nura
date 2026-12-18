@@ -124,6 +124,7 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, in
     let expiry: ReturnType<typeof setTimeout> | undefined
     const initialProduct = initialStock?.product
     let prices: PriceMap = initialProduct ? { [path]: initialProduct } : {}
+    let requested = false
     const refresh = () => {
       if (!active) return
       const now = Date.now()
@@ -134,6 +135,15 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, in
         .filter((date): date is string => freshMerchantDate(date, now))
         .map((date) => Date.parse(date) + MERCHANT_OFFER_MAX_AGE)
       if (expiries.length) expiry = setTimeout(refresh, Math.min(...expiries) - now)
+      // The country attribute can arrive after hydration, including on client navigation.
+      if (advertiser && !requested && (!onlyCountry || country === onlyCountry)) {
+        requested = true
+        void brandPrices(advertiser).then((result) => {
+          if (!active) return
+          prices = result[path] || !initialProduct ? result : { ...result, [path]: initialProduct }
+          refresh()
+        })
+      }
     }
     const resume = () => {
       if (document.visibilityState === 'visible') refresh()
@@ -142,14 +152,11 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, in
     window.addEventListener('pageshow', resume)
     window.addEventListener('focus', resume)
     document.addEventListener('visibilitychange', resume)
-    if (advertiser && (!onlyCountry || document.documentElement.dataset.hnCountry === onlyCountry)) {
-      void brandPrices(advertiser).then((result) => {
-        clearTimeout(initial)
-        prices = result[path] || !initialProduct ? result : { ...result, [path]: initialProduct }
-        refresh()
-      })
-    }
+    const countryObserver = onlyCountry || coolblue?.some((candidate) => candidate.onlyCountry || candidate.exceptCountries)
+      ? new MutationObserver(refresh) : undefined
+    countryObserver?.observe(document.documentElement, { attributes: true, attributeFilter: ['data-hn-country'] })
     return () => {
+      countryObserver?.disconnect()
       active = false
       clearTimeout(initial)
       clearTimeout(expiry)

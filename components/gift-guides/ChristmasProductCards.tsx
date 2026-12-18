@@ -2,7 +2,7 @@ import { Suspense, type ComponentProps } from 'react'
 import AffiliateLink from '@/components/AffiliateLink'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import BrandOfferLink from '@/components/BrandOfferLink'
-import { AMAZON_PRICE_COPY, amazonPriceAsin, type AmazonPrice, type CreatorsMarket } from '@/lib/amazon-creators/price'
+import { AMAZON_PRICE_COPY, amazonPriceAsin, freshAmazonPrices, type AmazonPrice, type CreatorsMarket } from '@/lib/amazon-creators/price'
 import type { CategoryPick } from '@/lib/catalog/category-guides'
 import { christmasRecipientPrice } from '@/lib/gift-guides/christmas-offers'
 import type { Lang } from '@/lib/i18n'
@@ -33,7 +33,7 @@ function AmazonPriceButton({ button, market, prices, lookupExact, amazonOnly, co
   coolblue?: readonly CoolblueOffer[]
 }) {
   const { price, status } = christmasRecipientPrice(
-    { model: button.productName, url: button.href }, market, prices, lookupExact,
+    { model: button.productName, url: button.href }, market, freshAmazonPrices(prices), lookupExact,
   )
   const href = price?.href ?? button.href
   const asin = amazonPriceAsin(href, market) ?? button.asin

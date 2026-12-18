@@ -25,6 +25,16 @@ test('winter selections follow the publication date and use the exact market lin
       continue
     }
     expect(html).toContain('data-gift-products')
+    expect(html).toContain('data-amazon-disclosure')
+    expect(html).toContain('data-gift-category-link')
+    expect(html).not.toContain('href="/' + lang + '/black-friday"')
+    const datedPrices = [...html.matchAll(/data-amazon-verified-price[^>]*>[\s\S]*?<time datetime="([^"]+)"/gi)]
+    expect(datedPrices.length).toBe((html.match(/data-amazon-verified-price="[^"]*"/g) ?? []).length)
+    for (const [, timestamp] of datedPrices) {
+      const age = Date.now() - Date.parse(timestamp)
+      expect(age, path).toBeGreaterThanOrEqual(0)
+      expect(age, path).toBeLessThan(24 * 3600_000)
+    }
     const amazon = [...html.matchAll(/href="(https:\/\/www\.amazon\.[^"]+tag=[^"]+)"/g)]
       .map(([, link]) => new URL(link.replaceAll('&amp;', '&')))
     expect(amazon.length, path).toBeGreaterThan(0)
@@ -36,5 +46,16 @@ test('winter selections follow the publication date and use the exact market lin
     for (const schema of html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/g)) {
       expect(schema[1]).not.toMatch(/"(?:price|priceCurrency|offers)"\s*:/i)
     }
+  }
+})
+
+test('the home seasonal banner switches to the winter guide in each locale', async ({ page }) => {
+  test.setTimeout(90_000)
+  for (const { lang, path } of routes) {
+    await page.clock.setFixedTime(new Date('2026-12-25T23:01:00Z'))
+    await page.goto('/' + lang)
+    const banner = page.locator('[data-home-seasonal-banner]')
+    await expect(banner.locator('a[href="' + path + '"]')).toBeVisible()
+    await expect(banner.locator('a[href="/' + lang + '/christmas-gifts"]')).toHaveCount(0)
   }
 })

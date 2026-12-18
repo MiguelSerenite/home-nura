@@ -83,7 +83,6 @@ export const AWIN_APPLICATIONS_DEC_08 = {
   NL: [
     ['79334', 'Coway', 'coway'],
     ['22921', 'Kenwood', 'kenwood'],
-    ['104943', 'LG', 'lg'],
     ['131578', 'Narwal EU', 'narwal'],
     ['21527', 'Nespresso', 'nespresso'],
     ['127655', 'WMF', 'wmf'],

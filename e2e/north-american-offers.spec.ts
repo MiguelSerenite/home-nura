@@ -155,3 +155,31 @@ test('UK guide links are retained after a North American request', async ({ requ
     expect(links.every((link) => link.hostname === 'www.amazon.co.uk' && link.searchParams.get('tag') === 'homenurauk-21'), path).toBe(true)
   }
 })
+
+test('the ten most visited English pages by US readers show a local buying option in the first mobile screen', async ({ page }) => {
+  test.setTimeout(90_000)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.setExtraHTTPHeaders({ DNT: '1', 'x-vercel-ip-country': 'US' })
+  const paths = [
+  "/en/blog/ninja-vs-philips-quel-choisir",
+  "/en/blog/nettoyeur-vapeur-connecte",
+  "/en/blog/robot-cuiseur-connecte-comparatif",
+  "/en/blog/waermepumpentrockner-vergleich",
+  "/en/blog/borne-recharge-voiture-electrique-maison",
+  "/en/blog/robot-lave-vitre-comparatif",
+  "/en/blog/sonnette-video-sans-abonnement",
+  "/en/guides/probleme/balai-aspirateur-led-clignote",
+  "/en/guides/probleme/serrure-code-pave-ne-repond",
+  "/en/securite-maison/sonnettes-video/meilleur-pour/personne-agee"
+]
+  for (const path of paths) {
+    expect((await page.goto(path))?.status(), path).toBe(200)
+    const local = page.locator('main a[href*="amazon.fr"][href*="tag=homenuraus-21"]:visible').first()
+    await expect(local, path).toBeVisible()
+    const bounds = await local.boundingBox()
+    expect(bounds?.y, path).toBeGreaterThanOrEqual(0)
+    expect(bounds!.y + bounds!.height, path).toBeLessThanOrEqual(844)
+    expect(await page.locator('main a[href*="tag=homenuraen05-21"], main a[href*="tag=homenurauk-21"]').count(), path).toBe(0)
+    await expect(page.locator('[data-amazon-disclosure]').first(), path).toBeAttached()
+  }
+})
