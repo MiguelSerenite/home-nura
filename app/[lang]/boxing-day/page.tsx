@@ -30,5 +30,5 @@ export default async function BoxingDayPage({ params }: { params: Promise<{ lang
   if (!guide) notFound()
   await connection()
   const productCards = januaryGuidesArePublished() ? await winterProductCards(guide) : undefined
-  return <GiftGuidePage guide={guide} productCards={productCards} />
+  return <GiftGuidePage guide={guide} productCards={productCards} relatedGuide={null} />
 }

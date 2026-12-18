@@ -44,6 +44,7 @@ import {
 import { SectionHero, SiteFooter } from '@/components/ui'
 import FaqSection from '@/components/FaqSection'
 import QuickAnswer from '@/components/QuickAnswer'
+import RegionalFirstOffer from '@/components/RegionalFirstOffer'
 import { getProblemGuide } from '@/lib/catalog/problem-guides'
 import { getProblemBuyBox } from '@/lib/catalog/problem-buy-box'
 import { northAmericanOfferMarket } from '@/lib/request-country'
@@ -300,6 +301,9 @@ export default async function ProblemGuidePage({
   const categoryHref = `/${safeLang}${categoryPath(category)}`
   const offerLang = (await northAmericanOfferMarket(safeLang)) ?? safeLang
   const buyBox = getProblemBuyBox(prob, safeLang, offerLang)
+  const localMarket = safeLang === 'en' && (offerLang === 'us' || offerLang === 'ca') ? offerLang : undefined
+  const replacement = localMarket && ['balai-aspirateur-led-clignote', 'serrure-code-pave-ne-repond'].includes(prob.slug)
+    ? buyBox?.picks.find(({ url }) => url) : undefined
   const earlyAction = prob.slug === 'balai-aspirateur-led-clignote'
     ? ['fr', 'es', 'de', 'it', 'en'].includes(safeLang)
     : prob.slug === 'tiroir-ne-ferme-pas' && safeLang === 'fr'
@@ -414,8 +418,12 @@ export default async function ProblemGuidePage({
           kicker={content.kicker}
           title={content.title}
           subtitle={content.subtitle}
-          padding={earlyAction ? 'sm' : undefined}
+          padding={earlyAction || replacement ? 'sm' : undefined}
         >
+          {replacement && localMarket && (
+            <RegionalFirstOffer pick={replacement} market={localMarket} surface="problem_picks"
+              advice="Try the troubleshooting steps first. If replacement is necessary, consider this locally sold alternative." />
+          )}
           {earlyAction && (
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               <a href="#diagnostic" className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white">
