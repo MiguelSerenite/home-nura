@@ -161,6 +161,15 @@ describe('POST /api/click', () => {
     expect(loggedLine(1)).toMatchObject({ merchant: 'ecovacs', network: 'awin', program_id: '131716' })
   })
 
+  it.each([['en', 'uk', '121796'], ['de', 'de', '121792']] as const)(
+    'records Shelly %s with its own market and advertiser', async (lang, market, program_id) => {
+      const response = await POST(makeRequest({ ...valid, lang, path: '/' + lang + '/blog/example',
+        placement: 'brand_offer', store: 'shelly.com', tag: 'awin-1255925' }))
+      expect(response.status).toBe(204)
+      expect(loggedLine()).toMatchObject({ market, merchant: 'shelly', placement: 'brand_offer', program_id })
+    },
+  )
+
   it('records a numbered verdict without changing its reporting group', async () => {
     const res = await POST(makeRequest({ ...valid, placement: 'quick_answer', position: 2, surface: 'verdict' }))
     expect(res.status).toBe(204)

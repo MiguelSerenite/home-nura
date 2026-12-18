@@ -38,3 +38,22 @@ for (const path of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
   })
 }
+
+for (const [path, country, maximum] of [
+  ['/it/blog/station-meteo-connectee-comparatif', 'IT', 637],
+  ['/en/blog/robot-cuiseur-connecte-comparatif', 'GB', 683],
+  ['/en/blog/waermepumpentrockner-vergleich', 'GB', 637],
+] as const) {
+  test('restores the December mobile offer position on ' + path, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.setExtraHTTPHeaders({ 'x-vercel-ip-country': country, DNT: '1' })
+    expect((await page.goto(path))?.ok()).toBe(true)
+    await page.evaluate(() => document.fonts.ready)
+    const button = page.locator('header a[data-aff-placement="quick_answer"]:visible:not([aria-hidden=true])').first()
+    await expect(button).toBeVisible()
+    const bounds = await button.boundingBox()
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(maximum)
+    await expect(page.locator('header time').first()).toBeVisible()
+    await expect(page.locator('[data-amazon-disclosure]').first()).toBeAttached()
+  })
+}

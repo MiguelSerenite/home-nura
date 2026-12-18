@@ -3,7 +3,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const track = vi.fn()
 vi.mock('@vercel/analytics', () => ({ track: (...args: unknown[]) => track(...args) }))
 
-import { CLICK_PLACEMENTS } from '@/lib/affiliate-click'
+import { CLICK_PLACEMENTS, affiliateProgramme, parseAffiliateClick } from '@/lib/affiliate-click'
+import { ADVERTISER_STORES, AWIN_PUBLISHER_ID, awinProgrammeForStore, langsOfStore } from '@/lib/merchant-offers/types'
 import { trackEvent, trackAffiliateClick, EVENTS, VERCEL_PROPERTIES, VERCEL_MAX_PROPERTIES } from '@/lib/analytics'
 
 describe('trackEvent → Vercel Web Analytics', () => {
@@ -80,6 +81,64 @@ describe('trackEvent → Vercel Web Analytics', () => {
       vi.unstubAllEnvs()
       vi.unstubAllGlobals()
     }
+  })
+
+  // The actual production handshake must preserve the three required dimensions.
+  // Vercel's plan receives market + placement; the journal/dataLayer retains merchant.
+  const partnerCases = Object.entries(ADVERTISER_STORES).flatMap(([id, store]) => {
+    const lang = langsOfStore(store).find((locale) => awinProgrammeForStore(store, locale) === id)
+    return lang ? [{ lang, id, url: 'https://www.awin1.com/cread.php?awinaffid=' + AWIN_PUBLISHER_ID + '&awinmid=' + id }] : []
+  })
+  it('covers every configured Awin advertiser in the production attribution contract', () => {
+    expect(new Set(partnerCases.map(({ id }) => id))).toEqual(new Set(Object.keys(ADVERTISER_STORES)))
+  })
+  const destinations = [
+    { lang: 'fr', id: 'homenuraen05-21', url: 'https://www.amazon.fr/dp/B000000001?tag=homenuraen05-21' },
+    ...partnerCases,
+  ]
+
+  it.each(destinations.flatMap((destination) => CLICK_PLACEMENTS.map((placement) => ({ ...destination, placement }))))(
+    'preserves market, merchant and placement after accepting $id / $placement',
+    async ({ lang, id, url, placement }) => {
+      vi.stubEnv('NODE_ENV', 'production')
+      const dataLayer: unknown[] = []
+      const path = '/' + lang + '/guides/airfryers'
+      vi.stubGlobal('window', { location: { pathname: path }, dataLayer })
+      const fetch = vi.fn().mockImplementation((_endpoint, init) => {
+        const accepted = parseAffiliateClick(JSON.parse(init.body))
+        expect(accepted).not.toBeNull()
+        const programme = affiliateProgramme(accepted!.store, accepted!.tag, accepted!.lang)
+        expect(programme.program_id).toBe(id)
+        expect(programme.merchant).toBeTruthy()
+        expect(accepted!.market).toBeTruthy()
+        expect(accepted!.placement).toBe(placement)
+        return Promise.resolve(new Response(null, { status: 204, headers: {
+          'x-hn-click-accepted': '1', 'x-hn-click-analytics': 'client',
+        } }))
+      })
+      vi.stubGlobal('fetch', fetch)
+      try {
+        await trackAffiliateClick({ asin: '', productName: 'Fixture model', lang, placement,
+          location: 'brand_offer', url })
+        expect(fetch).toHaveBeenCalledOnce()
+        expect(track).toHaveBeenCalledOnce()
+        expect(track).toHaveBeenCalledWith(EVENTS.CLICK_AFFILIATE, {
+          market: expect.any(String), placement,
+        })
+        expect(dataLayer).toEqual([expect.objectContaining({
+          market: expect.any(String), merchant: expect.any(String), placement, program_id: id,
+        })])
+      } finally {
+        vi.unstubAllEnvs()
+        vi.unstubAllGlobals()
+      }
+    },
+  )
+
+  it('drops a legacy call missing its placement', () => {
+    // @ts-expect-error simulate a caller outside the typed application
+    trackEvent(EVENTS.CLICK_AFFILIATE, { market: 'fr', merchant: 'amazon' })
+    expect(track).not.toHaveBeenCalled()
   })
 
   it('drops a legacy call missing its merchant', () => {

@@ -215,6 +215,10 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     || (lang === 'en' && slug === 'robot-cuiseur-connecte-comparatif')
     || (slug === 'eclairage-connecte-comparatif' && (lang === 'fr' || lang === 'en'))
   const verdictBeforeImage = quickAnswer !== null && promotesVerdict(lang, slug)
+  // These high-click articles gained a lead and a revision line during the December review.
+  // Keep the text and dates visible while restoring the previous mobile offer position.
+  const compactLead = (lang === 'it' && slug === 'station-meteo-connectee-comparatif')
+    || (lang === 'en' && ['robot-cuiseur-connecte-comparatif', 'waermepumpentrockner-vergleich'].includes(slug))
   const updatedLabel = ({
     fr: 'Mis à jour le', de: 'Aktualisiert am', es: 'Actualizado el', it: 'Aggiornato il',
     nl: 'Bijgewerkt op', pl: 'Zaktualizowano', sv: 'Uppdaterad',
@@ -331,7 +335,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   ).replace(/<\/table>/gi, '</table></div>')
   const [contentBeforeCta, contentAfterCta] = splitBeforeNthH2(content, 2)
   const excerpt = article.excerpt[lang] || article.excerpt.fr
-  const summary = <p className="text-lg sm:text-xl text-slate-600 leading-relaxed mb-6">{excerpt}</p>
+  const summary = <p className={`text-lg sm:text-xl text-slate-600 leading-relaxed ${compactLead ? 'mb-4' : 'mb-6'}`}>{excerpt}</p>
   const categoryLabel = CATEGORIES[article.category]?.[lang] || CATEGORIES[article.category]?.fr
 
   // Normalize the hero image to an absolute URL (required for Article rich results).
@@ -411,9 +415,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
       <Navbar currentLang={lang} />
 
       <main id="main">
-      <article className="max-w-3xl mx-auto px-6 py-12">
+      <article className={`max-w-3xl mx-auto px-6 ${compactLead ? 'pt-4 pb-12 md:pt-8' : 'py-12'}`}>
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-slate-500 mb-8 flex-wrap">
+        <nav className={`flex items-center gap-2 text-sm text-slate-500 flex-wrap ${compactLead ? 'mb-3 md:mb-5' : 'mb-8'}`}>
           <Link href={`/${lang}`} className="inline-flex min-h-11 items-center hover:text-brand-600 transition-colors">{dict.breadcrumb_home || 'Home'}</Link>
           <span aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-slate-400" /></span>
           <Link href={`/${lang}/blog`} className="inline-flex min-h-11 items-center hover:text-brand-600 transition-colors">Blog</Link>
@@ -423,13 +427,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
 
         {/* Header */}
         <header className="mb-10">
-          <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${compactLead ? 'mb-2' : 'mb-4'}`}>
             <span className="inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600">{categoryLabel}</span>
             {updatedInHeader && (
               <span className="text-sm text-slate-600">{updatedLabel} <time dateTime={modifiedIso}>{modifiedFormatted}</time></span>
             )}
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 leading-tight">{title}</h1>
+          <h1 className={`text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight ${compactLead ? 'mb-3' : 'mb-5'}`}>{title}</h1>
           {excerptFirst && summary}
           {verdictBeforeImage && verdict}
           {!excerptFirst && summary}
