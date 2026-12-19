@@ -23,6 +23,7 @@ const samples = [
 interface Sample {
   path: string
   status: number
+  probeComplete?: boolean
   served: number
   freshPrimary: number
   stalePrimary: number
@@ -32,16 +33,19 @@ interface Sample {
 async function audit() {
   const priorPath = process.argv[2]
   const prior = priorPath ? JSON.parse(await readFile(priorPath, 'utf8')) as {
-    observedAt: string; programmes: { key: string; freshPrimary: number }[]
+    observedAt: string; programmes: { key: string; freshPrimary: number; countryProbe?: string; rows?: Sample[] }[]
   } : null
   const now = Date.now()
   const browser = await chromium.launch({ channel: 'chrome' })
   try {
     const programmes = []
     for (const { programme, market, edition, paths } of samples) {
+      const lateCountry = programme === '123172'
+      const countryProbe = lateCountry ? 'after-hydration-v1' : undefined
       const context = await browser.newContext({ extraHTTPHeaders: { DNT: '1' }, viewport: { width: 390, height: 844 } })
       await context.route('**/*', (route) => {
-        return new URL(route.request().url()).origin === ORIGIN && !route.request().url().includes('/_vercel/insights/')
+        const url = new URL(route.request().url())
+        return url.origin === ORIGIN && !url.pathname.startsWith('/_vercel/insights/') && url.pathname !== '/api/click'
           ? route.continue() : route.abort()
       })
       // Exercise the UI's documented country gating without contacting an affiliate or forging a Vercel click.
@@ -51,15 +55,40 @@ async function audit() {
             document.documentElement.dataset.hnCountry = country
           }
         }
-        new MutationObserver(assign).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-hn-country'] })
+        const observer = new MutationObserver(assign)
+        const auditWindow = window as Window & { auditCountryObserver?: MutationObserver }
+        auditWindow.auditCountryObserver = observer
+        observer.observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-hn-country'] })
         assign()
-      }, market)
+      }, lateCountry ? 'ES' : market)
       const rows = await Promise.all(paths.map(async (suffix): Promise<Sample> => {
         const path = '/' + edition + suffix
         const page = await context.newPage()
         try {
           const status = (await page.goto(ORIGIN + path, { waitUntil: 'domcontentloaded', timeout: 20_000 }))?.status() ?? 0
           await page.waitForLoadState('networkidle', { timeout: 7000 }).catch(() => undefined)
+          let probeComplete = true
+          if (lateCountry && status === 200) {
+            // Beatbot is country-gated and feed-only. Observe its response after hydration.
+            const feedResponse = page.waitForResponse((response) =>
+              new URL(response.url()).pathname === '/api/merchant-offers/brand/' + programme,
+              { timeout: 15_000 },
+            ).catch(() => null)
+            await page.evaluate((country) => {
+              (window as Window & { auditCountryObserver?: MutationObserver }).auditCountryObserver?.disconnect()
+              document.documentElement.dataset.hnCountry = country
+            }, market)
+            const feed = await feedResponse
+            probeComplete = Boolean(feed?.ok())
+            if (feed?.ok()) {
+              const items = await feed.json() as Record<string, { stock?: string; price?: string; checkedAt?: string }>
+              const eligible = Object.values(items).some((item) => item.stock === 'in' && item.price && freshMerchantDate(item.checkedAt, Date.now()))
+              if (eligible) {
+                probeComplete = await page.locator(`main a[href*="awinmid=${programme}"]:visible`).first()
+                  .waitFor({ state: 'visible', timeout: 8000 }).then(() => true, () => false)
+              }
+            }
+          }
           const links = await page.locator('main a[href*="awin1.com/"]').evaluateAll((anchors) => anchors.flatMap((element) => {
             if (!(element instanceof HTMLAnchorElement) || !element.getClientRects().length || getComputedStyle(element).visibility === 'hidden') return []
             const url = new URL(element.href)
@@ -70,7 +99,7 @@ async function audit() {
                 wrapper?.querySelector<HTMLTimeElement>('[data-merchant-feed-price] time, [data-merchant-verified-price] time')?.dateTime }]
           }))
           const offers = links.filter((link) => link.programme === programme)
-          return { path, status, served: offers.length,
+          return { path, status, probeComplete, served: offers.length,
             freshPrimary: offers.filter((link) => link.primary && freshMerchantDate(link.date, now)).length,
             stalePrimary: offers.filter((link) => link.primary && !freshMerchantDate(link.date, now)).length,
             invalid: offers.filter((link) => link.publisher !== AWIN_PUBLISHER_ID || !link.rel.split(/\s+/).includes('sponsored') || !link.rel.split(/\s+/).includes('nofollow')).length }
@@ -85,7 +114,9 @@ async function audit() {
       const freshPrimary = rows.reduce((total, row) => total + row.freshPrimary, 0)
       const yesterday = prior && now - Date.parse(prior.observedAt) > 18 * 3600_000 &&
         now - Date.parse(prior.observedAt) < 30 * 3600_000 ? prior.programmes.find((row) => row.key === key) : undefined
-      programmes.push({ key, freshPrimary, delta: yesterday && rows.every((row) => row.status === 200) ? freshPrimary - yesterday.freshPrimary : null, rows })
+      programmes.push({ key, countryProbe, freshPrimary, delta: yesterday && yesterday.countryProbe === countryProbe &&
+        (yesterday.rows ?? []).every((row) => row.status === 200 && row.probeComplete !== false) &&
+        rows.every((row) => row.status === 200 && row.probeComplete !== false) ? freshPrimary - yesterday.freshPrimary : null, rows })
     }
     console.log(JSON.stringify({ observedAt: new Date(now).toISOString(), programmes }, null, 2))
   } finally {
