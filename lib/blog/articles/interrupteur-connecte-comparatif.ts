@@ -137,35 +137,42 @@ const en = `<p><strong>In 2026, the best smart light switch for most European ho
 <h2>Our verdict</h2>
 <p>For most homes, the <strong>Aqara Light Switch H2 EU</strong> strikes the best balance: neutral or no neutral, Matter-compatible, open to every assistant. If you want to keep your current switch plates and have a neutral, the <strong>Shelly 1PM Gen4</strong> is the most economical and flexible choice. Homes with Hue bulbs should go for the <strong>Philips Hue Tap Dial Switch</strong>, while Céliane or Living Now installations are best kept within their <strong>Legrand</strong> or <strong>BTicino</strong> with Netatmo range. To cut your energy bill too, see our <a href="/en/blog/comparatif-smart-plugs-mesure-energie">comparison of smart plugs with energy monitoring</a>.</p>`
 
-const de = `<p><strong>2026 ist der Aqara Light Switch H2 EU für die meisten europäischen Haushalte der beste smarte Lichtschalter</strong>: Er funktioniert mit und ohne Neutralleiter, beherrscht Zigbee und Matter over Thread und lässt sich in Apple Home, Google Home, Alexa und Home Assistant einbinden. Wer seine vorhandenen Schalter behalten möchte, setzt auf ein <strong>Shelly 1PM Gen4</strong>-Unterputzmodul dahinter, und wer bereits smarte Lampen nutzt, kommt mit einem batteriebetriebenen Wandschalter wie dem <strong>Philips Hue Tap Dial Switch</strong> ganz ohne Verkabelung aus.</p>
-<p>Dieser Vergleich stützt sich auf Herstellerangaben, veröffentlichte unabhängige Testberichte und verifizierte Käuferbewertungen. Er deckt die drei großen Gerätefamilien ab: smarte Wandschalter, Unterputz-Relaismodule und kabellose Funkschalter. Alle Modelle finden Sie in unserer Rubrik <a href="/de/energie-domotique/interrupteurs">smarte Schalter</a>.</p>
-
+const de = `<h2 id="schalterwahl">Aqara H2 EU, Shelly 1PM Gen4 oder Hue Tap Dial?</h2>
+<p>Eine Familie möchte die Deckenlampe im Flur von zwei Stellen aus bedienen. Im Wohnzimmer soll ein Drehregler neben dem Sofa drei Hue-Lampen dimmen. Obwohl beide Wünsche unter „smarter Lichtschalter“ fallen, brauchen die Räume unterschiedliche Geräte. Im Flur muss ein Fachbetrieb klären, wie die vorhandenen Schaltstellen zusammenarbeiten. Im Wohnzimmer genügt bei einer vorhandenen Hue Bridge oft eine zusätzliche Fernbedienung.</p>
+<table><caption>Drei Lösungen für unterschiedliche Lichtschalter im Alltag</caption>
+<thead><tr><th scope="col">Modell und Quelle</th><th scope="col">Was bleibt erhalten?</th><th scope="col">Vor dem Kauf klären</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.aqara.com/en/product/light-switch-h2-eu/">Aqara Light Switch H2 EU</a></th><td>Die vorhandene Leuchte, sofern sie zur Last passt.</td><td>Welche Variante und wie viele getrennte Lichtkreise brauchen Sie?</td></tr>
+<tr><th scope="row"><a href="https://kb.shelly.cloud/knowledge-base/shelly-1pm-gen4">Shelly 1PM Gen4</a></th><td>Der bisherige Schalter mit seinem Rahmen.</td><td>Sind ein Neutralleiter und ausreichend Platz für das Relais vorhanden?</td></tr>
+<tr><th scope="row"><a href="https://www.philips-hue.com/de-de/p/hue-tap-dial-schalter-weis/8719514440999">Philips Hue Tap Dial Switch</a></th><td>Die vorhandenen Hue-Lampen und die feste Installation.</td><td>Ist die erforderliche Hue Bridge schon eingerichtet?</td></tr>
+</tbody></table>
+<p>Schreiben Sie für jeden Raum auf, welche Tasten heute welche Leuchten schalten. Ergänzen Sie einen Wunsch, etwa „beim Verlassen der Wohnung alle Lampen aus“ oder „abends vom Sofa aus dimmen“. So sehen Sie vor der Bestellung, ob Sie einen zusätzlichen Bedienpunkt, einen neuen Wandschalter oder eine Verbrauchsmessung brauchen.</p>
+<p>Wir haben die Angaben der Hersteller zu Ausstattung und Kompatibilität verglichen. Schaltgeräusche, Reichweite und Stromverbrauch haben wir nicht selbst gemessen. Weitere Geräte finden Sie in der <a href="/de/energie-domotique/interrupteurs">Übersicht smarter Schalter</a>. Unsere <a href="/de/methodologie">Redaktionsmethode</a> erklärt die Auswahl.</p>
 <h2>Worauf es beim smarten Lichtschalter ankommt</h2>
 <p>Bevor Sie Marken vergleichen, helfen fünf Fragen, die meisten Fehlkäufe zu vermeiden.</p>
 <ul>
 <li><strong>Liegt ein Neutralleiter in der Schalterdose?</strong> Das ist das wichtigste Kriterium. In vielen älteren Gebäuden führen nur Phase und Schaltdraht zum Schalter. Dann brauchen Sie ein Modell „ohne Neutralleiter“.</li>
 <li><strong>Welches Funkprotokoll?</strong> Zigbee, WLAN, Thread und Matter stellen unterschiedliche Anforderungen (Bridge, Border Router, Stromverbrauch).</li>
 <li><strong>Normale oder smarte Leuchtmittel?</strong> Bei normalen Lampen muss der Schalter den Strom trennen. Smarte Lampen dürfen dagegen nie stromlos werden.</li>
-<li><strong>Welche Last?</strong> Modelle ohne Neutralleiter brauchen eine Mindestlast: Darunter flackern manche LEDs oder glimmen nach. Ein Kompensator („Bypass“) schafft oft Abhilfe.</li>
+<li><strong>Welche Last?</strong> Modelle ohne Neutralleiter brauchen eine Mindestlast: Darunter flackern manche LEDs oder glimmen nach. Lassen Sie die Eignung der Leuchte vom Fachbetrieb bestätigen.</li>
 <li><strong>Welches Ökosystem?</strong> Apple Home, Google Home, Alexa, Home Assistant oder die Hersteller-App: Prüfen Sie die Kompatibilität vor dem Kauf.</li>
 </ul>
 
-<h2>Mit oder ohne Neutralleiter: Was sich wirklich ändert</h2>
+<h2 id="neutralleiter">Welcher smarte Lichtschalter funktioniert ohne Neutralleiter?</h2>
 <p>Ein smarter Schalter muss dauerhaft versorgt sein, um Funkbefehle zu empfangen. <strong>Mit Neutralleiter</strong> bezieht er seinen Strom direkt zwischen Phase und Neutralleiter: Der Betrieb ist stabil, und Funktionen wie Verbrauchsmessung oder Überlastschutz werden möglich. <strong>Ohne Neutralleiter</strong> zieht das Modul einen sehr kleinen Strom über die Lampe selbst. Das klappt bei ausreichender Last gut, kann aber bei schwachen LEDs zu Flackern oder Nachglimmen führen.</p>
-<p>Zur Kontrolle schalten Sie die Sicherung ab, bauen den Schalter aus und sehen sich die Adern an: Ein blauer Neutralleiter, der in der Dose liegt, aber nicht am Schalter angeschlossen ist, ist ein gutes Zeichen. In Altbauten sind die Aderfarben allerdings nicht immer verlässlich. Im Zweifel lassen Sie eine Elektrofachkraft prüfen.</p>
+<p>Lassen Sie den Anschluss vor dem Kauf durch einen Fachbetrieb beurteilen. Aus dem Baujahr oder einem Foto der Wippe lässt sich die Belegung der Dose nicht zuverlässig ableiten. Fragen Sie bei dieser Gelegenheit auch nach der verfügbaren Tiefe und der genauen Bezeichnung des Schalterprogramms.</p>
 
 <h2>Zigbee, WLAN, Thread oder Matter: Welches Protokoll?</h2>
 <ul>
-<li><strong>Zigbee</strong>: ausgereiftes, sparsames Mesh-Protokoll. Es braucht eine Bridge (Aqara, Philips Hue, IKEA DIRIGERA, Netatmo-Gateway, Home Assistant mit Zigbee-Stick). Netzbetriebene Geräte verstärken das Netz.</li>
+<li><strong>Zigbee</strong>: ausgereiftes, sparsames Mesh-Protokoll. Es braucht eine Bridge (Aqara, Philips Hue, IKEA DIRIGERA, Netatmo-Gateway, Home Assistant mit Zigbee-Stick). Geeignete Zigbee-Router können die Reichweite erhöhen.</li>
 <li><strong>WLAN</strong>: keine Bridge, Einrichtung direkt per Smartphone. Dafür ist der Verbrauch höher, und WLAN-Module benötigen in der Regel einen Neutralleiter. Viele WLAN-Geräte belasten zudem den Router.</li>
 <li><strong>Thread</strong>: sparsames Mesh-Netz wie Zigbee, aber IP-basiert. Nötig ist ein „Thread Border Router“, der in einigen aktuellen Smart Speakern und Smart-Home-Zentralen steckt.</li>
 <li><strong>Matter</strong>: kein Funkstandard, sondern eine gemeinsame Sprache, die über Thread oder WLAN läuft. Ein Matter-Gerät kann mehreren Ökosystemen gleichzeitig angehören, was die Bindung an eine einzige Marke verringert.</li>
 </ul>
 <p>Mehr dazu lesen Sie in unserem Ratgeber <a href="/de/blog/maison-connectee-matter-thread-2026">Matter und Thread im Smart Home 2026</a>.</p>
 
-<h2>Die 6 besten smarten Lichtschalter 2026</h2>
+<h2 id="modelle">Sechs Schalter, Relais und Funksteuerungen im Vergleich</h2>
 
-<h3>1. Aqara Light Switch H2 EU — die beste Wahl insgesamt</h3>
+<h3>1. Aqara Light Switch H2 EU — für Installationen mit und ohne Neutralleiter</h3>
 <p>Der Anfang 2025 in Europa eingeführte <strong>Aqara Light Switch H2 EU</strong> ist ein Wandschalter im europäischen Format, der Installationen <strong>mit und ohne Neutralleiter</strong> unterstützt. Er kombiniert <strong>Zigbee und Matter over Thread</strong> und lässt sich so in Apple Home, Google Home, Amazon Alexa oder Home Assistant einbinden. Es gibt ihn mit 2 Tasten (1 Kanal) und mit 4 Tasten (2 Kanäle).</p>
 <p><strong>Stärken:</strong> Zigbee und Matter in einem Gerät, Betrieb ohne Neutralleiter, Verbrauchsmessung sowie Überlast- und Überhitzungsschutz bei angeschlossenem Neutralleiter, freie Tasten für Szenen nutzbar.</p>
 <p><strong>Schwächen:</strong> Matter over Thread setzt einen Thread Border Router voraus; für Zigbee braucht es einen Aqara- oder kompatiblen Hub. Das Design passt nicht zu bestehenden Schalterprogrammen.</p>
@@ -183,11 +190,11 @@ const de = `<p><strong>2026 ist der Aqara Light Switch H2 EU für die meisten eu
 <p><strong>Schwächen:</strong> für italienische Unterputzdosen ausgelegt, Gateway erforderlich, außerhalb einer Living-Now-Installation wenig interessant.</p>
 <p><strong>Für wen:</strong> Wohnungen mit BTicino-Ausstattung oder Renovierungen mit dieser Serie.</p>
 
-<h3>4. Shelly 1PM Gen4 — bestes Preis-Leistungs-Verhältnis für bestehende Schalter</h3>
-<p>Der <strong>Shelly 1PM Gen4</strong> ist kein Schalter, sondern ein <strong>Relaismodul, das hinter Ihren vorhandenen Schalter kommt</strong>. Das 16-A-Relais misst den Verbrauch und beherrscht <strong>WLAN, Bluetooth, Zigbee und Matter</strong> gleichzeitig, ganz ohne Pflicht-Hub. Mit rund 37 × 42 × 16 mm passt es in eine ausreichend tiefe Unterputzdose.</p>
+<h3>4. Shelly 1PM Gen4 — Verbrauchsmessung am vorhandenen Schalter</h3>
+<p>Der <strong>Shelly 1PM Gen4</strong> ist ein Unterputzrelais mit Verbrauchsmessung. Bei passender Installation bleibt der bisherige Schalter erhalten. Für die lokale Steuerung per WLAN ist keine separate Bridge erforderlich. Prüfen Sie für die Einbindung in Ihr System das gewünschte Funkprofil und die dafür benötigte Zentrale.</p>
 <p><strong>Stärken:</strong> Sie behalten Ihr Schalterprogramm und dessen Optik, sehr breite Protokollunterstützung, lokaler Webserver, „Detached“-Modus, in dem der Schalter einen Befehl sendet, ohne den Strom zu trennen (ideal für smarte Lampen).</p>
 <p><strong>Schwächen:</strong> <strong>Neutralleiter zwingend</strong> (ohne Neutralleiter bietet Shelly den Shelly 1L Gen4 mit Bypass an), anspruchsvollere Verdrahtung, in flachen Dosen manchmal zu wenig Platz.</p>
-<p><strong>Für wen:</strong> versierte Heimwerker und Installateure, die eine ganze Wohnung smart machen wollen, ohne die Schalter zu tauschen. Arbeiten an der festen Installation gehören in Deutschland in die Hände einer Elektrofachkraft.</p>
+<p><strong>Für wen:</strong> Haushalte, die eine ganze Wohnung smart machen wollen, ohne die Schalter zu tauschen. Arbeiten an der festen Installation gehören in Deutschland in die Hände einer Elektrofachkraft.</p>
 
 <h3>5. Philips Hue Tap Dial Switch — am besten für smarte Lampen</h3>
 <p>Der <strong>Philips Hue Tap Dial Switch</strong> ist ein batteriebetriebener Funkschalter mit <strong>vier programmierbaren Tasten und einem Drehrad zum Dimmen</strong>. Er wird mit Klebepad an der Wand befestigt oder auf eine magnetische Fläche gesetzt und lässt sich als Fernbedienung abnehmen. Mit der Hue Bridge, die Philips als erforderlich angibt, steuert er bis zu drei Räume oder eine Zone, ruft tageszeitabhängige Szenen ab oder startet Automationen.</p>
@@ -201,7 +208,7 @@ const de = `<p><strong>2026 ist der Aqara Light Switch H2 EU für die meisten eu
 <p><strong>Schwächen:</strong> für IKEA-Beleuchtung gedacht, ohne DIRIGERA eingeschränkt, einfache Verarbeitung.</p>
 <p><strong>Für wen:</strong> kleine Budgets und Mieter mit smarten IKEA-Lampen.</p>
 
-<h2>Vergleichstabelle</h2>
+<h2 id="vergleich">Vergleichstabelle</h2>
 <table>
 <thead>
 <tr><th>Modell</th><th>Typ</th><th>Neutralleiter</th><th>Konnektivität</th><th>Ideal für</th></tr>
@@ -219,15 +226,25 @@ const de = `<p><strong>2026 ist der Aqara Light Switch H2 EU für die meisten eu
 <h2>Physische Schalter mit smarten Lampen weiter nutzen</h2>
 <p>Die häufigste Falle: Sie setzen smarte Lampen ein, jemand drückt den Wandschalter, und die Lampen sind nicht mehr erreichbar. Es gibt drei Lösungen:</p>
 <ul>
-<li><strong>Den Schalter durch einen Funkschalter ersetzen</strong> (Hue Tap Dial, RODRET) und den Stromkreis dauerhaft versorgt lassen, etwa indem der Schalter hinter einer Blindabdeckung überbrückt wird. Das ist Aufgabe einer Elektrofachkraft.</li>
+<li><strong>Eine zusätzliche Funksteuerung verwenden.</strong> Testen Sie etwa den Hue Tap Dial mit einer Hue Bridge und dauerhaft versorgten Hue-Lampen.</li>
 <li><strong>Ein Relais im Detached-Modus einbauen</strong> (Shelly 1PM Gen4): Der Schalter sendet einen Befehl statt den Strom zu trennen, die gewohnte Bedienung bleibt.</li>
 <li><strong>Einen Wandschalter wählen, dessen Tasten Szenen auslösen</strong>, etwa bestimmte Aqara-Modelle, so konfiguriert, dass sie den Strom nicht trennen.</li>
 </ul>
 <p>Behalten Sie dagegen normale Lampen, muss der smarte Schalter die Last schalten: Prüfen Sie bei Nutzung der Dimmfunktion, ob die Lampen dimmbar sind. Zur Wahl der Leuchtmittel lesen Sie unseren <a href="/de/blog/eclairage-connecte-comparatif">Vergleich smarter Beleuchtung</a>.</p>
 
+<h2 id="kosten">Was kostet ein smarter Lichtschalter pro Raum?</h2>
+<p>Vergleichen Sie die Kosten für einen vollständig nutzbaren Raum. Zählen Sie zunächst die Lichtkreise und die Stellen, von denen aus Sie das Licht bedienen möchten. Zwei Schalter für eine Flurleuchte ergeben zwei Bedienpunkte für denselben Lichtkreis. Zwei getrennt schaltbare Lampen über Esstisch und Küchenzeile verlangen dagegen zwei unabhängig steuerbare Ausgänge. Die Anzahl der sichtbaren Tasten ist dafür kein verlässlicher Anhaltspunkt.</p>
+<p>Ein fiktives Rechenbeispiel für vier gleich ausgestattete Räume zeigt den Einfluss einer Zentrale. Angenommen, eine passende Funksteuerung kostet pro Raum 40 Euro und eine gemeinsame Bridge 60 Euro. Beim Einstieg mit einem einzigen Raum zahlen Sie 100 Euro. Für vier Räume ergeben sich 220 Euro, im Schnitt 55 Euro pro Raum. Ist eine kompatible Bridge schon vorhanden, sinken die zusätzlichen Kosten für vier Steuerungen auf 160 Euro. Die Zahlen dienen der Planung und sind keine aktuellen Händlerpreise.</p>
+<p>Für ein Unterputzrelais brauchen Sie zusätzlich zum Gerätepreis ein Angebot vom Fachbetrieb. Fragen Sie nach Anfahrt, Prüfung der vorhandenen Schaltstellen, Montage und Einrichtung. Wenn Sie mehrere Räume umrüsten, lassen Sie sich die Arbeiten für einen einzelnen Raum und für das gesamte Vorhaben getrennt anbieten. So wird sichtbar, welche Kosten nur einmal anfallen.</p>
+<h3>Drei typische Kaufentscheidungen</h3>
+<p><strong>Mietwohnung mit Hue-Lampen.</strong> Prüfen Sie in der App, ob eine Bridge eingerichtet ist. Überlegen Sie, wer den Schalter benutzt. Wer nachts nur schwaches Licht im Flur braucht, kann dafür eine Taste mit einer Szene belegen. Ein frei platzierbarer Drehregler lohnt sich vor allem, wenn Sie die Helligkeit regelmäßig von Hand anpassen.</p>
+<p><strong>Altbau mit einer einzelnen LED.</strong> Lassen Sie vor dem Kauf die vorhandenen Leiter und die Last der Leuchte klären. Für die Ausführung ohne Neutralleiter nennt <a href="https://eu.aqara.com/products/aqara-light-switch-h2">Aqara beim H2 EU</a> eine Mindestleistung von 5 Watt. Eine einzelne LED mit 3 Watt liegt darunter. Wenn das Leuchtmittel später gewechselt wird, muss auch das neue zur gewählten Lösung passen.</p>
+<p><strong>Wohnzimmer mit einheitlichen Rahmen.</strong> Wer alle Schalter und Steckdosen in einem gemeinsamen Rahmen behalten möchte, kann ein Relais prüfen lassen. Klären Sie die Tiefe der Dose und die vorhandene Technik mit dem Fachbetrieb. Wenn Sie dimmen möchten, achten Sie auf eine ausdrücklich ausgewiesene Dimmfunktion. Die Verbrauchsanzeige des Shelly 1PM Gen4 sagt aus, wie viel Leistung die angeschlossene Leuchte aufnimmt. Sie ersetzt keinen Dimmer.</p>
+<p>Vergleichen Sie anschließend die <a href="#quick-answer-title">passenden Geräte und Händlerangebote</a>. Achten Sie bei der Bestellung auf die EU-Ausführung, die Generation und den Lieferumfang. Ein einzelner Funkschalter und ein Set mit Bridge können auf den ersten Blick fast gleich aussehen.</p>
+
 <h2>Fehler, die Sie vermeiden sollten</h2>
 <ul>
-<li><strong>Ein Modell mit Neutralleiter kaufen, ohne die Dose zu prüfen</strong>: der häufigste Rücksendegrund.</li>
+<li><strong>Ein Modell mit Neutralleiter kaufen, ohne die Dose zu prüfen</strong>: Das Gerät kann dann für die vorhandene Installation ungeeignet sein.</li>
 <li><strong>Die Mindestlast ignorieren</strong>: Bei Modellen ohne Neutralleiter kann eine einzelne schwache LED flackern.</li>
 <li><strong>Wechselschaltungen vergessen</strong>: Ein Licht, das von zwei Stellen geschaltet wird, braucht eine passende Verdrahtung oder einen kompatiblen Nebenstellenschalter.</li>
 <li><strong>Die Dosentiefe unterschätzen</strong>: Smarte Module und Schalter brauchen mehr Platz als klassische.</li>
@@ -235,18 +252,12 @@ const de = `<p><strong>2026 ist der Aqara Light Switch H2 EU für die meisten eu
 <li><strong>Nicht dimmbare Lampen dimmen</strong>: Funktion deaktivieren oder Leuchtmittel tauschen.</li>
 </ul>
 
-<h2>Installation und Sicherheit</h2>
-<p>Wer einen Schalter tauscht, arbeitet an der festen Elektroinstallation. Einige Grundregeln gelten immer:</p>
-<ul>
-<li><strong>Sicherung des Stromkreises abschalten</strong>, nicht nur den Lichtschalter, und die Spannungsfreiheit mit einem geeigneten Prüfgerät feststellen.</li>
-<li><strong>Die Herstelleranleitung befolgen</strong>: Schaltplan, Leiterquerschnitt, maximale Last.</li>
-<li><strong>Die Nennlast nie überschreiten</strong>, besonders bei Dimmern.</li>
-<li><strong>Eine Elektrofachkraft beauftragen</strong>, wenn Sie die Adern nicht sicher zuordnen können, die Installation alt ist oder Sie überhaupt Zweifel haben. In Deutschland dürfen Arbeiten an der festen Installation grundsätzlich nur Elektrofachkräfte ausführen.</li>
-</ul>
-<p>Batteriebetriebene Funkschalter erfordern dagegen keinerlei Eingriff in die Elektrik und sind damit die sicherste Lösung für Mieter.</p>
+<h2>Was gehört in die Hände des Fachbetriebs?</h2>
+<p>Beauftragen Sie für Änderungen an der festen Elektroinstallation in Deutschland einen eingetragenen Installationsbetrieb. Die Grundlage finden Sie in <a href="https://www.gesetze-im-internet.de/nav/__13.html">§ 13 der Niederspannungsanschlussverordnung</a>. Für ein erstes Angebot helfen Fotos der geschlossenen Schalter, die Modellbezeichnungen der Leuchten und eine Skizze der gewünschten Bedienpunkte. Lassen Sie die Abdeckungen an ihrem Platz.</p>
+<p>Ein batteriebetriebener Funktaster lässt sich ohne Arbeiten an der festen Elektroinstallation ergänzen. Testen Sie ihn zunächst lose am vorgesehenen Ort. So können Sie Reichweite, Erreichbarkeit und Bedienung im Dunkeln prüfen, bevor Sie die Wandhalterung befestigen.</p>
 
 <h2>Unser Fazit</h2>
-<p>Für die meisten Haushalte bietet der <strong>Aqara Light Switch H2 EU</strong> die beste Balance: mit oder ohne Neutralleiter, Matter-fähig, offen für alle Sprachassistenten. Wer sein Schalterprogramm behalten will und einen Neutralleiter hat, fährt mit dem <strong>Shelly 1PM Gen4</strong> am günstigsten und flexibelsten. Haushalte mit Hue-Lampen greifen zum <strong>Philips Hue Tap Dial Switch</strong>, während Céliane- oder Living-Now-Installationen am besten in ihrer Serie von <strong>Legrand</strong> bzw. <strong>BTicino</strong> with Netatmo bleiben. Wer zusätzlich Strom sparen will, findet Tipps in unserem <a href="/de/blog/comparatif-smart-plugs-mesure-energie">Vergleich smarter Steckdosen mit Verbrauchsmessung</a>.</p>`
+<p>Für die meisten Haushalte bietet der <strong>Aqara Light Switch H2 EU</strong> die beste Balance: mit oder ohne Neutralleiter, Matter-fähig, offen für alle Sprachassistenten. Wer sein Schalterprogramm behalten will und einen Neutralleiter hat, kann den <strong>Shelly 1PM Gen4</strong> prüfen lassen. Haushalte mit Hue-Lampen greifen zum <strong>Philips Hue Tap Dial Switch</strong>, während Céliane- oder Living-Now-Installationen am besten in ihrer Serie von <strong>Legrand</strong> bzw. <strong>BTicino</strong> with Netatmo bleiben. Wer zusätzlich Strom sparen will, findet Tipps in unserem <a href="/de/blog/comparatif-smart-plugs-mesure-energie">Vergleich smarter Steckdosen mit Verbrauchsmessung</a>.</p>`
 
 const es = `<p><strong>En 2026, el mejor interruptor inteligente para la mayoría de los hogares europeos es el Aqara Light Switch H2 EU</strong>: funciona con o sin cable neutro, habla Zigbee y Matter over Thread, y se integra en Apple Home, Google Home, Alexa y Home Assistant. Si prefieres conservar tus interruptores actuales, un micromódulo <strong>Shelly 1PM Gen4</strong> oculto detrás de ellos es la opción más versátil, y si tus bombillas ya son inteligentes, un pulsador de pared a pilas como el <strong>Philips Hue Tap Dial Switch</strong> evita cualquier cableado.</p>
 <p>Esta comparativa se basa en las fichas técnicas de los fabricantes, en análisis independientes publicados y en opiniones de compradores verificados. Cubre las tres grandes familias: interruptores de pared inteligentes, módulos empotrables y mandos inalámbricos. Para ver todos los modelos, visita nuestra sección de <a href="/es/energie-domotique/interrupteurs">interruptores inteligentes</a>.</p>
@@ -1053,7 +1064,7 @@ export const article: BlogArticle = {
   title: {
     fr: "Interrupteur connecté : choisir avec ou sans neutre",
     en: 'Best Smart Light Switch 2026: 6 Top Models Compared',
-    de: 'Bester smarter Lichtschalter 2026: 6 Modelle im Vergleich',
+    de: "Smarter Lichtschalter ohne Neutralleiter oder Relais?",
     es: 'Mejor interruptor inteligente 2026: comparativa de 6 modelos',
     it: 'Miglior interruttore smart 2026: 6 modelli a confronto',
     nl: 'Beste slimme lichtschakelaar 2026: 6 modellen vergeleken',
@@ -1065,7 +1076,7 @@ export const article: BlogArticle = {
   excerpt: {
     fr: "Distinguez interrupteur filaire, micromodule et commande sans fil. Comparez H2 EU, Céliane, Living Now, Shelly, Hue et RODRET selon le câblage et les fonctions.",
     en: 'Aqara H2, Legrand Céliane, BTicino Living Now, Shelly 1PM Gen4, Hue Tap Dial and IKEA RODRET: which smart light switch to choose, with or without a neutral wire, on Zigbee, Wi-Fi or Matter.',
-    de: 'Aqara H2, Legrand Céliane, BTicino Living Now, Shelly 1PM Gen4, Hue Tap Dial und IKEA RODRET: Welcher smarte Lichtschalter passt zu Ihnen, mit oder ohne Neutralleiter, mit Zigbee, WLAN oder Matter?',
+    de: "Ohne Neutralleiter kommt der Aqara H2 EU infrage. Für Hue-Lampen mit Bridge eignet sich der Tap Dial.",
     es: 'Aqara H2, Legrand Céliane, BTicino Living Now, Shelly 1PM Gen4, Hue Tap Dial e IKEA RODRET: qué interruptor inteligente elegir, con o sin neutro, en Zigbee, wifi o Matter.',
     it: 'Aqara H2, Legrand Céliane, BTicino Living Now, Shelly 1PM Gen4, Hue Tap Dial e IKEA RODRET: quale interruttore smart scegliere, con o senza neutro, con Zigbee, Wi-Fi o Matter.',
     nl: 'Aqara H2, Legrand Céliane, BTicino Living Now, Shelly 1PM Gen4, Hue Tap Dial en IKEA RODRET: welke slimme schakelaar kies je, met of zonder nuldraad, voor Zigbee, wifi of Matter?',
@@ -1196,7 +1207,7 @@ export const article: BlogArticle = {
       answer: {
         fr: "Un bricoleur expérimenté peut le faire en coupant le disjoncteur du circuit, en vérifiant l'absence de tension et en suivant la notice. Au moindre doute sur le câblage ou sur une installation ancienne, faites appel à un électricien qualifié. Les commandes sur pile ne nécessitent aucune intervention électrique.",
         en: 'An experienced DIYer can do it by switching off the circuit at the consumer unit, checking there is no voltage and following the instructions. If you have any doubts about the wiring, or if the installation is old, call a qualified electrician. Battery-powered remotes need no electrical work at all.',
-        de: 'Arbeiten an der festen Elektroinstallation sollten in Deutschland von einer Elektrofachkraft ausgeführt werden. Wenn Sie selbst Hand anlegen, schalten Sie die Sicherung des Stromkreises ab, prüfen Sie die Spannungsfreiheit und folgen Sie genau der Anleitung. Bei Zweifeln an der Verkabelung oder bei einer alten Installation holen Sie in jedem Fall einen Elektriker. Batteriebetriebene Funkschalter erfordern keinen Eingriff in die Elektrik.',
+        de: 'Beauftragen Sie für Änderungen an der festen Installation einen eingetragenen Installationsbetrieb. Ein batteriebetriebener Funktaster kann eine vorhandene smarte Beleuchtung ohne Eingriff in die Installation ergänzen.',
         es: 'Si eres un manitas con experiencia, puedes hacerlo tú: baja el magnetotérmico del circuito, comprueba que no hay tensión y sigue las instrucciones. Ante cualquier duda sobre el cableado, o si la instalación es antigua, llama a un electricista cualificado. Los mandos a pilas no necesitan ninguna instalación eléctrica.',
         it: "Zigbee è collaudato e molto diffuso, ma dipende da un gateway. Matter consente di usare lo stesso dispositivo in più ecosistemi (Apple, Google, Amazon). I modelli che supportano entrambi, come l'Aqara Light Switch H2 EU o lo Shelly 1PM Gen4, ti lasciano la massima libertà.",
         nl: 'Een ervaren klusser kan dat: schakel de groep van die stroomkring uit, controleer of er geen spanning meer op staat en volg de handleiding. Twijfel je ook maar even over de bedrading, of is de installatie oud, schakel dan een erkende elektricien in. Draadloze schakelaars op batterij plaats je zonder aan de elektrische installatie te komen.',
@@ -1222,7 +1233,7 @@ export const article: BlogArticle = {
       answer: {
         fr: "Sur un modèle sans neutre, le module s'alimente à travers l'ampoule : si la charge est trop faible, les LED peuvent scintiller ou rester légèrement allumées. Un compensateur (bypass) installé près du luminaire, une charge plus importante ou un modèle avec neutre règlent généralement le problème.",
         en: 'On a no-neutral model, the module draws its power through the bulb: if the load is too low, LEDs may flicker or glow faintly. A compensator (bypass) installed at the light fitting, a higher load or a model that uses a neutral wire usually solves the problem.',
-        de: 'Bei Modellen ohne Neutralleiter versorgt sich das Modul über die Lampe: Ist die Last zu gering, können LEDs flackern oder nachglimmen. Ein Kompensator (Bypass) an der Leuchte, eine höhere Last oder ein Modell mit Neutralleiter lösen das Problem in der Regel.',
+        de: 'Eine zu geringe Last kann bei einem Modell ohne Neutralleiter zu Flackern führen. Lassen Sie den Fachbetrieb die Leuchte und die Mindestlast des konkreten Geräts prüfen.',
         es: 'En un modelo sin neutro, el módulo se alimenta a través de la bombilla: si la carga es demasiado baja, los LED pueden parpadear o quedarse ligeramente encendidos. Un compensador (bypass) junto al punto de luz, una carga mayor o un modelo con neutro suelen resolverlo.',
         it: "Chi ha esperienza di fai da te può farlo, staccando l'interruttore magnetotermico del circuito, verificando l'assenza di tensione e seguendo le istruzioni. Al minimo dubbio sul cablaggio o con un impianto datato, rivolgiti a un elettricista qualificato. I comandi a batteria non richiedono alcun intervento sull'impianto elettrico.",
         nl: 'Bij een model zonder nuldraad haalt de module zijn stroom via de lamp: is de belasting te laag, dan kunnen ledlampen knipperen of zwak blijven gloeien. Een compensator (bypass) bij de lamp, een hogere belasting of een model met nuldraad lost dat meestal op.',

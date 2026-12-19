@@ -54,6 +54,33 @@ import { getAuthor } from '@/lib/authors'
 const BASE_URL = 'https://homenura.com'
 
 const LONG_GUIDE_NAV = {
+  '/it/blog/comparatif-robot-aspirateur-laveur': {
+    label: 'Indice del confronto', minutes: 11, sections: [
+      ['rullo-panni', 'Rullo o panni'],
+      ['soglie', 'Misurare le soglie'],
+      ['cinque-robot', 'I cinque modelli'],
+      ['confronto', 'Tabella comparativa'],
+      ['costo-ricambi', 'Costo dei ricambi'],
+    ],
+  },
+  '/de/blog/interrupteur-connecte-comparatif': {
+    label: 'Inhalt des Vergleichs', minutes: 11, sections: [
+      ['schalterwahl', 'Drei Lösungen'],
+      ['neutralleiter', 'Ohne Neutralleiter'],
+      ['modelle', 'Sechs Modelle'],
+      ['vergleich', 'Vergleichstabelle'],
+      ['kosten', 'Kosten pro Raum'],
+    ],
+  },
+  '/en/blog/sonnette-video-sans-abonnement': {
+    label: 'Guide contents', minutes: 11, sections: [
+      ['local-storage', 'Storage and wiring'],
+      ['doorbell-cost', 'Two-year costs'],
+      ['five-doorbells', 'The five models'],
+      ['comparison', 'Comparison table'],
+      ['privacy', 'UK privacy checks'],
+    ],
+  },
   '/fr/blog/comparatif-robot-aspirateur-laveur': {
     label: 'Sommaire du comparatif', minutes: 14, sections: [
       ['rouleau-ou-patins', 'Rouleau ou serpillières'],
