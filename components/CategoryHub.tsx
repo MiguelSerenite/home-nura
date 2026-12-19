@@ -423,6 +423,14 @@ export default async function CategoryHub({
           )
         )}
 
+        {safeLang === 'es' && category.slug === 'chauffages-appoint' && (
+          <p className="mx-auto mb-6 max-w-3xl px-4 text-sm text-slate-700 md:px-6">
+            Para una mesa camilla, consulta nuestro{' '}
+            <Link href="/es/guides/brasero-electrico" className="font-semibold text-brand-700 underline underline-offset-4">
+              comparativo de braseros eléctricos y recomendaciones de seguridad
+            </Link>. Comprueba la potencia, el espacio libre y las instrucciones de cada modelo.
+          </p>
+        )}
         {showChecks && <UkSearchIntent path={path} lang={safeLang} leadInHeader />}
         {category.slug === 'deshumidificateurs' && offerLang === 'us' && (
           <p className="mx-auto mb-6 max-w-3xl px-4 text-sm text-slate-700 md:px-6">

@@ -53,6 +53,7 @@ export const article: BlogArticle = {
     fr: `<h2>Quel radiateur électrique connecté choisir en 2026 ?</h2>
 <p>Pour une installation fixe, le <strong>Thermor Équateur 4</strong> est le choix le plus complet : double corps de chauffe à inertie fonte, détections de fenêtre ouverte et de présence, pilotage par l'application Cozytouch. Si vous cherchez un appareil mobile à brancher sans travaux, le radiateur bain d'huile <strong>Mill Gentle Air WiFi</strong> offre une application soignée et une fonction fenêtre ouverte, sans électricien.</p>
 <p>Entre ces deux extrêmes, l'<strong>Atlantic Oniris</strong> mise sur le design et la réactivité, le <strong>Sauter Orosi 2</strong> sur un budget d'entrée de gamme à inertie fluide, et le <strong>Rointe Kyros WiFi</strong> sur un Wi-Fi intégré qui se passe de passerelle. Ce guide s'appuie sur les fiches techniques des fabricants, des essais indépendants publiés et les retours d'acheteurs vérifiés. Pour d'autres appareils de la même famille, consultez notre page <a href="/fr/confort-air/chauffages-appoint">chauffages d'appoint connectés</a>.</p>
+<p>Si vous cherchez surtout à vous réchauffer sur le canapé, comparez les dimensions, le réglage de température et les précautions d’emploi dans notre <a href="/fr/guides/couverture-chauffante">guide des plaids et couvertures chauffantes</a>.</p>
 
 <h2>Les critères qui comptent vraiment</h2>
 <h3>Le type de corps de chauffe</h3>
