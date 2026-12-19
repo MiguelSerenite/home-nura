@@ -140,6 +140,8 @@ export const article: BlogArticle = {
     en: `<p>For most households, the best smart washing machine in 2026 is the <strong>Bosch Serie 8 WGB256A40</strong>: 10 kg, energy class A, a 1,600 rpm spin, i-DOS automatic dosing and a fully featured Home Connect app. On a tighter budget, the <strong>Haier I-Pro Series 7 HW100-B14979</strong> gives you 10 kg, class A and the hOn app, and if you have no room for a separate tumble dryer, the <strong>LG W4WR70E6Y</strong> washer-dryer (11 kg wash / 6 kg dry) is the most sensible pick.</p>
 <p>This comparison is based on manufacturer spec sheets, the EU energy label and verified buyer feedback. It covers six models sold in Europe from Bosch, Siemens, Miele, Samsung, LG and Haier, and helps you decide between a washer-dryer and a washing machine paired with a separate tumble dryer. You will find all our picks in our <a href="/en/entretien-maison/lave-linge-connectes">smart washing machines</a> section.</p>
 
+<p>If you have room for two appliances, our <a href="/en/blog/waermepumpentrockner-vergleich">heat pump tumble dryer comparison and running-cost guide</a> helps you check capacity, installation space and the annual electricity cost before choosing the pair.</p>
+
 <h2>The criteria that really matter</h2>
 <h3>The EU energy label (A to G)</h3>
 <p>Since March 2021, washing machines have been rated on an <strong>A to G</strong> scale, without the old “A+++” grades. The class is based on the <strong>Eco 40-60</strong> programme, and the label shows weighted consumption in <strong>kWh per 100 cycles</strong>, water per cycle, rated capacity, Eco programme duration, spin-drying efficiency class and noise level. Every model here is class A for washing, but the gap is still real: from 32 kWh per 100 cycles for the Samsung to 51 kWh for the Bosch. Brands often express this as “A -20%” or “A -40%”, meaning 20% or 40% below the class A threshold.</p>
@@ -206,7 +208,7 @@ export const article: BlogArticle = {
 
 <h2>Washer-dryer or a separate heat pump tumble dryer?</h2>
 <p>A washer-dryer saves space, but it has three drawbacks: it <strong>dries less than it washes</strong> (6 kg out of 11 for the LG), it usually relies on <strong>condenser drying</strong> (more energy-hungry and, on many models, using water to cool the air), and its wash-and-dry class generally tops out around D. A handful of premium heat pump washer-dryers exist, but they remain the exception.</p>
-<p>A washing machine paired with a <strong>heat pump tumble dryer</strong> uses far less energy to dry, lets you wash and dry at the same time, and can be stacked with a stacking kit if floor space is tight. If you have the height, it is the better long-term option. To choose the tumble dryer, see our <a href="/en/blog/waermepumpentrockner-vergleich">heat pump tumble dryer comparison</a>. A washer-dryer still makes sense for a studio flat, a narrow bathroom or occasional use.</p>
+<p>A washing machine paired with a <strong>heat pump tumble dryer</strong> uses far less energy to dry, lets you wash and dry at the same time, and can be stacked with a stacking kit if floor space is tight. If you have the height, it is the better long-term option. Compare drying capacity and running costs before choosing the pair. A washer-dryer still makes sense for a studio flat, a narrow bathroom or occasional use.</p>
 
 <h2>Mistakes to avoid</h2>
 <ul>

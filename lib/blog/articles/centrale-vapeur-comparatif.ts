@@ -140,7 +140,7 @@ export const article: BlogArticle = {
 </tbody>
 </table>
 <p>For a weekly pile of sheets, compare continuous steam and refill capacity. For occasional shirt cuffs, check the separate burst rating. Philips lists the burst in grams and the sustained rate in grams per minute.</p>
-<p>Related guides · <a href="/en/entretien-maison/fers-centrales-vapeur">irons and steam generators</a></p>
+<p>Related guides: <a href="/en/entretien-maison/fers-centrales-vapeur">irons and steam generators</a>. If creased laundry is the reason you are upgrading, compare drying settings, capacity and cost in our <a href="/en/blog/waermepumpentrockner-vergleich">heat pump tumble dryer guide</a> first.</p>
 
 <h2>Steam generator, steam iron or garment steamer: which should you choose?</h2>
 <p>A <strong>conventional steam iron</strong> heats water directly in the soleplate: it's light and compact, but its steam output is limited. A <strong>steam generator iron</strong> produces pressurised steam in a separate base, connected to the iron by a hose. The result is far more steam, which gets through thick fabrics and several layers at once, plus a much bigger tank. It's the right choice if you get through a pile of ironing every week.</p>
@@ -213,7 +213,7 @@ export const article: BlogArticle = {
 </ul>
 
 <h2>Use, maintenance and safety</h2>
-<p>Always stand the base on a flat, stable surface and never leave a hot iron within reach of children. Unplug the appliance and let it cool before emptying the tank or rinsing the limescale collector. Never steam a garment while someone is wearing it: the steam can cause burns. Check the cord and steam hose regularly; if either is damaged, have the appliance repaired by an authorised service centre. For floor cleaning, the same principles apply to <a href="/en/blog/nettoyeur-vapeur-connecte">steam cleaners</a>, and a properly set <a href="/en/blog/waermepumpentrockner-vergleich">heat pump tumble dryer</a> will already cut down on creasing.</p>
+<p>Always stand the base on a flat, stable surface and never leave a hot iron within reach of children. Unplug the appliance and let it cool before emptying the tank or rinsing the limescale collector. Never steam a garment while someone is wearing it: the steam can cause burns. Check the cord and steam hose regularly; if either is damaged, have the appliance repaired by an authorised service centre. For floor cleaning, the same principles apply to <a href="/en/blog/nettoyeur-vapeur-connecte">steam cleaners</a>, and a properly set heat pump tumble dryer will already cut down on creasing.</p>
 
 <h2>Our verdict</h2>
 <p>For most households, the <strong>Philips PerfectCare 8000 Series (PSG8160)</strong> is the most complete steam generator in 2026: lots of steam, a large tank and no temperature to set. The <strong>PerfectCare 7000 (PSG7130)</strong> delivers the essentials for less. If you iron a lot of heavy fabrics, look at the <strong>Calor Pro Express Ultimate II</strong>; if you want the longest time between refills, the <strong>Braun CareStyle 7 Pro</strong>. And if you really want a smart appliance, the <strong>Laurastar Smart U</strong> is the only one with a genuinely useful app, though it's a high-end investment. Add a steamer such as the <strong>Philips 7000 Series</strong> for quick touch-ups in the morning.</p>`,
