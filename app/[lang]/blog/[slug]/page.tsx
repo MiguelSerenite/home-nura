@@ -54,6 +54,20 @@ import { getAuthor } from '@/lib/authors'
 const BASE_URL = 'https://homenura.com'
 
 const LONG_GUIDE_NAV = {
+  '/en/blog/waermepumpentrockner-vergleich': {
+    label: 'Guide contents', minutes: 12, sections: [
+      ['dryer-running-cost', 'Running costs'], ['dryer-models', 'The six dryers'],
+      ['dryer-installation', 'UK model and installation checks'], ['dryer-break-even', 'Break-even worksheet'],
+      ['dryer-routine', 'Laundry routine'],
+    ],
+  },
+  '/it/blog/test-ninja-foodi-max-dual-zone': {
+    label: 'Indice della recensione', minutes: 10, sections: [
+      ['ninja-formati', 'Tre formati'], ['ninja-menu', 'Scegliere in base al menu'],
+      ['ninja-zone', 'Due zone e quattro livelli'], ['ninja-spazio', 'Ingombro e ventilazione'],
+      ['ninja-consumi', 'Consumi'], ['ninja-offerte', 'Confrontare le offerte'],
+    ],
+  },
   '/fr/blog/comparatif-robot-aspirateur-laveur': {
     label: 'Sommaire du comparatif', minutes: 14, sections: [
       ['rouleau-ou-patins', 'Rouleau ou serpillières'],
@@ -189,7 +203,17 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const energyExample = lang === 'en' && slug === 'heissluftfritteuse-stromverbrauch-kosten'
     ? articleModels.find(({ url }) => url)
     : undefined
-  const quickAnswer: ArticleVerdict | null = getQuickAnswer(article, lang) ?? (energyExample ? {
+  const britishAmazon = await requestsBritishAmazon(lang)
+  const ukDryerVerdict: ArticleVerdict | null = britishAmazon && !market && lang === 'en' && slug === 'waermepumpentrockner-vergleich'
+    ? {
+      question: 'Which heat pump tumble dryers should UK buyers compare?',
+      picks: [
+        { model: 'Bosch Series 6 WQG245R2GB', role: '9 kg with self-cleaning condenser', url: ukAmazonSearch('Bosch WQG245R2GB'), why: 'Official UK model, 9 kg, self-cleaning condenser and automatic moisture sensing. Confirm the full code and the available offer.' },
+        { model: 'Beko BM3T3822', role: '8 kg alternative', url: ukAmazonSearch('Beko BM3T3822'), why: 'Listed by Beko UK as an 8 kg heat-pump dryer. A smaller rated load may suit households with fewer items.' },
+        { model: 'Miele TQ 1000 WP Nova Edition', role: 'Premium laundry care', url: ukAmazonSearch('Miele TQ 1000 WP Nova Edition'), why: 'The exact UK Miele reference has a 9 kg drum and wool and steam programmes. Compare the total purchase cost.' },
+      ],
+    } : null
+  const quickAnswer: ArticleVerdict | null = ukDryerVerdict ?? getQuickAnswer(article, lang) ?? (energyExample ? {
     question: 'What should you compare before buying an air fryer?',
     picks: [{
       model: energyExample.name,
@@ -317,7 +341,6 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const bottomOffers = regionalGroups(ctaNames)
   const stickyOffers = (verdictBeforeImage && quickAnswerOffers?.some(({ offers }) => offers.length)) ? quickAnswerOffers : bottomOffers
   const affiliateContent = enrichArticleHtml(rawContent, affiliateModels, lang, market)
-  const britishAmazon = await requestsBritishAmazon(lang)
   const enrichedContent = britishAmazon
     ? britishAmazonArticleHtml(affiliateContent, affiliateModels)
     : affiliateContent

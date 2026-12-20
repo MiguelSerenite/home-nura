@@ -2,12 +2,13 @@
   "locale": "fr",
   "type": "guide",
   "slug": "couverture-chauffante",
-  "updated": "2026-11-01",
+  "updated": "2026-12-20",
+  "published": "2026-11-01",
   "metaTitle": "Couverture chauffante, plaid : sécurité et conso 2026",
   "metaDescription": "Couverture et plaid chauffants : arrêt automatique, norme NF EN 60335-2-17, coût au tarif Bleu, lavage. Imetec Adapto, Beurer HD 150 XXL ou HD 65 ?",
   "kicker": "Guide d’achat · Confort d’hiver",
   "h1": "Couverture chauffante et plaid chauffant : lequel choisir en 2026 ?",
-  "answer": "Pour le canapé, le plaid chauffant Imetec Adapto Élégance (180 × 140 cm) est le plus complet : 6 températures, minuterie de 1, 3 ou 9 h, 150 W annoncés et sèche-linge autorisé. À deux, prenez la Beurer HD 150 XXL (200 × 150 cm, garantie 3 ans) ; petit budget, la Beurer HD 65. Au tarif Bleu, une heure à 150 W coûte 3 centimes. Débranchez avant de dormir.",
+  "answer": "Pour le canapé, le plaid chauffant Imetec Adapto Élégance (180 × 140 cm) est le plus complet : 6 températures, minuterie de 1, 3 ou 9 h, 150 W annoncés et sèche-linge autorisé. À deux, prenez la Beurer HD 150 XXL (200 × 150 cm, garantie 3 ans) ; pour des réglages simples, la Beurer HD 65. Au tarif Bleu, une heure à 150 W coûte 3 centimes. Débranchez avant de dormir.",
   "picks": [
     {
       "brand": "Imetec",
@@ -61,7 +62,7 @@
     {
       "brand": "Beurer",
       "model": "HD 65 Dark Grey",
-      "role": "Petit budget",
+      "role": "Le modèle à trois réglages",
       "why": "C’est le modèle le plus simple de la gamme Beurer, mais il garde l’essentiel : 180 × 130 cm, arrêt de sécurité au bout de 3 heures, le même système de sécurité que les modèles plus chers, lavage à 30 °C et garantie de 3 ans. En contrepartie, il n’a que 3 niveaux de chaleur.",
       "bestFor": "Se tenir chaud devant la télévision sans réglages superflus, ou un premier achat pour essayer.",
       "asin": "B0FRFLH3DF",
@@ -232,6 +233,18 @@
     {
       "h2": "Comment nous avons comparé, et journal des mises à jour",
       "html": "<p>Nous ne testons pas les produits nous-mêmes. Les caractéristiques viennent des fiches françaises de Beurer et d’Imetec et de leurs notices ; les conseils de sécurité, de la DGCCRF, de Test-Achats et des notices ; les rappels, de RappelConso ; le prix du kWh, de la grille tarifaire d’EDF. Quand un fabricant ne publie pas un chiffre, le tableau l’indique au lieu de combler le vide.</p><ul><li><strong>1er novembre 2026 :</strong> page publiée. Coûts calculés au tarif Bleu option Base 6 kVA, 20,01 centimes le kWh TTC, applicable depuis le 1er août 2026.</li><li><strong>Prochaine révision :</strong> à la prochaine évolution du tarif Bleu, ou dès la publication d’un test ou d’un rappel concernant ces modèles.</li></ul>"
+    },
+    {
+      "h2": "Mesurer son canapé et choisir un format réellement utile",
+      "html": "<p>Prenez un mètre ruban et mesurez la distance entre les épaules et les pieds dans votre position habituelle, puis la largeur occupée sur le canapé. Ajoutez la retombée nécessaire de chaque côté, sans prévoir de plier le textile chauffant sur lui-même. Une couverture de 180 × 140 cm peut être confortable assis, mais courte pour une personne grande qui veut aussi recouvrir ses épaules. Une couverture de 200 × 150 cm gagne 20 cm en longueur et 10 cm en largeur. Cet écart ne décrit pas la surface chauffée, qui dépend de la disposition des éléments électriques.</p><p>Sur un fauteuil, un grand textile peut gêner les accoudoirs et le passage. Dans ce cas, un format destiné aux genoux peut suffire. À deux, mesurez la largeur effectivement occupée et comparez la position du câble. Si chacun veut pouvoir régler sa propre chaleur, il faut vérifier l’existence de commandes indépendantes sur une solution conçue pour deux personnes, plutôt que supposer qu’une couverture XXL les possède. Aucun des trois choix présentés n’annonce ici deux réglages indépendants.</p><p>Enfin, repérez la prise accessible à proximité de l’assise, puis le parcours du cordon. Il ne doit pas traverser un passage ni être coincé sous les pieds d’un meuble. Le câble de 3,8 m annoncé pour l’Imetec donne davantage de marge que les 2,3 m indiqués pour les Beurer, mais l’emplacement réel de la commande et la configuration du salon restent déterminants.</p>"
+    },
+    {
+      "h2": "Trois usages, trois budgets de possession",
+      "html": "<p>Le coût de l’électricité dépend principalement du temps où le produit est effectivement chauffant. Un exemple de calcul à partir de la plaque de 150 W de l’Imetec : avec deux heures quotidiennes pendant 90 jours, le plafond théorique est de 27 kWh si la puissance maximale est maintenue pendant toute la durée. À 0,25 €/kWh, tarif fictif choisi pour illustrer le calcul, cela représente 6,75 € sur la période. Avec quatre heures au lieu de deux, le plafond double. Le contrôle de température peut réduire la consommation réelle. Ces chiffres ne sont ni des mesures effectuées par Home Nura ni une estimation de votre facture EDF.</p><p>Pour un usage occasionnel, le prix d’achat et la possibilité de ranger le plaid à plat ou roulé selon les instructions comptent davantage que quelques différences de consommation estimée. Si vous l’utilisez chaque soir, regardez la durée de garantie, l’entretien et les conditions du service après-vente. Pour un foyer partagé, le nombre de commandes et la place disponible font partie des coûts pratiques, même si ce ne sont pas des euros.</p><p>Comparez les offres sur le même code produit. Un prix avantageux peut correspondre à un coloris, une dimension ou un modèle différent. Vérifiez le montant de livraison, le délai de retour et les modalités d’exercice de la garantie. Si une commande ou un câble devient défectueux, demandez au fabricant quelle solution est autorisée pour la référence exacte. N’achetez pas une commande générique sous prétexte que son connecteur ressemble à celui du plaid.</p>"
+    },
+    {
+      "h2": "Contrôle à la réception et fiche à garder",
+      "html": "<p>Avant le premier branchement, notez la référence figurant sur l’étiquette, la tension, la puissance lorsqu’elle est indiquée, la référence de la commande et la date d’achat. Comparez ces informations avec la facture et la notice. Vérifiez l’état du cordon et de la prise, puis le textile entièrement déployé. En cas de pli marqué, de dommage ou de divergence avec la documentation, contactez le vendeur avant d’utiliser l’appareil.</p><p>Conservez la notice et la facture près de la boîte de rangement. Une photo du numéro de modèle vous aidera à rechercher un éventuel rappel sur le site officiel RappelConso. Une protection électronique et un arrêt automatique ne remplacent pas la surveillance et le débranchement à la fin de l’utilisation. Si le besoin principal est de maintenir la température d’une pièce humide ou froide, consultez aussi notre guide du chauffage d’appoint dans les lectures associées en bas de page : il s’agit d’un autre usage et d’un budget énergétique différent.</p>"
     }
   ],
   "faq": [
@@ -249,7 +262,7 @@
     },
     {
       "q": "Une couverture chauffante est-elle dangereuse ?",
-      "a": "Bien utilisée et en bon état, le risque est faible : au 1er novembre 2026, RappelConso ne contient aucun rappel de couverture ou de plaid chauffant. Les dangers viennent d’un appareil abîmé, plié, mouillé, utilisé la nuit ou par une personne qui sent mal la chaleur. Choisissez un modèle avec arrêt automatique et vérifiez-le à chaque début de saison."
+      "a": "Un plaid chauffant est un appareil électrique en contact étroit avec le corps. Respectez sa notice, vérifiez l’état du textile et du câble, et débranchez avant de dormir. Une recherche de rappels de produits ne permet pas de mesurer la fréquence réelle des accidents."
     },
     {
       "q": "Quelle norme pour une couverture chauffante ?",
