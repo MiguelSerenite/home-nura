@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { connection } from 'next/server'
-import { requestsBritishAmazon } from '@/lib/request-country'
+import { northAmericanOfferMarket, requestsBritishAmazon } from '@/lib/request-country'
 import { amazonProductUrl, amazonSearchUrl } from '@/lib/amazon'
 import { christmasAmazonPrices, christmasPriceMarket } from '@/lib/amazon-creators/client'
 import ChristmasProductCards from '@/components/gift-guides/ChristmasProductCards'
@@ -36,6 +36,16 @@ export default async function SecretSantaPage({ params }: { params: Promise<{ la
   if (!guide) notFound()
   const christmas = CHRISTMAS_GUIDES[guide.lang]
   const hub = { label: christmas.label, path: CHRISTMAS_PATH }
+  const localMarket = await northAmericanOfferMarket(guide.lang)
+  if (localMarket) {
+    return (
+      <GiftGuidePage guide={guide} parent={hub} relatedGuide={hub}>
+        <p className="mx-auto max-w-6xl px-4 pb-8 md:px-6">
+          This budget is in pounds. <a className="underline" href={`/${localMarket}/christmas-gifts`}>See gift ideas for {localMarket === 'ca' ? 'Canada' : 'the United States'}</a> and check the local price before you buy.
+        </p>
+      </GiftGuidePage>
+    )
+  }
   const market = christmasPriceMarket(guide.lang)
   if (await requestsBritishAmazon(guide.lang)) {
     const picks = [

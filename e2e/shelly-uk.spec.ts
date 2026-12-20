@@ -26,3 +26,14 @@ test('translated pages and unrelated UK pages do not carry the programme', async
     expect(response.headers()['content-security-policy']).not.toContain(SHELLY_UK_IMAGE_SOURCES[1])
   }
 })
+
+test('North American readers do not get UK Shelly offers on English pages', async ({ request }) => {
+  test.setTimeout(90_000)
+  for (const country of ['US', 'CA']) {
+    for (const path of SHELLY_UK_PAGES) {
+      const response = await request.get('/en' + path, { headers: { 'x-vercel-ip-country': country } })
+      expect(response.ok(), path).toBe(true)
+      expect(await response.text(), path).not.toContain('awinmid=121796')
+    }
+  }
+})

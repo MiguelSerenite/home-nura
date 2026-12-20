@@ -1,3 +1,6 @@
+import { northAmericanOfferMarket } from '@/lib/request-country'
+import { getCategoryGuides } from '@/lib/catalog/category-guides'
+import RegionalFirstOffer from '@/components/RegionalFirstOffer'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -527,6 +530,9 @@ export default async function SmartKitchenPillarGuidePage({ params }: { params: 
   const { lang } = await params
   const safeLang = resolveLang(lang)
   const c = pageContent[safeLang] || pageContent.fr
+  const market = await northAmericanOfferMarket(safeLang)
+  const cooker = market && getCategoryGuides('multicuiseurs', market).picks.find((pick) => pick.url)
+
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -583,6 +589,10 @@ export default async function SmartKitchenPillarGuidePage({ params }: { params: 
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] text-slate-900 mb-6">
           {c.title}
         </h1>
+        {market && cooker && (
+          <RegionalFirstOffer pick={cooker} market={market} surface="verdict"
+            advice={`Cooking for several people in ${market === 'us' ? 'the US' : 'Canada'}? Check the pot capacity and leave room to open the lid under your cabinets.`} />
+        )}
         <p className="text-lg md:text-xl text-slate-500 mb-5">{c.subtitle}</p>
         <p className="text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">{c.intro}</p>
         <div className="h-[2px] w-16 bg-brand-600 mx-auto mt-10"></div>

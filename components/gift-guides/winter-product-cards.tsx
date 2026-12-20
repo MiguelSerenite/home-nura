@@ -13,7 +13,7 @@ import { northAmericanOfferMarket, requestsBritishAmazon } from '@/lib/request-c
 export async function winterProductCards(guide: GiftGuide) {
   const localMarket = await northAmericanOfferMarket(guide.lang)
   const british = await requestsBritishAmazon(guide.lang)
-  const priceMarket = british ? 'en' : christmasPriceMarket(guide.lang)
+  const priceMarket = localMarket ? null : british ? 'en' : christmasPriceMarket(guide.lang)
   const selections = giftGuideCards(guide).map(({ category }) => ({
     category,
     picks: getCategoryGuides(category, localMarket ?? guide.lang).picks
@@ -32,11 +32,11 @@ export async function winterProductCards(guide: GiftGuide) {
     const reference = priceMarket === 'en' ? undefined : recipientReference(model, priceMarket)
     return reference ? [url, creatorsProductUrl(reference.asin, priceMarket)] : [url]
   })) : undefined
-  const offers = await coolblueOffersForPage(guide.lang, picks.map(({ model }) => model))
+  const offers = localMarket ? {} : await coolblueOffersForPage(guide.lang, picks.map(({ model }) => model))
   let start = 0
   return Object.fromEntries(selections.map(({ category, picks }) => {
     const cards = <ChristmasProductCards key={category} picks={picks} lang={guide.lang}
-      offers={offers} start={start} priceMarket={priceMarket} prices={prices} lookupExact={!british} />
+      offers={offers} start={start} priceMarket={priceMarket} prices={prices} lookupExact={!british} amazonOnly={Boolean(localMarket)} />
     start += picks.length
     return [category, cards]
   }))

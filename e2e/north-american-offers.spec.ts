@@ -1,3 +1,5 @@
+import { januaryGuidesArePublished } from '../lib/gift-guides/seasonal-dates'
+import { getListedBlackFridayPages } from '../lib/black-friday'
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
@@ -104,6 +106,15 @@ for (const market of ['ca', 'us'] as const) {
 }
 
 const englishGuides = [
+  '/en/guides/cuisine-connectee',
+  '/en/entretien-maison/fers-centrales-vapeur/meilleur-pour/famille-nombreuse',
+  '/en/christmas-gifts',
+  '/en/christmas-gifts/parents',
+  '/en/christmas-gifts/home-cooks',
+  '/en/christmas-gifts/smart-home',
+  ...(januaryGuidesArePublished() ? ['/en/january-deals'] : []),
+  '/en/black-friday',
+  ...getListedBlackFridayPages('en').map(({ path }) => '/en' + path),
   '/en/guides/airfryers',
   '/en/guides/airfryer-vs-four',
   '/en/guides/best-electric-blanket',
@@ -123,6 +134,22 @@ for (const market of ['us', 'ca'] as const) {
   test(`English guides only serve verified ${market} affiliate offers`, async ({ request }) => {
     const { baseUrl, tag } = amazonMarket(market)
     const safeProducts = safeProductOffers(market)
+    test.setTimeout(120_000)
+    const weather = await request.get('/en/confort-air/stations-meteo/meilleur-pour/pas-cher-moins-100', {
+      headers: { 'x-vercel-ip-country': market.toUpperCase() },
+    })
+    expect(weather.ok()).toBe(true)
+    const budget = await weather.text()
+    expect(budget).toContain('data-regional-budget')
+    expect(taggedAmazonLinks(budget)).toHaveLength(0)
+    for (const slug of ['under-20', 'under-30', 'under-50', 'under-100', 'under-200', 'secret-santa']) {
+      const response = await request.get('/en/christmas-gifts/' + slug, { headers: { 'x-vercel-ip-country': market.toUpperCase() } })
+      expect(response.ok(), slug).toBe(true)
+      const html = await response.text()
+      expect(taggedAmazonLinks(html), slug).toHaveLength(0)
+      expect(html).toContain(`href="/${market}/christmas-gifts"`)
+      expect(html).not.toContain('data-amazon-verified-price')
+    }
     for (const path of englishGuides) {
       const response = await request.get(path, { headers: { 'x-vercel-ip-country': market.toUpperCase() } })
       expect(response.ok(), path).toBe(true)
@@ -134,7 +161,12 @@ for (const market of ['us', 'ca'] as const) {
         expect(html).toContain('We have no verified buying option for this guide')
       } else {
         expect(links.length, path).toBeGreaterThan(0)
-        expect(links.filter((url) => url.origin !== baseUrl || url.searchParams.get('tag') !== tag || !safeProducts.has(url.href)).map((url) => url.href), path).toEqual([])
+        for (const url of links) {
+          expect(url.origin, path).toBe(baseUrl)
+          expect(url.searchParams.get('tag'), path).toBe(tag)
+          if (path.startsWith('/en/black-friday') && url.pathname === '/blackfriday') continue
+          expect(safeProducts.has(url.href), path + ' → ' + url.href).toBe(true)
+        }
       }
       if (path.endsWith('/best-electric-blanket')) {
         expect(links.map((url) => url.searchParams.get('k'))).toContain('Westinghouse Heated Throw 50 x 60 in (KTHT-QCHVS-W)')

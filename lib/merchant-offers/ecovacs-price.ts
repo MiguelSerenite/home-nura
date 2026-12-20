@@ -6,5 +6,5 @@ export interface EcovacsPrice {
 }
 
 export function freshEcovacsPrice(price: EcovacsPrice | undefined, now: number) {
-  return price && freshMerchantDate(price.checkedAt, now) ? price : undefined
+  return price && Number.isFinite(price.amount) && price.amount > 0 && freshMerchantDate(price.checkedAt, now) ? price : undefined
 }

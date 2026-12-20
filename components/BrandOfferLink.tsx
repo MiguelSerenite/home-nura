@@ -125,7 +125,7 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, in
     const initialProduct = initialStock?.product
     let prices: PriceMap = initialProduct ? { [path]: initialProduct } : {}
     let requested = false
-    const refresh = () => {
+    const refresh = (revalidate = false) => {
       if (!active) return
       const now = Date.now()
       const country = document.documentElement.dataset.hnCountry ?? null
@@ -134,26 +134,27 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, in
       const expiries = [prices[path]?.checkedAt, ...(coolblue ?? []).map(({ priorityPriceAt }) => priorityPriceAt)]
         .filter((date): date is string => freshMerchantDate(date, now))
         .map((date) => Date.parse(date) + MERCHANT_OFFER_MAX_AGE)
-      if (expiries.length) expiry = setTimeout(refresh, Math.min(...expiries) - now)
+      if (expiries.length) expiry = setTimeout(() => refresh(true), Math.min(...expiries) - now)
       // The country attribute can arrive after hydration, including on client navigation.
-      if (advertiser && !requested && (!onlyCountry || country === onlyCountry)) {
+      if (advertiser && (!requested || revalidate) && (!onlyCountry || country === onlyCountry)) {
         requested = true
         void brandPrices(advertiser).then((result) => {
           if (!active) return
-          prices = result[path] || !initialProduct ? result : { ...result, [path]: initialProduct }
+          // A newer snapshot can withdraw the original server-rendered offer.
+          prices = result
           refresh()
         })
       }
     }
     const resume = () => {
-      if (document.visibilityState === 'visible') refresh()
+      if (document.visibilityState === 'visible') refresh(true)
     }
     const initial = setTimeout(refresh, 0)
     window.addEventListener('pageshow', resume)
     window.addEventListener('focus', resume)
     document.addEventListener('visibilitychange', resume)
     const countryObserver = onlyCountry || coolblue?.some((candidate) => candidate.onlyCountry || candidate.exceptCountries)
-      ? new MutationObserver(refresh) : undefined
+      ? new MutationObserver(() => refresh()) : undefined
     countryObserver?.observe(document.documentElement, { attributes: true, attributeFilter: ['data-hn-country'] })
     return () => {
       countryObserver?.disconnect()
