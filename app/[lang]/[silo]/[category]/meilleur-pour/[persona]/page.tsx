@@ -279,9 +279,14 @@ export default async function BestForPage({
     .slice(0, 6)
 
   const categoryHref = `/${safeLang}/${silo}/${cat.slug}`
-  const localMarket = safeLang === 'en' && cat.slug === 'sonnettes-video' && p.slug === 'personne-agee'
-    ? await northAmericanOfferMarket(safeLang) : undefined
-  const localPick = localMarket ? getCategoryGuides(cat.slug, localMarket).picks.find(({ url }) => url) : undefined
+  const localAdvice = cat.slug === 'sonnettes-video' && p.slug === 'personne-agee'
+    ? 'For an older family member, check that the indoor chime is audible and that a trusted person can help with setup.'
+    : cat.slug === 'fers-centrales-vapeur' && p.slug === 'famille-nombreuse'
+      ? 'For a family laundry basket, compare how often you need to refill the tank and check that the base fits your ironing board.'
+      : undefined
+  const weatherBudget = cat.slug === 'stations-meteo' && p.slug === 'pas-cher-moins-100'
+  const localMarket = localAdvice || weatherBudget ? await northAmericanOfferMarket(safeLang) : undefined
+  const localPick = localMarket && localAdvice ? getCategoryGuides(cat.slug, localMarket).picks.find(({ url }) => url) : undefined
 
   const breadcrumbSchema = buildBreadcrumbListSchema(safeLang, [
     { name: ui.home, path: '' },
@@ -388,9 +393,14 @@ export default async function BestForPage({
           intro={hero.intro}
           padding={localPick ? 'sm' : undefined}
         >
-          {localPick && localMarket && (
-            <RegionalFirstOffer pick={localPick} market={localMarket} surface="market_page"
-              advice="For an older family member, check that the indoor chime is audible and that a trusted person can help with setup." />
+          {localPick && localMarket && localAdvice && (
+            <RegionalFirstOffer pick={localPick} market={localMarket} surface="market_page" advice={localAdvice} />
+          )}
+          {weatherBudget && localMarket && (
+            <p data-regional-budget className="mt-4 text-sm">
+              We have no verified price under this limit in {localMarket === 'ca' ? 'CAD' : 'USD'}.{' '}
+              <Link className="font-semibold underline" href={categoryHref}>Compare local weather stations and check the price with the sensors you need.</Link>
+            </p>
           )}
         </SectionHero>
 

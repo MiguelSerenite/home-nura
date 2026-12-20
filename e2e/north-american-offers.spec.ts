@@ -107,6 +107,7 @@ for (const market of ['ca', 'us'] as const) {
 
 const englishGuides = [
   '/en/guides/cuisine-connectee',
+  '/en/entretien-maison/fers-centrales-vapeur/meilleur-pour/famille-nombreuse',
   '/en/christmas-gifts',
   '/en/christmas-gifts/parents',
   '/en/christmas-gifts/home-cooks',
@@ -134,6 +135,13 @@ for (const market of ['us', 'ca'] as const) {
     const { baseUrl, tag } = amazonMarket(market)
     const safeProducts = safeProductOffers(market)
     test.setTimeout(120_000)
+    const weather = await request.get('/en/confort-air/stations-meteo/meilleur-pour/pas-cher-moins-100', {
+      headers: { 'x-vercel-ip-country': market.toUpperCase() },
+    })
+    expect(weather.ok()).toBe(true)
+    const budget = await weather.text()
+    expect(budget).toContain('data-regional-budget')
+    expect(taggedAmazonLinks(budget)).toHaveLength(0)
     for (const slug of ['under-20', 'under-30', 'under-50', 'under-100', 'under-200', 'secret-santa']) {
       const response = await request.get('/en/christmas-gifts/' + slug, { headers: { 'x-vercel-ip-country': market.toUpperCase() } })
       expect(response.ok(), slug).toBe(true)
