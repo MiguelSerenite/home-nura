@@ -88,7 +88,7 @@ export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers,
         <PickCards page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} showAmazon={!regional} />
         <ComparisonTable page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} showAmazon={!regional} />
         <Ranking page={page} />
-        <Sections page={page} contentsLabel={thermomixDuel ? 'Inhaltsverzeichnis' : undefined} />
+        <Sections page={page} contentsLabel={thermomixDuel ? 'Inhaltsverzeichnis' : page.slug === 'couverture-chauffante' && page.locale === 'fr' ? 'Sommaire du guide' : page.slug === 'brasero-electrico' && page.locale === 'es' ? 'Índice de la guía' : undefined} />
         {page.locale === 'it' && page.slug === 'scaldasonno-coperta-elettrica' && <EmmaMattresses />}
         <IndependentTesters page={page} />
         {page.faq.length > 0 && (

@@ -2,7 +2,7 @@ import type { Lang } from '@/lib/i18n'
 
 /** Purchase-intent articles prioritized from the November traffic cohort and December click data. */
 export const PRIORITY_VERDICTS: Partial<Record<Lang, readonly string[]>> = {
-  it: ['serrure-connectee-guide', 'ninja-vs-philips-quel-choisir', 'station-meteo-connectee-comparatif', 'test-ninja-foodi-flexdrawer', 'alarme-maison-sans-abonnement'],
+  it: ['serrure-connectee-guide', 'ninja-vs-philips-quel-choisir', 'station-meteo-connectee-comparatif', 'test-ninja-foodi-flexdrawer', 'test-ninja-foodi-max-dual-zone', 'alarme-maison-sans-abonnement'],
   en: [
     'comparatif-robot-aspirateur-laveur', 'rideau-motorise-connecte-guide', 'ventilador-silencioso-dormitorio',
     'nettoyeur-vapeur-connecte', 'capteur-sol-humidite-jardin', 'guide-jardin-connecte-2026',
