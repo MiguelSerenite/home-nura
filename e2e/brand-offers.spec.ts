@@ -52,8 +52,10 @@ for (const example of CASES) {
 
 test('puts the same in-stock Ninja model before Amazon when its feed price is fresh', async ({ page }) => {
   const product = '/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html'
+  const now = Date.now()
+  await page.clock.install({ time: now })
   await page.route('/api/merchant-offers/brand/32299', (route) =>
-    route.fulfill({ json: { [product]: { amount: 199.99, checkedAt: new Date().toISOString() } } }),
+    route.fulfill({ json: { [product]: { amount: 199.99, checkedAt: new Date(now).toISOString() } } }),
   )
   const response = await page.goto('/it/blog/ninja-vs-philips-quel-choisir')
   expect(response?.ok()).toBe(true)
@@ -93,3 +95,30 @@ for (const scenario of ['the timer expires', 'a suspended page is restored']) {
     await expect(group.getByRole('link', { name: /Vedi su Ninja/ })).toBeVisible()
   })
 }
+
+test('rechecks the exact offer after returning to a tab and drops withdrawn stock', async ({ page }) => {
+  const product = '/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html'
+  const now = Date.now()
+  await page.clock.install({ time: now })
+  let requests = 0
+  await page.route('/api/merchant-offers/brand/32299', (route) => {
+    requests++
+    return route.fulfill({ json: requests > 2 ? {} : {
+      [product]: { amount: requests === 1 ? 0 : 199.99, checkedAt: new Date(now).toISOString() },
+    } })
+  })
+  await page.goto('/it/blog/ninja-vs-philips-quel-choisir')
+  const group = page.locator('[data-purchase-options]').filter({
+    has: page.locator('[data-brand-offer="sharkninja.it"] a[href*="AF500EU.html"]'),
+  }).first()
+  const first = group.locator('a[rel~="sponsored"]').first()
+  await expect.poll(() => requests).toBe(1)
+  await expect(first).toHaveAttribute('href', /tag=homenurait-21/)
+  for (const [index, destination] of [/awinmid=32299/, /tag=homenurait-21/].entries()) {
+    await page.clock.fastForward(301_000)
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await expect(first).toHaveAttribute('href', destination)
+    expect(requests).toBe(index + 2)
+  }
+  await expect(group.locator('[data-merchant-primary], [data-merchant-verified-price]')).toHaveCount(0)
+})

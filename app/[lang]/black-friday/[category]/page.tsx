@@ -13,6 +13,7 @@ import { notFound } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import FaqSection from '@/components/FaqSection'
 import { SectionHero, SiteFooter } from '@/components/ui'
+import { northAmericanOfferMarket } from '@/lib/request-country'
 import AmazonEventBlock from '@/components/black-friday/AmazonEventBlock'
 import BlackFridayBreadcrumb from '@/components/black-friday/Breadcrumb'
 import PickList from '@/components/black-friday/PickList'
@@ -58,8 +59,9 @@ export default async function BlackFridayCategoryPage({ params }: { params: Para
   if (!isValidLang(lang) || !page) notFound()
 
   const { category, copy } = page
+  const market = await northAmericanOfferMarket(lang) ?? lang
   const ui = UI[lang]
-  const picks = getBlackFridayPicks(category, lang)
+  const picks = getBlackFridayPicks(category, market)
   const links = getBlackFridayLinks(category, lang)
   // The market's own list (a page left out of it still links to all of it).
   const others = getListedBlackFridayPages(lang).filter((p) => p.category !== category)
@@ -91,10 +93,10 @@ export default async function BlackFridayCategoryPage({ params }: { params: Para
 
         <SectionHero title={copy.h1}>
           <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-600">{copy.intro}</p>
-          <AmazonDisclosure lang={lang} className="mx-auto mt-4 max-w-2xl text-xs text-slate-500" />
+          <AmazonDisclosure lang={market} className="mx-auto mt-4 max-w-2xl text-xs text-slate-500" />
         </SectionHero>
 
-        <PickList picks={picks} lang={lang} />
+        <PickList picks={picks} lang={market} />
 
         <section aria-labelledby="bf-more" className="max-w-5xl mx-auto px-4 md:px-6 pb-12">
           <h2 id="bf-more" className="mb-6 text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
@@ -119,7 +121,7 @@ export default async function BlackFridayCategoryPage({ params }: { params: Para
           </ul>
         </section>
 
-        <AmazonEventBlock lang={lang} />
+        <AmazonEventBlock lang={market} />
 
         <nav aria-labelledby="bf-others" className="max-w-5xl mx-auto px-4 md:px-6 pb-6">
           <h2 id="bf-others" className="mb-4 text-lg font-bold text-slate-900">{ui.otherCategories}</h2>

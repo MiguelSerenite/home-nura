@@ -64,10 +64,10 @@ export default async function ChristmasGiftPage({ params }: { params: Promise<{ 
     ...christmasPriceLinks(picks, priceMarket),
     ...secretSantaCandidates(priceMarket).map(({ url }) => url),
   ]) : undefined
-  const offers = await coolblueOffersForPage(guide.lang, picks.map(({ model }) => model))
+  const offers = offerMarket ? {} : await coolblueOffersForPage(guide.lang, picks.map(({ model }) => model))
   const productCards = Object.fromEntries(recipients.map(({ category, picks }, index) => {
     const start = recipients.slice(0, index).reduce((count, recipient) => count + recipient.picks.length, 0)
-    return [category, <ChristmasProductCards key={category} picks={picks} lang={guide.lang} offers={offers} start={start} priceMarket={priceMarket} prices={prices} lookupExact />]
+    return [category, <ChristmasProductCards key={category} picks={picks} lang={guide.lang} offers={offers} start={start} priceMarket={priceMarket} prices={prices} lookupExact amazonOnly={Boolean(offerMarket)} />]
   }))
   return (
     <GiftGuidePage

@@ -12,6 +12,7 @@ import { notFound } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import FaqSection from '@/components/FaqSection'
 import { SectionHero, SiteFooter } from '@/components/ui'
+import { northAmericanOfferMarket } from '@/lib/request-country'
 import AmazonEventBlock from '@/components/black-friday/AmazonEventBlock'
 import BlackFridayBreadcrumb from '@/components/black-friday/Breadcrumb'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
@@ -42,6 +43,7 @@ export default async function BlackFridayHubPage({ params }: { params: Promise<{
   const { lang } = await params
   if (!isValidLang(lang)) notFound()
   const copy = HUB_COPY[lang]
+  const market = await northAmericanOfferMarket(lang) ?? lang
   const ui = UI[lang]
   // The market's own categories, in its order (lib/black-friday/markets.ts).
   const pages = getListedBlackFridayPages(lang)
@@ -77,7 +79,7 @@ export default async function BlackFridayHubPage({ params }: { params: Promise<{
 
         <SectionHero title={copy.h1}>
           <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-600">{copy.intro}</p>
-          <AmazonDisclosure lang={lang} className="mx-auto mt-4 max-w-2xl text-xs text-slate-500" />
+          <AmazonDisclosure lang={market} className="mx-auto mt-4 max-w-2xl text-xs text-slate-500" />
         </SectionHero>
 
         <section aria-labelledby="bf-categories" className="max-w-6xl mx-auto px-4 md:px-6 pb-14">
@@ -117,7 +119,7 @@ export default async function BlackFridayHubPage({ params }: { params: Promise<{
           </ol>
         </section>
 
-        <AmazonEventBlock lang={lang} />
+        <AmazonEventBlock lang={market} />
 
         {giftGuides.length > 0 && (
           <nav aria-label={giftGuides[0].label} className="max-w-5xl mx-auto px-4 md:px-6 pb-10">

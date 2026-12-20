@@ -1,3 +1,5 @@
+import { northAmericanOfferMarket } from '@/lib/request-country'
+import { getCategoryGuides } from '@/lib/catalog/category-guides'
 import DecemberFeedOfferCards from '@/components/DecemberFeedOfferCards'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -35,10 +37,15 @@ export default async function ChristmasParentsPage({ params }: { params: Promise
   const { lang, picks } = guide
   const parent = { label: CHRISTMAS_GUIDES[lang].label, path: CHRISTMAS_PATH }
 
+  const localMarket = await northAmericanOfferMarket(lang)
+  const localPicks = localMarket && guide.cards.flatMap(({ category, name, line }) => {
+    const pick = getCategoryGuides(category, localMarket).picks.find(({ url }) => url)
+    return pick ? [{ ...pick, use: name, check: line }] : []
+  })
   if (lang !== 'en') await connection()
   const snapshots = lang === 'en' ? {} : await christmasAmazonPrices(lang, picks.map(({ asin }) => amazonProductUrl(asin, lang)))
   const prices = freshAmazonPrices(snapshots)
-  const verified = picks.flatMap(({ asin, model }) => {
+  const verified = localPicks ?? picks.flatMap(({ asin, model }) => {
     if (lang === 'en') return [{ model, url: amazonProductUrl(asin, lang) }]
     const snapshot = prices[asin]
     return snapshot && amazonPriceAsin(snapshot.href, lang) === asin ? [{ model, url: snapshot.href }] : []
@@ -47,7 +54,7 @@ export default async function ChristmasParentsPage({ params }: { params: Promise
   return (
     <GiftGuidePage guide={guide} parent={parent} relatedGuide={parent}>
       <section aria-labelledby="parents-priced-picks" className="mx-auto max-w-6xl px-4 pb-10 md:px-6">
-        <h2 id="parents-priced-picks" className="text-2xl font-bold text-slate-900">{guide.selectionTitle}</h2>
+        <h2 id="parents-priced-picks" className="text-2xl font-bold text-slate-900">{guide.selectionTitle}{localMarket && (localMarket === 'ca' ? ' in Canada' : ' in the US')}</h2>
         {verified.length > 0 && <ChristmasProductCards picks={verified} lang={lang} offers={{}} start={0} priceMarket={lang === 'en' ? null : lang} prices={prices} amazonOnly />}
         {(lang === 'en' || verified.length < 6) && <p className="mt-4 text-slate-700">{guide.unavailable}</p>}
       </section>
@@ -63,8 +70,8 @@ export default async function ChristmasParentsPage({ params }: { params: Promise
               <tr>{guide.tableHeaders.map((name) => <th key={name} scope="col" className="p-3">{name}</th>)}</tr>
             </thead>
             <tbody>
-              {picks.map(({ asin, model, use, check }) => (
-                <tr key={asin} className="border-b border-slate-200">
+              {(localPicks ?? picks).map(({ model, use, check }) => (
+                <tr key={model} className="border-b border-slate-200">
                   <th scope="row" className="w-1/4 p-3 font-semibold">{model}</th>
                   <td className="w-1/3 p-3">{use}</td>
                   <td className="p-3">{check}</td>

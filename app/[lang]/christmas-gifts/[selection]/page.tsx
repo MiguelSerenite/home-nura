@@ -1,3 +1,4 @@
+import { northAmericanOfferMarket } from '@/lib/request-country'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { connection } from 'next/server'
@@ -44,9 +45,10 @@ export default async function ChristmasDetailPage({ params }: { params: Params }
   if (!guide) notFound()
   const { lang, cap } = guide
   const hub = CHRISTMAS_GUIDES[lang]
-  const market: CreatorsMarket | null = lang === 'en' || lang === 'it' || lang === 'fr' ? lang : null
+  const localMarket = await northAmericanOfferMarket(lang)
+  const market: CreatorsMarket | null = localMarket ? null : lang === 'en' || lang === 'it' || lang === 'fr' ? lang : null
   const catalog = (categories: readonly string[]) => categories
-    .flatMap((category) => getCategoryGuides(category, lang).picks.filter(({ url }) => url))
+    .flatMap((category) => getCategoryGuides(category, localMarket ?? lang).picks.filter(({ url }) => url))
     .filter((pick, index, picks) => picks.findIndex(({ model }) => model === pick.model) === index)
     // The catalog uses another Ninja name for the OL750EU listing.
     .map((pick) => new URL(pick.url).pathname === '/dp/B09N3VQBMX' ? { ...pick, model: 'Ninja Foodi MAX SmartLid OL750EU' } : pick)
@@ -85,8 +87,10 @@ export default async function ChristmasDetailPage({ params }: { params: Params }
       <section aria-labelledby="gift-detail-products" className="mx-auto max-w-5xl px-4 pb-8 md:px-6">
         <h2 id="gift-detail-products" className="text-xl font-bold text-slate-900">{guide.selection}</h2>
         {picks.length > 0
-          ? <ChristmasProductCards picks={picks} lang={lang} offers={{}} start={0} priceMarket={market} prices={prices} amazonOnly={Boolean(cap)} />
-          : <p className="mt-2 text-sm text-slate-700">{guide.fallback}</p>}
+          ? <ChristmasProductCards picks={picks} lang={lang} offers={{}} start={0} priceMarket={market} prices={prices} amazonOnly={Boolean(cap || localMarket)} />
+          : <p className="mt-2 text-sm text-slate-700">{localMarket
+              ? <>We have no verified {localMarket === 'ca' ? 'CAD' : 'USD'} prices for this UK budget. <a className="underline" href={`/${localMarket}/christmas-gifts`}>Browse local gift ideas by recipient</a>.</>
+              : guide.fallback}</p>}
       </section>
       <section aria-labelledby="gift-detail-check" className="mx-auto max-w-5xl px-4 pb-8 md:px-6">
         <h2 id="gift-detail-check" className="text-xl font-bold text-slate-900">{guide.section[0]}</h2>
