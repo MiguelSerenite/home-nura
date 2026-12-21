@@ -1,4 +1,5 @@
 import { purchaseHeading } from '@/lib/merchant-offers/copy-heading'
+import type { CoolblueOffers } from '@/lib/merchant-offers/types'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import ComparisonTableFrame, { NoLink, TableBuyButton, type TableRow } from '@/components/answer-first/ComparisonTableFrame'
@@ -7,10 +8,11 @@ import type { MarketPage, MarketPagePick } from '@/lib/market-pages/types'
 import { MARKET_PAGE_UI } from '@/lib/market-pages/ui'
 import { findPick, pickId, pickName } from '@/lib/pick-names'
 
-function BuyButton({ page, pick, position, buyLabel, offer }: { page: MarketPage; pick: MarketPagePick; position: number; buyLabel: string; offer?: DatedAmazonOffer }) {
+function BuyButton({ page, pick, position, buyLabel, offer, coolblue }: { coolblue?: CoolblueOffers; page: MarketPage; pick: MarketPagePick; position: number; buyLabel: string; offer?: DatedAmazonOffer }) {
   return (
     <TableBuyButton
       amazonOffer={offer}
+      coolblue={coolblue?.[pickName(pick)]}
       href={offer?.href ?? marketPickUrl(pick, page.locale)}
       asin={offer?.asin ?? pick.asin ?? ''}
       name={pickName(pick)}
@@ -29,7 +31,7 @@ function BuyButton({ page, pick, position, buyLabel, offer }: { page: MarketPage
  * page's picks), or, on a duel, one spec per row with the two models as
  * columns (an Amazon row under them).
  */
-export default function ComparisonTable({ page, buyLabel, amazonOffers, showAmazon = true }: { page: MarketPage; buyLabel: string; amazonOffers?: ReadonlyMap<string, DatedAmazonOffer>; showAmazon?: boolean }) {
+export default function ComparisonTable({ page, buyLabel, amazonOffers, coolblue, showAmazon = true }: { page: MarketPage; buyLabel: string; amazonOffers?: ReadonlyMap<string, DatedAmazonOffer>; coolblue?: CoolblueOffers; showAmazon?: boolean }) {
   const { columns, rows, rowsAreModels } = page.comparison
   if (rows.length === 0) return null
   const ui = MARKET_PAGE_UI[page.locale]
@@ -41,12 +43,12 @@ export default function ComparisonTable({ page, buyLabel, amazonOffers, showAmaz
 
   const modelRows: TableRow[] = rows.map((row, r) => {
     const pick = rowPicks[r]
-    const amazon = pick ? <BuyButton page={page} pick={pick} position={r + 1} buyLabel={buyLabel} offer={amazonOffers?.get(pickId(pick))} /> : <NoLink />
+    const amazon = pick ? <BuyButton page={page} pick={pick} position={r + 1} buyLabel={buyLabel} coolblue={coolblue} offer={amazonOffers?.get(pickId(pick))} /> : <NoLink />
     return { key: row[0], head: row[0], cells: [...row.slice(1), ...(amazonColumn ? [amazon] : [])] }
   })
   const amazonRow: TableRow[] =
     !rowsAreModels && withLinks
-      ? [{ key: 'Amazon', head: purchaseHeading[page.locale], cells: columnPicks.map((pick, c) => pick && <BuyButton key={c} page={page} pick={pick} position={c + 1} buyLabel={buyLabel} offer={amazonOffers?.get(pickId(pick))} />) }]
+      ? [{ key: 'Amazon', head: purchaseHeading[page.locale], cells: columnPicks.map((pick, c) => pick && <BuyButton key={c} page={page} pick={pick} position={c + 1} buyLabel={buyLabel} coolblue={coolblue} offer={amazonOffers?.get(pickId(pick))} />) }]
       : []
 
   return (

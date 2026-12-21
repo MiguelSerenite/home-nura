@@ -89,7 +89,7 @@ export default function AffiliateLink({
   if (!coolblue?.length && !['category_picks', 'product_card', 'comparison_table', 'comparator', 'smart_kitchen', 'article_inline', 'article_bottom'].includes(location)) return link
   return (
     <BrandOfferLink model={productName} lang={lang} manufacturerUrl={manufacturerUrl} position={position}
-      slot={placement} coolblue={coolblue}>
+      slot={location === 'comparison_table' && placement === 'market_page' ? 'table' : placement} coolblue={coolblue}>
       {link}
     </BrandOfferLink>
   )

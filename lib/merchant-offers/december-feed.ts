@@ -2,6 +2,7 @@ import 'server-only'
 
 import { DECEMBER_PROGRAMMES, DECEMBER_PRODUCTS, decemberProductPath } from './december-programmes'
 import { parsePrice } from './feed'
+import { vevorWebsiteOffers } from './vevor-fr'
 import { narwalWebsiteOffers } from './narwal-fr'
 import { awinAdvertiserOf } from './types'
 import { getUkAwinOffers, httpsUrl } from './uk-awin-feed'
@@ -33,6 +34,9 @@ export async function decemberFeedProducts(advertiser: string) {
         const officialPath = path.replace(/\/$/, '')
         const samePage = officialPath === feedPath || (programme.store === 'mi.com' && officialPath + '/buy' === feedPath)
         if (!samePage && !(key === 'shellyDe' && path.slice('/de'.length) === feedPath)) return false
+        if (key === 'vevorFr') {
+          return !url.hash && !url.search && !!mpn && [row.mpn, row.merchant_product_id].includes(mpn)
+        }
         if (key === 'ankerSolixDe') {
           // A product page may also sell panel kits, extensions or an Austrian VAT variant.
           const selection = url.searchParams.get('s_main')
@@ -93,6 +97,14 @@ export async function decemberFeedProducts(advertiser: string) {
   for (const [path, offer] of website) {
     const fromFeed = records.get(path)
     if (offer.stock === 'out' || fromFeed?.stock !== 'in' || !parsePrice(fromFeed.price ?? '')) records.set(path, offer)
+  }
+  if (key === 'vevorFr') {
+    // Official shop observations never displace a feed stock refusal or qualify for priority.
+    const missing = DECEMBER_PRODUCTS.vevorFr.filter(({ path }) => {
+      const feed = records.get(path)
+      return feed?.stock !== 'out' && !(feed?.stock === 'in' && parsePrice(feed.price ?? ''))
+    })
+    for (const [path, item] of await vevorWebsiteOffers(missing)) records.set(path, item)
   }
   return Object.fromEntries(records)
 }
