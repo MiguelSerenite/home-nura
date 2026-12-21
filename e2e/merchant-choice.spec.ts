@@ -80,3 +80,21 @@ test('Arlo FR gets priority only while the matching camera price and stock are c
   await expect(links.first()).toHaveAttribute('href', /VMC3080-100EUS/)
   await expect(box.locator('time')).toHaveCount(0)
 })
+
+test('all available COSORI extra cards let readers search for the specific variant', async ({ page }) => {
+  await page.goto('/de/guides/airfryers')
+  const pairs = page.locator('[aria-labelledby="extra-offers-112896"] li')
+  for (const pair of await pairs.all()) {
+    const url = new URL((await pair.getByRole('link', { name: /bei Amazon suchen/ }).getAttribute('href'))!)
+    expect(url.searchParams.get('tag')).toBe('homenurade-21')
+    const variant = new URL(new URL((await pair.locator('a[href*="awinmid=112896"]').getAttribute('href'))!).searchParams.get('ued')!)
+    expect(variant.host).toBe('cosori.de')
+    expect(variant.searchParams.get('variant')).toBeTruthy()
+    const models: Record<string, string> = {
+      '47489903133019': 'COSORI Mini 2 L',
+      '50085922406747': 'COSORI TurboBlaze 6 L (dunkelgrau)',
+      '50923782078811': 'COSORI Dual Blaze TwinFry 10 L (weiß)',
+    }
+    expect(url.searchParams.get('k')).toBe(models[variant.searchParams.get('variant')!])
+  }
+})

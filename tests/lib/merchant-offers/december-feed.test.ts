@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { decemberFeedProducts } from '@/lib/merchant-offers/december-feed'
 import { awinDeepLinkFor } from '@/lib/merchant-offers/awin-deep-link'
 import { brandOfferFor } from '@/lib/merchant-offers/brand-offers'
+import { amazonSearchUrl } from '@/lib/amazon'
 import { affiliateProgramme } from '@/lib/affiliate-click'
 
 describe('December Awin offers', () => {
@@ -115,6 +116,21 @@ describe('December Awin offers', () => {
       vi.unstubAllGlobals()
       vi.restoreAllMocks()
     }
+  })
+
+  it.each([
+    ['COSORI Mini 2 L', '47489903133019'],
+    ['COSORI TurboBlaze 6 L (dunkelgrau)', '50085922406747'],
+    ['COSORI Dual Blaze TwinFry 10 L (weiß)', '50923782078811'],
+  ])('pairs the precise German variant with an Amazon search for %s', (model, variant) => {
+    const offer = brandOfferFor(model, 'de', '/de/guides/airfryers', undefined, 'brand_offer_1')
+    expect(offer?.advertiserId).toBe('112896')
+    const destination = new URL(new URL(offer!.url).searchParams.get('ued')!)
+    expect(destination.hostname).toBe('cosori.de')
+    expect(destination.searchParams.get('variant')).toBe(variant)
+    const amazon = new URL(amazonSearchUrl(model, 'de'))
+    expect(amazon.searchParams.get('k')).toBe(model)
+    expect(amazon.searchParams.get('tag')).toBe('homenurade-21')
   })
 
   it('uses the listed Google feed and matches the exact local variant and EAN', async () => {

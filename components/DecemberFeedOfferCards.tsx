@@ -91,7 +91,37 @@ async function VerifiedOfferCards({ programme, page, exclude }: {
       </section>
     )
   }
-  const location = programme === 'mibroFr' || programme === 'iciFr' ? 'gift_guide' : 'brand_offer'
+  if (programme === 'cosoriDe') {
+    // Match by the catalog variant, even when the feed uses a longer display name.
+    const cards = DECEMBER_PRODUCTS.cosoriDe.flatMap((product, index) => {
+      const item = feed[decemberProductPath(product)]
+      if (!tips[index] || exclude.some(name => product.names.some(alias => alias === name)) ||
+          !item?.price || item.stock !== 'in' || !freshMerchantDate(item.checkedAt) || !parsePrice(item.price)) return []
+      const model = product.names[0]
+      return [
+        <li key={model} className="rounded-2xl border border-slate-200 p-4">
+          <h3 className="font-bold text-slate-950">{item.name}</h3>
+          <p className="my-2 text-sm text-slate-700">{tips[index]}</p>
+          <BrandOfferLink model={model} lang="de" position={index + 1} slot="brand_offer"
+            initialStock={{ observedAt: Date.parse(item.checkedAt), product: item }}>
+            <AffiliateLink href={amazonSearchUrl(model, 'de')} asin="" productName={model} lang="de" preserveLabel
+              placement="brand_offer" location="brand_offer" ariaLabel={model + ' bei Amazon suchen'}
+              className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-slate-700 underline underline-offset-2">
+              Modell bei Amazon suchen
+            </AffiliateLink>
+          </BrandOfferLink>
+        </li>,
+      ]
+    })
+    if (!cards.length) return null
+    return (
+      <section aria-labelledby="extra-offers-112896" className="mx-auto max-w-6xl px-4 pb-10 md:px-6">
+        <h2 id="extra-offers-112896" className="mb-4 text-xl font-bold text-slate-950">{title}</h2>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{cards}</ul>
+      </section>
+    )
+  }
+  const location = 'gift_guide'
   const cards = DECEMBER_PRODUCTS[programme].flatMap((product, index) => {
     const path = decemberProductPath(product)
     const productData = feed[path]
@@ -99,12 +129,11 @@ async function VerifiedOfferCards({ programme, page, exclude }: {
         !productData?.price || productData.stock !== 'in' || !freshMerchantDate(productData.checkedAt) ||
         !parsePrice(productData.price)) return []
     const href = awinDeepLinkFor(merchant.advertiserId, merchant.locale, page,
-      location === 'gift_guide' ? 'gift_secondary' : 'brand_offer_' + (index + 1), new URL('https://' + merchant.host + path))
+      'gift_secondary', new URL('https://' + merchant.host + path))
     return href ? [{ ...productData, name: productData.name, tip: tips[index], href }] : []
   })
   if (!cards.length) return null
-  const de = merchant.locale === 'de'
-  const date = new Intl.DateTimeFormat(de ? 'de-DE' : 'fr-FR', { timeZone: de ? 'Europe/Berlin' : 'Europe/Paris', dateStyle: 'short', timeStyle: 'short' })
+  const date = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'short', timeStyle: 'short' })
   return (
     <section aria-labelledby={`extra-offers-${merchant.advertiserId}`} className="mx-auto max-w-6xl px-4 pb-10 md:px-6">
       <h2 id={`extra-offers-${merchant.advertiserId}`} className="mb-4 text-xl font-bold text-slate-950">{title}</h2>
@@ -118,14 +147,14 @@ async function VerifiedOfferCards({ programme, page, exclude }: {
             )}
             <p className="my-2 text-sm text-slate-700">{tip}</p>
             <p data-merchant-feed-price className="mb-3 text-xs text-slate-700">
-              <strong>{price}</strong> · {de ? 'Auf Lager, geprüft' : 'En stock, relevé le'}{' '}
+              <strong>{price}</strong> · En stock, relevé le{' '}
               <time dateTime={checkedAt}>{date.format(new Date(checkedAt))}</time>
             </p>
             <AffiliateLink href={href} asin="" productName={name} lang={merchant.locale} placement={location} location={location}
               className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white hover:bg-brand-700">
-              {de ? `Bei ${merchant.brand} ansehen` : `Voir chez ${merchant.brand}`}
+              Voir chez {merchant.brand}
             </AffiliateLink>
-            <p className="mt-1 text-xs text-slate-700">{de ? 'Vergüteter Link' : 'Lien rémunéré'}</p>
+            <p className="mt-1 text-xs text-slate-700">Lien rémunéré</p>
           </li>
         ))}
       </ul>
