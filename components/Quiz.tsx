@@ -1,9 +1,10 @@
 'use client'
 
-import RegionalAmazonLink from '@/components/RegionalAmazonLink'
+import AffiliateLink from '@/components/AffiliateLink'
+import type { CoolblueOffers } from '@/lib/merchant-offers/types'
 import { useMemo, useState } from 'react'
 import type { ClickPlacement } from '@/lib/affiliate-click'
-import { trackAffiliateClick, trackEvent, EVENTS } from '@/lib/analytics'
+import { trackEvent, EVENTS } from '@/lib/analytics'
 import type { ProductVisualData } from '@/lib/product-visual'
 import AmazonDisclosure from './AmazonDisclosure'
 import ProductVisual from './ProductVisual'
@@ -26,6 +27,7 @@ interface QuizProduct {
 interface QuizProps {
   products: QuizProduct[]
   currentLang: string
+  offers?: CoolblueOffers
 }
 
 type HouseholdSize = 'solo' | 'couple' | 'family' | 'large'
@@ -734,7 +736,7 @@ function scoreProduct(p: QuizProduct, answers: CompleteAnswers): number {
   return score
 }
 
-export default function Quiz({ products, currentLang }: QuizProps) {
+export default function Quiz({ products, currentLang, offers }: QuizProps) {
   const t = L[currentLang] ?? L.en
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Answers>({
@@ -881,27 +883,15 @@ export default function Quiz({ products, currentLang }: QuizProps) {
                       {recommendation.title}
                     </h3>
                     <p className="text-sm text-slate-500 mb-5">{recommendation.bestFor}</p>
-                    {recommendation.url && (<RegionalAmazonLink model={recommendation.title}
-                      href={recommendation.url}
-                      target="_blank"
-                      rel="sponsored nofollow noopener noreferrer"
-                      data-aff-placement={PLACEMENT}
-                      onClick={() =>
-                        trackAffiliateClick({
-                          asin: recommendation.asin,
-                          productName: recommendation.title,
-                          priceNumeric: recommendation.priceNumeric,
-                          position: 1,
-                          location: 'article_inline',
-                          lang: currentLang,
-                          placement: PLACEMENT,
-                          url: recommendation.url,
-                        })
-                      }
+                    <AffiliateLink
+                      href={recommendation.url} asin={recommendation.asin} productName={recommendation.title}
+                      priceNumeric={recommendation.priceNumeric} position={1}
+                      location="article_inline" placement={PLACEMENT} lang={currentLang}
+                      coolblue={offers?.[recommendation.title]}
                       className="block w-full rounded-full bg-brand-600 px-5 py-3 text-sm font-bold text-white hover:bg-brand-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
                     >
                       {t.seePrice}
-                    </RegionalAmazonLink>)}
+                    </AffiliateLink>
                     <AmazonDisclosure lang={currentLang} className="mt-4 text-xs text-slate-500" />
                   </div>
                 </div>

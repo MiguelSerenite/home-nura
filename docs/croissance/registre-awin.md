@@ -46,3 +46,20 @@ Bosch Hausgeräte DE (102205) et EURONICS DE (14433) sont refusés.
 - **Samsung Canada (18530)**. Le Bespoke AI Jet Ultra VS90F40DMK/AA peut être associé au modèle canadien déjà recommandé. La fiche du fabricant établit la référence. L’offre exige la ligne CAD exacte, datée et en stock. Le registre ne contient pas de téléviseur Samsung CA vérifié. [Fiche Samsung Canada](https://www.samsung.com/ca/vacuum-cleaners/stick/vc9700cl-stick-vacuum-jet-ai-ultra-400w-black-vs90f40dmk-aa/)
 - Les offres Shelly et Samsung restent derrière Amazon au gain par clic de référence. Le bouton apparaît dans le pays concerné uniquement.
 - Refus en vigueur : Shelly ES 128973, Arlo Security DE 34689, notebooksbilliger DE/AT 11348, Xiaomi FR 22897 et SIEMENS Hausgeräte DE 121642.
+
+## Relevé du 21 décembre 2026 et choix du vendeur
+
+Dans [Mes programmes Awin](https://ui.awin.com/awin/affiliate/1255925/merchant-directory/index/tab/active/page/1), le compte éditeur 1255925 affiche 47 accords actifs, dont 39 avec un flux. Home Nura reconnaît 31 identifiants dans [la liste des magasins](../../lib/merchant-offers/types.ts). Une adhésion ne prouve ni la présence du modèle dans un flux ni sa disponibilité locale.
+
+| Marché | Priorité de développement | Vérification à effectuer |
+|---|---|---|
+| Italie | Ninja SL400EU, AF500EU et SmartLid OL750EU dans les tableaux, comparateurs et quiz | Pour le SmartLid, conserver B09N3VQBMX et viser la [fiche OL750EU](https://www.sharkninja.it/multicooker-ninja-smartlid-da-75-l/OL750EU.html). L’OP500EU est un produit distinct. |
+| Allemagne, Pays-Bas, Belgique | Comparer aussi Coolblue pour chaque sélection, y compris les résultats personnalisés | Exiger la référence exacte et le flux du pays. En Belgique, distinguer les deux langues. |
+| France | Robots Narwal et ECOVACS, caméras eufy et Arlo | Vérifier les accessoires livrés, le nombre de caméras, la couleur et le code du kit. |
+| Royaume-Uni | Arlo et Shelly en complément du magasin de marque | Chercher la référence Arlo ou le nom du modèle Shelly britannique sur Amazon UK. Une recherche ne garantit aucune disponibilité. |
+| France, à développer | Vevor 28835 pour l’atelier et le jardin | Partir du code fabricant et vérifier la variante électrique et le contenu du colis avant d’associer une fiche Amazon. |
+| France et Allemagne, à examiner | AliExpress FR 26009 et Lunzo DE 69786 | Garder le vendeur et la référence vérifiables. Pas de lien générique. Lunzo reste réservé aux articles indisponibles sur Amazon. |
+
+Les gains par clic affichés par le réseau le 21 décembre incluent Coolblue DE (1,70 €), Narwal FR (1,07 €), eufy FR (0,58 €), SharkNinja IT (0,25 €) et Arlo FR (0,18 €). L’ordre utilise les commissions validées du site si elles sont disponibles pour une période comparable. À défaut, il utilise les [repères du réseau](../../lib/merchant-offers/priority.ts). Le repère Amazon reste 0,15 €. Xiaomi conserve sa restriction au second rang tant que la comparaison par catégorie manque. Aucun gain du site ne se déduit de ces moyennes.
+
+Pour comparer les résultats, segmenter les clics par page, emplacement, pays et marchand sur des périodes de mesure identiques. Contrôler les commissions validées après le délai d’annulation. Le nombre de boutons disponibles sert à vérifier la couverture des offres.

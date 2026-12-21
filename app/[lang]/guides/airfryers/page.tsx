@@ -1076,6 +1076,7 @@ export default async function AirfryerGuide({ params }: { params: Promise<{ lang
       <section className="max-w-7xl mx-auto px-4 py-20">
         <ComparisonTable
           products={comparisonProducts}
+          offers={offers}
           dict={tableDict}
           lang={lang}
         />

@@ -1,3 +1,4 @@
+import { purchaseHeading } from '@/lib/merchant-offers/copy-heading'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import AmazonDatedPrice from '@/components/AmazonDatedPrice'
@@ -97,7 +98,7 @@ export function HubComparisonTable({ lang, comparison, buyLabel, amazonOffers }:
     <ComparisonTableFrame
       title={ui.comparisonTitle}
       hint={ui.tableHint}
-      columns={withLinks ? [...comparison.columns, 'Amazon'] : comparison.columns}
+      columns={withLinks ? [...comparison.columns, purchaseHeading[lang]] : comparison.columns}
       rows={rows}
     >
       {withLinks && <AmazonDisclosure lang={lang} className="mt-3 text-xs text-slate-600" />}

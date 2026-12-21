@@ -26,7 +26,7 @@ describe('Arlo France and Awin refusals', () => {
     expect(awinDeepLinkFor(programme, 'fr', path, 'brand_offer', new URL(target.href.replace('white', 'black')))).toBeNull()
     expect(affiliateProgramme('arlo.com', 'awin-1255925', 'fr')).toEqual({ merchant: 'arlo', network: 'awin', program_id: '108890' })
     expect(affiliateProgramme('arlo.com', 'awin-1255925', 'en').program_id).toBe('122884')
-    expect(eligibleMerchantEpc(programme, new Date(now).toISOString(), now)).toBe(expectedEpc('amazon', now))
+    expect(eligibleMerchantEpc(programme, new Date(now).toISOString(), now)).toBeGreaterThan(expectedEpc('amazon', now))
   })
 
   it('recognises the confirmed French feed price format without accepting a bare or zero amount', () => {

@@ -1,3 +1,5 @@
+import { northAmericanOfferMarket } from '@/lib/request-country'
+import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -122,11 +124,14 @@ export default async function SmartKitchenQuizPage({ params }: { params: Promise
   const { lang } = await params
   const safeLang = resolveLang(lang)
   const c = pageContent[safeLang] || pageContent.fr
+  const market = (await northAmericanOfferMarket(safeLang)) ?? safeLang
   // Preload products per category so the client component has everything it needs
   const productsByCategory = SMART_KITCHEN_CATEGORIES.reduce((acc, cat) => {
-    acc[cat] = getSmartKitchenProductsByCategory(safeLang, cat)
+    acc[cat] = getSmartKitchenProductsByCategory(market, cat)
     return acc
   }, {} as Record<SmartKitchenCategory, SmartKitchenProduct[]>)
+
+  const offers = await coolblueOffersForPage(safeLang, Object.values(productsByCategory).flat().map(({ title, asin }) => ({ name: title, asin })))
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -175,7 +180,7 @@ export default async function SmartKitchenQuizPage({ params }: { params: Promise
 
       {/* Quiz */}
       <section className="px-4 md:px-6 pb-20">
-        <SmartKitchenQuiz productsByCategory={productsByCategory} currentLang={safeLang} />
+        <SmartKitchenQuiz productsByCategory={productsByCategory} offers={offers} currentLang={safeLang} />
       </section>
       </main>
 

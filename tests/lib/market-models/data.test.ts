@@ -60,8 +60,8 @@ describe('market data loader', () => {
         const { status } = marketDecision(market, model)
         return { ...acc, [status]: (acc[status] ?? 0) + 1 }
       }, {})
-    expect(count('us')).toEqual({ same: 88, regional: 59, substitute: 174, none: 5 })
-    expect(count('ca')).toEqual({ same: 83, regional: 56, substitute: 178, none: 9 })
+    expect(count('us')).toEqual({ same: 88, regional: 59, substitute: 173, none: 5 })
+    expect(count('ca')).toEqual({ same: 83, regional: 56, substitute: 177, none: 9 })
     expect(marketPickSlugs('us').reduce((n, slug) => n + marketPicks('us', slug).length, 0)).toBe(262)
     expect(marketPickSlugs('ca').reduce((n, slug) => n + marketPicks('ca', slug).length, 0)).toBe(260)
   })

@@ -86,7 +86,7 @@ export default function AffiliateLink({
       {children}
     </AmazonAnchor>
   )
-  if (!coolblue?.length && !['category_picks', 'product_card', 'comparison_table', 'article_inline', 'article_bottom'].includes(location)) return link
+  if (!coolblue?.length && !['category_picks', 'product_card', 'comparison_table', 'comparator', 'smart_kitchen', 'article_inline', 'article_bottom'].includes(location)) return link
   return (
     <BrandOfferLink model={productName} lang={lang} manufacturerUrl={manufacturerUrl} position={position}
       slot={placement} coolblue={coolblue}>

@@ -352,7 +352,7 @@ export const ARTICLE_MODELS: Record<string, readonly string[]> = {
   ],
   "comparatif-multicuiseur-connecte": [
     "Moulinex Cookeo Touch WiFi - 6L",
-    "Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L",
+    "Ninja Foodi MAX SmartLid OL750EU",
     "Instant Pot Duo Plus WhisperQuiet - 5.7L",
     "Moulinex Cookeo Touch Pro WiFi",
     "Tefal Cook4me Touch WiFi"
