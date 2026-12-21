@@ -106,13 +106,14 @@ test('Italian Ninja–Philips has an above-the-fold offer, revision date, conten
   await expect(page.locator('header time[datetime="' + reviewed + '"]')).toBeInViewport()
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((value) => JSON.parse(value))
   expect(schemas.find((schema) => schema['@type'] === 'Article').dateModified).toBe(reviewed)
-  const products = schemas.find((schema) => schema['@type'] === 'ItemList').itemListElement.map((entry: { item: unknown }) => entry.item)
-  expect(products).toMatchObject([
-    { '@type': 'Product', name: expect.stringContaining('AF500EU'), brand: { name: 'Ninja' } },
-    { '@type': 'Product', name: expect.stringContaining('NA330/00'), brand: { name: 'Philips' } },
-    { '@type': 'Product', name: expect.stringContaining('HD9876/90'), brand: { name: 'Philips' } },
+  const entries = schemas.find((schema) => schema['@type'] === 'ItemList').itemListElement
+  expect(entries.map((entry: { name: string }) => entry.name)).toEqual([
+    expect.stringContaining('Ninja AF500EU'),
+    expect.stringContaining('Philips NA330/00'),
+    expect.stringContaining('Philips HD9876/90'),
   ])
-  expect(products.some((item: Record<string, unknown>) => item.offers || item.review || item.aggregateRating || item.image)).toBe(false)
+  // Product markup without offers, review or aggregateRating is invalid for Google.
+  expect(JSON.stringify(schemas)).not.toContain('"Product"')
 })
 
 test('English Ninja–Philips explains what to check and how the selection was made', async ({ page }) => {

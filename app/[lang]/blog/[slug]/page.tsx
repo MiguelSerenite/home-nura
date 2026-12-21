@@ -257,17 +257,14 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     itemListElement: quickAnswer.picks.map((pick, i) => {
       const product = ninjaPhilipsIt ? NINJA_PHILIPS_IT_PRODUCTS[pick.model] : undefined
       const image = pick.photo ? { image: buildProductImageObject(pick.photo, lang) } : {}
+      // No Product node: without a verified offer, review or rating Google flags it as invalid
+      // (Search Console, 16/12/2026). The checked reference stays in the list item's text.
       return {
         '@type': 'ListItem',
         position: i + 1,
-        name: `${pick.model} — ${pick.role}`,
+        name: product ? `${pick.model} (${product.brand} ${product.mpn}) — ${pick.role}` : `${pick.model} — ${pick.role}`,
+        ...(product ? { description: pick.why } : {}),
         ...image,
-        ...(product ? { item: {
-          '@type': 'Product',
-          name: pick.model + ' (' + product.mpn + ')',
-          brand: { '@type': 'Brand', name: product.brand },
-          description: pick.why,
-        } } : {}),
       }
     }),
   }
