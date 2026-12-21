@@ -88,7 +88,7 @@ export const article: BlogArticle = {
 <p><strong>Pour qui</strong> : les acheteurs belges, néerlandais, allemands ou britanniques qui cherchent un multicuiseur vraiment connecté.</p>
 
 <h3>4. Ninja Foodi MAX SmartLid : le plus polyvalent, mais non connecté</h3>
-<p>Le Ninja Foodi MAX 15-en-1 SmartLid réunit autocuiseur et airfryer sous un seul couvercle : un levier fait passer de la cuisson sous pression à la cuisson à air chaud, avec un mode combiné vapeur et air chaud. Il annonce 15 fonctions, dont pression, air fry, grill, cuisson au four, déshydratation, yaourt et cuisson lente, avec une cuve de 7,5 litres et 1 760 W.</p>
+<p>Le Ninja Foodi MAX 14-en-1 SmartLid OL750EU réunit autocuiseur et airfryer sous un seul couvercle : un levier fait passer de la cuisson sous pression à la cuisson à air chaud, avec un mode combiné vapeur et air chaud. Il annonce 14 fonctions, dont pression, air fry, grill, cuisson au four, déshydratation, yaourt et cuisson lente, avec une cuve de 7,5 litres et 1 760 W.</p>
 <p><strong>Points forts</strong> : il remplace plusieurs appareils, donne des résultats croustillants qu’un Cookeo ne peut pas obtenir, et sa grande cuve convient aux familles nombreuses.</p>
 <p><strong>Limites</strong> : <strong>aucun Wi-Fi ni application</strong>, pas de recettes guidées à l’écran, un appareil lourd et encombrant, et un temps d’apprentissage plus long selon les retours d’acheteurs.</p>
 <p><strong>Pour qui</strong> : les grandes familles qui veulent un seul appareil pour mijoter et croustiller, et qui n’ont pas besoin de connectivité. Pour comparer avec un airfryer dédié, voyez notre <a href="/fr/blog/cookeo-vs-thermomix-vs-airfryer">comparatif Cookeo, Thermomix et airfryer</a>.</p>
@@ -108,7 +108,7 @@ export const article: BlogArticle = {
 <tr><td>Moulinex Cookeo Touch WiFi</td><td>6 L</td><td>13 programmes, écran tactile, ~250 recettes intégrées</td><td>Wi-Fi + application</td><td>Familles, recettes guidées</td></tr>
 <tr><td>Moulinex Cookeo Touch Pro WiFi</td><td>6 L</td><td>13 programmes, balance intégrée</td><td>Wi-Fi + application</td><td>Dosage précis, moins de vaisselle</td></tr>
 <tr><td>Tefal Cook4me Touch WiFi</td><td>6 L</td><td>13 modes, écran tactile</td><td>Wi-Fi + application</td><td>Acheteurs hors de France</td></tr>
-<tr><td>Ninja Foodi MAX SmartLid</td><td>7,5 L</td><td>15 fonctions dont air fry</td><td>Aucune</td><td>Grandes familles, un seul appareil</td></tr>
+<tr><td>Ninja Foodi MAX SmartLid OL750EU</td><td>7,5 L</td><td>14 fonctions dont air fry</td><td>Aucune</td><td>Grandes familles, un seul appareil</td></tr>
 <tr><td>Instant Pot Duo Plus WhisperQuiet</td><td>5,7 L</td><td>9-en-1, cuve inox, vapeur silencieuse</td><td>Aucune</td><td>Petits foyers, budget maîtrisé</td></tr>
 </tbody>
 </table>
@@ -258,7 +258,7 @@ export const article: BlogArticle = {
 <p><strong>Für wen</strong>: Käufer in Belgien, den Niederlanden, Deutschland oder Großbritannien, die einen Multikocher mit echtem WLAN suchen.</p>
 
 <h3>4. Ninja Foodi MAX SmartLid: der vielseitigste, aber ohne App</h3>
-<p>Der Ninja Foodi MAX 15-in-1 SmartLid vereint Schnellkochtopf und Heißluftfritteuse unter einem Deckel: Ein Schieber schaltet vom Druckgaren auf Heißluft um, dazu kommt ein kombinierter Modus aus Dampf und Heißluft. Ninja gibt 15 Funktionen an, darunter Druckgaren, Air Fry, Grillen, Backen, Dörren, Joghurt und Schongaren, bei 7,5 Litern und 1.760 W.</p>
+<p>Der Ninja Foodi MAX 14-in-1 SmartLid OL750EU vereint Schnellkochtopf und Heißluftfritteuse unter einem Deckel: Ein Schieber schaltet vom Druckgaren auf Heißluft um, dazu kommt ein kombinierter Modus aus Dampf und Heißluft. Ninja gibt 14 Funktionen an, darunter Druckgaren, Air Fry, Grillen, Backen, Dörren, Joghurt und Schongaren, bei 7,5 Litern und 1.760 W.</p>
 <p><strong>Stärken</strong>: ersetzt mehrere Geräte, liefert knusprige Ergebnisse, die ein Cookeo nicht schafft, und der große Topf passt zu großen Familien.</p>
 <p><strong>Grenzen</strong>: <strong>kein WLAN und keine App</strong>, keine geführten Rezepte am Bildschirm, ein schweres und sperriges Gerät und laut Käufern eine längere Eingewöhnung.</p>
 <p><strong>Für wen</strong>: große Familien, die mit einem Gerät schmoren und knusprig garen wollen und kein WLAN brauchen. Wie er sich gegen einen reinen Airfryer schlägt, zeigt unser <a href="/de/blog/cookeo-vs-thermomix-vs-airfryer">Vergleich Cookeo, Thermomix und Airfryer</a>.</p>
@@ -278,7 +278,7 @@ export const article: BlogArticle = {
 <tr><td>Moulinex Cookeo Touch WiFi</td><td>6 L</td><td>13 Programme, Touchscreen, ca. 250 integrierte Rezepte</td><td>WLAN + App</td><td>Familien, geführte Rezepte</td></tr>
 <tr><td>Moulinex Cookeo Touch Pro WiFi</td><td>6 L</td><td>13 Programme, integrierte Waage</td><td>WLAN + App</td><td>Genaues Dosieren, weniger Abwasch</td></tr>
 <tr><td>Tefal Cook4me Touch WiFi</td><td>6 L</td><td>13 Modi, Touchscreen</td><td>WLAN + App</td><td>Käufer außerhalb Frankreichs</td></tr>
-<tr><td>Ninja Foodi MAX SmartLid</td><td>7,5 L</td><td>15 Funktionen inkl. Air Fry</td><td>Keine</td><td>Große Familien, ein Gerät für alles</td></tr>
+<tr><td>Ninja Foodi MAX SmartLid OL750EU</td><td>7,5 L</td><td>14 Funktionen inkl. Air Fry</td><td>Keine</td><td>Große Familien, ein Gerät für alles</td></tr>
 <tr><td>Instant Pot Duo Plus WhisperQuiet</td><td>5,7 L</td><td>9-in-1, Edelstahltopf, leiser Dampfablass</td><td>Keine</td><td>Kleine Haushalte, kleineres Budget</td></tr>
 </tbody>
 </table>
@@ -343,7 +343,7 @@ export const article: BlogArticle = {
 <p><strong>Para quién</strong>: compradores que buscan una olla realmente conectada y la encuentran bajo la marca Tefal en su país.</p>
 
 <h3>4. Ninja Foodi MAX SmartLid: la más versátil, pero sin conexión</h3>
-<p>La Ninja Foodi MAX 15 en 1 SmartLid reúne olla a presión y freidora de aire bajo una sola tapa: una palanca pasa de la cocción a presión a la cocción por aire caliente, con un modo combinado de vapor y aire caliente. Anuncia 15 funciones, entre ellas presión, freír por aire, grill, horneado, deshidratado, yogur y cocción lenta, con una cubeta de 7,5 litros y 1.760 W.</p>
+<p>La Ninja Foodi MAX 14 en 1 SmartLid OL750EU reúne olla a presión y freidora de aire bajo una sola tapa: una palanca pasa de la cocción a presión a la cocción por aire caliente, con un modo combinado de vapor y aire caliente. Anuncia 14 funciones, entre ellas presión, freír por aire, grill, horneado, deshidratado, yogur y cocción lenta, con una cubeta de 7,5 litros y 1.760 W.</p>
 <p><strong>Puntos fuertes</strong>: sustituye a varios aparatos, logra resultados crujientes que una Cookeo no puede conseguir y su gran cubeta va bien a las familias grandes.</p>
 <p><strong>Limitaciones</strong>: <strong>sin wifi ni app</strong>, sin recetas guiadas en pantalla, un aparato pesado y voluminoso y, según los compradores, una curva de aprendizaje más larga.</p>
 <p><strong>Para quién</strong>: familias grandes que quieren un solo aparato para guisar y para dejar la comida crujiente y no necesitan conectividad. Si quieres compararla con una freidora de aire independiente, consulta nuestra <a href="/es/blog/cookeo-vs-thermomix-vs-airfryer">comparativa Cookeo, Thermomix y freidora de aire</a>.</p>
@@ -363,7 +363,7 @@ export const article: BlogArticle = {
 <tr><td>Moulinex Cookeo Touch WiFi</td><td>6 L</td><td>13 programas, pantalla táctil, ~250 recetas integradas</td><td>Wifi + app</td><td>Familias, recetas guiadas</td></tr>
 <tr><td>Moulinex Cookeo Touch Pro WiFi</td><td>6 L</td><td>13 programas, báscula integrada</td><td>Wifi + app</td><td>Pesar con precisión, menos cacharros</td></tr>
 <tr><td>Tefal Cook4me Touch WiFi</td><td>6 L</td><td>13 modos, pantalla táctil</td><td>Wifi + app</td><td>Compradores fuera de Francia</td></tr>
-<tr><td>Ninja Foodi MAX SmartLid</td><td>7,5 L</td><td>15 funciones, incluida fritura por aire</td><td>Ninguna</td><td>Familias grandes, un solo aparato</td></tr>
+<tr><td>Ninja Foodi MAX SmartLid OL750EU</td><td>7,5 L</td><td>14 funciones, incluida fritura por aire</td><td>Ninguna</td><td>Familias grandes, un solo aparato</td></tr>
 <tr><td>Instant Pot Duo Plus WhisperQuiet</td><td>5,7 L</td><td>9 en 1, cubeta inox, vapor silencioso</td><td>Ninguna</td><td>Hogares pequeños, presupuesto ajustado</td></tr>
 </tbody>
 </table>
@@ -428,7 +428,7 @@ export const article: BlogArticle = {
 <p><strong>Per chi</strong>: chi cerca un multicooker con Wi-Fi vero e proprio e nel suo paese lo trova a marchio Tefal.</p>
 
 <h3>4. Ninja Foodi MAX SmartLid: il più versatile, ma senza Wi-Fi</h3>
-<p>Il Ninja Foodi MAX 15-in-1 SmartLid riunisce pentola a pressione e friggitrice ad aria sotto un unico coperchio: con una leva passi dalla cottura a pressione a quella ad aria calda, e c’è anche una modalità combinata vapore più aria calda. Ninja dichiara 15 funzioni, tra cui pressione, frittura ad aria, grill, forno, essiccazione, yogurt e cottura lenta, con una vasca da 7,5 litri e 1.760 W di potenza.</p>
+<p>Il Ninja Foodi MAX 14-in-1 SmartLid OL750EU riunisce pentola a pressione e friggitrice ad aria sotto un unico coperchio: con una leva passi dalla cottura a pressione a quella ad aria calda, e c’è anche una modalità combinata vapore più aria calda. Ninja dichiara 14 funzioni, tra cui pressione, frittura ad aria, grill, forno, essiccazione, yogurt e cottura lenta, con una vasca da 7,5 litri e 1.760 W di potenza.</p>
 <p><strong>Punti di forza</strong>: sostituisce più apparecchi, rende i cibi croccanti come un Cookeo non può fare e la vasca capiente è adatta alle famiglie numerose.</p>
 <p><strong>Limiti</strong>: <strong>niente Wi-Fi né app</strong>, nessuna ricetta guidata sullo schermo, un apparecchio pesante e ingombrante e, secondo gli acquirenti, ci vuole più tempo per imparare a usarlo.</p>
 <p><strong>Per chi</strong>: le famiglie numerose che vogliono un solo apparecchio sia per le cotture lente sia per i piatti croccanti, e che non hanno bisogno del Wi-Fi. Per confrontarlo con una friggitrice ad aria vera e propria, leggi il nostro <a href="/it/blog/cookeo-vs-thermomix-vs-airfryer">confronto tra Cookeo, Bimby (Thermomix) e friggitrice ad aria</a>.</p>
@@ -448,7 +448,7 @@ export const article: BlogArticle = {
 <tr><td>Moulinex Cookeo Touch WiFi</td><td>6 L</td><td>13 programmi, touchscreen, ~250 ricette integrate</td><td>Wi-Fi + app</td><td>Famiglie, ricette guidate</td></tr>
 <tr><td>Moulinex Cookeo Touch Pro WiFi</td><td>6 L</td><td>13 programmi, bilancia integrata</td><td>Wi-Fi + app</td><td>Dosi precise, meno stoviglie</td></tr>
 <tr><td>Tefal Cook4me Touch WiFi</td><td>6 L</td><td>13 modalità, touchscreen</td><td>Wi-Fi + app</td><td>Acquirenti fuori dalla Francia</td></tr>
-<tr><td>Ninja Foodi MAX SmartLid</td><td>7,5 L</td><td>15 funzioni, frittura ad aria inclusa</td><td>Nessuna</td><td>Famiglie numerose, un solo apparecchio</td></tr>
+<tr><td>Ninja Foodi MAX SmartLid OL750EU</td><td>7,5 L</td><td>14 funzioni, frittura ad aria inclusa</td><td>Nessuna</td><td>Famiglie numerose, un solo apparecchio</td></tr>
 <tr><td>Instant Pot Duo Plus WhisperQuiet</td><td>5,7 L</td><td>9-in-1, vasca inox, sfiato silenzioso</td><td>Nessuna</td><td>Piccoli nuclei familiari, budget contenuto</td></tr>
 </tbody>
 </table>
@@ -513,7 +513,7 @@ export const article: BlogArticle = {
 <p><strong>Voor wie</strong>: kopers in Nederland en België die een multicooker met echte wifi zoeken.</p>
 
 <h3>4. Ninja Foodi MAX SmartLid: de veelzijdigste, maar zonder wifi</h3>
-<p>De Ninja Foodi MAX 15-in-1 SmartLid combineert een snelkookpan en een airfryer onder één deksel: met een hendel schakel je om van snelkoken naar hetelucht, en er is ook een gecombineerde stand met stoom en hete lucht. Ninja noemt 15 functies, waaronder snelkoken, airfryen, grillen, bakken, drogen, yoghurt maken en slowcooken, met een pan van 7,5 liter en een vermogen van 1.760 W.</p>
+<p>De Ninja Foodi MAX 14-in-1 SmartLid OL750EU combineert een snelkookpan en een airfryer onder één deksel: met een hendel schakel je om van snelkoken naar hetelucht, en er is ook een gecombineerde stand met stoom en hete lucht. Ninja noemt 14 functies, waaronder snelkoken, airfryen, grillen, bakken, drogen, yoghurt maken en slowcooken, met een pan van 7,5 liter en een vermogen van 1.760 W.</p>
 <p><strong>Sterke punten</strong>: vervangt meerdere apparaten, maakt gerechten knapperig (wat een Cookeo niet kan), en de grote pan past bij grote gezinnen.</p>
 <p><strong>Minpunten</strong>: <strong>geen wifi en geen app</strong>, geen begeleide recepten op het scherm, zwaar en groot, en volgens kopers duurt het langer voor je hem onder de knie hebt.</p>
 <p><strong>Voor wie</strong>: grote gezinnen die met één apparaat willen stoven én knapperig bakken, en geen wifi nodig hebben. Wil je hem vergelijken met een losse airfryer? Lees dan onze <a href="/nl/blog/cookeo-vs-thermomix-vs-airfryer">vergelijking van Cookeo, Thermomix en airfryer</a>.</p>
@@ -533,7 +533,7 @@ export const article: BlogArticle = {
 <tr><td>Moulinex Cookeo Touch WiFi</td><td>6 l</td><td>13 programma’s, touchscreen, ca. 250 ingebouwde recepten</td><td>Wifi + app</td><td>Gezinnen, begeleide recepten</td></tr>
 <tr><td>Moulinex Cookeo Touch Pro WiFi</td><td>6 l</td><td>13 programma’s, ingebouwde weegschaal</td><td>Wifi + app</td><td>Nauwkeurig doseren, minder afwas</td></tr>
 <tr><td>Tefal Cook4me Touch WiFi</td><td>6 l</td><td>13 standen, touchscreen</td><td>Wifi + app</td><td>Kopers buiten Frankrijk</td></tr>
-<tr><td>Ninja Foodi MAX SmartLid</td><td>7,5 l</td><td>15 functies, waaronder airfryen</td><td>Geen</td><td>Grote gezinnen, één apparaat</td></tr>
+<tr><td>Ninja Foodi MAX SmartLid OL750EU</td><td>7,5 l</td><td>14 functies, waaronder airfryen</td><td>Geen</td><td>Grote gezinnen, één apparaat</td></tr>
 <tr><td>Instant Pot Duo Plus WhisperQuiet</td><td>5,7 l</td><td>9-in-1, rvs-pan, stille stoomafvoer</td><td>Geen</td><td>Kleine huishoudens, kleiner budget</td></tr>
 </tbody>
 </table>
@@ -597,7 +597,7 @@ export const article: BlogArticle = {
 <p><strong>Dla kogo</strong>: kupujący z Belgii, Holandii, Niemiec lub Wielkiej Brytanii, którzy szukają multicookera z prawdziwą łącznością Wi-Fi.</p>
 
 <h3>4. Ninja Foodi MAX SmartLid: najbardziej wszechstronny, ale bez Wi-Fi</h3>
-<p>Ninja Foodi MAX 15-w-1 SmartLid łączy szybkowar i frytkownicę beztłuszczową pod jedną pokrywą: przełącznik zmienia tryb z gotowania pod ciśnieniem na pieczenie gorącym powietrzem, a tryb łączony wykorzystuje jednocześnie parę i gorące powietrze. Producent podaje 15 funkcji, m.in. gotowanie pod ciśnieniem, air fry, grillowanie, pieczenie, suszenie, jogurt i wolne gotowanie; misa ma pojemność 7,5 l, a moc wynosi 1760 W.</p>
+<p>Ninja Foodi MAX 14-w-1 SmartLid OL750EU łączy szybkowar i frytkownicę beztłuszczową pod jedną pokrywą: przełącznik zmienia tryb z gotowania pod ciśnieniem na pieczenie gorącym powietrzem, a tryb łączony wykorzystuje jednocześnie parę i gorące powietrze. Producent podaje 14 funkcji, m.in. gotowanie pod ciśnieniem, air fry, grillowanie, pieczenie, suszenie, jogurt i wolne gotowanie; misa ma pojemność 7,5 l, a moc wynosi 1760 W.</p>
 <p><strong>Mocne strony</strong>: zastępuje kilka urządzeń, daje chrupiące efekty, których Cookeo nie zapewni, a duża misa sprawdzi się w licznej rodzinie.</p>
 <p><strong>Ograniczenia</strong>: <strong>brak Wi-Fi i aplikacji</strong>, brak przepisów krok po kroku na ekranie, duża waga i gabaryty, a według opinii kupujących opanowanie obsługi zajmuje więcej czasu.</p>
 <p><strong>Dla kogo</strong>: duże rodziny, które chcą jednym urządzeniem i dusić, i przyrządzać chrupiące potrawy, a nie potrzebują łączności. Jeśli chcesz porównać go z osobną frytkownicą beztłuszczową, zajrzyj do naszego <a href="/pl/blog/cookeo-vs-thermomix-vs-airfryer">porównania Cookeo, Thermomixa i frytkownicy beztłuszczowej</a>.</p>
@@ -617,7 +617,7 @@ export const article: BlogArticle = {
 <tr><td>Moulinex Cookeo Touch WiFi</td><td>6 l</td><td>13 programów, ekran dotykowy, ok. 250 wbudowanych przepisów</td><td>Wi-Fi + aplikacja</td><td>Rodziny, gotowanie z przepisami krok po kroku</td></tr>
 <tr><td>Moulinex Cookeo Touch Pro WiFi</td><td>6 l</td><td>13 programów, wbudowana waga</td><td>Wi-Fi + aplikacja</td><td>Precyzyjne odmierzanie, mniej zmywania</td></tr>
 <tr><td>Tefal Cook4me Touch WiFi</td><td>6 l</td><td>13 trybów, ekran dotykowy</td><td>Wi-Fi + aplikacja</td><td>Kupujący spoza Francji</td></tr>
-<tr><td>Ninja Foodi MAX SmartLid</td><td>7,5 l</td><td>15 funkcji, w tym air fry</td><td>Brak</td><td>Duże rodziny, jedno urządzenie do wszystkiego</td></tr>
+<tr><td>Ninja Foodi MAX SmartLid OL750EU</td><td>7,5 l</td><td>14 funkcji, w tym air fry</td><td>Brak</td><td>Duże rodziny, jedno urządzenie do wszystkiego</td></tr>
 <tr><td>Instant Pot Duo Plus WhisperQuiet</td><td>5,7 l</td><td>9 w 1, misa ze stali nierdzewnej, ciche wypuszczanie pary</td><td>Brak</td><td>Małe gospodarstwa domowe, ograniczony budżet</td></tr>
 </tbody>
 </table>
@@ -681,7 +681,7 @@ export const article: BlogArticle = {
 <p><strong>Passar för</strong>: köpare i Storbritannien, Belgien, Nederländerna eller Tyskland som letar efter en multikokare som verkligen är uppkopplad.</p>
 
 <h3>4. Ninja Foodi MAX SmartLid: mest mångsidig, men inte uppkopplad</h3>
-<p>Ninja Foodi MAX 15-in-1 SmartLid kombinerar tryckkokare och airfryer under ett och samma lock: med ett reglage växlar du mellan tryckkokning och varmluft, och det finns också ett kombinerat läge med ånga och varmluft. Tillverkaren anger 15 funktioner, bland annat tryckkokning, airfryläge, grill, ugnsbakning, torkning, yoghurt och långkok, med ett innerkärl på 7,5 liter och en effekt på 1 760 W.</p>
+<p>Ninja Foodi MAX 14-in-1 SmartLid OL750EU kombinerar tryckkokare och airfryer under ett och samma lock: med ett reglage växlar du mellan tryckkokning och varmluft, och det finns också ett kombinerat läge med ånga och varmluft. Tillverkaren anger 14 funktioner, bland annat tryckkokning, airfryläge, grill, ugnsbakning, torkning, yoghurt och långkok, med ett innerkärl på 7,5 liter och en effekt på 1 760 W.</p>
 <p><strong>Styrkor</strong>: den ersätter flera apparater, ger krispiga resultat som en Cookeo inte klarar, och det stora innerkärlet passar storfamiljer.</p>
 <p><strong>Svagheter</strong>: <strong>varken wifi eller app</strong>, inga guidade recept på skärmen, en tung och skrymmande apparat, och enligt köparomdömen tar det längre tid att lära sig hantera den.</p>
 <p><strong>Passar för</strong>: storfamiljer som vill ha en enda apparat som både kan puttra grytor och göra maten krispig, och som inte behöver uppkoppling. Vill du jämföra med en renodlad airfryer kan du läsa vår <a href="/sv/blog/cookeo-vs-thermomix-vs-airfryer">jämförelse av Cookeo, Thermomix och airfryer</a>.</p>
@@ -701,7 +701,7 @@ export const article: BlogArticle = {
 <tr><td>Moulinex Cookeo Touch WiFi</td><td>6 l</td><td>13 program, pekskärm, ca 250 inbyggda recept</td><td>Wifi + app</td><td>Familjer, guidade recept</td></tr>
 <tr><td>Moulinex Cookeo Touch Pro WiFi</td><td>6 l</td><td>13 program, inbyggd våg</td><td>Wifi + app</td><td>Exakt dosering, mindre disk</td></tr>
 <tr><td>Tefal Cook4me Touch WiFi</td><td>6 l</td><td>13 lägen, pekskärm</td><td>Wifi + app</td><td>Köpare utanför Frankrike</td></tr>
-<tr><td>Ninja Foodi MAX SmartLid</td><td>7,5 l</td><td>15 funktioner, bl.a. airfryläge</td><td>Ingen</td><td>Storfamiljer, en enda apparat</td></tr>
+<tr><td>Ninja Foodi MAX SmartLid OL750EU</td><td>7,5 l</td><td>14 funktioner, bl.a. airfryläge</td><td>Ingen</td><td>Storfamiljer, en enda apparat</td></tr>
 <tr><td>Instant Pot Duo Plus WhisperQuiet</td><td>5,7 l</td><td>9-i-1, innerkärl i rostfritt stål, tyst tryckavlastning</td><td>Ingen</td><td>Små hushåll, snävare budget</td></tr>
 </tbody>
 </table>

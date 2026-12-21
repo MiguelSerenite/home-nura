@@ -1,12 +1,13 @@
 'use client'
 import { SMART_PLUG_SAFETY } from '@/lib/smart-plug-safety'
 
-import RegionalAmazonLink from '@/components/RegionalAmazonLink'
+import AffiliateLink from '@/components/AffiliateLink'
+import type { CoolblueOffers } from '@/lib/merchant-offers/types'
 import { useState } from 'react'
 import Link from 'next/link'
 import type { SmartKitchenCategory, SmartKitchenProduct } from '@/lib/smart-kitchen-products'
 import type { ClickPlacement } from '@/lib/affiliate-click'
-import { trackAffiliateClick, trackEvent, EVENTS } from '@/lib/analytics'
+import { trackEvent, EVENTS } from '@/lib/analytics'
 import AmazonDisclosure from './AmazonDisclosure'
 import ProductVisual from './ProductVisual'
 
@@ -395,9 +396,10 @@ const categoryLabels: Record<SmartKitchenCategory, Record<string, string>> = {
 interface SmartKitchenQuizProps {
   productsByCategory: Record<SmartKitchenCategory, SmartKitchenProduct[]>
   currentLang: string
+  offers?: CoolblueOffers
 }
 
-export default function SmartKitchenQuiz({ productsByCategory, currentLang }: SmartKitchenQuizProps) {
+export default function SmartKitchenQuiz({ productsByCategory, currentLang, offers }: SmartKitchenQuizProps) {
   const dict = dicts[currentLang] || dicts.fr
   const [step, setStep] = useState<1 | 2 | 3>(1)
   const [painPoint, setPainPoint] = useState<PainPoint | null>(null)
@@ -471,27 +473,15 @@ export default function SmartKitchenQuiz({ productsByCategory, currentLang }: Sm
               <h3 className="text-base font-bold text-slate-900 leading-tight line-clamp-2 mb-2">
                 {p.title}
               </h3>
-              {p.url && (<RegionalAmazonLink model={p.title}
-                href={p.url}
-                target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
-                data-aff-placement={PLACEMENT}
-                onClick={() =>
-                  trackAffiliateClick({
-                    asin: p.asin,
-                    productName: p.title,
-                    priceNumeric: p.priceNumeric,
-                    position: i + 1,
-                    location: 'smart_kitchen',
-                    lang: currentLang,
-                    placement: PLACEMENT,
-                    url: p.url,
-                  })
-                }
+              <AffiliateLink
+                href={p.url} asin={p.asin} productName={p.title}
+                priceNumeric={p.priceNumeric} position={i + 1}
+                location="smart_kitchen" placement={PLACEMENT} lang={currentLang}
+                coolblue={offers?.[p.title]}
                 className="mt-auto block w-full rounded-full bg-brand-600 px-3 py-2.5 text-center text-xs font-bold text-white hover:bg-brand-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
               >
                 {dict.ctaBuy}
-              </RegionalAmazonLink>)}
+              </AffiliateLink>
             </div>
           ))}
         </div>

@@ -13,7 +13,7 @@
   ],
   "kitchen": [
    "multicuiseurs | Moulinex Cookeo Touch WiFi - 6L | https://www.amazon.fr/dp/B0859ZJVDH?tag=homenuraen05-21 | Moulinex | moulinex-cookeo-touch-wifi | 9.2",
-   "multicuiseurs | Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenuraen05-21 | Ninja | ninja-foodi-max-smartlid | 9",
+   "multicuiseurs | Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenuraen05-21 | Ninja | ninja-foodi-max-smartlid | 9",
    "multicuiseurs | Instant Pot Duo Plus WhisperQuiet - 5.7L | https://www.amazon.fr/dp/B0BYT67H2S?tag=homenuraen05-21 | Instant Pot | instant-pot-duo-plus-whisperquiet | 8.8",
    "cafetieres | De'Longhi Magnifica Evo ECAM290.51.B | https://www.amazon.fr/dp/B0CH9X5WSF?tag=homenuraen05-21 | De'Longhi | delonghi-magnifica-evo-ecam290-51-b | 9.3",
    "cafetieres | Philips 5500 LatteGo Series EP5541/50 | https://www.amazon.fr/dp/B0DV9M7MY5?tag=homenuraen05-21 | Philips | philips-5500-lattego-ep5541-50 | 9",
@@ -172,22 +172,22 @@
    "comparatif-multicuiseur-connecte": {
     "verdict": [
      "Moulinex Cookeo Touch WiFi - 6L | https://www.amazon.fr/dp/B0859ZJVDH?tag=homenuraen05-21 | moulinex-cookeo-touch-wifi Moulinex Cookeo Touch WiFi – multicuiseur | Homenura | Meilleur choix connecté | Vraiment connecté en Wi-Fi : 6 L, 13 programmes, écran tactile qui guide chaque recette et nouvelles recettes via l’application Moulinex.",
-     "Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenuraen05-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – multicuiseur | Homenura | Le plus polyvalent (non connecté) | Autocuiseur et airfryer sous un seul couvercle, 7,5 L pour les grandes familles. Attention : ni Wi-Fi ni application.",
+     "Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenuraen05-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – multicuiseur | Homenura | Le plus polyvalent (non connecté) | Autocuiseur et airfryer sous un seul couvercle, 7,5 L pour les grandes familles. Attention : ni Wi-Fi ni application.",
      "Instant Pot Duo Plus WhisperQuiet - 5.7L | https://www.amazon.fr/dp/B0BYT67H2S?tag=homenuraen05-21 | instant-pot-duo-plus-whisperquiet Instant Pot Duo Plus WhisperQuiet – multicuiseur | Homenura | Meilleur rapport qualité-prix (non connecté) | Multicuiseur 9-en-1 simple et fiable, cuve inox et évacuation de vapeur silencieuse. Pas de Wi-Fi ni d’application."
     ],
     "recommendations": [
      "Moulinex Cookeo Touch WiFi - 6L | https://www.amazon.fr/dp/B0859ZJVDH?tag=homenuraen05-21 | -",
-     "Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenuraen05-21 | -",
+     "Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenuraen05-21 | -",
      "Instant Pot Duo Plus WhisperQuiet - 5.7L | https://www.amazon.fr/dp/B0BYT67H2S?tag=homenuraen05-21 | -"
     ],
     "bodyModels": [
      "Moulinex Cookeo Touch WiFi - 6L | Moulinex Cookeo Touch WiFi - 6L | https://www.amazon.fr/dp/B0859ZJVDH?tag=homenuraen05-21 | B0859ZJVDH | true",
-     "Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L | Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenuraen05-21 | B09N3VQBMX | true",
+     "Ninja Foodi MAX SmartLid OL750EU | Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenuraen05-21 | B09N3VQBMX | true",
      "Instant Pot Duo Plus WhisperQuiet - 5.7L | Instant Pot Duo Plus WhisperQuiet - 5.7L | https://www.amazon.fr/dp/B0BYT67H2S?tag=homenuraen05-21 | B0BYT67H2S | true",
      "Moulinex Cookeo Touch Pro WiFi | Moulinex Cookeo Touch Pro WiFi | https://www.amazon.fr/s?k=Moulinex+Cookeo+Touch+Pro+WiFi&tag=homenuraen05-21 | - | true",
      "Tefal Cook4me Touch WiFi | Tefal Cook4me Touch WiFi | https://www.amazon.fr/s?k=Tefal+Cook4me+Touch+WiFi&tag=homenuraen05-21 | - | true"
     ],
-    "bodyHtml": "e47e593e82095697"
+    "bodyHtml": "c218113c3d77e35b"
    },
    "balance-cuisine-connectee-comparatif": {
     "verdict": [
@@ -488,7 +488,7 @@
    ],
    "multicuiseurs": [
     "Moulinex Cookeo Touch WiFi - 6L | https://www.amazon.fr/dp/B0859ZJVDH?tag=homenuraen05-21 | moulinex-cookeo-touch-wifi Moulinex Cookeo Touch WiFi – multicuiseur | Homenura",
-    "Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenuraen05-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – multicuiseur | Homenura",
+    "Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenuraen05-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – multicuiseur | Homenura",
     "Instant Pot Duo Plus WhisperQuiet - 5.7L | https://www.amazon.fr/dp/B0BYT67H2S?tag=homenuraen05-21 | instant-pot-duo-plus-whisperquiet Instant Pot Duo Plus WhisperQuiet – multicuiseur | Homenura"
    ],
    "cafetieres": [
@@ -573,7 +573,7 @@
   ],
   "kitchen": [
    "multicuiseurs | Moulinex Cookeo Touch WiFi - 6L | https://www.amazon.fr/dp/B0859ZJVDH?tag=homenurade-21 | Moulinex | moulinex-cookeo-touch-wifi | 9.2",
-   "multicuiseurs | Ninja Foodi MAX 15-in-1 SmartLid OP500EU - 7.5L | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenurade-21 | Ninja | ninja-foodi-max-smartlid | 9",
+   "multicuiseurs | Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenurade-21 | Ninja | ninja-foodi-max-smartlid | 9",
    "multicuiseurs | Instant Pot Duo Plus WhisperQuiet - 5.7L | https://www.amazon.fr/dp/B0BYT67H2S?tag=homenurade-21 | Instant Pot | instant-pot-duo-plus-whisperquiet | 8.8",
    "cafetieres | De'Longhi Magnifica Evo ECAM290.51.B | https://www.amazon.fr/dp/B0CH9X5WSF?tag=homenurade-21 | De'Longhi | delonghi-magnifica-evo-ecam290-51-b | 9.3",
    "cafetieres | Philips 5500 LatteGo Series EP5541/50 | https://www.amazon.fr/dp/B0DV9M7MY5?tag=homenurade-21 | Philips | philips-5500-lattego-ep5541-50 | 9",
@@ -732,22 +732,22 @@
    "comparatif-multicuiseur-connecte": {
     "verdict": [
      "Moulinex Cookeo Touch WiFi - 6L | https://www.amazon.fr/dp/B0859ZJVDH?tag=homenurade-21 | moulinex-cookeo-touch-wifi Moulinex Cookeo Touch WiFi – Multikocher | Homenura | Beste Wahl mit App | Wirklich per WLAN vernetzt: 6 L, 13 Programme, Touchscreen mit geführten Rezepten und neue Rezepte über die Moulinex-App.",
-     "Ninja Foodi MAX 15-in-1 SmartLid OP500EU - 7.5L | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenurade-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – Multikocher | Homenura | Am vielseitigsten (ohne App) | Schnellkochtopf und Heißluftfritteuse unter einem Deckel, 7,5 L für große Familien. Achtung: kein WLAN und keine App.",
+     "Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenurade-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – Multikocher | Homenura | Am vielseitigsten (ohne App) | Schnellkochtopf und Heißluftfritteuse unter einem Deckel, 7,5 L für große Familien. Achtung: kein WLAN und keine App.",
      "Instant Pot Duo Plus WhisperQuiet - 5.7L | https://www.amazon.fr/dp/B0BYT67H2S?tag=homenurade-21 | instant-pot-duo-plus-whisperquiet Instant Pot Duo Plus WhisperQuiet – Multikocher | Homenura | Bestes Preis-Leistungs-Verhältnis (ohne App) | Einfacher, zuverlässiger 9-in-1-Multikocher mit Edelstahltopf und leisem Dampfablass. Kein WLAN und keine App."
     ],
     "recommendations": [
      "Moulinex Cookeo Touch WiFi - 6L | https://www.amazon.fr/dp/B0859ZJVDH?tag=homenurade-21 | -",
-     "Ninja Foodi MAX 15-in-1 SmartLid OP500EU - 7.5L | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenurade-21 | -",
+     "Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenurade-21 | -",
      "Instant Pot Duo Plus WhisperQuiet - 5.7L | https://www.amazon.fr/dp/B0BYT67H2S?tag=homenurade-21 | -"
     ],
     "bodyModels": [
      "Moulinex Cookeo Touch WiFi - 6L | Moulinex Cookeo Touch WiFi - 6L | https://www.amazon.fr/dp/B0859ZJVDH?tag=homenurade-21 | B0859ZJVDH | true",
-     "Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L | Ninja Foodi MAX 15-in-1 SmartLid OP500EU - 7.5L | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenurade-21 | B09N3VQBMX | true",
+     "Ninja Foodi MAX SmartLid OL750EU | Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenurade-21 | B09N3VQBMX | true",
      "Instant Pot Duo Plus WhisperQuiet - 5.7L | Instant Pot Duo Plus WhisperQuiet - 5.7L | https://www.amazon.fr/dp/B0BYT67H2S?tag=homenurade-21 | B0BYT67H2S | true",
      "Moulinex Cookeo Touch Pro WiFi | Moulinex Cookeo Touch Pro WiFi | https://www.amazon.fr/s?k=Moulinex+Cookeo+Touch+Pro+WiFi&tag=homenurade-21 | - | true",
      "Tefal Cook4me Touch WiFi | Tefal Cook4me Touch WiFi | https://www.amazon.fr/s?k=Tefal+Cook4me+Touch+WiFi&tag=homenurade-21 | - | true"
     ],
-    "bodyHtml": "9b9aa13b8d133d4a"
+    "bodyHtml": "066429c9e33ea962"
    },
    "balance-cuisine-connectee-comparatif": {
     "verdict": [
@@ -1048,7 +1048,7 @@
    ],
    "multicuiseurs": [
     "Moulinex Cookeo Touch WiFi - 6L | https://www.amazon.fr/dp/B0859ZJVDH?tag=homenurade-21 | moulinex-cookeo-touch-wifi Moulinex Cookeo Touch WiFi – Multikocher | Homenura",
-    "Ninja Foodi MAX 15-in-1 SmartLid OP500EU - 7.5L | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenurade-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – Multikocher | Homenura",
+    "Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.fr/dp/B09N3VQBMX?tag=homenurade-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – Multikocher | Homenura",
     "Instant Pot Duo Plus WhisperQuiet - 5.7L | https://www.amazon.fr/dp/B0BYT67H2S?tag=homenurade-21 | instant-pot-duo-plus-whisperquiet Instant Pot Duo Plus WhisperQuiet – Multikocher | Homenura"
    ],
    "cafetieres": [
@@ -1133,7 +1133,7 @@
   ],
   "kitchen": [
    "multicuiseurs | Moulinex Cookeo Touch WiFi – 6 L | https://www.amazon.it/dp/B0859ZJVDH?tag=homenurait-21 | Moulinex | moulinex-cookeo-touch-wifi | 9.2",
-   "multicuiseurs | Ninja Foodi MAX 15-in-1 SmartLid OP500EU – 7,5 L | https://www.amazon.it/dp/B09N3VQBMX?tag=homenurait-21 | Ninja | ninja-foodi-max-smartlid | 9",
+   "multicuiseurs | Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.it/dp/B09N3VQBMX?tag=homenurait-21 | Ninja | ninja-foodi-max-smartlid | 9",
    "multicuiseurs | Instant Pot Duo Plus WhisperQuiet – 5,7 L | https://www.amazon.it/s?k=Instant+Pot+Duo+Plus+WhisperQuiet&tag=homenurait-21 | Instant Pot | instant-pot-duo-plus-whisperquiet | 8.8",
    "cafetieres | De'Longhi Magnifica Evo ECAM290.51.B | https://www.amazon.it/dp/B0CH9X5WSF?tag=homenurait-21 | De'Longhi | delonghi-magnifica-evo-ecam290-51-b | 9.3",
    "cafetieres | Philips Serie 5500 LatteGo EP5541/50 | https://www.amazon.it/dp/B0DV9M7MY5?tag=homenurait-21 | Philips | philips-5500-lattego-ep5541-50 | 9",
@@ -1292,22 +1292,22 @@
    "comparatif-multicuiseur-connecte": {
     "verdict": [
      "Moulinex Cookeo Touch WiFi – 6 L | https://www.amazon.it/dp/B0859ZJVDH?tag=homenurait-21 | moulinex-cookeo-touch-wifi Moulinex Cookeo Touch WiFi – multicooker | Homenura | La scelta migliore con app | Davvero connesso al Wi-Fi: 6 L, 13 programmi, schermo touch che ti guida in ogni ricetta e nuove ricette dall’app Moulinex.",
-     "Ninja Foodi MAX 15-in-1 SmartLid OP500EU – 7,5 L | https://www.amazon.it/dp/B09N3VQBMX?tag=homenurait-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – multicooker | Homenura | Il più versatile (senza app) | Pentola a pressione e friggitrice ad aria sotto un unico coperchio, 7,5 L per famiglie numerose. Attenzione: niente Wi-Fi né app.",
+     "Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.it/dp/B09N3VQBMX?tag=homenurait-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – multicooker | Homenura | Il più versatile (senza app) | Pentola a pressione e friggitrice ad aria sotto un unico coperchio, 7,5 L per famiglie numerose. Attenzione: niente Wi-Fi né app.",
      "Instant Pot Duo Plus WhisperQuiet – 5,7 L | https://www.amazon.it/s?k=Instant+Pot+Duo+Plus+WhisperQuiet&tag=homenurait-21 | instant-pot-duo-plus-whisperquiet Instant Pot Duo Plus WhisperQuiet – multicooker | Homenura | Miglior rapporto qualità-prezzo (senza app) | Multicooker 9 in 1 semplice e affidabile, con vasca inox e sfiato del vapore silenzioso. Niente Wi-Fi né app."
     ],
     "recommendations": [
      "Moulinex Cookeo Touch WiFi – 6 L | https://www.amazon.it/dp/B0859ZJVDH?tag=homenurait-21 | -",
-     "Ninja Foodi MAX 15-in-1 SmartLid OP500EU – 7,5 L | https://www.amazon.it/dp/B09N3VQBMX?tag=homenurait-21 | -",
+     "Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.it/dp/B09N3VQBMX?tag=homenurait-21 | -",
      "Instant Pot Duo Plus WhisperQuiet – 5,7 L | https://www.amazon.it/s?k=Instant+Pot+Duo+Plus+WhisperQuiet&tag=homenurait-21 | -"
     ],
     "bodyModels": [
      "Moulinex Cookeo Touch WiFi - 6L | Moulinex Cookeo Touch WiFi – 6 L | https://www.amazon.it/dp/B0859ZJVDH?tag=homenurait-21 | B0859ZJVDH | true",
-     "Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L | Ninja Foodi MAX 15-in-1 SmartLid OP500EU – 7,5 L | https://www.amazon.it/dp/B09N3VQBMX?tag=homenurait-21 | B09N3VQBMX | true",
+     "Ninja Foodi MAX SmartLid OL750EU | Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.it/dp/B09N3VQBMX?tag=homenurait-21 | B09N3VQBMX | true",
      "Instant Pot Duo Plus WhisperQuiet - 5.7L | Instant Pot Duo Plus WhisperQuiet – 5,7 L | https://www.amazon.it/s?k=Instant+Pot+Duo+Plus+WhisperQuiet&tag=homenurait-21 | B0BYT67H2S | true",
      "Moulinex Cookeo Touch Pro WiFi | Moulinex Cookeo Touch Pro WiFi | https://www.amazon.it/s?k=Moulinex+Cookeo+Touch+Pro+WiFi&tag=homenurait-21 | - | true",
      "Tefal Cook4me Touch WiFi | Tefal Cook4me Touch WiFi | https://www.amazon.it/s?k=Tefal+Cook4me+Touch+WiFi&tag=homenurait-21 | - | true"
     ],
-    "bodyHtml": "9a8b7cacb85489f9"
+    "bodyHtml": "4f6bdb32430784fb"
    },
    "balance-cuisine-connectee-comparatif": {
     "verdict": [
@@ -1608,7 +1608,7 @@
    ],
    "multicuiseurs": [
     "Moulinex Cookeo Touch WiFi – 6 L | https://www.amazon.it/dp/B0859ZJVDH?tag=homenurait-21 | moulinex-cookeo-touch-wifi Moulinex Cookeo Touch WiFi – multicooker | Homenura",
-    "Ninja Foodi MAX 15-in-1 SmartLid OP500EU – 7,5 L | https://www.amazon.it/dp/B09N3VQBMX?tag=homenurait-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – multicooker | Homenura",
+    "Ninja Foodi MAX SmartLid OL750EU | https://www.amazon.it/dp/B09N3VQBMX?tag=homenurait-21 | ninja-foodi-max-smartlid Ninja Foodi MAX SmartLid – multicooker | Homenura",
     "Instant Pot Duo Plus WhisperQuiet – 5,7 L | https://www.amazon.it/s?k=Instant+Pot+Duo+Plus+WhisperQuiet&tag=homenurait-21 | instant-pot-duo-plus-whisperquiet Instant Pot Duo Plus WhisperQuiet – multicooker | Homenura"
    ],
    "cafetieres": [

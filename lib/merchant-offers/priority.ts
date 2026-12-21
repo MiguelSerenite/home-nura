@@ -12,17 +12,18 @@ export function hasMerchantPrice(price: string | undefined): boolean {
   return Boolean(match && /[1-9]/.test(match[1] ?? match[2]))
 }
 
-// Awin programme EPC, EUR per click, reported by Miguel on 8 December 2026.
+// Awin My Programmes, 21 December 2026. Network averages, not site revenue.
+// Keep the existing ECB reference rates (9 Dec GBP, 15 Dec USD).
 const NETWORK_EPC: Readonly<Record<string, number>> = {
-  // Argendon US: $1.60, normalized with the ECB reference rate for 15 December 2026.
-  '126513': 1.60 / 1.0733, '67898': 0.26,
-  '85171': 2.44, '85165': 0.67, '85161': 0.59, '103269': 0.38, '32299': 0.35,
-  '108890': 0.15, '112902': 0.31, '114674': 1.09, '112896': 0.87, '30763': 0.05,
-  // Yale UK: £0.21, normalized with the 9 December 2026 ECB rate (0.83390 GBP/EUR).
-  '19571': 0.21 / 0.83390,
-  '110966': 0.06 / 0.83390,
-  '121792': 0.07, '18530': 0.07, '123172': 0.77, '32623': 2.66,
-  '119535': 0.23, '21198': 0.23, '131716': 0.38, // ECOVACS uses eufy's benchmark until its own EPC is available.
+  '126513': 1.77 / 1.0733, '67898': 0.19,
+  '85171': 1.70, '85165': 0.64, '85161': 0.61, '103269': 0.58, '32299': 0.25,
+  '108890': 0.18, '112902': 0.48, '114674': 1.07, '112896': 0.48, '30763': 0.15,
+  '19571': 0.19 / 0.83390, '110966': 0.09 / 0.83390, '30761': 0.33 / 0.83390,
+  '122884': 0.39 / 0.83390, '121796': 0.13 / 0.83390,
+  '121792': 0.12, '123172': 0.77, '32623': 0.78,
+  '119535': 0.26, '21198': 0.29,
+  // Earlier benchmarks retained where the programme has no comparable EUR figure.
+  '18530': 0.07, '131716': 0.38,
 }
 
 // Use the high end of the account estimate until we have comparable measured EPC.

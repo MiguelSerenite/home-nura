@@ -3,10 +3,6 @@ import { SHELLY_UK_PROGRAMME, shellyUkProductsFor } from '@/lib/merchant-offers/
 import { getShellyUkFeed } from '@/lib/merchant-offers/shelly-uk-feed'
 import UkMerchantOfferLink from './UkMerchantOfferLink'
 
-const feedDate = new Intl.DateTimeFormat('en-GB', {
-  dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London',
-})
-
 const notes: Readonly<Record<string, string>> = {
   '3800235265581': 'This is the UK Type G model, a different plug from the European Plug S Gen3. Use it for monitoring compatible loads or controlling a lamp. Keep cooking and heating appliances off smart plugs.',
   '3800235261934': 'A Wi-Fi bridge for compatible Shelly Bluetooth devices. It does not replace a hub for Zigbee, Thread or Z-Wave devices.',
@@ -40,17 +36,8 @@ export default async function ShellyUkOffers({ path }: { path: string }) {
               {model.fixedWiring && (
                 <p className="mt-2 text-sm text-slate-700">This module sits in an electrical box or consumer unit. Have a qualified electrician check compatibility and install it.</p>
               )}
-              {item?.price && <p className="mt-3 font-semibold" data-shelly-feed-price>{item.price}</p>}
-              {item?.availability && <p className="mt-1 text-sm" data-shelly-feed-availability>{item.availability}</p>}
-              {(item?.price || item?.availability) && (
-                <p className="mt-1 text-xs text-slate-600">
-                  Shelly data checked <time dateTime={item.checkedAt}>{feedDate.format(new Date(item.checkedAt))}</time> (UK time).
-                </p>
-              )}
-              <div className="mt-3 flex flex-wrap items-center gap-3">
-                <UkMerchantOfferLink href={href} model={name} label="View at Shelly UK" />
-                <span className="text-sm text-slate-700">Paid link</span>
-              </div>
+              <UkMerchantOfferLink href={href} model={name} label="View at Shelly UK"
+                programme={SHELLY_UK_PROGRAMME.advertiserId} search={model.name} item={item} />
             </article>
           )
         })}

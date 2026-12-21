@@ -1,3 +1,5 @@
+import { northAmericanOfferMarket } from '@/lib/request-country'
+import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -98,7 +100,8 @@ export default async function QuizPage({ params }: { params: Promise<{ lang: str
   const { lang } = await params
   const safeLang = resolveLang(lang)
   const c = pageContent[safeLang] || pageContent.fr
-  const rawProducts = getStaticProducts(safeLang)
+  const rawProducts = getStaticProducts((await northAmericanOfferMarket(safeLang)) ?? safeLang)
+  const offers = await coolblueOffersForPage(safeLang, rawProducts.map(({ title, asin }) => ({ name: title, asin })))
   const products = rawProducts.map((p) => ({
     asin: p.asin,
     title: p.title,
@@ -155,7 +158,7 @@ export default async function QuizPage({ params }: { params: Promise<{ lang: str
 
       {/* Quiz */}
       <section className="px-4 md:px-6 pb-20">
-        <Quiz products={products} currentLang={safeLang} />
+        <Quiz products={products} offers={offers} currentLang={safeLang} />
       </section>
       </main>
 

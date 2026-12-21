@@ -168,7 +168,7 @@ export const BLACK_FRIDAY_CATEGORIES: readonly BlackFridayCategory[] = [
     guides: ['comparatif-multicuiseur-connecte', 'cookeo-vs-thermomix-vs-airfryer', 'robot-cuiseur-connecte-comparatif'],
     picks: [
       { article: 'comparatif-multicuiseur-connecte', model: 'Moulinex Cookeo Touch WiFi - 6L' },
-      { article: 'comparatif-multicuiseur-connecte', model: 'Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L' },
+      { article: 'comparatif-multicuiseur-connecte', model: 'Ninja Foodi MAX SmartLid OL750EU' },
       { article: 'comparatif-multicuiseur-connecte', model: 'Instant Pot Duo Plus WhisperQuiet - 5.7L' },
     ],
     visual: 'multicooker',

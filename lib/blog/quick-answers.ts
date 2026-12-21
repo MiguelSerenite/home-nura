@@ -4818,7 +4818,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         }
       },
       {
-        "model": "Ninja Foodi MAX 15-en-1 SmartLid OP500EU - 7.5L",
+        "model": "Ninja Foodi MAX SmartLid OL750EU",
         "role": {
           "fr": "Le plus polyvalent (non connecté)",
           "en": "Most versatile (no Wi-Fi)",

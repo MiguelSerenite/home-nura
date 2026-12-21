@@ -1,3 +1,4 @@
+import { purchaseHeading } from '@/lib/merchant-offers/copy-heading'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
 import ComparisonTableFrame, { NoLink, TableBuyButton, type TableRow } from '@/components/answer-first/ComparisonTableFrame'
@@ -45,14 +46,14 @@ export default function ComparisonTable({ page, buyLabel, amazonOffers, showAmaz
   })
   const amazonRow: TableRow[] =
     !rowsAreModels && withLinks
-      ? [{ key: 'Amazon', head: 'Amazon', cells: columnPicks.map((pick, c) => pick && <BuyButton key={c} page={page} pick={pick} position={c + 1} buyLabel={buyLabel} offer={amazonOffers?.get(pickId(pick))} />) }]
+      ? [{ key: 'Amazon', head: purchaseHeading[page.locale], cells: columnPicks.map((pick, c) => pick && <BuyButton key={c} page={page} pick={pick} position={c + 1} buyLabel={buyLabel} offer={amazonOffers?.get(pickId(pick))} />) }]
       : []
 
   return (
     <ComparisonTableFrame
       title={ui.comparisonTitle}
       hint={ui.tableHint}
-      columns={amazonColumn ? [...columns, 'Amazon'] : columns}
+      columns={amazonColumn ? [...columns, purchaseHeading[page.locale]] : columns}
       rows={[...modelRows, ...amazonRow]}
     >
       {withLinks && <AmazonDisclosure lang={page.locale} className="mt-3 text-xs text-slate-600" />}

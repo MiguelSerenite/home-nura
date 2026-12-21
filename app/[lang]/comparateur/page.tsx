@@ -1,3 +1,4 @@
+import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -146,6 +147,7 @@ export default async function ComparateurPage({ params }: { params: Promise<{ la
   const safeLang = resolveLang(lang)
   const c = pageContent[safeLang] || pageContent.fr
   const rawProducts = getStaticProducts((await northAmericanOfferMarket(safeLang)) ?? safeLang)
+  const offers = await coolblueOffersForPage(safeLang, rawProducts.map(({ title, asin }) => ({ name: title, asin })))
   const products = rawProducts.map((p) => ({
     asin: p.asin,
     title: p.title,
@@ -201,7 +203,7 @@ export default async function ComparateurPage({ params }: { params: Promise<{ la
 
       {/* Comparator */}
       <section className="max-w-6xl mx-auto px-4 md:px-6 pb-20">
-        <Comparator products={products} currentLang={safeLang} />
+        <Comparator products={products} offers={offers} currentLang={safeLang} />
       </section>
       </main>
 

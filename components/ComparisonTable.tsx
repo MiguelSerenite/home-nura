@@ -1,9 +1,9 @@
 'use client'
 
-import RegionalAmazonLink from '@/components/RegionalAmazonLink'
+import AffiliateLink from '@/components/AffiliateLink'
+import type { CoolblueOffers } from '@/lib/merchant-offers/types'
 import { useState, useMemo } from 'react'
 import type { ClickPlacement } from '@/lib/affiliate-click'
-import { trackAffiliateClick } from '@/lib/analytics'
 import type { ProductVisualData } from '@/lib/product-visual'
 import AmazonDatedPrice from './AmazonDatedPrice'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
@@ -30,6 +30,7 @@ interface ComparisonProduct {
 }
 
 interface ComparisonTableProps {
+  offers?: CoolblueOffers
   products: ComparisonProduct[]
   lang?: string
   dict: {
@@ -48,7 +49,7 @@ interface ComparisonTableProps {
   }
 }
 
-export default function ComparisonTable({ products, dict, lang = 'fr' }: ComparisonTableProps) {
+export default function ComparisonTable({ products, offers, dict, lang = 'fr' }: ComparisonTableProps) {
   const [expandedRow, setExpandedRow] = useState<number | null>(null)
 
   // Ranked by Nura score only: no price sort, the site shows no prices
@@ -125,27 +126,15 @@ export default function ComparisonTable({ products, dict, lang = 'fr' }: Compari
                   <span className="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full">{p.bestFor}</span>
                 </td>
                 <td className="px-6 py-5">
-                  {p.url && (<RegionalAmazonLink model={p.name}
-                    href={p.url}
-                    target="_blank"
-                    rel="sponsored nofollow noopener noreferrer"
-                    data-aff-placement={PLACEMENT}
-                    onClick={() =>
-                      trackAffiliateClick({
-                        asin: p.asin,
-                        productName: p.name,
-                        priceNumeric: p.priceNumeric,
-                        position: i + 1,
-                        location: 'comparison_table',
-                        lang,
-                        placement: PLACEMENT,
-                        url: p.url,
-                      })
-                    }
+                  <AffiliateLink
+                    href={p.url} asin={p.asin} productName={p.name}
+                    priceNumeric={p.priceNumeric} position={i + 1}
+                    location="comparison_table" placement={PLACEMENT} lang={lang}
+                    coolblue={offers?.[p.name]}
                     className="inline-flex px-5 py-2 bg-brand-600 text-white text-xs font-bold rounded-full hover:bg-brand-700 transition-colors"
                   >
                     {dict.buy_button}
-                  </RegionalAmazonLink>)}
+                  </AffiliateLink>
                   <AmazonDatedPrice offer={p.amazonOffer} />
                 </td>
               </tr>
@@ -178,31 +167,19 @@ export default function ComparisonTable({ products, dict, lang = 'fr' }: Compari
                   </div>
                 </div>
               </div>
-              <div className="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
                 <div>
                   <span className="block text-sm font-semibold text-slate-700">{p.capacity}</span>
                 </div>
-                {p.url && (<RegionalAmazonLink model={p.name}
-                  href={p.url}
-                  target="_blank"
-                  rel="sponsored nofollow noopener noreferrer"
-                  data-aff-placement={PLACEMENT}
-                  onClick={() =>
-                    trackAffiliateClick({
-                      asin: p.asin,
-                      productName: p.name,
-                      priceNumeric: p.priceNumeric,
-                      position: i + 1,
-                      location: 'comparison_table',
-                      lang,
-                      placement: PLACEMENT,
-                      url: p.url,
-                    })
-                  }
+                <AffiliateLink
+                  href={p.url} asin={p.asin} productName={p.name}
+                  priceNumeric={p.priceNumeric} position={i + 1}
+                  location="comparison_table" placement={PLACEMENT} lang={lang}
+                  coolblue={offers?.[p.name]}
                   className="inline-flex min-h-12 items-center px-5 bg-brand-600 text-white text-sm font-bold rounded-full hover:bg-brand-700 active:bg-brand-700 transition-colors"
                 >
                   {dict.buy_button}
-                </RegionalAmazonLink>)}
+                </AffiliateLink>
                 <AmazonDatedPrice offer={p.amazonOffer} />
               </div>
             </div>

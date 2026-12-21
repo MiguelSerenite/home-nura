@@ -1,9 +1,10 @@
 'use client'
 
-import RegionalAmazonLink from '@/components/RegionalAmazonLink'
+import AffiliateLink from '@/components/AffiliateLink'
+import type { CoolblueOffers } from '@/lib/merchant-offers/types'
 import { useState } from 'react'
 import type { ClickPlacement } from '@/lib/affiliate-click'
-import { trackAffiliateClick, trackEvent, EVENTS } from '@/lib/analytics'
+import { trackEvent, EVENTS } from '@/lib/analytics'
 import type { ProductVisualData } from '@/lib/product-visual'
 import AmazonDisclosure from './AmazonDisclosure'
 import PhotoCredits from './PhotoCredits'
@@ -153,9 +154,11 @@ const LABELS: Record<string, Labels> = {
 export default function Comparator({
   products,
   currentLang,
+  offers,
 }: {
   products: ComparatorProduct[]
   currentLang: string
+  offers?: CoolblueOffers
 }) {
   const [slots, setSlots] = useState<(string | null)[]>([
     products[0]?.asin ?? null,
@@ -253,27 +256,15 @@ export default function Comparator({
                         </ul>
                       </div>
                     </div>
-                    {product.url && (<RegionalAmazonLink model={product.title}
-                      href={product.url}
-                      target="_blank"
-                      rel="sponsored nofollow noopener noreferrer"
-                      data-aff-placement={PLACEMENT}
-                      onClick={() =>
-                        trackAffiliateClick({
-                          asin: product.asin,
-                          productName: product.title,
-                          priceNumeric: product.priceNumeric,
-                          position: index + 1,
-                          location: 'comparator',
-                          lang: currentLang,
-                          placement: PLACEMENT,
-                          url: product.url,
-                        })
-                      }
+                    <AffiliateLink
+                      href={product.url} asin={product.asin} productName={product.title}
+                      priceNumeric={product.priceNumeric} position={index + 1}
+                      location="comparator" placement={PLACEMENT} lang={currentLang}
+                      coolblue={offers?.[product.title]}
                       className="mt-5 block w-full rounded-full bg-brand-600 px-4 py-3 text-center text-xs md:text-sm font-bold text-white hover:bg-brand-700 transition-colors"
                     >
                       {t.viewOnAmazon}
-                    </RegionalAmazonLink>)}
+                    </AffiliateLink>
                   </div>
                 </>
               ) : (
