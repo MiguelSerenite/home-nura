@@ -19,6 +19,8 @@ export function awinDeepLinkFor(advertiserId: string, lang: string, pagePath: st
   if (market && (DECEMBER_PROGRAMMES[market].locale !== lang ||
     !DECEMBER_PRODUCTS[market].some((product) => destination.pathname + destination.search === decemberProductPath(product)) ||
     destination.hash)) return null
+  if (advertiserId === DECEMBER_PROGRAMMES.vevorFr.advertiserId &&
+      pagePath !== '/fr/guides/station-meteo-vevor') return null
   if (advertiserId === DECEMBER_PROGRAMMES.beatbotFr.advertiserId &&
       !BEATBOT_FR_PAGES.some((path) => path === pagePath)) return null
   if (FRENCH_CHRISTMAS_PROGRAMMES.some((id) => id === advertiserId) &&

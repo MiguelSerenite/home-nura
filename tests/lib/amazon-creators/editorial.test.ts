@@ -20,9 +20,9 @@ beforeEach(() => {
   connection.mockClear()
 })
 
-it('only enables request-time reads for the explicit pages, including two buying guides', async () => {
-  expect(new Set(EDITORIAL_PRICE_PATHS).size).toBe(21)
-  expect(EDITORIAL_PRICE_PATHS.filter((path) => path.includes('/guides/'))).toHaveLength(2)
+it('only enables request-time reads for the explicit pages, including four buying guides', async () => {
+  expect(new Set(EDITORIAL_PRICE_PATHS).size).toBe(23)
+  expect(EDITORIAL_PRICE_PATHS.filter((path) => path.includes('/guides/'))).toHaveLength(4)
   await editorialAmazonOffers('/en/blog/sonnette-video-sans-abonnement', 'en', [{ name: NAME, url: SEARCH }])
   await editorialAmazonOffers('/fr/blog/unrelated', 'fr', [{ name: NAME, url: SEARCH }])
   expect(connection).not.toHaveBeenCalled()
