@@ -23,14 +23,12 @@ import {
   CLICK_ENDPOINT,
   affiliateProgramme,
   affiliateTarget,
-  storeOf,
-  tagOf,
+  clickDestination,
   type AffiliateClickBeacon,
   type ClickPlacement,
   type ClickSurface,
 } from '@/lib/affiliate-click'
 import { COUNTRY_COOKIE, resolveLang } from '@/lib/i18n'
-import { COOLBLUE_TAG, MERCHANT_STORES } from '@/lib/merchant-offers/types'
 
 export const EVENTS = {
   CLICK_AFFILIATE: 'click_affiliate',
@@ -172,10 +170,7 @@ function ensureVercelQueue(): void {
  *
  * Every click is also sent to the first-party beacon (/api/click), the
  * only full click record: placement, page, model, and the store and
- * tracking ID read from the link itself: an Amazon store and tag, or
- * the Coolblue store ("coolblue.nl", "coolblue.de", "coolblue.be") and our
- * Awin account for a Coolblue offer. Only an Amazon
- * link that names neither (none should) falls back to the reader's market.
+ * tracking ID read from the validated Amazon or Awin link.
  */
 export function trackAffiliateClick(input: {
   asin: string
@@ -195,10 +190,9 @@ export function trackAffiliateClick(input: {
   const href = input.lang === 'en' && typeof document !== 'undefined' && document.documentElement.dataset.hnCountry === 'GB'
     ? britishAmazonDestination(input.url, input.productName)
     : input.url
-  const linkStore = storeOf(href)
-  const store = linkStore ?? market.marketplace
-  // A Coolblue link always carries its Awin tag; the Amazon fallback is for Amazon links only.
-  const tag = tagOf(href) ?? (linkStore !== null && MERCHANT_STORES.includes(linkStore) ? COOLBLUE_TAG : market.tag)
+  const destination = clickDestination(href, input.lang)
+  if (!destination) return
+  const { store, tag, clickref } = destination
   const target = affiliateTarget(store, tag)
   const country = typeof document === 'undefined'
     ? undefined
@@ -228,6 +222,7 @@ export function trackAffiliateClick(input: {
     surface: input.surface,
     position: input.position,
     model: input.productName,
+    ...(clickref ? { clickref } : {}),
     store,
     tag,
   }, (country) => {

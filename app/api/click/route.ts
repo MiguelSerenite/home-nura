@@ -92,6 +92,7 @@ export async function POST(request: Request) {
       model: click.model,
       store: click.store,
       ...programme,
+      ...(click.clickref ? { clickref: click.clickref } : {}),
       targetStore: affiliateTarget(click.store, click.tag)?.store ?? click.store,
       country,
       tag: click.tag,

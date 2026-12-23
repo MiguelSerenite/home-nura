@@ -130,7 +130,7 @@ describe('trackAffiliateClick', () => {
       location: 'article_bottom',
       placement: 'product_block',
       lang: 'en',
-      url: 'https://www.amazon.fr/dp/B001',
+      url: 'https://www.amazon.fr/dp/B001?tag=homenuraen05-21',
     })
     const payload = window.dataLayer?.[0]
     expect(payload).not.toHaveProperty('price')
@@ -256,22 +256,27 @@ describe('trackAffiliateClick first-party beacon', () => {
     ])
   })
 
-  it("falls back to the reader's market when the link names no known store or tracking ID", () => {
-    window.location.pathname = '/it/black-friday'
-    trackAffiliateClick({ asin: '', productName: 'X', location: 'category_picks', lang: 'it', placement: 'black_friday', url: 'not a url' })
-    window.location.pathname = '/de/black-friday'
-    trackAffiliateClick({
-      asin: '',
-      productName: 'X',
-      location: 'category_picks',
-      lang: 'de',
-      placement: 'black_friday',
-      url: 'https://www.amazon.fr/dp/B001?tag=someoneelse-21',
-    })
-    expect(bodies().map((b) => [b.store, b.tag])).toEqual([
-      ['amazon.it', IT.tag],
-      ['amazon.fr', amazonMarket('de').tag],
-    ])
+  it.each([
+    'not a url',
+    'https://www.amazon.fr/dp/B001',
+    'https://www.amazon.fr/dp/B001?tag=someoneelse-21',
+    'https://www.amazon.fr/dp/B001?tag=homenurait-21',
+    'https://www.amazon.fr/dp/B001?tag=homenuraen05-21&tag=someoneelse-21',
+    'https://www.awin1.com/cread.php?awinaffid=0&awinmid=32299',
+    'https://www.awin1.com/cread.php?awinaffid=1255925&awinmid=0',
+    'https://www.awin1.com/cread.php?awinaffid=1255925&awinmid=122884',
+  ])('does not invent a programme or tag for %s', (url) => {
+    trackAffiliateClick({ asin: '', productName: 'X', location: 'category_picks', lang: 'fr', placement: 'picks', url })
+    expect(bodies()).toEqual([])
+    expect(window.dataLayer).toEqual([])
+  })
+
+  it('passes the public click reference to the first-party beacon only', () => {
+    const clickref = 'homenura_it_guide-quick_answer_1'
+    trackAffiliateClick({ asin: '', productName: 'X', location: 'brand_offer', lang: 'it', placement: 'brand_offer',
+      url: 'https://www.awin1.com/cread.php?awinaffid=1255925&awinmid=32299&clickref=' + clickref })
+    expect(bodies()[0]).toMatchObject({ clickref })
+    expect(window.dataLayer?.[0]).not.toHaveProperty('clickref')
   })
 
   it('never throws when the beacon fails', () => {
@@ -286,7 +291,7 @@ describe('trackAffiliateClick first-party beacon', () => {
         lang: 'fr',
         placement: 'sticky_bar',
         surface: 'sticky',
-        url: 'https://www.amazon.fr/dp/B001',
+        url: 'https://www.amazon.fr/dp/B001?tag=homenuraen05-21',
       }),
     ).not.toThrow()
   })

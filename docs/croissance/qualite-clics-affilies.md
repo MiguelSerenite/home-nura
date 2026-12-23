@@ -19,7 +19,7 @@ Le contrôle se limite aux POST /api/click. Un verdict bot est compté comme ten
 
 Dans Vercel, filtrer sur `affiliate_beacon_verdict` et compter `human`, `bot` et `unknown` sur la même fenêtre. Rapporter le taux de robots classés parmi les verdicts déterminés `bot / (human + bot)` et le nombre indéterminé sur le total des trois. Le dénominateur est celui des beacons valides observés par l’application. Les requêtes bloquées en amont et les navigateurs qui désactivent la mesure sont hors périmètre.
 
-Après validation du beacon, le navigateur envoie une fois `click_affiliate` à Vercel Web Analytics. Vercel identifie la page et le pays du navigateur. Les deux propriétés Pro restent `market` et `merchant`. `click_affiliate_context` est historique et ne doit pas être additionné aux clics.
+Après validation du beacon, le navigateur envoie une fois `click_affiliate` à Vercel Web Analytics. Vercel identifie la page et le pays du navigateur. Les deux propriétés Pro sont `market` et `placement` depuis le 17 décembre 2026 à 17 h 54 UTC. Le marchand reste disponible dans le journal serveur. `click_affiliate_context` est historique et ne doit pas être additionné aux clics.
 
 Le journal `affiliate_click` contient le décompte accepté et les six dimensions, y compris si le navigateur bloque Web Analytics. `country` provient de la requête du lecteur, `store` est la boutique du lien et `targetStore` la boutique visée en Global Earning. Le pays de Web Analytics des anciens envois serveur est biaisé. Utiliser uniquement le journal ou les nouvelles lignes émises par le navigateur pour comparer les pays.
 
@@ -41,6 +41,12 @@ Exécuter `npx tsx scripts/analytics/awin-primary-audit.ts [instantane-de-la-vei
 
 ### Rapport par page et emplacement
 
-Depuis le 13 décembre 2026 à 18 h 53, heure de Madrid, les deux propriétés de `click_affiliate` dans Web Analytics sont `market` et `merchant`. Pour les emplacements, utiliser les lignes serveur acceptées `affiliate_click`, qui portent la page, l’emplacement, le marché et le programme. Le mode `npx tsx scripts/analytics/affiliate-clicks.ts --page-placement [export.jsonl]` fournit une matrice agrégée par page et emplacement, sans identifiant de visiteur. Une fois archivés, des créneaux contigus non chevauchants permettent de calculer les cumuls hebdomadaires. Une couverture de journaux incomplète doit rester signalée.
+Du 13 décembre à 18 h 53 au 17 décembre 2026 à 18 h 54, heure de Madrid, les deux propriétés de `click_affiliate` dans Web Analytics étaient `market` et `merchant`. Un marchand vide après cette transition est attendu. Pour les emplacements, utiliser les lignes serveur acceptées `affiliate_click`, qui portent la page, l’emplacement, le marché et le programme. Le mode `npx tsx scripts/analytics/affiliate-clicks.ts --page-placement [export.jsonl]` fournit une matrice agrégée par page et emplacement, sans identifiant de visiteur. Une fois archivés, des créneaux contigus non chevauchants permettent de calculer les cumuls hebdomadaires. Une couverture de journaux incomplète doit rester signalée.
 
 Sur la période de transition, les anciens `click_affiliate_context` renseignent l’emplacement des clics enregistrés en parallèle sur `/api/click` sans cette propriété. Ils ne constituent pas de nouveaux clics. Ne pas redistribuer les événements serveur sans URL éditoriale entre les pages. Le total de placements et le total des clics sont deux lectures des mêmes interactions et ne s’additionnent pas.
+
+### Rapprochement avec les réseaux
+
+Exécuter `npx tsx scripts/analytics/affiliate-clicks.ts --awin-references [export.jsonl]` sur les journaux privés. Comparer les lignes par programme et référence exacte avec le rapport Awin dans chaque pays. Pour rechercher un préfixe, filtrer les lignes du rapport complet après export. Garder les références absentes sous `(none)`. La référence publique décrit un emplacement partagé, sans identifiant de visiteur. Une référence invalide est omise. Vérifier la période, le fuseau et la disponibilité des données des deux côtés.
+
+Pour Amazon, comparer par boutique et identifiant de suivi avec le rapport de la boutique concernée. Isoler les lignes regroupées ou sans identifiant. Un clic accepté sur le site, une redirection mesurée par le réseau et une vente validée sont trois mesures distinctes. Les liens restent utilisables même si la mesure locale est désactivée. Tester les clics sur le serveur local en interceptant les navigations externes.

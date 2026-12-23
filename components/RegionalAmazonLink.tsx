@@ -15,5 +15,8 @@ export function useBritishAmazon() {
 
 export default function RegionalAmazonLink({ href, model, ...props }: ComponentProps<'a'> & { model?: string }) {
   const british = useBritishAmazon()
-  return <a {...props} href={british && href ? britishAmazonDestination(href, model) : href} />
+  return <a {...props} onAuxClick={(event) => {
+    props.onAuxClick?.(event)
+    if (event.button === 1 && !event.defaultPrevented) props.onClick?.(event)
+  }} href={british && href ? britishAmazonDestination(href, model) : href} />
 }

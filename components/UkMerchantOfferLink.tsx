@@ -91,6 +91,7 @@ export default function UkMerchantOfferLink({ href, model, label, programme, sea
               ? 'inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white hover:bg-brand-700'
               : 'inline-flex min-h-11 items-center rounded-full border border-slate-400 px-4 text-sm font-bold text-slate-900 hover:bg-slate-100'}
             onClick={handleClick}
+            onAuxClick={(event) => { if (event.button === 1) handleClick(event) }}
           >
             {label}
           </a>

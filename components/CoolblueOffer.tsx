@@ -54,6 +54,17 @@ export default function CoolblueOffer({
         const href = url.href
         const showPrice = now !== undefined && freshMerchantDate(offer.priorityPriceAt, now)
         const isPrimary = primary && showPrice
+        const recordClick = () => trackAffiliateClick({
+          asin: '',
+          productName: model,
+          priceNumeric: showPrice ? offer.price : undefined,
+          position,
+          location: 'coolblue_offer',
+          lang,
+          placement: clickPlacement,
+          surface: clickPlacement === 'sticky_bar' ? 'sticky' : undefined,
+          url: href,
+        })
         return (
           <div
             key={offer.merchant}
@@ -76,19 +87,8 @@ export default function CoolblueOffer({
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
                 data-aff-placement={clickPlacement}
-                onClick={() =>
-                  trackAffiliateClick({
-                    asin: '',
-                    productName: model,
-                    priceNumeric: showPrice ? offer.price : undefined,
-                    position,
-                    location: 'coolblue_offer',
-                    lang,
-                    placement: clickPlacement,
-                    surface: clickPlacement === 'sticky_bar' ? 'sticky' : undefined,
-                    url: href,
-                  })
-                }
+                onClick={recordClick}
+                onAuxClick={(event) => { if (event.button === 1 && !event.defaultPrevented) recordClick() }}
                 className={isPrimary
                   ? 'inline-flex min-h-11 items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white hover:bg-brand-700'
                   : 'inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900 hover:bg-slate-100'}
