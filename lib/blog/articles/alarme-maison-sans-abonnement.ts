@@ -26,7 +26,7 @@ export const article: BlogArticle = {
     },
   ],
   title: {
-    fr: 'Alarme maison sans abonnement 2026 : comparatif Ajax, Somfy, Ring et eufy',
+    fr: 'Alarme maison sans abonnement en 2026, quel kit choisir ?',
     en: 'Home Alarm With No Subscription 2026: Ajax, Somfy, Ring and eufy Compared',
     de: 'Alarmanlage ohne Abo 2026: Ajax, Somfy, Ring und eufy im Vergleich',
     es: 'Alarma para casa sin cuotas 2026: comparativa Ajax, Somfy, Ring y eufy',
@@ -38,7 +38,7 @@ export const article: BlogArticle = {
     ca: 'Home Alarm Without a Monthly Fee 2026: Ajax, Somfy, Ring and eufy Compared',
   },
   excerpt: {
-    fr: 'Quelle alarme maison sans abonnement choisir en 2026 ? Ajax StarterKit 4G, Somfy Home Alarm Advanced, Ring Alarm et eufy HomeBase S380 comparés : réseau de secours, batterie, sirène, animaux et installation.',
+    fr: 'Pour trois ouvrants, Somfy inclut cinq ans de secours GSM avec une box. Ajax permet de choisir sa SIM. Chez Ring, le secours mobile est payant.',
     en: 'Which home alarm with no subscription should you buy in 2026? Ajax StarterKit 4G, Somfy Home Alarm Advanced, Ring Alarm and eufy HomeBase S380 compared on backup connection, battery, siren, pets and installation.',
     de: 'Welche Alarmanlage ohne Abo lohnt sich 2026? Ajax StarterKit 4G, Somfy Home Alarm Advanced, Ring Alarm und eufy HomeBase S380 im Vergleich: Mobilfunk-Backup, Akku, Sirene, Haustiere und Installation.',
     es: '¿Qué alarma para casa sin cuotas elegir en 2026? Comparamos Ajax StarterKit 4G, Somfy Home Alarm Advanced, Ring Alarm y eufy HomeBase S380: red de respaldo, batería, sirena, mascotas e instalación.',
@@ -50,13 +50,20 @@ export const article: BlogArticle = {
     ca: 'Which home alarm system with no monthly fee is right for you in 2026? Ajax StarterKit 4G, Somfy Home Alarm Advanced, Ring Alarm and eufy HomeBase S380 compared on cellular backup, battery, siren, pets and installation.',
   },
   content: {
-    fr: `<p>La meilleure alarme maison sans abonnement en 2026 est, pour la plupart des maisons, l’<strong>Ajax StarterKit 4G</strong> : sa centrale fonctionne en Ethernet et en 4G, tient jusqu’à 16 heures sur batterie et est certifiée Grade 2. Si vous cherchez un système français qui détecte les tentatives d’effraction avant l’ouverture, la <strong>Somfy Home Alarm Advanced</strong> est l’alternative la plus complète, tandis que le <strong>Ring Alarm</strong> reste l’entrée de gamme la plus simple pour les foyers équipés d’Alexa.</p>
-<p>Ce comparatif s’appuie sur les fiches techniques des fabricants, des avis indépendants et les retours d’acheteurs vérifiés. Il ne retient que des systèmes vendus en Europe en 2026. Vous trouverez toute la sélection sur notre page <a href="/fr/securite-maison/alarmes">alarmes maison</a>, et une vue d’ensemble dans notre <a href="/fr/blog/guide-securite-maison-connectee-2026">guide de la sécurité maison connectée 2026</a>.</p>
+    fr: `<h2 id="cout-alarme">Quelle alarme maison sans abonnement coûte le moins sur six ans ?</h2>
+<p>Commencez par compter les portes et fenêtres à protéger. Pour trois ouvrants, le <a href="https://www.somfy.fr/produits/1875259/home-alarm-advanced">pack Somfy 1875259</a> comprend trois IntelliTAG. Le <a href="https://www.setik.biz/fr/kits-complets/7942-ajax-systems-51174134wh1-starterkit-4g-alarme-sans-fil-4g-professionnelle.html">kit Ajax 51174.134.WH1 détaillé par le distributeur</a> comprend un contact d’ouverture. Pour comparer à périmètre égal, ajoutez deux contacts et une sirène au devis Ajax. Les contacts d’ouverture et les capteurs de vibration ne détectent pas exactement les mêmes événements.</p>
+<table><caption>Budget à prévoir si vous voulez être prévenu même en cas de panne de la box</caption>
+<thead><tr><th scope="col">Système</th><th scope="col">Coût du secours sur six ans</th><th scope="col">À vérifier avant achat</th></tr></thead>
+<tbody>
+<tr><th scope="row">Somfy Home Alarm Advanced</th><td>12 mensualités après les cinq ans inclus avec une installation Wi-Fi, si vous poursuivez le service.</td><td>Une installation fonctionnant uniquement en GSM relève d’une offre distincte.</td></tr>
+<tr><th scope="row">Ajax StarterKit 4G</th><td>72 mensualités pour une SIM si votre forfait est facturé au mois, plus les frais de mise en service éventuels.</td><td>Vérifiez la version 4G de la centrale et la couverture de votre opérateur.</td></tr>
+<tr><th scope="row"><a href="https://ring.com/fr/fr/collections/home-security-systems">Ring Alarm</a></th><td>Six années d’abonnement compatible pour maintenir le secours cellulaire.</td><td>Si vous payez déjà pour vos caméras, vérifiez si votre formule couvre cette alarme à la même adresse.</td></tr>
+</tbody></table>
+<p>Ajoutez le prix de chaque ensemble complet au coût de son secours. Par exemple, un forfait hypothétique à 3 € par mois représente 216 € sur six ans. Si vous acceptez de perdre les alertes à distance pendant une panne, comparez aussi le coût sans liaison mobile. Une batterie peut maintenir la centrale sous tension sans rétablir Internet.</p>
+<p>Ce comparatif s’appuie sur la composition annoncée des packs. Retrouvez les <a href="/fr/securite-maison/alarmes">autres alarmes maison</a> et notre <a href="/fr/blog/guide-securite-maison-connectee-2026">guide de sécurité du logement</a>.</p>
 
-<h2>Auto-surveillance ou télésurveillance : ce que « sans abonnement » veut dire</h2>
-<p>Une alarme sans abonnement fonctionne en <strong>auto-surveillance</strong> : quand un détecteur se déclenche, la sirène retentit et vous recevez une notification sur votre smartphone. C’est à vous de vérifier ce qui se passe, de prévenir un voisin ou d’appeler les forces de l’ordre. Il n’y a ni centre de surveillance, ni contrat d’engagement.</p>
-<p>La télésurveillance professionnelle ajoute un opérateur qui lève le doute 24 h/24 et peut faire intervenir un agent. C’est utile si vous êtes souvent injoignable, si vous partez longtemps ou si votre assureur l’exige. Pour un logement principal occupé régulièrement, l’auto-surveillance couvre l’essentiel : la sirène dissuade, et l’alerte vous parvient en quelques secondes.</p>
-<p>Attention cependant : « sans abonnement » ne veut pas toujours dire « zéro frais ». Le réseau de secours cellulaire, l’historique vidéo ou certains services avancés peuvent être payants selon les marques. Nous le précisons pour chaque modèle.</p>
+<h2>Qui vérifie une alerte en votre absence ?</h2>
+<p>En autosurveillance, vous ou un proche recevez les alertes si la connexion et les réglages le permettent. Si personne ne peut les vérifier, demandez un devis de télésurveillance. Vérifiez aussi les conditions de votre assurance avant de choisir le matériel.</p>
 
 <h2>Les critères pour bien choisir</h2>
 <ul>
@@ -69,25 +76,19 @@ export const article: BlogArticle = {
 <li><strong>Écosystème</strong> : compatibilité avec vos caméras, votre assistant vocal ou votre box domotique.</li>
 </ul>
 
-<h2>Les 4 meilleures alarmes sans abonnement en 2026</h2>
+<h2>Trois kits d’alarme et une base vidéo à comparer</h2>
 
-<h3>Ajax StarterKit 4G : la plus robuste</h3>
-<p>Le kit réunit la centrale <strong>Hub 2 (4G)</strong>, un détecteur de mouvement MotionProtect, un détecteur d’ouverture DoorProtect et une télécommande SpaceControl. Les détecteurs communiquent avec le protocole radio Jeweller, dont la portée annoncée atteint 2 000 m en champ libre. C’est très confortable pour une maison avec garage, abri de jardin ou dépendance.</p>
-<p><strong>Points forts</strong> : la centrale se connecte en Ethernet et accepte deux cartes SIM, ce qui lui donne un vrai réseau de secours ; sa batterie tient jusqu’à 16 heures ; le système est certifié Grade 2 selon la norme européenne EN 50131. Le MotionProtect est immunisé contre les animaux jusqu’à 20 kg et 50 cm de haut, et les détecteurs fonctionnent plusieurs années sur pile. L’application Ajax est réputée claire, avec des scénarios, des groupes et des droits par utilisateur. Le système accepte jusqu’à 100 appareils, dont des détecteurs avec photo de levée de doute (gamme MotionCam).</p>
-<p><strong>Limites</strong> : le Hub 2 n’a pas de Wi-Fi, il faut donc un câble Ethernet vers la box ou une carte SIM. La carte SIM est à fournir : ce n’est pas un abonnement Ajax, mais un forfait mobile (un forfait data d’entrée de gamme suffit). L’écosystème est fermé, seuls les accessoires Ajax sont compatibles.</p>
-<p><strong>Pour qui</strong> : les maisons individuelles, les propriétés avec dépendances et tous ceux qui veulent un niveau de fiabilité proche d’une installation professionnelle, sans contrat.</p>
+<h3>Ajax StarterKit 4G avec votre propre SIM</h3>
+<p>La référence 51174.134.WH1 regroupe une centrale, un détecteur de mouvement, un contact d’ouverture et une télécommande. Vérifiez sur la fiche du vendeur la mention Hub 2 (4G) et le détail du lot. Une sirène vendue à part change le coût de départ.</p>
+<p>Cette configuration convient si vous voulez gérer vous-même la liaison de secours. Demandez à l’installateur comment la centrale signale la perte de la connexion Ethernet et comment tester le relais mobile avec votre carte SIM.</p>
 
-<h3>Somfy Home Alarm Advanced : la détection avant l’effraction</h3>
-<p>Le kit comprend la centrale Link Advanced, une sirène intérieure de 110 dB, trois détecteurs IntelliTAG, un détecteur de mouvement, un clavier et deux badges. Sa particularité tient aux <strong>IntelliTAG</strong> : posés sur les portes et fenêtres, ils détectent les vibrations d’une tentative d’effraction avant même l’ouverture, ce qui déclenche la sirène plus tôt.</p>
-<p><strong>Points forts</strong> : en cas de coupure de courant, la Link Advanced bascule sur le réseau GSM, offert pendant les cinq premières années dans l’Union européenne. Somfy annonce 12 heures sur la batterie intégrée, puis jusqu’à 14 jours sur piles. Les IntelliTAG sont classés IP54 et peuvent aussi protéger un portail ou un abri. Les badges désarment l’alarme automatiquement à votre arrivée. Le système est compatible avec Google Assistant, Alexa et la box Somfy TaHoma, ainsi qu’avec les caméras Somfy.</p>
-<p><strong>Limites</strong> : au-delà de cinq ans, le réseau de secours GSM devient une option payante. La centrale fonctionne en Wi-Fi, et l’écosystème reste propre à Somfy.</p>
-<p><strong>Pour qui</strong> : les maisons avec de nombreux ouvrants et les foyers avec animaux, qui peuvent armer une protection périmétrique par IntelliTAG sans laisser de détecteur de mouvement actif dans les pièces de vie.</p>
+<h3>Somfy Home Alarm Advanced pour protéger les ouvrants</h3>
+<p>Le pack 1875259 associe une centrale Link Advanced, une sirène intérieure et trois IntelliTAG. Ces capteurs peuvent signaler une tentative d’effraction en détectant les vibrations sur un ouvrant. Dans un logement avec des animaux, cela permet de protéger les accès tout en laissant les pièces de vie libres.</p>
+<p>Le <a href="https://boutique.somfy.fr/home-alarm-advanced.html">secours GSM annoncé par Somfy</a> est offert cinq ans pour une installation Wi-Fi. Si le logement ne dispose pas de box, demandez le tarif de la connexion principale GSM avant de commander.</p>
 
-<h3>Ring Alarm Pack M (2e génération) : l’entrée de gamme pour Alexa</h3>
+<h3>Ring Alarm Pack M de deuxième génération</h3>
 <p>Le pack M réunit une station de base, un clavier, des détecteurs d’ouverture, des détecteurs de mouvement et un prolongateur de portée. Les capteurs utilisent le protocole Z-Wave, et la station se connecte en Wi-Fi ou en Ethernet.</p>
-<p><strong>Points forts</strong> : la station de base intègre une sirène de 104 dB et une batterie annoncée pour 24 heures. Sans abonnement, vous gardez les notifications, l’armement et le désarmement dans l’application Ring. Les détecteurs de mouvement proposent plusieurs niveaux de sensibilité, dont un réglage bas prévu pour des animaux jusqu’à environ 23 kg. L’intégration avec Alexa et les caméras et sonnettes Ring est la plus fluide du comparatif.</p>
-<p><strong>Limites</strong> : le secours cellulaire n’est disponible qu’avec un abonnement Ring Protect. Sans lui, une coupure d’internet empêche l’envoi des alertes, même si la sirène locale continue de fonctionner. L’intégration avec Google Home et Apple Home est limitée.</p>
-<p><strong>Pour qui</strong> : les appartements et petites maisons, et les foyers déjà équipés de produits Ring ou d’enceintes Echo.</p>
+<p>La station dispose d’une batterie de secours et d’une sirène. Pour transmettre les alertes en cas de coupure Internet, Ring demande un abonnement compatible avec le secours cellulaire. Vérifiez les <a href="https://ring.com/fr/fr/plans">services compris dans la formule française</a> avant de retenir cette option.</p>
 
 <h3>eufy HomeBase S380 : pour ceux qui ont déjà des caméras eufy</h3>
 <p>La HomeBase S380 (aussi appelée HomeBase 3) n’est pas un kit d’alarme complet, mais la centrale de l’écosystème eufy. Elle gère jusqu’à 16 caméras eufy ainsi que les capteurs d’ouverture, détecteurs de mouvement et clavier de la marque, vendus séparément. Elle intègre une sirène de 100 dB et des modes Domicile et Absent.</p>
@@ -101,9 +102,9 @@ export const article: BlogArticle = {
 <tr><th>Système</th><th>Centrale et connexion</th><th>Secours en cas de coupure</th><th>Atout principal</th><th>Idéal pour</th></tr>
 </thead>
 <tbody>
-<tr><td>Ajax StarterKit 4G</td><td>Hub 2 (4G), Ethernet + 2 SIM</td><td>4G (votre SIM), batterie jusqu’à 16 h</td><td>Jeweller longue portée, Grade 2</td><td>Maisons, dépendances</td></tr>
-<tr><td>Somfy Home Alarm Advanced</td><td>Link Advanced, Wi-Fi</td><td>GSM offert 5 ans, 12 h + 14 jours sur piles</td><td>IntelliTAG anti-effraction</td><td>Nombreux ouvrants, animaux</td></tr>
-<tr><td>Ring Alarm Pack M (2e gén.)</td><td>Station de base, Wi-Fi / Ethernet, Z-Wave</td><td>Batterie 24 h, cellulaire avec Ring Protect</td><td>Sirène intégrée, Alexa</td><td>Appartements, univers Ring</td></tr>
+<tr><td>Ajax StarterKit 4G</td><td>Hub 2 (4G), Ethernet + 2 SIM</td><td>4G avec SIM active</td><td>Choix de la SIM</td><td>Maisons, dépendances</td></tr>
+<tr><td>Somfy Home Alarm Advanced</td><td>Link Advanced, Wi-Fi</td><td>Secours GSM inclus 5 ans avec Wi-Fi</td><td>IntelliTAG anti-effraction</td><td>Nombreux ouvrants, animaux</td></tr>
+<tr><td>Ring Alarm Pack M (2e gén.)</td><td>Station de base, Wi-Fi / Ethernet, Z-Wave</td><td>Batterie 24 h, cellulaire avec abonnement compatible</td><td>Sirène intégrée</td><td>Appartements, univers Ring</td></tr>
 <tr><td>eufy HomeBase S380</td><td>HomeBase 3, Ethernet</td><td>Aucun réseau de secours</td><td>Stockage vidéo local</td><td>Possesseurs de caméras eufy</td></tr>
 </tbody>
 </table>
@@ -122,8 +123,7 @@ export const article: BlogArticle = {
 <p>Prévenez votre assureur : certains contrats exigent un niveau de protection précis ou accordent une réduction pour une alarme, et il est utile de savoir si un système en auto-surveillance est accepté. Si vous ajoutez des caméras, orientez-les uniquement vers votre propriété, sans filmer la voie publique ni le terrain des voisins. Pour compléter l’accès à votre logement, consultez notre <a href="/fr/blog/serrure-connectee-guide">guide des serrures connectées</a>, et pour affiner la détection, notre <a href="/fr/blog/detecteur-mouvement-connecte-comparatif">comparatif des détecteurs de mouvement connectés</a>.</p>
 
 <h2>Notre verdict</h2>
-<p><strong>L’Ajax StarterKit 4G est notre choix principal</strong> : centrale Ethernet et 4G, batterie jusqu’à 16 heures, portée radio très étendue et certification Grade 2. C’est le système sans abonnement le plus proche d’une installation professionnelle, à condition de prévoir une carte SIM.</p>
-<p><strong>La Somfy Home Alarm Advanced</strong> est la meilleure option pour détecter une tentative d’effraction dès les premières vibrations, avec un réseau GSM de secours offert pendant cinq ans. <strong>Le Ring Alarm Pack M</strong> est l’entrée de gamme la plus simple pour un appartement ou un foyer Alexa, en gardant à l’esprit que le secours cellulaire passe par un abonnement. <strong>L’eufy HomeBase S380</strong>, enfin, est pertinente si vous avez déjà des caméras eufy et voulez ajouter une alarme d’appoint avec stockage local.</p>`,
+<p>Pour trois ouvrants et une box existante, commencez par chiffrer le Somfy Home Alarm Advanced. Pour choisir votre opérateur mobile, demandez un devis Ajax avec sirène. Si vous possédez déjà une installation Ring ou eufy, listez les capteurs compatibles que vous pouvez conserver avant de changer de système.</p>`,
 
     en: `<p>For most homes, the best home alarm with no subscription in 2026 is the <strong>Ajax StarterKit 4G</strong>: its hub runs on Ethernet and 4G, lasts up to 16 hours on battery and is Grade 2 certified. If you want a French system that detects break-in attempts before a door or window is even opened, the <strong>Somfy Home Alarm Advanced</strong> is the most complete alternative, while <strong>Ring Alarm</strong> is still the simplest entry-level choice for Alexa households.</p>
 <p>This comparison is based on manufacturer specifications, independent reviews and verified buyer feedback. It only includes systems sold in Europe in 2026. You'll find all our picks on our <a href="/en/securite-maison/alarmes">home alarm systems</a> page, and a broader overview in our <a href="/en/blog/guide-securite-maison-connectee-2026">2026 smart home security guide</a>.</p>
@@ -811,7 +811,7 @@ export const article: BlogArticle = {
         ca: 'Is an alarm without a subscription really effective?',
       },
       answer: {
-        fr: 'Oui, pour un logement occupé régulièrement. La sirène dissuade et la notification arrive en quelques secondes sur votre smartphone. La différence avec la télésurveillance est que personne ne lève le doute à votre place : vous devez pouvoir réagir ou confier les alertes à un proche.',
+        fr: 'Elle peut convenir si un proche ou vous-même pouvez vérifier les alertes. Si vous souhaitez une intervention organisée en votre absence, comparez aussi les contrats de télésurveillance.',
         en: 'Yes, if your home is lived in regularly. The siren scares off intruders and the alert reaches your phone within seconds. The difference from a monitored alarm is that nobody checks whether it’s a genuine break-in for you: you need to be able to respond yourself or pass the alerts on to someone you trust.',
         de: 'Ja, wenn die Wohnung oder das Haus regelmäßig bewohnt ist. Die Sirene schreckt ab, und die Benachrichtigung erreicht Ihr Smartphone in Sekunden. Der Unterschied zur Leitstelle: Niemand prüft den Alarm für Sie. Sie müssen also selbst reagieren oder die Meldungen mit einer Vertrauensperson teilen.',
         es: 'Sí, si la vivienda está habitada con regularidad. La sirena disuade y el aviso llega al móvil en segundos. La diferencia con la vigilancia profesional es que nadie verifica la alarma por ti: tienes que poder reaccionar o compartir los avisos con alguien de confianza.',
@@ -837,7 +837,7 @@ export const article: BlogArticle = {
         ca: 'What happens if a burglar cuts the internet or the power?',
       },
       answer: {
-        fr: 'Tout dépend du réseau de secours. L’Ajax StarterKit 4G bascule sur la 4G avec votre carte SIM, et la Somfy Home Alarm Advanced sur le GSM inclus pendant cinq ans. Le Ring Alarm n’envoie plus d’alertes sans abonnement Ring Protect, et l’eufy HomeBase S380 n’a pas de secours cellulaire. Dans tous les cas, la sirène locale reste active sur batterie.',
+        fr: 'Vérifiez séparément l’autonomie électrique et le canal de communication. Somfy inclut cinq ans de secours GSM avec une installation Wi-Fi. Ajax nécessite une SIM active pour le relais mobile et Ring une formule compatible.',
         en: 'It depends on the backup connection. The Ajax StarterKit 4G falls back to 4G using your own SIM card, while the Somfy Home Alarm Advanced uses its GSM backup, included for five years. Without a Ring Protect subscription, Ring Alarm stops sending alerts, and the eufy HomeBase S380 has no cellular backup. Whichever system you choose, the siren itself keeps working on battery power.',
         de: 'Das hängt von der Ersatzverbindung ab. Das Ajax StarterKit 4G wechselt mit Ihrer SIM-Karte ins 4G-Netz, die Somfy Home Alarm Advanced ins GSM-Netz, das fünf Jahre lang inklusive ist. Ring Alarm sendet ohne Ring-Protect-Abo keine Meldungen mehr, und die eufy HomeBase S380 hat kein Mobilfunk-Backup. Die Sirene vor Ort läuft in jedem Fall mit Akku weiter.',
         es: 'Depende de la red de respaldo. El Ajax StarterKit 4G pasa a la red 4G con tu tarjeta SIM, y la Somfy Home Alarm Advanced, a la red GSM incluida durante cinco años. Sin suscripción Ring Protect, el Ring Alarm deja de enviar avisos, y la eufy HomeBase S380 no tiene respaldo por red móvil. En todos los casos, la sirena local sigue funcionando con batería.',

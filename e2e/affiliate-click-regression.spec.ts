@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 
 const samples = [
+  { path: '/en/blog/ninja-vs-philips-quel-choisir', country: 'GB', market: 'uk', store: 'amazon.co.uk', tag: 'homenurauk-21' },
+  { path: '/fr/blog/alarme-maison-sans-abonnement', country: 'FR', market: 'fr', store: 'amazon.fr', tag: 'homenuraen05-21' },
   { path: '/it/blog/station-meteo-connectee-comparatif', country: 'IT', market: 'it', store: 'amazon.it', tag: 'homenurait-21' },
   { path: '/en/blog/robot-cuiseur-connecte-comparatif', country: 'GB', market: 'uk', store: 'amazon.co.uk', tag: 'homenurauk-21' },
   { path: '/en/blog/waermepumpentrockner-vergleich', country: 'GB', market: 'uk', store: 'amazon.co.uk', tag: 'homenurauk-21' },

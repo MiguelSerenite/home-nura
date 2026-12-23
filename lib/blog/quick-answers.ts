@@ -3711,7 +3711,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   },
   "alarme-maison-sans-abonnement": {
     "question": {
-      "fr": "Quelle est la meilleure alarme maison sans abonnement en 2026 ?",
+      "fr": "Quelle alarme choisir si la box tombe en panne ?",
       "en": "What is the best home alarm with no subscription in 2026?",
       "de": "Welche Alarmanlage ohne Abo ist 2026 die beste?",
       "es": "¿Cuál es la mejor alarma para casa sin cuotas en 2026?",
@@ -3726,7 +3726,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Ajax StarterKit 4G",
         "role": {
-          "fr": "Meilleur choix global",
+          "fr": "Pour gérer sa propre carte SIM",
           "en": "Best overall",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
@@ -3738,7 +3738,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best overall"
         },
         "why": {
-          "fr": "Centrale Ethernet et 4G (deux SIM), batterie jusqu’à 16 h, portée Jeweller étendue et certification Grade 2.",
+          "fr": "Sur le kit 51174.134.WH1, prévoyez la carte SIM et vérifiez le coût de la sirène séparée.",
           "en": "Ethernet and 4G hub (two SIMs), backup battery lasting up to 16 h, long Jeweller radio range and Grade 2 certification.",
           "de": "Zentrale mit Ethernet und 4G (zwei SIM), Akku bis 16 h, große Jeweller-Funkreichweite und Grade-2-Zertifizierung.",
           "es": "Central con Ethernet y 4G (dos SIM), batería de hasta 16 h, alcance ampliado Jeweller y certificación Grado 2.",
@@ -3753,7 +3753,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Somfy Home Alarm Advanced",
         "role": {
-          "fr": "Meilleure détection anti-effraction",
+          "fr": "Pour trois portes ou fenêtres",
           "en": "Best break-in detection",
           "de": "Beste Einbruchserkennung",
           "es": "Mejor detección de intrusión",
@@ -3765,7 +3765,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best break-in detection"
         },
         "why": {
-          "fr": "Les IntelliTAG détectent les vibrations avant l’ouverture, avec sirène 110 dB et réseau GSM de secours offert cinq ans.",
+          "fr": "Le pack 1875259 comprend trois IntelliTAG. Le secours GSM sur installation Wi-Fi est inclus cinq ans.",
           "en": "IntelliTAG sensors pick up vibrations before a door or window is even opened, with a 110 dB siren and GSM backup included free for five years.",
           "de": "Die IntelliTAG-Sensoren erkennen Erschütterungen schon vor dem Öffnen, dazu eine 110-dB-Sirene und fünf Jahre GSM-Backup inklusive.",
           "es": "Los IntelliTAG detectan las vibraciones antes de que se llegue a abrir, con sirena de 110 dB y conexión GSM de respaldo incluida durante cinco años.",
@@ -3780,7 +3780,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
       {
         "model": "Ring Alarm Pack M (Gen 2)",
         "role": {
-          "fr": "Meilleur rapport qualité-prix pour Alexa",
+          "fr": "Pour un foyer déjà équipé de Ring",
           "en": "Best value for Alexa homes",
           "de": "Preis-Leistungs-Tipp für Alexa",
           "es": "Mejor calidad-precio para Alexa",
@@ -3792,7 +3792,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
           "ca": "Best value for Alexa homes"
         },
         "why": {
-          "fr": "Entrée de gamme simple : sirène 104 dB intégrée, batterie 24 h, intégration Alexa. Secours cellulaire avec Ring Protect.",
+          "fr": "La station intègre une sirène. Prévoyez un abonnement compatible si vous voulez garder la liaison mobile en cas de panne internet.",
           "en": "Simple entry-level kit: built-in 104 dB siren, 24 h battery, Alexa integration. Cellular backup needs Ring Protect.",
           "de": "Einfacher Einstieg: eingebaute 104-dB-Sirene, 24-h-Akku, Alexa-Einbindung. Mobilfunk-Backup nur mit Ring Protect.",
           "es": "Modelo básico y sencillo: sirena de 104 dB integrada, batería de 24 h e integración con Alexa. Respaldo por red móvil con Ring Protect.",
@@ -6013,7 +6013,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
   "serrure-connectee-guide": {
     "question": {
       "fr": "Quelle est la meilleure serrure connectée en 2026 ?",
-      "en": "What is the best smart lock in 2026?",
+      "en": "Which smart lock suits your door and platform?",
       "de": "Welches Smart Lock ist 2026 das beste?",
       "es": "¿Cuál es la mejor cerradura inteligente en 2026?",
       "it": "Qual è la migliore serratura smart nel 2026?",
@@ -6028,7 +6028,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Nuki Smart Lock Pro (5th generation)",
         "role": {
           "fr": "Meilleur choix global",
-          "en": "Best overall",
+          "en": "For remote access in the Nuki app",
           "de": "Beste Wahl insgesamt",
           "es": "Mejor opción en general",
           "it": "La nostra scelta",
@@ -6040,7 +6040,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Se pose sur le cylindre existant, Wi-Fi et Matter over Thread intégrés, batterie rechargeable et application très complète.",
-          "en": "Fits over your existing cylinder, with built-in Wi-Fi and Matter over Thread, a rechargeable battery and a very comprehensive app.",
+          "en": "Remote Access is included. Check the cylinder and handle first, especially if you lift the handle to lock the door.",
           "de": "Sitzt auf dem vorhandenen Zylinder, mit integriertem WLAN und Matter over Thread, Akku und sehr umfangreicher App.",
           "es": "Se monta sobre el bombín que ya tienes, con wifi y Matter over Thread integrados, batería recargable y una app muy completa.",
           "it": "Si monta sul cilindro esistente, con Wi-Fi e Matter over Thread integrati, batteria ricaricabile e un’app molto completa.",
@@ -6055,7 +6055,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Nuki Smart Lock Go",
         "role": {
           "fr": "Meilleur rapport qualité-prix",
-          "en": "Best value",
+          "en": "For local control or an existing Matter hub",
           "de": "Bestes Preis-Leistungs-Verhältnis",
           "es": "Mejor relación calidad-precio",
           "it": "Miglior rapporto qualità-prezzo",
@@ -6082,7 +6082,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         "model": "Aqara Smart Lock U200",
         "role": {
           "fr": "Idéale pour ouvrir sans téléphone",
-          "en": "Best for phone-free entry",
+          "en": "For a fingerprint or PIN",
           "de": "Ideal zum Öffnen ohne Smartphone",
           "es": "Ideal para abrir sin móvil",
           "it": "Ideale per aprire senza telefono",
@@ -6094,7 +6094,7 @@ export const QUICK_ANSWERS: Record<string, QuickAnswerData> = {
         },
         "why": {
           "fr": "Clavier extérieur fourni avec empreinte, NFC et code, Matter over Thread et prise en charge d’Apple Home Key.",
-          "en": "Outdoor keypad included with fingerprint, NFC and PIN, plus Matter over Thread and Apple Home Key support.",
+          "en": "Look for the U200 kit with the fingerprint keypad. Check the bundle contents and the fit of the interior motor.",
           "de": "Außen-Keypad mit Fingerabdruck, NFC und PIN inklusive, dazu Matter over Thread und Apple Home Key.",
           "es": "Teclado exterior incluido con huella, NFC y código, además de Matter over Thread y compatibilidad con Apple Home Key.",
           "it": "Tastierino esterno incluso con impronta, NFC e codice, più Matter over Thread e supporto ad Apple Home Key.",
@@ -8629,8 +8629,8 @@ function getMarketQuickAnswer(slug: string, market: NorthAmericanMarket): QuickA
 // The European catalogue uses continental plug variants. Resolve the UK
 // verdict by exact model search until matching UK product IDs are verified.
 const UK_MONITORING_PLUGS = [
-  { model: 'TP-Link Tapo P110', role: 'Energy history', why: 'Use the Tapo app to compare weekly kWh for a UK socket.' },
-  { model: 'TP-Link Tapo P110M', role: 'Matter control', why: 'Adds Matter control. Use the Tapo app to check energy history.' },
+  { model: 'TP-Link Tapo P110', role: 'Energy history', why: 'Start with one UK plug and move it between appliances. Buy a second only if you need simultaneous readings.' },
+  { model: 'TP-Link Tapo P110M', role: 'Matter control', why: 'Choose this for Matter control. Check the Tapo app for kWh if your home controller only shows on and off.' },
   { model: 'TP-Link Tapo P100', role: 'Timers only', why: 'For switching on a schedule. This model does not measure energy.' },
 ]
 
@@ -8639,6 +8639,20 @@ export function getQuickAnswer(article: { slug: string; pillar: string }, lang: 
   if (isNorthAmericanMarket(lang)) return getMarketQuickAnswer(article.slug, lang)
   const data = QUICK_ANSWERS[article.slug]
   if (!data) return null
+  if (lang === 'fr' && article.slug === 'alarme-maison-sans-abonnement') {
+    const [ajax, somfy, ring] = data.picks
+    return {
+      question: data.question.fr,
+      picks: ([
+        [somfy, '1875259'],
+        [ajax, '51174.134.WH1'],
+        [ring, ''],
+      ] as const).map(([pick, code]) => ({
+        model: pick.model, role: pick.role.fr, why: pick.why.fr,
+        url: amazonSearchUrl([pick.model, code].filter(Boolean).join(' '), 'fr'),
+      })),
+    }
+  }
   if (lang === 'en' && article.slug === 'comparatif-smart-plugs-mesure-energie') {
     return {
       question: 'Which Tapo plug measures energy in the UK?',
