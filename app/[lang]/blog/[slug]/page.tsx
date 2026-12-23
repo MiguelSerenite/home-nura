@@ -29,6 +29,7 @@ import { regionalArticleOffers } from '@/lib/blog/regional-article-offers'
 import { ARTICLE_OFFER_MARKETS, articleOfferVariant, parseArticleOfferVariant } from '@/lib/blog/article-market-route'
 import MarketAvailabilityNotice from '@/components/MarketAvailabilityNotice'
 import QuickAnswer from '@/components/QuickAnswer'
+import { britishComparison, comparisonEvidence } from '@/lib/blog/comparison-choices'
 import { getQuickAnswer, type QuickAnswer as ArticleVerdict } from '@/lib/blog/quick-answers'
 import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import { promotesVerdict } from '@/lib/blog/priority-verdicts'
@@ -204,6 +205,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     ? articleModels.find(({ url }) => url)
     : undefined
   const britishAmazon = await requestsBritishAmazon(lang)
+  const evidence = comparisonEvidence(`/${lang}${editorialPath}`)
+  const ukComparison = britishAmazon && !market ? britishComparison(slug) : null
   const ukDryerVerdict: ArticleVerdict | null = britishAmazon && !market && lang === 'en' && slug === 'waermepumpentrockner-vergleich'
     ? {
       question: 'Which heat pump tumble dryers should UK buyers compare?',
@@ -213,7 +216,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         { model: 'Miele TQ 1000 WP Nova Edition', role: 'Premium laundry care', url: ukAmazonSearch('Miele TQ 1000 WP Nova Edition'), why: 'The exact UK Miele reference has a 9 kg drum and wool and steam programmes. Compare the total purchase cost.' },
       ],
     } : null
-  const quickAnswer: ArticleVerdict | null = ukDryerVerdict ?? getQuickAnswer(article, lang) ?? (energyExample ? {
+  const quickAnswer: ArticleVerdict | null = ukComparison ?? ukDryerVerdict ?? getQuickAnswer(article, lang) ?? (energyExample ? {
     question: 'What should you compare before buying an air fryer?',
     picks: [{
       model: energyExample.name,
@@ -231,7 +234,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
     : slug === 'comparatif-smart-plugs-mesure-energie' ? 'plug'
     : null
   const paneLocale = slug === 'robot-lave-vitre-comparatif' && (lang === 'en' || lang === 'fr') ? lang : null
-  const excerptFirst = Boolean(paneLocale) || historyAnswer || Boolean(costMode)
+  const excerptFirst = Boolean(evidence) || Boolean(paneLocale) || historyAnswer || Boolean(costMode)
     || (slug === 'station-meteo-connectee-comparatif' && ['fr', 'it', 'en', 'de'].includes(lang))
     || (lang === 'fr' && ['capteur-sol-humidite-jardin', 'balance-cuisine-connectee-comparatif'].includes(slug))
     || (lang === 'en' && slug === 'serrure-connectee-guide')
@@ -241,7 +244,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const verdictBeforeImage = quickAnswer !== null && promotesVerdict(lang, slug)
   // These high-click articles gained a lead and a revision line during the December review.
   // Keep the text and dates visible while restoring the previous mobile offer position.
-  const compactLead = (lang === 'it' && slug === 'station-meteo-connectee-comparatif')
+  const compactLead = Boolean(evidence) || (lang === 'it' && slug === 'station-meteo-connectee-comparatif')
     || (lang === 'en' && ['robot-cuiseur-connecte-comparatif', 'waermepumpentrockner-vergleich'].includes(slug))
   const updatedLabel = ({
     fr: 'Mis à jour le', de: 'Aktualisiert am', es: 'Actualizado el', it: 'Aggiornato il',
@@ -271,7 +274,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
   const catalog = recommendations?.kind === 'catalog' ? recommendations.products : []
   const cited = recommendations?.kind === 'models' ? recommendations.models : []
   const [prices, coolblue] = await Promise.all([
-    editorialAmazonOffers(`/${lang}/blog/${slug}`, lang, [
+    // An English article can serve several markets. Never attach a UK
+    // price or product link to a non-GB recommendation.
+    lang === 'en' && (!britishAmazon || market) ? new Map() : editorialAmazonOffers(`/${lang}/blog/${slug}`, lang, [
       ...articleModels,
       ...cited,
       ...catalog.map((product) => ({ name: product.title, url: product.url })),
@@ -457,6 +462,11 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
           {excerptFirst && summary}
           {verdictBeforeImage && verdict}
           {!excerptFirst && summary}
+          {evidence && (
+            <a href={'#' + evidence[0]} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 underline underline-offset-4">
+              {evidence[1]}
+            </a>
+          )}
           {verdictBeforeImage && <ArticleCapacityComparison lang={lang} products={capacityComparison} picks={verdictPicks} />}
 
           {/* Meta */}

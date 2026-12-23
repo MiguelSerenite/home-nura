@@ -43,7 +43,7 @@ export const article: BlogArticle = {
   },
   "excerpt": {
     "fr": "Ninja ou Philips ? Double tiroir contre panier unique, capacité, connectivité et usages : notre comparatif 2026 des modèles FlexDrawer, Double Stack XL, 3000 XL et Combi XXL pour choisir le bon airfryer.",
-    "en": "Choose the Ninja AF400UK for equal portions or the Philips NA352/00 for a large main and a smaller side.",
+    "en": "Choose the Ninja AF400UK for two equal drawers, the Philips NA352/00 for a larger main or the Ninja AF500UK for a wide tin.",
     "de": "Ninja oder Philips? Doppelkammer oder Einzelkorb, Fassungsvermögen, App und Alltag: unser Vergleich 2026 von FlexDrawer, Double Stack XL, 3000 XL und Combi XXL, damit Sie die passende Heißluftfritteuse finden.",
     "es": "¿Ninja o Philips? Doble cajón frente a cesta única, capacidad, conectividad y uso diario: nuestra comparativa 2026 de los modelos FlexDrawer, Double Stack XL, 3000 XL y Combi XXL para acertar con tu freidora de aire.",
     "it": "Confronta i codici, non solo le marche: cestello unico, due cassetti o divisore, app, termosonda e vincoli di utilizzo.",
@@ -59,6 +59,7 @@ export const article: BlogArticle = {
 <p>For a single batch of chips, start with the 6.2 L Philips. Check the code on the offer against the <a href="https://www.home.id/en-GB/NA330">NA330 support page</a>. A listing for NA330/00 differs from the NA332/09 in the table below. If you want to shake the chips while leaving fish in a separate drawer, look for the Philips 3000 Series NA352/00 or the Ninja AF400UK.</p>
 <p>The Ninja AF500UK makes sense if you also bake in a wide tin. Remove the divider for the tin and put it back for separate temperatures. You still pull both sides out together.</p>
 <h2 id="dual-basket">Ninja AF400UK vs Philips NA352/00 for two dishes</h2>
+<p><strong>Which drawer would you run out of first?</strong> If both sides of dinner regularly fill a 4 L basket, the Philips 3 L side would force a second batch. The Ninja offers 4.75 L on each side. If the main needs more than 4.75 L and the side fits in 3 L, the Philips layout works better. The base dimensions still decide whether food fits in one layer.</p>
 <p>Imagine making two batches of chips, one plain and one spicy. With the Ninja you can split them evenly between two equally sized drawers. With the Philips you can give more space to the main dish and use the small basket for a side. Both can finish two programmes together.</p>
 <table><caption>Four UK air fryers compared by drawer layout and nominal capacity</caption>
 <thead><tr><th scope="col">Model and source</th><th scope="col">Capacity</th><th scope="col">What you can open separately</th></tr></thead><tbody>
