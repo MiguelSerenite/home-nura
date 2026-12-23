@@ -23,12 +23,20 @@ for (const [lang, country, locale] of markets) {
     const picks = page.locator('header section[aria-labelledby=quick-answer-title] ol > li')
     await expect(picks).toHaveCount(3)
     const { baseUrl, tag } = country === 'GB' ? AMAZON_UK_DIRECT : amazonMarket(lang)
-    const asins = [country === 'GB' ? 'B0C9JD2B4D' : 'B0CFL49C1J', 'B0D9S9Y16Y', 'B0D67569TZ']
-    for (const [index, asin] of asins.entries()) {
-      const offer = picks.nth(index).locator(`a[href^="${baseUrl}/dp/${asin}"][data-aff-placement=quick_answer]:not([aria-hidden=true])`).first()
+    const destinations = country === 'GB'
+      ? ['/dp/B09BZR9JFG', '/s', '/dp/B0C9JD2B4D']
+      : ['/dp/B0CFL49C1J', '/dp/B0D9S9Y16Y', '/dp/B0D67569TZ']
+    for (const [index, destination] of destinations.entries()) {
+      const offer = picks.nth(index).locator(`a[href^="${baseUrl}/"][data-aff-placement=quick_answer]:not([aria-hidden=true])`)
       await expect(offer).toBeVisible()
       await expect(offer).toHaveAttribute('rel', /\bsponsored\b/)
-      expect(new URL((await offer.getAttribute('href'))!).searchParams.get('tag')).toBe(tag)
+      const url = new URL((await offer.getAttribute('href'))!)
+      expect(url.pathname).toBe(destination)
+      expect(url.searchParams.get('tag')).toBe(tag)
+      if (country === 'GB') {
+        await expect(picks.nth(index)).toContainText(['AF400UK', 'NA352/00', 'AF500UK'][index])
+        if (index === 1) expect(url.searchParams.get('k')).toBe('Philips NA352/00 Dual Basket 9 L')
+      }
       if (index === 0) await expect(offer).toBeInViewport()
       if (lang === 'it') await expect(picks.nth(index)).toContainText(['AF500EU', 'NA330/00', 'HD9876/90'][index])
     }
