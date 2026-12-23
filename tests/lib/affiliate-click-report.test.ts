@@ -20,7 +20,7 @@ describe('extractClicks', () => {
       JSON.stringify({ type: 'summary', recordsReturned: 2, pagination: { hasMore: false, next: null } }),
     ].join('\n')
     expect(extractClicks(text)).toEqual([
-      { at: '2026-11-02T10:00:00.000Z', path: '/de/blog/x', lang: 'de', market: 'de', placement: 'table', surface: NO_VALUE, model: 'Ninja AF300', store: 'amazon.fr', targetStore: NO_VALUE, country: NO_VALUE, tag: DE.tag, merchant: NO_VALUE, network: NO_VALUE, programme: NO_VALUE },
+      { at: '2026-11-02T10:00:00.000Z', path: '/de/blog/x', lang: 'de', market: 'de', placement: 'table', surface: NO_VALUE, model: 'Ninja AF300', store: 'amazon.fr', targetStore: NO_VALUE, country: NO_VALUE, tag: DE.tag, merchant: NO_VALUE, network: NO_VALUE, programme: NO_VALUE, clickref: NO_VALUE },
     ])
   })
 
@@ -39,7 +39,7 @@ describe('extractClicks', () => {
   it('reads lines logged before placements: no placement, store under `marketplace`, market from the language', () => {
     const old = JSON.stringify({ event: 'affiliate_click', at: '2026-10-31T09:00:00.000Z', path: '/en/blog/y', lang: 'en', surface: 'verdict', model: 'Levoit', marketplace: 'amazon.fr' })
     expect(extractClicks(old)).toEqual([
-      { at: '2026-10-31T09:00:00.000Z', path: '/en/blog/y', lang: 'en', market: 'uk', placement: NO_VALUE, surface: 'verdict', model: 'Levoit', store: 'amazon.fr', targetStore: NO_VALUE, country: NO_VALUE, tag: NO_VALUE, merchant: NO_VALUE, network: NO_VALUE, programme: NO_VALUE },
+      { at: '2026-10-31T09:00:00.000Z', path: '/en/blog/y', lang: 'en', market: 'uk', placement: NO_VALUE, surface: 'verdict', model: 'Levoit', store: 'amazon.fr', targetStore: NO_VALUE, country: NO_VALUE, tag: NO_VALUE, merchant: NO_VALUE, network: NO_VALUE, programme: NO_VALUE, clickref: NO_VALUE },
     ])
   })
 
@@ -101,6 +101,14 @@ describe('affiliate programme and bot reporting', () => {
     const recent = logLine({ merchant: 'arlo', network: 'awin', program_id: '108890' })
     expect(extractClicks([recent, tableDe].join('\n')).map(({ merchant, network, programme }) => [merchant, network, programme]))
       .toEqual([['arlo', 'awin', '108890'], [NO_VALUE, NO_VALUE, NO_VALUE]])
+  })
+
+  it('keeps exact Awin references separate from missing historical values', () => {
+    const clickref = 'homenura_en_test_quick_answer_1'
+    const recent = logLine({ network: 'awin', program_id: '122884', clickref })
+    const older = logLine({ network: 'awin', program_id: '122884' })
+    expect(crossTab(extractClicks([recent, older, recent].join('\n')), 'programme', 'clickref').counts)
+      .toEqual({ '122884': { [clickref]: 2, [NO_VALUE]: 1 } })
   })
 
   it('reports the denominator separately for classified and unclassified beacons', () => {

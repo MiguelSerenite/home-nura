@@ -64,6 +64,10 @@ function OfferButton({ offer, model, lang, position, placement, price, item, pri
 }) {
   const date = dates[lang as keyof typeof dates] ?? dates.en
   const clickPlacement = /^sticky_bar(?:_|$)/.test(placement) ? 'sticky_bar' : 'brand_offer'
+  const recordClick = () => trackAffiliateClick({
+    asin: '', productName: model, position, lang, placement: clickPlacement, location: 'brand_offer', url: offer.url,
+    surface: clickPlacement === 'sticky_bar' ? 'sticky' : undefined,
+  })
   return (
     <div data-brand-offer={offer.store} data-merchant-primary={primary || undefined} data-merchant-feed-checked-at={price?.checkedAt ?? (item?.stock === 'in' && !item.source && hasMerchantPrice(item.price) ? item.checkedAt : undefined)} className="mt-2 flex flex-col items-start gap-1">
       {item?.image && (
@@ -77,10 +81,8 @@ function OfferButton({ offer, model, lang, position, placement, price, item, pri
         data-aff-placement={clickPlacement}
         data-awin-slot={placement}
         aria-label={offer.button + ': ' + model + (offer.variant ? ' (' + offer.variant + ')' : '')}
-        onClick={() => trackAffiliateClick({
-          asin: '', productName: model, position, lang, placement: clickPlacement, location: 'brand_offer', url: offer.url,
-          surface: clickPlacement === 'sticky_bar' ? 'sticky' : undefined,
-        })}
+        onClick={recordClick}
+        onAuxClick={(event) => { if (event.button === 1 && !event.defaultPrevented) recordClick() }}
         className={primary
           ? 'inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 py-1 text-sm font-bold text-white hover:bg-brand-700'
           : 'inline-flex min-h-11 items-center rounded-full border border-slate-400 px-4 py-1 text-sm font-bold text-slate-900 hover:bg-slate-100'}

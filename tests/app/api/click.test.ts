@@ -157,8 +157,9 @@ describe('POST /api/click', () => {
   it('logs the approved merchant programme on every affiliate network', async () => {
     await POST(makeRequest(valid))
     expect(loggedLine()).toMatchObject({ merchant: 'amazon', network: 'amazon', program_id: valid.tag })
-    await POST(makeRequest({ ...valid, lang: 'fr', path: '/fr/blog/example', placement: 'brand_offer', store: 'ecovacs.com', tag: 'awin-1255925' }))
-    expect(loggedLine(1)).toMatchObject({ merchant: 'ecovacs', network: 'awin', program_id: '131716' })
+    const clickref = 'homenura_fr_example_brand_offer'
+    await POST(makeRequest({ ...valid, lang: 'fr', path: '/fr/blog/example', placement: 'brand_offer', store: 'ecovacs.com', tag: 'awin-1255925', clickref }))
+    expect(loggedLine(1)).toMatchObject({ merchant: 'ecovacs', network: 'awin', program_id: '131716', clickref })
   })
 
   it.each([['en', 'uk', '121796'], ['de', 'de', '121792']] as const)(
@@ -296,6 +297,23 @@ describe('affiliate click helpers', () => {
   it('finds the article slug of a blog path', () => {
     expect(articleSlugOf('/it/blog/guide-purificateur-air-2026')).toBe('guide-purificateur-air-2026')
     expect(articleSlugOf('/it/guides/airfryers')).toBeNull()
+  })
+
+  it('rejects mismatched Amazon stores and tags', () => {
+    expect(parseAffiliateClick({ ...valid, tag: amazonMarket('it').tag })).toBeNull()
+    expect(parseAffiliateClick({ ...valid, store: 'amazon.it' })).toBeNull()
+  })
+
+  it('keeps only bounded, site-specific Awin references, without dropping legacy clicks', () => {
+    const partner = { ...valid, tag: 'awin-1255925', store: 'coolblue.de' }
+    const clickref = 'homenura_de_guide_quick_answer_1'
+    expect(parseAffiliateClick({ ...partner, clickref })).toMatchObject({ clickref })
+    for (const bad of [undefined, 'homenura_fr_another_slot', 'https://example.com', clickref + 'a'.repeat(50)]) {
+      const result = parseAffiliateClick({ ...partner, clickref: bad })
+      expect(result).not.toBeNull()
+      expect(result).not.toHaveProperty('clickref')
+    }
+    expect(parseAffiliateClick({ ...valid, clickref })).not.toHaveProperty('clickref')
   })
 
   it('accepts clicks to amazon.it, where the Italian pages link', () => {

@@ -10,7 +10,7 @@
  */
 import { AMAZON_MARKET_CODES, AMAZON_MARKETPLACES, AMAZON_MARKETS, AMAZON_TAGS, AMAZON_UK_DIRECT, northAmericanTargetStore, type AmazonMarketCode } from '@/lib/amazon'
 import { LANGUAGES, type Lang } from '@/lib/i18n'
-import { COOLBLUE_TAG, MERCHANT_STORES, affiliateMerchantName, awinProgrammeForStore, langsOfStore, merchantStoreOf } from '@/lib/merchant-offers/types'
+import { COOLBLUE_TAG, MERCHANT_STORES, affiliateMerchantName, awinProgrammeForStore, langsOfStore, merchantStoreOf, awinAdvertiserOf } from '@/lib/merchant-offers/types'
 
 /**
  * Which block of the page the affiliate link sits in: the dimension that
@@ -111,6 +111,7 @@ export interface AffiliateClickBeacon {
   store: string
   /** Tracking ID on the link. */
   tag: string
+  clickref?: string
 }
 
 /** A validated click, as logged: its market follows the link when explicitly routed. */
@@ -124,6 +125,7 @@ export interface AffiliateClick {
   model: string
   store: string
   tag: string
+  clickref?: string
 }
 
 /** Derive reporting dimensions from the validated pair, including legacy beacons. */
@@ -206,6 +208,36 @@ export function tagOf(url: string): string | null {
   }
 }
 
+// Keep the public Awin reporting key only. Never log the full destination.
+function publicReference(ref: unknown, lang: string) {
+  return typeof ref === 'string' && ref.startsWith('homenura_' + lang + '_') &&
+    ref.length <= 50 && /^[a-zA-Z0-9_-]+$/.test(ref) ? ref : undefined
+}
+
+function validAmazonPair(store: string, tag: string, lang: string) {
+  if (store === AMAZON_UK_DIRECT.marketplace) return lang === 'en' && tag === AMAZON_UK_DIRECT.tag
+  return Object.values(AMAZON_MARKETS).some((entry) => entry.marketplace === store && entry.tag === tag)
+}
+
+/** A missing or foreign tracking ID must never become an Amazon click by default. */
+export function clickDestination(href: string, lang: string) {
+  let url: URL
+  try { url = new URL(href) } catch { return null }
+  if (url.protocol !== 'https:' || url.username || url.password || url.port) return null
+  const store = storeOf(href)
+  if (!store) return null
+  if (MERCHANT_STORES.includes(store)) {
+    const advertiser = awinAdvertiserOf(href)
+    if (!advertiser || !langsOfStore(store).some((locale) => locale === lang) ||
+        awinProgrammeForStore(store, lang) !== advertiser) return null
+    const clickref = publicReference(url.searchParams.get('clickref'), lang)
+    return { store, tag: COOLBLUE_TAG, clickref }
+  }
+  const tags = url.searchParams.getAll('tag')
+  if (tags.length !== 1 || !validAmazonPair(store, tags[0], lang)) return null
+  return { store, tag: tags[0], clickref: undefined }
+}
+
 /** The click if `body` is a valid beacon, else null. Fields outside the beacon are ignored, never logged. */
 export function parseAffiliateClick(body: unknown): AffiliateClick | null {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) return null
@@ -218,12 +250,12 @@ export function parseAffiliateClick(body: unknown): AffiliateClick | null {
   const clickSurface = surface === undefined ? null : isOneOf<ClickSurface>(surface, SURFACES) ? surface : undefined
   if (clickSurface === undefined) return null
   if (!isOneOf<string>(store, STORES) || !isOneOf<string>(tag, TAGS)) return null
-  const isUkStore = store === AMAZON_UK_DIRECT.marketplace
-  if (isUkStore !== (tag === AMAZON_UK_DIRECT.tag) || (isUkStore && lang !== 'en')) return null
   // Merchant clicks carry the Awin account and come from a page showing that store; Amazon ones never do.
   const isMerchant = MERCHANT_STORES.includes(store)
   if (isMerchant !== (tag === COOLBLUE_TAG)) return null
   if (isMerchant && !langsOfStore(store).includes(lang)) return null
+  if (!isMerchant && !validAmazonPair(store, tag, lang)) return null
+  const clickref = isMerchant ? publicReference((body as Record<string, unknown>).clickref, lang) : undefined
   const modelName = cleanModel(model)
   if (modelName === null) return null
 
@@ -235,6 +267,7 @@ export function parseAffiliateClick(body: unknown): AffiliateClick | null {
     surface: clickSurface,
     ...(typeof position === 'number' && Number.isInteger(position) && position >= 1 && position <= 100 ? { position } : {}),
     model: modelName,
+    ...(clickref ? { clickref } : {}),
     store,
     tag,
   }

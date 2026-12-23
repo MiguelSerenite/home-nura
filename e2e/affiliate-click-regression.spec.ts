@@ -65,3 +65,42 @@ for (const [source, target] of [
     expect(await response.text()).toContain(`href="${target}"`)
   })
 }
+
+for (const [path, selector, store] of [
+  ['/it/blog/station-meteo-connectee-comparatif', 'a[data-aff-placement="quick_answer"][href*="amazon.it"]', 'amazon.it'],
+  ['/en/securite-maison/cameras-exterieur', 'a[href*="awinmid=122884"]', 'arlo.com'],
+]) {
+  test('tracks middle button once and ignores right button on ' + store, async ({ page, context, baseURL }) => {
+    const local = new URL(baseURL!)
+    expect(['localhost', '127.0.0.1', '[::1]']).toContain(local.hostname)
+    await context.setExtraHTTPHeaders({ 'x-vercel-ip-country': store === 'arlo.com' ? 'GB' : 'IT', DNT: '0' })
+    const clicks: { store: string; clickref?: string }[] = []
+    let navigations = 0
+    await context.route('**/*', async (route) => {
+      const request = route.request()
+      const url = new URL(request.url())
+      if (url.origin !== local.origin) {
+        if (!request.isNavigationRequest()) return route.abort()
+        navigations++
+        return route.fulfill({ contentType: 'text/html', body: 'Neutral fixture' })
+      }
+      if (url.pathname === '/api/click' && request.method() === 'POST') clicks.push(request.postDataJSON())
+      return route.continue()
+    })
+    await page.goto(path)
+    await page.waitForLoadState('networkidle')
+    const link = page.locator('main ' + selector + ':visible').first()
+    const destination = new URL((await link.getAttribute('href'))!)
+    await link.click({ button: 'right' })
+    await page.keyboard.press('Escape')
+    expect(clicks).toEqual([])
+    await link.click({ button: 'middle' })
+    await expect.poll(() => navigations).toBe(1)
+    await expect.poll(() => clicks.length, { timeout: 3500 }).toBe(1)
+    expect(clicks[0].store).toBe(store)
+    if (store === 'arlo.com') {
+      expect(destination.searchParams.get('clickref')).toMatch(/^homenura_en_/)
+      expect(clicks[0].clickref).toBe(destination.searchParams.get('clickref'))
+    }
+  })
+}

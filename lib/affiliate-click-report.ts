@@ -33,6 +33,7 @@ export interface ClickRecord {
   merchant: string
   network: string
   programme: string
+  clickref: string
 }
 
 export type ClickField = Exclude<keyof ClickRecord, 'at'>
@@ -69,6 +70,7 @@ function toRecord(line: Record<string, unknown>): ClickRecord {
     merchant: text(line.merchant),
     network: text(line.network),
     programme: text(line.program_id),
+    clickref: text(line.clickref),
   }
 }
 

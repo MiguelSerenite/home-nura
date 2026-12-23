@@ -29,6 +29,9 @@ try {
   if (option === '--verdicts') console.log(formatAffiliateVerdicts(extractAffiliateVerdicts(readInput(input))))
   else if (option === '--page-placement') {
     console.log(JSON.stringify(crossTab(extractClicks(readInput(input)), 'path', 'placement'), null, 2))
+  } else if (option === '--awin-references') {
+    const awin = extractClicks(readInput(input)).filter((click) => click.network === 'awin')
+    console.log(JSON.stringify(crossTab(awin, 'programme', 'clickref'), null, 2))
   } else console.log(formatClickReport(extractClicks(readInput(option))))
 } catch (error) {
   console.error(error instanceof Error ? error.message : error)
