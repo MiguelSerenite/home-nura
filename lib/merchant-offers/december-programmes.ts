@@ -1,5 +1,7 @@
+import { LG_IT_PRODUCTS } from './lg-it'
+
 const XIAOMI = { store: 'mi.com', host: 'www.mi.com', brand: 'Xiaomi', currency: 'EUR',
-  feedOnly: true, secondaryOnly: true, imageSources: [] } as const
+  feedOnly: true, imageSources: [] } as const
 
 export const DECEMBER_PROGRAMMES = {
   bissellUk: { locale: 'en', advertiserId: '110966', store: 'bissell.co.uk', host: 'www.bissell.co.uk',
@@ -35,6 +37,8 @@ export const DECEMBER_PROGRAMMES = {
   yaleFr: { locale: 'fr', advertiserId: '128137', store: 'yalehome.fr', host: 'yalehome.fr', brand: 'Yale', country: 'FR', currency: 'EUR', imageSources: [] },
   shellyDe: { locale: 'de', advertiserId: '121792', store: 'shelly.com', host: 'www.shelly.com', brand: 'Shelly', country: 'DE',
     currency: 'EUR', feedOnly: true, imageSources: ['https://www.shelly.com/cdn/shop/files/'] },
+  lgIt: { locale: 'it', advertiserId: '116027', store: 'lg.com', host: 'www.lg.com', brand: 'LG',
+    country: 'IT', currency: 'EUR', feedOnly: true, imageSources: [] },
   samsungCa: { locale: 'ca', advertiserId: '18530', store: 'samsung.com', host: 'www.samsung.com', brand: 'Samsung', country: 'CA',
     currency: 'CAD', feedLanguage: 'en', feedOnly: true, imageSources: ['https://images.samsung.com/'] },
   yaleUk: { locale: 'en', advertiserId: '19571', store: 'yalehome.co.uk', host: 'yalehome.co.uk', brand: 'Yale', country: 'GB', currency: 'GBP', imageSources: [] },
@@ -48,6 +52,9 @@ export const BEATBOT_FR_PAGES = [
 
 function xiaomiProducts(locale: 'nl' | 'de' | 'it' | 'es'): readonly Product[] {
   return [
+    ...(locale === 'nl' ? [] : [{ path: '/' + locale + '/product/xiaomi-smart-air-fryer-pro-4l/',
+      names: ['Xiaomi Smart Air Fryer Pro 4L'], mpn: 'BHR6943EU',
+      titlePattern: /^Xiaomi Smart Air Fryer Pro 4\s?L$/i }]),
     { path: '/' + locale + '/product/xiaomi-robot-vacuum-e5/', names: ['Xiaomi Robot Vacuum E5'],
       titlePattern: /\b(?:robot vacuum e5|robotstofzuiger e5|saugroboter e5|robot aspirapolvere e5|robot aspirador e5)\b/i },
     { path: '/' + locale + '/product/xiaomi-smart-air-purifier-4/', names: ['Xiaomi Smart Air Purifier 4'],
@@ -140,6 +147,7 @@ export const DECEMBER_PRODUCTS = {
     { path: '/de/products/shelly-2pm-gen4', names: ['Shelly 2PM Gen4'], ean: '3800238070748', feedVariant: '57301971173725' },
     { path: '/de/products/shelly-em-gen3', names: ['Shelly EM Gen3', 'Shelly EM Gen3 (50 A clamp)'], ean: '3800235261873', feedVariant: '56273483202909' },
   ],
+  lgIt: LG_IT_PRODUCTS,
   samsungCa: [
     { path: '/ca/vacuum-cleaners/stick/vc9700cl-stick-vacuum-jet-ai-ultra-400w-black-vs90f40dmk-aa/',
       names: ['Samsung Bespoke AI Jet Ultra Cordless Stick Vacuum (VS90F40DMK)', 'Samsung VS90F40DMK/AA'], mpn: 'VS90F40DMK/AA' },

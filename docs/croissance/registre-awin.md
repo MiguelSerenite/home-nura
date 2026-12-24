@@ -1,5 +1,9 @@
 # Programmes Awin de Home Nura
 
+[Relevé complet du 24 décembre 2026 par pays et par marchand](./awin-2026-12-24.md) · 50 actifs, 32 autorisés par Home Nura, 115 refusés, 127 en attente, un suspendu et un fermé.
+
+## Historique du 7 décembre 2026
+
 Le [registre des candidatures](../../lib/merchant-offers/awin-applications.ts) reprend les 108 identifiants distincts du premier relevé du 7 décembre 2026. Le relevé de 12 h 10 a marqué trois de ces candidatures comme refusées et ajouté seize refus. Le registre compte donc 105 candidatures en attente et 19 refus. Le profil de Tado 25066 correspond à un programme commun aux Pays-Bas et à la Belgique. [Profil Tado NL-BE](https://ui.awin.com/merchant-profile/25066?setLocale=nb_NO)
 
 Les programmes branchés sont eufy FR 103269, SharkNinja IT 32299 et Coolblue NL 85161, BE 85165 et DE 85171. La Belgique utilise des flux séparés pour les éditions francophone et néerlandophone. Leur [table d’annonceurs actifs](../../lib/merchant-offers/types.ts) autorise les liens et la mesure des clics. Le relevé du 8 décembre à 9 h ajoute ECOVACS FR 131716 (commission 5 %, liens profonds autorisés, flux Create-a-Feed 119005). Les clics ECOVACS utilisent le marchand `ecovacs_fr`. SIHOO FR 119535 est accepté et sans lien Home Nura, faute de contenu correspondant. Le relevé marque également Levoit FR et ES, Cosori GB et ES, Swan GB, expert DE et Vanden Borre BE comme refusés. Les candidatures en attente et les refus restent désactivés.

@@ -183,7 +183,19 @@ describe('December Awin offers', () => {
       row = line('Xiaomi Robot Vacuum E5', href + 'buy/', 'in_stock', '2026-12-14 08:00:00')
       expect((await decemberFeedProducts(id))[path]).toMatchObject({ price: '100 EUR', stock: 'in' })
       const offer = brandOfferFor('Xiaomi Robot Vacuum E5', locale, '/' + locale + '/blog/model')
-      expect(offer).toMatchObject({ destination: href, secondaryOnly: true, feedOnly: true, advertiserId: id })
+      expect(offer).toMatchObject({ destination: href, secondaryOnly: false, feedOnly: true, advertiserId: id })
+      const fryer = 'Xiaomi Smart Air Fryer Pro 4L'
+      const fryerPath = '/' + locale + '/product/xiaomi-smart-air-fryer-pro-4l/'
+      const fryerUrl = 'https://www.mi.com' + fryerPath
+      row = line(fryer + ' Kit', fryerUrl, 'in_stock', '2026-12-14 08:00:00')
+      expect(await decemberFeedProducts(id)).toEqual({})
+      row = line(fryer, fryerUrl, 'in_stock', '2026-12-14 08:00:00')
+      const matches = await decemberFeedProducts(id)
+      if (locale === 'nl') expect(matches).toEqual({})
+      else {
+        expect(matches[fryerPath]).toMatchObject({ price: '100 EUR', stock: 'in' })
+        expect(brandOfferFor(fryer, locale, '/' + locale + '/blog/model')).toMatchObject({ destination: fryerUrl, advertiserId: id })
+      }
       expect(affiliateProgramme('mi.com', 'awin-1255925', locale)).toEqual({ merchant: 'xiaomi', network: 'awin', program_id: id })
       expect(awinDeepLinkFor(id, 'fr', '/fr/blog/model', 'card_1', new URL(href))).toBeNull()
     } finally {
