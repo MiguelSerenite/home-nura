@@ -3,6 +3,7 @@ import 'server-only'
 import { DECEMBER_PROGRAMMES, DECEMBER_PRODUCTS, decemberProductPath } from './december-programmes'
 import { parsePrice } from './feed'
 import { lgItalyFeedPath, hasLgItalyOffer } from './lg-it-feed'
+import { merossUkFeedPath } from './meross-uk-feed'
 import { narwalWebsiteOffers } from './narwal-fr'
 import { awinAdvertiserOf } from './types'
 import { getUkAwinOffers, httpsUrl } from './uk-awin-feed'
@@ -17,7 +18,7 @@ export async function decemberFeedProducts(advertiser: string) {
   const zUltraStages = { currency: 0, identity: 0, date: 0, matched: 0 }
   const [records, website] = await Promise.all([getUkAwinOffers({
     ...programme,
-    requireFreshImport: key === 'lgIt' || key === 'samsungCa' || programme.store === 'mi.com',
+    requireFreshImport: key === 'merossUk' || key === 'lgIt' || key === 'samsungCa' || programme.store === 'mi.com',
     locale: 'feedLanguage' in programme ? programme.feedLanguage : programme.locale,
     diagnose: narwal ? (row, stage) => {
       if (/freo[\s-]+z[\s-]+ultra/i.test(row.product_name ?? '')) zUltraStages[stage]++
@@ -27,6 +28,7 @@ export async function decemberFeedProducts(advertiser: string) {
       const url = httpsUrl(row.merchant_deep_link ?? '') ??
         (tracked && awinAdvertiserOf(tracked.href) === advertiser ? httpsUrl(tracked.searchParams.get('ued') ?? '') : null)
       if (!url) return undefined
+      if (key === 'merossUk') return merossUkFeedPath(url, row)
       if (key === 'lgIt') {
         const path = lgItalyFeedPath(url, row)
         // Keep conflicting entries through duplicate detection, then discard unverified offers.
@@ -103,10 +105,10 @@ export async function decemberFeedProducts(advertiser: string) {
     const fromFeed = records.get(path)
     if (offer.stock === 'out' || fromFeed?.stock !== 'in' || !parsePrice(fromFeed.price ?? '')) records.set(path, offer)
   }
-  if (key === 'lgIt') {
+  if (key === 'lgIt' || key === 'merossUk') {
     for (const [path, item] of records) {
       if (item.stock !== 'in' || !item.price) records.delete(path)
-      else item.availability = 'Disponibile'
+      else if (key === 'lgIt') item.availability = 'Disponibile'
     }
   }
   return Object.fromEntries(records)

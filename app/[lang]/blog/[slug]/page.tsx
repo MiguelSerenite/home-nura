@@ -1,3 +1,4 @@
+import MerossUkOption from '@/components/MerossUkOption'
 import LgItalyOption from '@/components/LgItalyOption'
 import DecemberFeedOfferCards from '@/components/DecemberFeedOfferCards'
 import NarwalNlOption from '@/components/NarwalNlOption'
@@ -579,6 +580,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ la
         ))}
         <AffiliateClickTracker lang={lang} />
 
+        {lang === 'en' && !market && <MerossUkOption path={'/en' + editorialPath} />}
         {lang === 'en' && !market && <ShellyUkOffers path={editorialPath} />}
         {lang === 'fr' && slug === 'comparatif-robot-aspirateur-laveur' &&
           <DecemberFeedOfferCards programme="narwalFr" page={'/fr' + editorialPath} exclude={['Narwal Freo Z Ultra']} />}

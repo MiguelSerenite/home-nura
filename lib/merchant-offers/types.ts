@@ -67,6 +67,7 @@ export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
   [DECEMBER_PROGRAMMES.yaleFr.advertiserId]: DECEMBER_PROGRAMMES.yaleFr.store,
   [DECEMBER_PROGRAMMES.yaleUk.advertiserId]: DECEMBER_PROGRAMMES.yaleUk.store,
   [DECEMBER_PROGRAMMES.shellyDe.advertiserId]: DECEMBER_PROGRAMMES.shellyDe.store,
+  [DECEMBER_PROGRAMMES.merossUk.advertiserId]: DECEMBER_PROGRAMMES.merossUk.store,
   [DECEMBER_PROGRAMMES.lgIt.advertiserId]: DECEMBER_PROGRAMMES.lgIt.store,
   [DECEMBER_PROGRAMMES.samsungCa.advertiserId]: DECEMBER_PROGRAMMES.samsungCa.store,
   '85161': 'coolblue.nl',
@@ -107,6 +108,7 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   [DECEMBER_PROGRAMMES.narwalNl.store]: ['nl'],
   [DECEMBER_PROGRAMMES.yaleFr.store]: ['fr'],
   [DECEMBER_PROGRAMMES.yaleUk.store]: ['en'],
+  [DECEMBER_PROGRAMMES.merossUk.store]: ['en'],
   [DECEMBER_PROGRAMMES.lgIt.store]: ['it'],
   [DECEMBER_PROGRAMMES.samsungCa.store]: ['ca'],
 }
@@ -140,6 +142,7 @@ export function affiliateMerchantName(store: string) {
     'levoit.de': 'levoit', 'eu.narwal.com': 'narwal', 'fr.narwal.com': 'narwal',
     'bissell.co.uk': 'bissell', 'eu.govee.com': 'govee', 'argendon.com': 'argendon', 'ankersolix.com': 'anker_solix', 'fr.beatbot.com': 'beatbot', [XIAOMI_STORE]: 'xiaomi',
     'yalehome.fr': 'yale', 'yalehome.co.uk': 'yale',
+    'shop.meross.com': 'meross',
     'cosori.de': 'cosori', 'lg.com': 'lg', 'samsung.com': 'samsung', 'mibrofit.com': 'mibro', 'icipresent.com': 'ici_present',
   } as Record<string, string>)[store] ?? store
 }

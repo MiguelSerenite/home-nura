@@ -1,4 +1,5 @@
 import { BEATBOT_FR_PAGES, DECEMBER_PRODUCTS, DECEMBER_PROGRAMMES, decemberProductPath, FRENCH_CHRISTMAS_OFFER_PAGES, FRENCH_CHRISTMAS_PROGRAMMES } from './december-programmes'
+import { merossUkModelFor } from './meross-uk'
 import { lgItalyModelFor } from './lg-it'
 import { ARLO_FR_MODELS, ARLO_FR_PROGRAMME } from './arlo-fr'
 import { ARLO_UK_MODELS, ARLO_UK_PROGRAMME } from './arlo-uk'
@@ -20,6 +21,8 @@ export function awinDeepLinkFor(advertiserId: string, lang: string, pagePath: st
   if (market && (DECEMBER_PROGRAMMES[market].locale !== lang ||
     !DECEMBER_PRODUCTS[market].some((product) => destination.pathname + destination.search === decemberProductPath(product)) ||
     destination.hash)) return null
+  if (advertiserId === DECEMBER_PROGRAMMES.merossUk.advertiserId &&
+      (destination.hostname !== DECEMBER_PROGRAMMES.merossUk.host || merossUkModelFor(pagePath)?.path !== destination.pathname)) return null
   if (advertiserId === DECEMBER_PROGRAMMES.lgIt.advertiserId &&
       (destination.hostname !== DECEMBER_PROGRAMMES.lgIt.host || lgItalyModelFor(pagePath)?.path !== destination.pathname)) return null
   if (advertiserId === DECEMBER_PROGRAMMES.beatbotFr.advertiserId &&

@@ -15,6 +15,7 @@ export function hasMerchantPrice(price: string | undefined): boolean {
 // Awin My Programmes, 24 December 2026. Network averages, not site revenue.
 // ECB rates, 23 December 2026, quoted per EUR. Missing EPC leaves Amazon first.
 const NETWORK_EPC: Readonly<Record<string, number>> = {
+  '107077': 0.05 / 0.83670, // Meross UK, 25 December. Secondary only.
   '116027': 0.19, // LG Italia
   '126513': 1.77 / 1.0678, '67898': 0.19,
   '85171': 1.70, '85165': 0.64, '85161': 0.61, '103269': 0.58, '32299': 0.25,

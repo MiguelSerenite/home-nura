@@ -1,3 +1,4 @@
+import { MEROSS_UK_PRODUCTS } from './meross-uk'
 import { LG_IT_PRODUCTS } from './lg-it'
 
 const XIAOMI = { store: 'mi.com', host: 'www.mi.com', brand: 'Xiaomi', currency: 'EUR',
@@ -37,6 +38,8 @@ export const DECEMBER_PROGRAMMES = {
   yaleFr: { locale: 'fr', advertiserId: '128137', store: 'yalehome.fr', host: 'yalehome.fr', brand: 'Yale', country: 'FR', currency: 'EUR', imageSources: [] },
   shellyDe: { locale: 'de', advertiserId: '121792', store: 'shelly.com', host: 'www.shelly.com', brand: 'Shelly', country: 'DE',
     currency: 'EUR', feedOnly: true, imageSources: ['https://www.shelly.com/cdn/shop/files/'] },
+  merossUk: { locale: 'en', advertiserId: '107077', store: 'shop.meross.com', host: 'shop.meross.com', brand: 'Meross',
+    country: 'GB', currency: 'GBP', feedId: 'F2664', feedOnly: true, secondaryOnly: true, imageSources: [] },
   lgIt: { locale: 'it', advertiserId: '116027', store: 'lg.com', host: 'www.lg.com', brand: 'LG',
     country: 'IT', currency: 'EUR', feedOnly: true, imageSources: [] },
   samsungCa: { locale: 'ca', advertiserId: '18530', store: 'samsung.com', host: 'www.samsung.com', brand: 'Samsung', country: 'CA',
@@ -147,6 +150,7 @@ export const DECEMBER_PRODUCTS = {
     { path: '/de/products/shelly-2pm-gen4', names: ['Shelly 2PM Gen4'], ean: '3800238070748', feedVariant: '57301971173725' },
     { path: '/de/products/shelly-em-gen3', names: ['Shelly EM Gen3', 'Shelly EM Gen3 (50 A clamp)'], ean: '3800235261873', feedVariant: '56273483202909' },
   ],
+  merossUk: MEROSS_UK_PRODUCTS,
   lgIt: LG_IT_PRODUCTS,
   samsungCa: [
     { path: '/ca/vacuum-cleaners/stick/vc9700cl-stick-vacuum-jet-ai-ultra-400w-black-vs90f40dmk-aa/',

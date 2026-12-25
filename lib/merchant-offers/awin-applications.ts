@@ -18,7 +18,7 @@ function applications(
   return advertisers.map(([advertiserId, name]) => ({ advertiserId, name, market, status }))
 }
 
-/** Publisher 1255925, all regions, 24 December 2026. Membership alone never authorises a link. */
+/** Publisher 1255925, all regions, 24 December 2026, Meross UK updated 25 December. Membership alone never authorises a link. */
 export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...applications('BE', [
     ['85165', 'Coolblue'],
@@ -67,6 +67,7 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['122884', 'Arlo Security UK'],
     ['110966', 'BISSELL UK'],
     ['30761', 'Ecovacs'],
+    ['107077', 'Meross Smarthome'],
     ['121796', 'Shelly UK'],
     ['19571', 'Yale Store UK'],
   ], 'joined'),
@@ -187,7 +188,6 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
     ['23934', 'KitchenAid'],
     ['1751', 'Lakeland'],
     ['31711', 'Meaco UK'],
-    ['107077', 'Meross'],
     ['26015', 'Russell Hobbs'],
     ['32559', 'Salter'],
     ['43925', 'Songmics'],

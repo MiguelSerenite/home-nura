@@ -1,3 +1,4 @@
+import MerossUkOption from '@/components/MerossUkOption'
 import LgItalyOption from './LgItalyOption'
 import DecemberFeedOfferCards from '@/components/DecemberFeedOfferCards'
 import GermanCoolblueSelection from '@/components/GermanCoolblueSelection'
@@ -424,6 +425,7 @@ export default async function CategoryHub({
           )
         )}
 
+        {safeLang === 'en' && !localizeOffers && <MerossUkOption path={'/en' + path} />}
         {safeLang === 'it' && <LgItalyOption path={'/it' + path} />}
         {safeLang === 'es' && category.slug === 'chauffages-appoint' && (
           <p className="mx-auto mb-6 max-w-3xl px-4 text-sm text-slate-700 md:px-6">

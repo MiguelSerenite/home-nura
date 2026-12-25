@@ -80,7 +80,7 @@ describe('merchant table', () => {
   })
 
   it('maps stores and advertisers', () => {
-    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com', 'fr.narwal.com', 'mi.com', 'bissell.co.uk', 'eu.govee.com', 'argendon.com', 'ankersolix.com', 'fr.beatbot.com', 'cosori.de', 'mibrofit.com', 'levoit.de', 'eu.narwal.com', 'yalehome.fr', 'yalehome.co.uk', 'lg.com', 'samsung.com'])
+    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com', 'fr.narwal.com', 'mi.com', 'bissell.co.uk', 'eu.govee.com', 'argendon.com', 'ankersolix.com', 'fr.beatbot.com', 'cosori.de', 'mibrofit.com', 'levoit.de', 'eu.narwal.com', 'yalehome.fr', 'yalehome.co.uk', 'shop.meross.com', 'lg.com', 'samsung.com'])
     expect(langsOfStore('coolblue.be')).toEqual(['nl', 'fr'])
     expect(langsOfStore('coolblue.de')).toEqual(['de'])
     expect(langsOfStore('amazon.fr')).toEqual([])
@@ -104,7 +104,7 @@ describe('merchant table', () => {
     expect(new Set(ids).size).toBe(ids.length)
 
     const joined = AWIN_APPLICATIONS.filter((app) => app.status === 'joined').map((app) => app.advertiserId)
-    expect(joined).toHaveLength(50)
+    expect(joined).toHaveLength(51)
     expect(joined).toEqual(expect.arrayContaining(Object.keys(ADVERTISER_STORES)))
     expect(ids).toHaveLength(294)
     for (const [id] of Object.values(AWIN_APPLICATIONS_DEC_08).flat()) {
@@ -153,8 +153,8 @@ describe('merchant table', () => {
       '9294': 'ES', '9322': 'IT', '19336': 'FR', '6901': 'FR', '81675': 'BE', '81677': 'NL', '12648': 'BE', '21707': 'ES',
       '77630': 'ES', '13301': 'FR', '23680': 'GB', '34687': 'GB', '115194': 'GB',
     })
-    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(127)
-    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '108890', '110966', '112896', '112902', '114674', '116027', '121792', '121796', '122884', '123172', '126513', '128137', '131578', '131716', '131783', '15685', '18530', '19571', '21198', '23675', '23676', '23677', '23678', '30761', '30763', '32299', '32623', '67898', '85161', '85165', '85171'])
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(126)
+    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '107077', '108890', '110966', '112896', '112902', '114674', '116027', '121792', '121796', '122884', '123172', '126513', '128137', '131578', '131716', '131783', '15685', '18530', '19571', '21198', '23675', '23676', '23677', '23678', '30761', '30763', '32299', '32623', '67898', '85161', '85165', '85171'])
   })
 
   it('records Vevor FR as joined and requires an exact product before authorizing links', () => {

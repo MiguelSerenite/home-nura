@@ -81,7 +81,7 @@ export function parseUkAwinOffers(csv: string, lastImported: string | null, now:
     const stockText = (row.stock_status || row.in_stock || '').trim().toLowerCase()
     if (requireFreshImport) {
       // Never promote a contradictory stock flag, preorder or price in another currency.
-      const unit = currency === 'EUR' ? /€|EUR/i : /CAD|\$/i
+      const unit = currency === 'GBP' ? /£|GBP/i : currency === 'EUR' ? /€|EUR/i : /CAD|\$/i
       if (!price || !unit.test(price) || !hasMerchantPrice(price) || !parsePrice(price) ||
           (row.search_price && parsePrice(row.search_price) !== parsePrice(price)) ||
           (row.in_stock && !/^(?:1|yes|true|in[ _]stock|available|disponibile)$/i.test(row.in_stock.trim())) ||
