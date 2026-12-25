@@ -21,8 +21,9 @@ it('only publishes dated in-stock EUR prices for the exact official French produ
 
 it('uses measured 30-day EPC first, then network EPC, and expires priority at 24 hours', () => {
   const date = '2026-12-08T08:30:00Z'
-  expect(eligibleMerchantEpc('131716', date, now)).toBeGreaterThan(expectedEpc('amazon', now))
-  expect(eligibleMerchantEpc('131716', date, Date.parse(date) + 86400000)).toBe(0)
+  expect(eligibleMerchantEpc('131716', date, now)).toBe(0)
+  expect(eligibleMerchantEpc('103269', date, now)).toBeGreaterThan(expectedEpc('amazon', now))
+  expect(eligibleMerchantEpc('103269', date, Date.parse(date) + 86400000)).toBe(0)
   expect(eligibleMerchantEpc('131716', undefined, now)).toBe(0)
   expect(eligibleMerchantEpc('unknown', date, now)).toBe(0)
   expect(expectedEpc('131716', now, [{ programme: '131716', through: date, clicks: 20, approvedEur: 1 }])).toBe(0.05)

@@ -31,6 +31,7 @@ import { getAnswerFirstHub } from '@/lib/catalog/answer-first'
 import { categoryHubMetadata } from '../../category-hub-route'
 import { getDictionary } from '../../dictionaries'
 import ProductCard from '@/components/ProductCard'
+import MerossUkOption from '@/components/MerossUkOption'
 import ShellyUkOffers from '@/components/ShellyUkOffers'
 import ProductSceneBanner from '@/components/ProductSceneBanner'
 import AmazonDisclosure from '@/components/AmazonDisclosure'
@@ -843,6 +844,7 @@ export default async function CategoryPage({
         amazonOffers={amazonOffers}
       />
 
+      {safeLang === 'en' && !localizeOffers && <MerossUkOption path={'/en/cuisine-connectee/' + safeCat} />}
       {safeLang === 'en' && !localizeOffers && <ShellyUkOffers path={`/cuisine-connectee/${safeCat}`} />}
 
       <MarketPagesHubList lang={safeLang} path={`/cuisine-connectee/${safeCat}`} />

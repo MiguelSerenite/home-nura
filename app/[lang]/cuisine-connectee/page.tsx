@@ -4,6 +4,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { buildPageMetadata, buildBreadcrumbListSchema } from '@/lib/seo'
 import { SMART_KITCHEN_CATEGORIES, type SmartKitchenCategory } from '@/lib/smart-kitchen-products'
+import LgItalyOption from '@/components/LgItalyOption'
 import { Kicker, SectionHero, SiteFooter, Button } from '@/components/ui'
 import { resolveLang } from '@/lib/i18n'
 import FaqSection from '@/components/FaqSection'
@@ -517,6 +518,7 @@ export default async function CuisineConnecteePage({ params }: { params: Promise
           </p>
         </div>
       </section>
+      {safeLang === 'it' && <LgItalyOption path="/it/cuisine-connectee" />}
       </main>
 
       {/* Footer */}

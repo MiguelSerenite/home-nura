@@ -2,6 +2,8 @@ import 'server-only'
 
 import { DECEMBER_PROGRAMMES, DECEMBER_PRODUCTS, decemberProductPath } from './december-programmes'
 import { parsePrice } from './feed'
+import { lgItalyFeedPath, hasLgItalyOffer } from './lg-it-feed'
+import { merossUkFeedPath } from './meross-uk-feed'
 import { narwalWebsiteOffers } from './narwal-fr'
 import { awinAdvertiserOf } from './types'
 import { getUkAwinOffers, httpsUrl } from './uk-awin-feed'
@@ -16,6 +18,7 @@ export async function decemberFeedProducts(advertiser: string) {
   const zUltraStages = { currency: 0, identity: 0, date: 0, matched: 0 }
   const [records, website] = await Promise.all([getUkAwinOffers({
     ...programme,
+    requireFreshImport: key === 'merossUk' || key === 'lgIt' || key === 'samsungCa' || programme.store === 'mi.com',
     locale: 'feedLanguage' in programme ? programme.feedLanguage : programme.locale,
     diagnose: narwal ? (row, stage) => {
       if (/freo[\s-]+z[\s-]+ultra/i.test(row.product_name ?? '')) zUltraStages[stage]++
@@ -25,6 +28,13 @@ export async function decemberFeedProducts(advertiser: string) {
       const url = httpsUrl(row.merchant_deep_link ?? '') ??
         (tracked && awinAdvertiserOf(tracked.href) === advertiser ? httpsUrl(tracked.searchParams.get('ued') ?? '') : null)
       if (!url) return undefined
+      if (key === 'merossUk') return merossUkFeedPath(url, row)
+      if (key === 'lgIt') {
+        const path = lgItalyFeedPath(url, row)
+        // Keep conflicting entries through duplicate detection, then discard unverified offers.
+        if (path) row.stock_status = hasLgItalyOffer(row) ? 'in_stock' : 'out_of_stock'
+        return path
+      }
       const host = url.hostname.replace(/^www\./, '')
       if (host !== programme.store && !(key === 'samsungCa' && host === 'shop.samsung.com')) return undefined
       const products: ReadonlyArray<{ path: string; names: readonly string[]; variantId?: string; query?: string; ean?: string; mpn?: string; feedVariant?: string; titlePattern?: RegExp }> = DECEMBER_PRODUCTS[key]
@@ -43,9 +53,14 @@ export async function decemberFeedProducts(advertiser: string) {
             !/\b(?:bundle|kit|set|solarpanel|erweiterungsakku|zubehör|ersatz)\b/i.test(row.product_name.replace(/ohne solarpanel/ig, ''))
         }
         if (programme.store === 'mi.com') {
-          const country = url.searchParams.get('country')
-          return !url.hash && !url.searchParams.has('variant') && (!country || country.toUpperCase() === programme.country) &&
-            !!titlePattern?.test(row.product_name) &&
+          const countries = url.searchParams.getAll('country')
+          const brand = row.brand_name || row.brand
+          return !url.hash && !url.searchParams.has('variant') && !url.searchParams.has('gid') &&
+            countries.length <= 1 && countries.every((value) => value.toUpperCase() === programme.country) &&
+            (!brand || brand.trim().toLowerCase() === 'xiaomi') &&
+            (!mpn || row.mpn?.trim().toUpperCase() === mpn) &&
+            (!ean || row.ean?.trim() === ean) &&
+            !!titlePattern?.test(row.product_name.trim()) &&
             !/\b(?:bundle|multipack|lot|accessor(?:io|ios|y|ies)|ersatz|spare|repuesto|ricambi[oi]|filter|filtro|filtre|recharge|replacement|kit)\b/i.test(row.product_name)
         }
         if (key === 'argendonUs') {
@@ -93,6 +108,12 @@ export async function decemberFeedProducts(advertiser: string) {
   for (const [path, offer] of website) {
     const fromFeed = records.get(path)
     if (offer.stock === 'out' || fromFeed?.stock !== 'in' || !parsePrice(fromFeed.price ?? '')) records.set(path, offer)
+  }
+  if (key === 'lgIt' || key === 'merossUk') {
+    for (const [path, item] of records) {
+      if (item.stock !== 'in' || !item.price) records.delete(path)
+      else if (key === 'lgIt') item.availability = 'Disponibile'
+    }
   }
   return Object.fromEntries(records)
 }

@@ -1,5 +1,17 @@
 # Programmes Awin de Home Nura
 
+## Annuaire du 25 décembre 2026, toutes régions
+
+Le [registre](../../lib/merchant-offers/awin-applications.ts) compte 311 identifiants distincts, dont 51 adhésions, 115 refus, 143 candidatures en attente, une suspension et une fermeture. Les 33 programmes sélectionnés par Home Nura sont tous actifs. Les 17 nouvelles candidatures en Espagne, Pologne, Suède, aux États-Unis et sur plusieurs territoires ne génèrent aucun lien. Aucun changement dans les refus.
+
+[Meross UK](./meross-uk-2026-12-25.md) est la seule nouvelle adhésion depuis le relevé précédent. Les preuves de prix utilisées pour le classement doivent correspondre à la devise du marché et à un stock cohérent. Un import périmé ne peut être rajeuni par la date de la fiche produit. Le contrôle des liens HTML locaux ne couvre pas à lui seul les boutons géolocalisés, les flux conditionnels ou les pages rendues à la demande.
+
+## Historique du 24 décembre 2026
+
+[Relevé complet du 24 décembre 2026 par pays et par marchand](./awin-2026-12-24.md) · 50 actifs, 32 autorisés par Home Nura, 115 refusés, 127 en attente, un suspendu et un fermé.
+
+## Historique du 7 décembre 2026
+
 Le [registre des candidatures](../../lib/merchant-offers/awin-applications.ts) reprend les 108 identifiants distincts du premier relevé du 7 décembre 2026. Le relevé de 12 h 10 a marqué trois de ces candidatures comme refusées et ajouté seize refus. Le registre compte donc 105 candidatures en attente et 19 refus. Le profil de Tado 25066 correspond à un programme commun aux Pays-Bas et à la Belgique. [Profil Tado NL-BE](https://ui.awin.com/merchant-profile/25066?setLocale=nb_NO)
 
 Les programmes branchés sont eufy FR 103269, SharkNinja IT 32299 et Coolblue NL 85161, BE 85165 et DE 85171. La Belgique utilise des flux séparés pour les éditions francophone et néerlandophone. Leur [table d’annonceurs actifs](../../lib/merchant-offers/types.ts) autorise les liens et la mesure des clics. Le relevé du 8 décembre à 9 h ajoute ECOVACS FR 131716 (commission 5 %, liens profonds autorisés, flux Create-a-Feed 119005). Les clics ECOVACS utilisent le marchand `ecovacs_fr`. SIHOO FR 119535 est accepté et sans lien Home Nura, faute de contenu correspondant. Le relevé marque également Levoit FR et ES, Cosori GB et ES, Swan GB, expert DE et Vanden Borre BE comme refusés. Les candidatures en attente et les refus restent désactivés.
@@ -44,7 +56,7 @@ Bosch Hausgeräte DE (102205) et EURONICS DE (14433) sont refusés.
 
 - **Shelly DE (121792)**. Références européennes retenues : Plug S MTR Gen3 blanc (3800235261842), 1 Gen4 (3800238070687), 1PM Gen4 (3800238070717), 2PM Gen4 (3800238070748) et EM Gen3 avec pince 50 A (3800235261873). L’offre exige une ligne EUR datée, en stock, avec le code exact. [Shelly Allemagne](https://www.shelly.com/de/collections/smart-switches-dimmers)
 - **Samsung Canada (18530)**. Le Bespoke AI Jet Ultra VS90F40DMK/AA peut être associé au modèle canadien déjà recommandé. La fiche du fabricant établit la référence. L’offre exige la ligne CAD exacte, datée et en stock. Le registre ne contient pas de téléviseur Samsung CA vérifié. [Fiche Samsung Canada](https://www.samsung.com/ca/vacuum-cleaners/stick/vc9700cl-stick-vacuum-jet-ai-ultra-400w-black-vs90f40dmk-aa/)
-- Les offres Shelly et Samsung restent derrière Amazon au gain par clic de référence. Le bouton apparaît dans le pays concerné uniquement.
+- Shelly DE reste derrière Amazon. Avec un gain réseau de 1,00 CAD par clic, Samsung Canada peut passer devant Amazon si la référence est exacte et si le prix et le stock datent de moins de 24 heures. Le bouton apparaît dans le pays concerné uniquement.
 - Refus en vigueur : Shelly ES 128973, Arlo Security DE 34689, notebooksbilliger DE/AT 11348, Xiaomi FR 22897 et SIEMENS Hausgeräte DE 121642.
 
 ## Relevé du 21 décembre 2026 et choix du vendeur

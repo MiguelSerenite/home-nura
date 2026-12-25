@@ -67,6 +67,8 @@ export const ADVERTISER_STORES: Readonly<Record<string, string>> = {
   [DECEMBER_PROGRAMMES.yaleFr.advertiserId]: DECEMBER_PROGRAMMES.yaleFr.store,
   [DECEMBER_PROGRAMMES.yaleUk.advertiserId]: DECEMBER_PROGRAMMES.yaleUk.store,
   [DECEMBER_PROGRAMMES.shellyDe.advertiserId]: DECEMBER_PROGRAMMES.shellyDe.store,
+  [DECEMBER_PROGRAMMES.merossUk.advertiserId]: DECEMBER_PROGRAMMES.merossUk.store,
+  [DECEMBER_PROGRAMMES.lgIt.advertiserId]: DECEMBER_PROGRAMMES.lgIt.store,
   [DECEMBER_PROGRAMMES.samsungCa.advertiserId]: DECEMBER_PROGRAMMES.samsungCa.store,
   '85161': 'coolblue.nl',
   '85171': 'coolblue.de',
@@ -106,6 +108,8 @@ export const STORE_LANGS: Readonly<Record<string, readonly Lang[]>> = {
   [DECEMBER_PROGRAMMES.narwalNl.store]: ['nl'],
   [DECEMBER_PROGRAMMES.yaleFr.store]: ['fr'],
   [DECEMBER_PROGRAMMES.yaleUk.store]: ['en'],
+  [DECEMBER_PROGRAMMES.merossUk.store]: ['en'],
+  [DECEMBER_PROGRAMMES.lgIt.store]: ['it'],
   [DECEMBER_PROGRAMMES.samsungCa.store]: ['ca'],
 }
 
@@ -138,7 +142,8 @@ export function affiliateMerchantName(store: string) {
     'levoit.de': 'levoit', 'eu.narwal.com': 'narwal', 'fr.narwal.com': 'narwal',
     'bissell.co.uk': 'bissell', 'eu.govee.com': 'govee', 'argendon.com': 'argendon', 'ankersolix.com': 'anker_solix', 'fr.beatbot.com': 'beatbot', [XIAOMI_STORE]: 'xiaomi',
     'yalehome.fr': 'yale', 'yalehome.co.uk': 'yale',
-    'cosori.de': 'cosori', 'samsung.com': 'samsung', 'mibrofit.com': 'mibro', 'icipresent.com': 'ici_present',
+    'shop.meross.com': 'meross',
+    'cosori.de': 'cosori', 'lg.com': 'lg', 'samsung.com': 'samsung', 'mibrofit.com': 'mibro', 'icipresent.com': 'ici_present',
   } as Record<string, string>)[store] ?? store
 }
 
@@ -180,11 +185,9 @@ export interface CoolblueOffer {
 export type CoolblueOffers = Readonly<Record<string, readonly CoolblueOffer[]>>
 
 function searchParam(url: URL, ...names: string[]): string | null {
-  for (const name of names) {
-    const value = url.searchParams.get(name)
-    if (value !== null) return value
-  }
-  return null
+  // Ambiguous identifiers may resolve differently at the network.
+  const values = names.flatMap((name) => url.searchParams.getAll(name))
+  return values.length === 1 ? values[0] : null
 }
 
 /** Approved advertiser ID from a Home Nura Awin link. */
