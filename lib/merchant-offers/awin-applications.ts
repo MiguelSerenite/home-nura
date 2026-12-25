@@ -1,7 +1,7 @@
 import 'server-only'
 
 type ApplicationMarket = 'FR' | 'DE' | 'GB' | 'IT' | 'ES' | 'NL' | 'BE' | 'NL/BE' | 'SE' | 'PL' | 'US' | 'CA'
-  | 'CH' | 'RO' | 'SK' | 'DE/AT/CH' | 'GLOBAL' | 'UNKNOWN' | 'EU' | 'IE'
+  | 'CH' | 'RO' | 'SK' | 'DE/AT/CH' | 'GLOBAL' | 'UNKNOWN' | 'EU' | 'IE' | 'GB/US' | 'FR/DE/NL/GB/US'
 
 interface AwinApplication {
   advertiserId: string
@@ -18,7 +18,7 @@ function applications(
   return advertisers.map(([advertiserId, name]) => ({ advertiserId, name, market, status }))
 }
 
-/** Publisher 1255925, all regions, 24 December 2026, Meross UK updated 25 December. Membership alone never authorises a link. */
+/** Publisher 1255925, all regions, 25 December 2026. Membership alone never authorises a link. */
 export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...applications('BE', [
     ['85165', 'Coolblue'],
@@ -394,6 +394,36 @@ export const AWIN_APPLICATIONS: readonly AwinApplication[] = [
   ...applications('US', [
     ['33739', "De'Longhi"],
   ], 'refused'),
+  // Additional applications in the 25 December all-regions directory. No links.
+  ...applications('ES', [
+    ['125390', 'Pro Breeze'],
+    ['20598', 'Leroy Merlin'],
+    ['33871', 'Electrodepot'],
+    ['23962', 'Gridinlux'],
+  ]),
+  ...applications('PL', [
+    ['113938', 'Whirlpool'],
+    ['21730', 'Proshop'],
+    ['100307', 'Xiaomi'],
+    ['116615', 'Zelmer'],
+  ]),
+  ...applications('SE', [
+    ['12846', 'Homeroom'],
+    ['124388', 'hjh OFFICE'],
+    ['115475', 'Xiaomi'],
+  ]),
+  ...applications('US', [
+    ['74772', 'Windmill'],
+    ['98097', 'AIRROBO'],
+    ['61971', 'CUCKOO Electronics America'],
+    ['116377', 'Honiture'],
+  ]),
+  ...applications('GB/US', [
+    ['83139', 'Buture'],
+  ]),
+  ...applications('FR/DE/NL/GB/US', [
+    ['91325', 'X-SENSE'],
+  ]),
   ...applications('FR', [
     ['13167', 'Ski-planet'],
   ], 'suspended'),

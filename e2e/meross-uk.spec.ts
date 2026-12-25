@@ -7,7 +7,7 @@ const section = 'section[aria-labelledby="meross-uk"]'
 const partner = 'a[href*="awinmid=107077"]'
 
 for (const product of MEROSS_UK_PRODUCTS) {
-  const productPath = product.path + '?variant=' + product.variantId
+  const productPath = product.path + '?variant=' + product.variantId + '&country=GB&currency=GBP'
   for (const path of product.pages) {
     test('UK Amazon followed by the exact Meross variant on ' + path, async ({ page }) => {
       const offer = { name: product.names[0], price: '24.99 GBP', checkedAt: new Date().toISOString(), stock: 'in' }
@@ -51,7 +51,7 @@ for (const country of ['US', 'CA', 'FR', 'IE']) {
 test('UK Amazon remains available when the Meross proof expires', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-12-25T09:00:00Z') })
   const offer = { name: plug.names[0], price: '24.99 GBP', checkedAt: '2026-12-24T09:01:00Z', stock: 'in' }
-  await page.route(endpoint, (r) => r.fulfill({ json: { [plug.path + '?variant=' + plug.variantId]: offer } }))
+  await page.route(endpoint, (r) => r.fulfill({ json: { [plug.path + plug.query]: offer } }))
   await page.goto(plug.pages[0])
   await expect(page.locator(partner)).toBeVisible()
   await page.clock.fastForward(61000)

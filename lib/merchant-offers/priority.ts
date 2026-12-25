@@ -7,15 +7,19 @@ export function freshMerchantDate(checkedAt: string | undefined, now = Date.now(
 }
 
 // Awin can supply a currency code before the amount without whitespace.
-export function hasMerchantPrice(price: string | undefined): boolean {
-  const match = /^(?:(?:EUR|GBP|CAD|USD|[€£$])\s*(\d[\d.,]*)|(\d[\d.,]*)\s*(?:EUR|GBP|CAD|USD|[€£$]))$/i.exec(price?.trim() ?? '')
-  return Boolean(match && /[1-9]/.test(match[1] ?? match[2]))
+export function hasMerchantPrice(price: string | undefined, currency?: 'EUR' | 'GBP' | 'CAD' | 'USD'): boolean {
+  const match = /^(?:(EUR|GBP|CAD|USD|[€£$])\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*(EUR|GBP|CAD|USD|[€£$]))$/i.exec(price?.trim() ?? '')
+  if (!match) return false
+  const unit = (match[1] ?? match[4]).toUpperCase()
+  const amount = Number((match[2] ?? match[3]).replace(',', '.'))
+  return Number.isFinite(amount) && amount > 0 &&
+    (!currency || unit === currency || unit === { EUR: '€', GBP: '£', CAD: '$', USD: '$' }[currency])
 }
 
-// Awin My Programmes, 24 December 2026. Network averages, not site revenue.
+// Awin My Programmes, 25 December 2026. Network averages, not site revenue.
 // ECB rates, 23 December 2026, quoted per EUR. Missing EPC leaves Amazon first.
 const NETWORK_EPC: Readonly<Record<string, number>> = {
-  '107077': 0.05 / 0.83670, // Meross UK, 25 December. Secondary only.
+  '107077': 0.07 / 0.83670, // Meross UK, 25 December. Secondary only.
   '116027': 0.19, // LG Italia
   '126513': 1.77 / 1.0678, '67898': 0.19,
   '85171': 1.70, '85165': 0.64, '85161': 0.61, '103269': 0.58, '32299': 0.25,

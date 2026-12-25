@@ -66,9 +66,11 @@ export function parseUkAwinOffers(csv: string, lastImported: string | null, now:
       continue
     }
     const updated = parseFeedDate(row.last_updated ?? '')
-    if (requireFreshImport && (!freshMerchantDate(importedAt ?? undefined, now) ||
-        (row.last_updated && !freshMerchantDate(updated ?? undefined, now)))) continue
-    const checkedAt = requireFreshImport && importedAt && updated && importedAt < updated
+    if (requireFreshImport && !importedAt) continue
+    // A newer product timestamp cannot renew a stale (or future) catalogue.
+    if (importedAt && !freshMerchantDate(importedAt, now)) continue
+    if (row.last_updated && !freshMerchantDate(updated ?? undefined, now)) continue
+    const checkedAt = importedAt && updated && importedAt < updated
       ? importedAt : updated ?? importedAt
     if (!checkedAt || !freshMerchantDate(checkedAt, now)) {
       diagnose?.(row, 'date')
@@ -79,10 +81,12 @@ export function parseUkAwinOffers(csv: string, lastImported: string | null, now:
     const image = httpsUrl(row.merchant_image_url ?? '')
     const price = row.display_price || (/^\d+(?:\.\d{1,2})?$/.test(row.search_price ?? '') ? row.search_price + ' ' + currency : undefined)
     const stockText = (row.stock_status || row.in_stock || '').trim().toLowerCase()
+    if (price && !hasMerchantPrice(price, currency)) continue
+    if (row.stock_status && row.in_stock && /^(?:in[ _]stock|auf lager|lieferbar|op voorraad|en stock|available|1|yes|true)$/.test(stockText) &&
+        !/^(?:1|yes|true|in[ _]stock|available|disponibile)$/i.test(row.in_stock.trim())) continue
     if (requireFreshImport) {
       // Never promote a contradictory stock flag, preorder or price in another currency.
-      const unit = currency === 'GBP' ? /£|GBP/i : currency === 'EUR' ? /€|EUR/i : /CAD|\$/i
-      if (!price || !unit.test(price) || !hasMerchantPrice(price) || !parsePrice(price) ||
+      if (!price || !parsePrice(price) ||
           (row.search_price && parsePrice(row.search_price) !== parsePrice(price)) ||
           (row.in_stock && !/^(?:1|yes|true|in[ _]stock|available|disponibile)$/i.test(row.in_stock.trim())) ||
           /\b(?:pre[ -]?order|back[ -]?order|vorbestellung|preordine|preventa|voorbestelling)\b/i.test(row.product_name)) continue
@@ -150,9 +154,8 @@ export async function getUkAwinOffers(programme: UkAwinProgramme, requestTimeRen
         const listedImport = parseFeedDate(entry.lastImported ?? '')
         const now = Date.now()
         const proofDates = [lastModified, listedImport].filter((date): date is string => !!date)
-        const importDate = programme.requireFreshImport
-          ? (proofDates.every((date) => freshMerchantDate(date, now)) ? proofDates.sort()[0] ?? null : null)
-          : entry.lastImported ?? lastModified
+        if (proofDates.some((date) => !freshMerchantDate(date, now))) continue
+        const importDate = proofDates.sort()[0] ?? null
         const rows = parseUkAwinOffers(csv, importDate, now, programme)
         console.info(JSON.stringify({ event: 'awin_feed_import', programme: programme.advertiserId,
           feed: entry.feedId, lastModified, listedImport, matchedFresh: rows.size,

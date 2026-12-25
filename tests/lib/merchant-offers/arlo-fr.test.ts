@@ -38,6 +38,17 @@ describe('Arlo France and Awin refusals', () => {
     expect(hasMerchantPrice('EUR preorder')).toBe(false)
   })
 
+  it('keeps Amazon first on conflicting stock, mismatched currency or stale import', () => {
+    for (const price of ['USD99.90', '£99.90', 'EUR9...9', '99.9000 EUR', '0 €']) {
+      expect(arloFrFeedProducts(header + '\n' + row.replace('99.90 EUR', price), imported, now).size).toBe(0)
+    }
+    const csv = header + ',in_stock,last_updated\n' + row + ',1,' + imported
+    expect(arloFrFeedProducts(csv, imported, now).size).toBe(1)
+    expect(arloFrFeedProducts(csv.replace(',1,', ',0,'), imported, now).size).toBe(0)
+    expect(arloFrFeedProducts(csv, '2026-12-08 18:00:00', now).size).toBe(0)
+    expect(arloFrFeedProducts(csv, '2026-12-09 19:00:00', now).size).toBe(0)
+  })
+
   it('validates the market, variant and date and only keeps official feed imagery', () => {
     const parse = (value: string, importedAt = imported) => arloFrFeedProducts(header + '\n' + value, importedAt, now)
     expect(parse(row).get(indoor.path)).toMatchObject({ price: '99.90 EUR', stock: 'in', image: expect.stringContaining('arlo.com/content/dam/arlo/') })

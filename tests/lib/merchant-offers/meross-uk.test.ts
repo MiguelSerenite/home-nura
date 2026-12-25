@@ -45,6 +45,7 @@ describe('Meross UK', () => {
       for (const path of p.pages) {
         const offer = brandOfferFor(p.names[0], 'en', path)
         expect(offer).toMatchObject({ advertiserId: id, country: 'GB', feedOnly: true, secondaryOnly: true, destination: link(p) })
+        expect(new URL(offer!.url).searchParams.get('ued')).toBe('https://shop.meross.com' + p.path + '?variant=' + p.variantId + '&country=GB&currency=GBP')
         expect(merchantStoreOf(offer!.url)).toBe(shop)
         expect(affiliateProgramme(shop, 'awin-1255925', 'en')).toEqual({ merchant: 'meross', network: 'awin', program_id: id })
         expect(brandOfferFor(p.names[0], 'fr', path.replace('/en/', '/fr/'))).toBeNull()
@@ -60,9 +61,10 @@ describe('Meross UK', () => {
     }
   })
   it.each<Record<string, string>>([
+    { title: 'Meross MSS315MA UK 2 pack or 4-pack' }, { title: 'Meross MSS315MA UK 2-pack starter kit' },
     { mpn: 'MSS315CFHKIT-EU' }, { title: 'Meross MSS315MA UK 4 pack' }, { title: 'Meross MSS315MA EU 2 pack' },
     { link: link(plug).replace(plug.variantId, lamp.variantId) }, { link: link(plug) + '&variant=999' },
-    { link: link(plug) + '&country=DE' }, { link: link(plug).replace(shop, 'example.org') },
+    { link: link(plug) + '&country=DE' }, { link: link(plug) + '&currency=GBP' }, { link: link(plug).replace(shop, 'example.org') },
     { link: 'https://' + shop + plug.path, mpn: plug.model }, { condition: 'used' }, { brand: 'Other' },
     { price: '24.99 USD' }, { price: '0 GBP' }, { price: '9..99 GBP' }, { sale_price: '15 GBP' },
     { availability: 'preorder' }, { availability: '' }, { availability: 'out_of_stock' }, { in_stock: '0' },

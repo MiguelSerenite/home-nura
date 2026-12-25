@@ -1,5 +1,13 @@
 # Programmes Awin de Home Nura
 
+## Annuaire du 25 décembre 2026, toutes régions
+
+Le [registre](../../lib/merchant-offers/awin-applications.ts) compte 311 identifiants distincts, dont 51 adhésions, 115 refus, 143 candidatures en attente, une suspension et une fermeture. Les 33 programmes sélectionnés par Home Nura sont tous actifs. Les 17 nouvelles candidatures en Espagne, Pologne, Suède, aux États-Unis et sur plusieurs territoires ne génèrent aucun lien. Aucun changement dans les refus.
+
+[Meross UK](./meross-uk-2026-12-25.md) est la seule nouvelle adhésion depuis le relevé précédent. Les preuves de prix utilisées pour le classement doivent correspondre à la devise du marché et à un stock cohérent. Un import périmé ne peut être rajeuni par la date de la fiche produit. Le contrôle des liens HTML locaux ne couvre pas à lui seul les boutons géolocalisés, les flux conditionnels ou les pages rendues à la demande.
+
+## Historique du 24 décembre 2026
+
 [Relevé complet du 24 décembre 2026 par pays et par marchand](./awin-2026-12-24.md) · 50 actifs, 32 autorisés par Home Nura, 115 refusés, 127 en attente, un suspendu et un fermé.
 
 ## Historique du 7 décembre 2026
