@@ -31,6 +31,10 @@ describe('Arlo France and Awin refusals', () => {
 
   it('recognises the confirmed French feed price format without accepting a bare or zero amount', () => {
     expect(hasMerchantPrice('EUR89.99')).toBe(true)
+    expect(hasMerchantPrice('1.499,99 EUR', 'EUR')).toBe(true)
+    expect(hasMerchantPrice('£1,099.00', 'GBP')).toBe(true)
+    expect(hasMerchantPrice('1,09,999 EUR', 'EUR')).toBe(false)
+    expect(hasMerchantPrice('EUR1.299,00', 'GBP')).toBe(false)
     expect(hasMerchantPrice('109.99 EUR')).toBe(true)
     expect(hasMerchantPrice('89,99 €')).toBe(true)
     expect(hasMerchantPrice('89.99')).toBe(false)

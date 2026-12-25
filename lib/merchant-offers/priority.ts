@@ -8,10 +8,15 @@ export function freshMerchantDate(checkedAt: string | undefined, now = Date.now(
 
 // Awin can supply a currency code before the amount without whitespace.
 export function hasMerchantPrice(price: string | undefined, currency?: 'EUR' | 'GBP' | 'CAD' | 'USD'): boolean {
-  const match = /^(?:(EUR|GBP|CAD|USD|[€£$])\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*(EUR|GBP|CAD|USD|[€£$]))$/i.exec(price?.trim() ?? '')
+  const match = /^(?:(EUR|GBP|CAD|USD|[€£$])\s*([\d.,]+)|([\d.,]+)\s*(EUR|GBP|CAD|USD|[€£$]))$/i.exec(price?.trim() ?? '')
   if (!match) return false
   const unit = (match[1] ?? match[4]).toUpperCase()
-  const amount = Number((match[2] ?? match[3]).replace(',', '.'))
+  const raw = match[2] ?? match[3]
+  // Accept both Awin thousands conventions, never malformed or mixed groups.
+  const normalized = /^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(raw) ? raw.replaceAll('.', '')
+    : /^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(raw) ? raw.replaceAll(',', '') : raw
+  if (!/^\d+(?:[.,]\d{1,2})?$/.test(normalized)) return false
+  const amount = Number(normalized.replace(',', '.'))
   return Number.isFinite(amount) && amount > 0 &&
     (!currency || unit === currency || unit === { EUR: '€', GBP: '£', CAD: '$', USD: '$' }[currency])
 }
