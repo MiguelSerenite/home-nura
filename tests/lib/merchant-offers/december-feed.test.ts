@@ -16,7 +16,7 @@ describe('December Awin offers', () => {
     const destination = new URL('https://' + (host === 'fr.beatbot.com' ? host : 'www.' + host) + path)
     const row = (identity: string, money: string, at: string) =>
       ['Exact model', destination.href, identity, identity, money, '100 ' + money, 'in_stock', at].join(',')
-    const header = 'product_name,merchant_deep_link,ean,mpn,currency,display_price,stock_status,last_updated\n'
+    const header = 'product_name,merchant_deep_link,ean,mpn,currency,display_price,stock_status,last_updated,condition\n'
     let csv = ''
     vi.stubGlobal('fetch', vi.fn(async (url: URL) => new Response(url.hostname === 'ui.awin.com'
       ? 'Advertiser ID,Feed ID,Last Imported,URL\n' + id + ',F123,2026-12-11 08:00:00,https://productdata.awin.com/test-feed'
@@ -30,6 +30,19 @@ describe('December Awin offers', () => {
       expect(await decemberFeedProducts(id)).toEqual({})
       csv = row(code, currency, '2026-12-11 08:00:00')
       expect((await decemberFeedProducts(id))[path]).toMatchObject({ price: '100 ' + currency, stock: 'in' })
+      const available = csv
+      csv = available + ',yes'
+      if (id === '121792') {
+        expect((await decemberFeedProducts(id))[path]).toMatchObject({ price: '100 EUR', stock: 'in' })
+      } else {
+        expect(await decemberFeedProducts(id)).toEqual({})
+      }
+      csv = available.replace('Exact model', 'Exact model refurbished') + ',yes'
+      expect(await decemberFeedProducts(id)).toEqual({})
+      csv = available + ',refurbished'
+      expect(await decemberFeedProducts(id)).toEqual({})
+      csv = available + ',no'
+      expect(await decemberFeedProducts(id)).toEqual({})
       const page = id === '123172' ? '/fr/blog/robot-piscine-comparatif' : '/' + lang + '/blog/model'
       expect(awinDeepLinkFor(id, lang, page, 'card_1', destination)).toContain('awinmid=' + id)
       expect(awinDeepLinkFor(id, 'en', '/en/blog/model', 'card_1', destination)).toBeNull()

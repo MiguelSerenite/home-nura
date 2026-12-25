@@ -43,7 +43,7 @@ export interface UkAwinProgramme {
 }
 
 export function parseUkAwinOffers(csv: string, lastImported: string | null, now: number,
-  { imageSources, match, currency = 'GBP', diagnose, requireFreshImport }: UkAwinProgramme,
+  { advertiserId, imageSources, match, currency = 'GBP', diagnose, requireFreshImport }: UkAwinProgramme,
   conflicts = new Set<string>(),
 ) {
   const products = new Map<string, UkAwinProduct>()
@@ -81,7 +81,11 @@ export function parseUkAwinOffers(csv: string, lastImported: string | null, now:
     // Count identity-confirmed rows even if their stock or price is later rejected.
     if (seen.has(code)) conflicts.add(code)
     seen.add(code)
-    if (row.condition && !/^(?:new|neu|neuf|nuovo|nuevo|nieuw)$/i.test(row.condition.trim())) continue
+    // Shelly DE uses "yes" in its condition field. Never apply this to another programme.
+    const condition = row.condition?.trim().toLowerCase()
+    const shellyYes = advertiserId === '121792' && condition === 'yes' &&
+      !/\b(?:refurbished|used|gebraucht|generalüberholt|b-ware)\b/i.test(row.product_name)
+    if (condition && !shellyYes && !/^(?:new|neu|neuf|nuovo|nuevo|nieuw)$/.test(condition)) continue
     const image = httpsUrl(row.merchant_image_url ?? '')
     const price = row.display_price || (/^\d+(?:\.\d{1,2})?$/.test(row.search_price ?? '') ? row.search_price + ' ' + currency : undefined)
     const stockText = (row.stock_status || row.in_stock || '').trim().toLowerCase()
