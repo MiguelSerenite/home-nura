@@ -9,9 +9,10 @@ import { hasMerchantPrice } from './priority'
 export function lgItalyFeedPath(url: URL, row: Record<string, string>): string | undefined {
   if (url.origin !== 'https://www.lg.com' || url.search || url.hash) return
   const product = LG_IT_PRODUCTS.find(({ path }) => path === url.pathname.replace(/\/?$/, '/'))
-  if (!product || /\b(?:bundle|kit|ricondizionat[oa]|usato|pre[ -]?ordine|pre[ -]?order|ricambio|accessori[oa]?)\b/i.test(row.product_name)) return
+  if (!product || /\b(?:bundle|kit|ricondizionat[oa]|refurbished|used|usato|pre[ -]?ordine|pre[ -]?order|ricambio|accessori[oa]?)\b/i.test(row.product_name)) return
   const gtin = 'ean' in product ? product.ean : undefined
-  const brand = row.brand_name || row.brand || 'LG'
+  const brand = row.brand_name || row.brand
+  if (!brand || (row.brand && row.brand.trim().toUpperCase() !== 'LG')) return
   const mpn = row.mpn?.trim()
   const ean = row.ean?.trim()
   if (!sameAwinProduct({ brand: 'LG', mpn: product.mpn, gtin }, { brand, mpn, gtin: ean })) return

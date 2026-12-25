@@ -77,6 +77,7 @@ describe('Meross UK', () => {
     expect(await feed([row(plug)], '')).toEqual({})
     expect(await feed([row(plug)], fresh, 'Thu, 24 Dec 2026 10:00:00 GMT')).toEqual({})
     expect(await feed([row(plug), { ...row(plug), availability: 'out_of_stock' }])).toEqual({})
+    expect(await feed([{ ...row(plug), sale_price: '15 GBP' }, row(plug)])).toEqual({})
     expect(await feed([row(plug)], fresh, '', '109756')).toEqual({})
   })
 })

@@ -6,7 +6,7 @@ import { parseCsvRecords } from './csv'
 import { awinFeedLastModified, createAFeedUrl, feedListUrl, parseFeedDate, parseFeedList, parsePrice } from './feed'
 import { freshMerchantDate, hasMerchantPrice } from './priority'
 
-const COLUMNS = ['merchant_product_id', 'mpn', 'ean', 'upc', 'product_name', 'merchant_deep_link', 'aw_deep_link', 'merchant_image_url', 'display_price', 'search_price', 'currency', 'stock_status', 'in_stock', 'last_updated']
+const COLUMNS = ['merchant_product_id', 'mpn', 'ean', 'upc', 'product_name', 'brand_name', 'condition', 'merchant_deep_link', 'aw_deep_link', 'merchant_image_url', 'display_price', 'search_price', 'currency', 'stock_status', 'in_stock', 'last_updated']
 const AWIN_FETCH = { next: { revalidate: 6 * 60 * 60 }, redirect: 'error' } as const
 
 export interface UkAwinProduct {
@@ -44,9 +44,10 @@ export interface UkAwinProgramme {
 
 export function parseUkAwinOffers(csv: string, lastImported: string | null, now: number,
   { imageSources, match, currency = 'GBP', diagnose, requireFreshImport }: UkAwinProgramme,
+  conflicts = new Set<string>(),
 ) {
   const products = new Map<string, UkAwinProduct>()
-  const duplicates = new Set<string>()
+  const seen = new Set<string>()
   const importedAt = parseFeedDate(lastImported ?? '')
   for (const source of parseCsvRecords(csv)) {
     const google = !source.product_name && Boolean(source.title)
@@ -77,7 +78,10 @@ export function parseUkAwinOffers(csv: string, lastImported: string | null, now:
       continue
     }
     diagnose?.(row, 'matched')
-    if (products.has(code)) duplicates.add(code)
+    // Count identity-confirmed rows even if their stock or price is later rejected.
+    if (seen.has(code)) conflicts.add(code)
+    seen.add(code)
+    if (row.condition && !/^(?:new|neu|neuf|nuovo|nuevo|nieuw)$/i.test(row.condition.trim())) continue
     const image = httpsUrl(row.merchant_image_url ?? '')
     const price = row.display_price || (/^\d+(?:\.\d{1,2})?$/.test(row.search_price ?? '') ? row.search_price + ' ' + currency : undefined)
     const stockText = (row.stock_status || row.in_stock || '').trim().toLowerCase()
@@ -106,7 +110,11 @@ export function parseUkAwinOffers(csv: string, lastImported: string | null, now:
       } as Record<string, string>)[row.in_stock?.toLowerCase()],
     })
   }
-  for (const sku of duplicates) products.delete(sku)
+  // Propagate invalid rows as well as local duplicates across all feeds in this request.
+  for (const sku of seen) {
+    if (!products.has(sku)) conflicts.add(sku)
+    if (conflicts.has(sku)) products.delete(sku)
+  }
   return products
 }
 
@@ -156,7 +164,7 @@ export async function getUkAwinOffers(programme: UkAwinProgramme, requestTimeRen
         const proofDates = [lastModified, listedImport].filter((date): date is string => !!date)
         if (proofDates.some((date) => !freshMerchantDate(date, now))) continue
         const importDate = proofDates.sort()[0] ?? null
-        const rows = parseUkAwinOffers(csv, importDate, now, programme)
+        const rows = parseUkAwinOffers(csv, importDate, now, programme, conflicts)
         console.info(JSON.stringify({ event: 'awin_feed_import', programme: programme.advertiserId,
           feed: entry.feedId, lastModified, listedImport, matchedFresh: rows.size,
           inStockWithPrice: [...rows.values()].filter((row) => row.stock === 'in' && Boolean(row.price)).length }))

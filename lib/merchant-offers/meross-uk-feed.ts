@@ -29,8 +29,8 @@ export function merossUkFeedPath(url: URL, row: Record<string, string>) {
     const packs = title.match(/\b\d+[ -]?packs?\b/gi)
     if (packs?.length !== 1 || !/^2[ -]?pack$/i.test(packs[0]) || /\b(?:kit|set|pack of)\b/i.test(title)) return
   } else if (/\b(?:pack|kit|set)\b/i.test(title)) return
-  // Do not guess the effective price or the end of a promotion.
+  // Keep the identity for conflict detection even when a price is ambiguous.
   if (!/^\d+(?:\.\d{1,2})? GBP$/.test(row.display_price) ||
-      (row.sale_price && row.sale_price !== row.display_price)) return
+      (row.sale_price && row.sale_price !== row.display_price)) row.stock_status = 'out_of_stock'
   return decemberProductPath(product)
 }

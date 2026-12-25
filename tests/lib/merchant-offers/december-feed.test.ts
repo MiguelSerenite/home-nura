@@ -171,7 +171,7 @@ describe('December Awin offers', () => {
     let row = ''
     vi.stubGlobal('fetch', vi.fn(async (url: URL) => new Response(url.hostname === 'ui.awin.com'
       ? 'Advertiser ID,Feed ID,Last Imported,URL\n' + id + ',F123,2026-12-14 08:00:00,https://productdata.awin.com/test-feed'
-      : 'product_name,merchant_deep_link,currency,display_price,stock_status,last_updated\n' + row)))
+      : 'product_name,merchant_deep_link,currency,display_price,stock_status,last_updated,mpn,condition\n' + row)))
     const line = (name: string, url: string, stock: string, at: string) => [name, url, 'EUR', '100 EUR', stock, at].join(',')
     try {
       row = line('Xiaomi Robot Vacuum E5 replacement filter', href, 'in_stock', '2026-12-14 08:00:00')
@@ -183,18 +183,29 @@ describe('December Awin offers', () => {
       row = line('Xiaomi Robot Vacuum E5', href + 'buy/', 'in_stock', '2026-12-14 08:00:00')
       expect((await decemberFeedProducts(id))[path]).toMatchObject({ price: '100 EUR', stock: 'in' })
       const offer = brandOfferFor('Xiaomi Robot Vacuum E5', locale, '/' + locale + '/blog/model')
-      expect(offer).toMatchObject({ destination: href, secondaryOnly: false, feedOnly: true, advertiserId: id })
+      expect(offer).toMatchObject({ destination: href, secondaryOnly: true, feedOnly: true, advertiserId: id })
+      for (const suffix of [' Plus', ' Black', ' Refurbished']) {
+        row = line('Xiaomi Robot Vacuum E5' + suffix, href, 'in_stock', '2026-12-14 08:00:00') + ',ANY,new'
+        expect(await decemberFeedProducts(id)).toEqual({})
+      }
       const fryer = 'Xiaomi Smart Air Fryer Pro 4L'
       const fryerPath = '/' + locale + '/product/xiaomi-smart-air-fryer-pro-4l/'
       const fryerUrl = 'https://www.mi.com' + fryerPath
       row = line(fryer + ' Kit', fryerUrl, 'in_stock', '2026-12-14 08:00:00')
       expect(await decemberFeedProducts(id)).toEqual({})
       row = line(fryer, fryerUrl, 'in_stock', '2026-12-14 08:00:00')
+      for (const fields of [',,new', ',WRONG,new', ',BHR6943EU,refurbished']) {
+        const original = row
+        row += fields
+        expect(await decemberFeedProducts(id)).toEqual({})
+        row = original
+      }
+      row += ',BHR6943EU,new'
       const matches = await decemberFeedProducts(id)
       if (locale === 'nl') expect(matches).toEqual({})
       else {
         expect(matches[fryerPath]).toMatchObject({ price: '100 EUR', stock: 'in' })
-        expect(brandOfferFor(fryer, locale, '/' + locale + '/blog/model')).toMatchObject({ destination: fryerUrl, advertiserId: id })
+        expect(brandOfferFor(fryer, locale, '/' + locale + '/blog/model')).toMatchObject({ destination: fryerUrl, advertiserId: id, secondaryOnly: false })
       }
       expect(affiliateProgramme('mi.com', 'awin-1255925', locale)).toEqual({ merchant: 'xiaomi', network: 'awin', program_id: id })
       expect(awinDeepLinkFor(id, 'fr', '/fr/blog/model', 'card_1', new URL(href))).toBeNull()
@@ -213,4 +224,8 @@ describe('December Awin offers', () => {
     expect(affiliateProgramme('ecovacs.com', 'awin-1255925', 'en').program_id).toBe('30761')
     expect(affiliateProgramme('ecovacs.com', 'awin-1255925', 'fr').program_id).toBe('131716')
   })
+})
+
+it.each(['Xiaomi Robot Vacuum E5', 'Xiaomi Smart Air Purifier 4', 'Xiaomi Smart Air Purifier 4 Lite', 'Xiaomi Mi 360° Camera (1080p)'])('keeps %s secondary without a registered identifier despite a high Dutch EPC', (name) => {
+  expect(brandOfferFor(name, 'nl', '/nl/blog/model')).toMatchObject({ advertiserId: '23678', secondaryOnly: true })
 })

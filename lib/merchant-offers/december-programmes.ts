@@ -59,13 +59,13 @@ function xiaomiProducts(locale: 'nl' | 'de' | 'it' | 'es'): readonly Product[] {
       names: ['Xiaomi Smart Air Fryer Pro 4L'], mpn: 'BHR6943EU',
       titlePattern: /^Xiaomi Smart Air Fryer Pro 4\s?L$/i }]),
     { path: '/' + locale + '/product/xiaomi-robot-vacuum-e5/', names: ['Xiaomi Robot Vacuum E5'],
-      titlePattern: /\b(?:robot vacuum e5|robotstofzuiger e5|saugroboter e5|robot aspirapolvere e5|robot aspirador e5)\b/i },
+      titlePattern: /^(?:xiaomi )?(?:robot vacuum e5|robotstofzuiger e5|saugroboter e5|robot aspirapolvere e5|robot aspirador e5)$/i },
     { path: '/' + locale + '/product/xiaomi-smart-air-purifier-4/', names: ['Xiaomi Smart Air Purifier 4'],
-      titlePattern: /\bsmart air purifier 4(?!\s*(?:lite|pro|compact|filter))\b/i },
+      titlePattern: /^(?:xiaomi )?smart air purifier 4$/i },
     { path: '/' + locale + '/product/xiaomi-smart-air-purifier-4-lite/', names: ['Xiaomi Smart Air Purifier 4 Lite'],
-      titlePattern: /\bsmart air purifier 4 lite\b/i },
+      titlePattern: /^(?:xiaomi )?smart air purifier 4 lite$/i },
     ...(locale === 'nl' || locale === 'it' ? [{ path: '/' + locale + '/mi-home-security-camera-360-1080P/',
-      names: ['Xiaomi Mi 360° Camera (1080p)'], titlePattern: /\b360[°\s]+.*\b1080p\b/i }] : []),
+      names: ['Xiaomi Mi 360° Camera (1080p)'], titlePattern: /^(?:xiaomi )?mi (?:360°? camera|home security camera 360°?) (?:\(1080p\)|1080p)$/i }] : []),
   ]
 }
 

@@ -64,7 +64,7 @@ describe('LG Italia', () => {
     expect((await feed([row(p, { mpn: '' })], '', 'Tue, 22 Dec 2026 07:00:00 GMT'))[p.path]?.stock).toBe('in')
   })
   it.each<Record<string, string>>([
-    { mpn: 'A9K' }, { mpn: 'A9K-CORE3S-X' }, { ean: '8806096065525' }, { brand_name: 'Other' },
+    { condition: 'refurbished' }, { brand_name: '' }, { mpn: 'A9K' }, { mpn: 'A9K-CORE3S-X' }, { ean: '8806096065525' }, { brand_name: 'Other' },
     { mpn: '', ean: '' }, { merchant_deep_link: origin + LG_IT_PRODUCTS[1].path },
     { product_name: 'Ricambio LG A9K-CORE3S' }, { currency: 'GBP' }, { display_price: '0 EUR' },
     { display_price: '-399 EUR' }, { display_price: '3..99 EUR' }, { search_price: '-399' }, { search_price: '400' }, { display_price: '', search_price: '' },
@@ -90,4 +90,17 @@ it.each([['26720', 'NL'], ['123746', 'FR'], ['13348', 'FR']])('denies refused ad
   expect(Object.hasOwn(ADVERTISER_STORES, advertiserId)).toBe(false)
   const lang = market.toLowerCase()
   expect(awinDeepLinkFor(advertiserId, lang, '/' + lang, 'card_1', new URL('https://www.lg.com/'))).toBeNull()
+})
+
+it('requests both brand and condition from the classic Awin export', async () => {
+  vi.stubEnv('AWIN_FEED_LIST_URL', 'https://ui.awin.com/test-feed-list')
+  vi.stubEnv('AWIN_DATAFEED_KEY', 'unit-test-only')
+  vi.spyOn(Date, 'now').mockReturnValue(now)
+  const fetch = vi.fn(async (url: URL) => new Response(url.hostname === 'ui.awin.com'
+    ? 'Advertiser ID,Feed ID,Last Imported,URL\n116027,123,' + fresh + ',https://productdata.awin.com/test-feed'
+    : 'product_name,brand_name,condition'))
+  vi.stubGlobal('fetch', fetch)
+  await decemberFeedProducts(id)
+  const columns = fetch.mock.calls[1][0].pathname.split('/columns/')[1].split('/')[0].split(',')
+  expect(columns).toEqual(expect.arrayContaining(['brand_name', 'condition']))
 })

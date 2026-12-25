@@ -53,10 +53,14 @@ export async function decemberFeedProducts(advertiser: string) {
             !/\b(?:bundle|kit|set|solarpanel|erweiterungsakku|zubehör|ersatz)\b/i.test(row.product_name.replace(/ohne solarpanel/ig, ''))
         }
         if (programme.store === 'mi.com') {
-          const country = url.searchParams.get('country')
-          return !url.hash && !url.searchParams.has('variant') && (!country || country.toUpperCase() === programme.country) &&
-            (!mpn || !row.mpn || row.mpn.trim().toUpperCase() === mpn) &&
-            !!titlePattern?.test(row.product_name) &&
+          const countries = url.searchParams.getAll('country')
+          const brand = row.brand_name || row.brand
+          return !url.hash && !url.searchParams.has('variant') && !url.searchParams.has('gid') &&
+            countries.length <= 1 && countries.every((value) => value.toUpperCase() === programme.country) &&
+            (!brand || brand.trim().toLowerCase() === 'xiaomi') &&
+            (!mpn || row.mpn?.trim().toUpperCase() === mpn) &&
+            (!ean || row.ean?.trim() === ean) &&
+            !!titlePattern?.test(row.product_name.trim()) &&
             !/\b(?:bundle|multipack|lot|accessor(?:io|ios|y|ies)|ersatz|spare|repuesto|ricambi[oi]|filter|filtro|filtre|recharge|replacement|kit)\b/i.test(row.product_name)
         }
         if (key === 'argendonUs') {

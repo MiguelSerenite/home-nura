@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test.use({ viewport: { width: 390, height: 844 } })
 
 for (const [locale, id, first] of [
-  ['nl', '23678', true], ['de', '23675', true], ['it', '23676', false], ['es', '23677', false],
+  ['nl', '23678', false], ['de', '23675', true], ['it', '23676', false], ['es', '23677', false],
 ] as const) {
   test('Xiaomi uses its local programme and competes only on a fresh exact offer in ' + locale, async ({ page, context, baseURL }) => {
     const nl = locale === 'nl'

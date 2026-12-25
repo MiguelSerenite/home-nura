@@ -6,7 +6,7 @@ import { EMMA_MATTRESSES } from './emma-it'
 import { BRAND_PROGRAMMES } from './types'
 
 type BrandProgramme = keyof typeof BRAND_PROGRAMMES
-type Product = { path: string; names: readonly string[]; variant?: string; variantId?: string }
+type Product = { path: string; names: readonly string[]; variant?: string; variantId?: string; mpn?: string; ean?: string }
 
 const BRAND_LABELS: Record<Lang, { button: (brand: string) => string; note: string }> = {
   fr: { button: (brand) => `Voir chez ${brand}`, note: 'Lien rémunéré' },
@@ -104,7 +104,8 @@ export function brandOfferFor(model: string, lang: string, pagePath: string | nu
     const { button, note } = BRAND_LABELS[lang]
     const market = decemberProgramme(programme.advertiserId)
     return { ...programme, country: market?.country, feedOnly: Boolean(market && 'feedOnly' in market && market.feedOnly),
-      secondaryOnly: Boolean(market && 'secondaryOnly' in market && market.secondaryOnly),
+      secondaryOnly: (programme.store === 'mi.com' && !product.mpn && !product.ean) ||
+        Boolean(market && 'secondaryOnly' in market && market.secondaryOnly),
       button: button(programme.brand), note, variant: product.variant, url, destination }
   }
   return null
