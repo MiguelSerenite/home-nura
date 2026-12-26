@@ -43,7 +43,7 @@ const PARTIAL_PATHS = [
 ]
 const isPartialUrl = (url: string) => PARTIAL_PATHS.some((path) => LANGUAGES.some((lang) => url === `${BASE_URL}/${lang}${path}`))
 
-describe('app/sitemap.ts', () => {
+describe('app/sitemap', () => {
   const entries = sitemap()
   const LANGS = LANGUAGES
   const ENTRY = `${BASE_URL}/`
@@ -139,6 +139,15 @@ describe('app/sitemap.ts', () => {
     expect(renderSitemapView('comparatifs', entries)).toContain(BASE_URL + '/it/blog/ninja-vs-philips-quel-choisir</loc>')
     expect(renderSitemapView('guides', entries)).toContain(BASE_URL + '/en/guides/airfryers</loc>')
     for (const lang of LANGUAGES) expect(renderSitemapView('langues', [])).toContain(BASE_URL + '/sitemap-' + lang + '.xml')
+  })
+
+  it('keeps every URL and all metadata in the full XML, including the root and zero priority', () => {
+    const xml = renderSitemapView('complet', entries)
+    expect([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])).toEqual(entries.map(({ url }) => url))
+    expect(xml.match(/<image:loc>/g)).toHaveLength(entries.flatMap(({ images }) => images ?? []).length)
+    expect(xml.match(/<xhtml:link /g)).toHaveLength(entries.flatMap(({ alternates }) => Object.keys(alternates?.languages ?? {})).length)
+    const sample = renderSitemapView('complet', [{ url: BASE_URL + '/', changeFrequency: 'weekly', priority: 0 }])
+    expect(sample).toContain('<changefreq>weekly</changefreq><priority>0</priority>')
   })
 
   it('adds the localized January editorial pages from December 26 in Madrid', () => {

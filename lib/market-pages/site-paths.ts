@@ -1,5 +1,5 @@
 /**
- * The indexed pages of each locale, as app/sitemap.ts lists them (market
+ * The indexed pages of each locale, as app/sitemap lists them (market
  * pages apart), with the label a market page's `related` link shows.
  * Utility pages (home, quiz, comparator, blog index, about, author) exist
  * but carry no label: `related` links content of the same
@@ -10,6 +10,8 @@
 import { getAllArticles } from '@/lib/blog'
 import { blackFridayPath, getBlackFridayPages } from '@/lib/black-friday'
 import { giftGuidePath, giftGuidesFor } from '@/lib/gift-guides'
+import { JANUARY_GUIDES } from '@/lib/gift-guides/copy/january-2027'
+import { januaryGuidesArePublished } from '@/lib/gift-guides/seasonal-dates'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH } from '@/lib/gift-guides/copy/christmas-gifts'
 import { CHRISTMAS_DETAIL_LOCALES, CHRISTMAS_DETAIL_SLUGS } from '@/lib/gift-guides/copy/christmas-detail'
 import { CHRISTMAS_PARENTS_LOCALES, CHRISTMAS_PARENTS_PATH, SECRET_SANTA_LOCALES, SECRET_SANTA_PATH } from '@/lib/i18n'
@@ -87,7 +89,7 @@ function sharedPages(lang: Lang): [string, string | null][] {
   ]
 }
 
-const cache = new Map<Lang, ReadonlyMap<string, string | null>>()
+const cache = new Map<string, ReadonlyMap<string, string | null>>()
 
 /**
  * Indexed pages of `lang` (market pages apart), keyed by their path with
@@ -95,7 +97,10 @@ const cache = new Map<Lang, ReadonlyMap<string, string | null>>()
  * (null for a utility page).
  */
 export function sitePagesFor(lang: Lang): ReadonlyMap<string, string | null> {
-  const cached = cache.get(lang)
+  // A warm process can span the Madrid release boundary. Boxing Day already exists.
+  const january = lang !== 'ca' && januaryGuidesArePublished() ? JANUARY_GUIDES[lang] : undefined
+  const key = lang + (january ? '/' + january.slug : '')
+  const cached = cache.get(key)
   if (cached) return cached
   const articles = getAllArticles()
     .filter((article) => article.content[lang])
@@ -104,7 +109,8 @@ export function sitePagesFor(lang: Lang): ReadonlyMap<string, string | null> {
     ? FLOOR_CARE_GUIDES.map((guide): [string, string] => [floorCarePath(guide), FLOOR_CARE_LABELS[guide]])
     : []
   const pages = new Map([...sharedPages(lang), ...articles, ...floorCare].map(([path, label]) => [`/${lang}${path}`, label]))
-  cache.set(lang, pages)
+  if (january) pages.set('/' + lang + '/' + january.slug, january.label)
+  cache.set(key, pages)
   return pages
 }
 

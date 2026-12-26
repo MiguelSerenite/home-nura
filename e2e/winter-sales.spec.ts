@@ -9,6 +9,20 @@ const routes = [
   { lang: 'ca', path: '/ca/boxing-day' },
 ] as const
 
+test('the public sitemap and gift view agree on the seasonal URLs', async ({ request }) => {
+  const active = januaryGuidesArePublished()
+  for (const path of ['/sitemap.xml', '/sitemap-cadeaux.xml']) {
+    const response = await request.get(path, { maxRedirects: 0 })
+    expect(response.status(), path).toBe(200)
+    expect(response.headers()['content-type']).toContain('application/xml')
+    const xml = await response.text()
+    for (const guide of routes) {
+      const loc = '<loc>https://homenura.com' + guide.path + '</loc>'
+      expect(xml.split(loc).length - 1, path + ' ' + guide.path).toBe(active || guide.lang === 'ca' ? 1 : 0)
+    }
+  }
+})
+
 test('winter selections follow the publication date and use the exact market links', async ({ request }) => {
   const active = januaryGuidesArePublished()
   for (const { lang, path } of routes) {

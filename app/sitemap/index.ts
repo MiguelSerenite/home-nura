@@ -35,7 +35,7 @@ import { JANUARY_FIRST_PUBLICATION } from '@/lib/gift-guides/copy/january-2027'
 import { januaryGuidesArePublished } from '@/lib/gift-guides/seasonal-dates'
 import { GIFT_GUIDES, SEASONAL_PAGES_UPDATED_ISO, giftGuidePath } from '@/lib/gift-guides'
 
-export const revalidate = 3600
+// Both the full document and its subsets are served by the hourly sitemap-view route.
 
 /** Manufacturer photos a page renders, per locale (<image:image> entries). */
 type PageImages = (lang: Lang) => string[]

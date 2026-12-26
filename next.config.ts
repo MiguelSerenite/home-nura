@@ -22,7 +22,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     // Serve grouped sitemaps at the site root so they can list URLs in any directory.
     const groups = ['langues', 'guides', 'comparatifs', 'cadeaux', ...LANGUAGES]
-    return groups.map((group) => ({ source: '/sitemap-' + group + '.xml', destination: '/sitemap-view/' + group }))
+    return [
+      { source: '/sitemap.xml', destination: '/sitemap-view/complet' },
+      ...groups.map((group) => ({ source: '/sitemap-' + group + '.xml', destination: '/sitemap-view/' + group })),
+    ]
   },
   async redirects() {
     return [

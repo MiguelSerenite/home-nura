@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import sitemap from '@/app/sitemap'
 import { AUTHORS } from '@/lib/authors'
 import { HTML_LANG, LANGUAGES } from '@/lib/i18n'
@@ -12,6 +12,23 @@ const SITE: SitePages = (lang) => new Map([[`/${lang}/guides/airfryers`, 'Air fr
 const file = (raw: Record<string, unknown>) => ({ locale: String(raw.locale), slug: String(raw.slug), raw })
 
 type Schema = Record<string, unknown> & { '@type': string }
+
+it('refreshes the country link registry at midnight in Madrid even with a warm cache', () => {
+  const clock = vi.spyOn(Date, 'now')
+  try {
+    for (const [time, published] of [['2026-12-25T22:59:59Z', false], ['2026-12-25T23:00:00Z', true]] as const) {
+      clock.mockReturnValue(Date.parse(time))
+      for (const lang of LANGUAGES) {
+        const paths = sitePathsFor(lang)
+        expect(paths.has('/' + lang + '/soldes-hiver')).toBe(lang === 'fr' && published)
+        expect(paths.has('/' + lang + '/january-deals')).toBe(lang !== 'fr' && lang !== 'ca' && published)
+        expect(paths.has('/' + lang + '/boxing-day')).toBe(lang === 'ca')
+      }
+    }
+  } finally {
+    clock.mockRestore()
+  }
+})
 
 describe('market page structured data', () => {
   const [duel, news] = loadMarketPages([file({ ...rawDuel('it', 'a1-contro-b2'), updated: '2026-10-30', published: '2026-10-02' }), file(rawNews('it', 'richiamo'))], SITE)
