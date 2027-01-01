@@ -32,5 +32,7 @@ const BY_ORIGINAL_ASIN: Readonly<Record<string, UkReference>> = {
 
 export function ukEditorialReference(name: string, url: string): UkReference | undefined {
   const asin = url.match(/\/dp\/([A-Z0-9]{10})(?:[?/#]|$)/)?.[1]
+  if (name === 'Ninja AF400UK' && asin === 'B09BZR9JFG') return BY_NAME['Ninja Foodi MAX Dual Zone AF400EU 9.5L']
+  if (name === 'Ninja AF500UK' && asin === 'B0C9JD2B4D') return BY_ORIGINAL_ASIN.B0CFL49C1J
   return BY_NAME[name] ?? (asin ? BY_ORIGINAL_ASIN[asin] : undefined)
 }

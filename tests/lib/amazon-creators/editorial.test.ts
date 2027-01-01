@@ -1,5 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import { editorialAmazonOffer, editorialAmazonOffers } from '@/lib/amazon-creators/editorial'
+import { britishComparison } from '@/lib/blog/comparison-choices'
 import { EDITORIAL_PRICE_PATHS } from '@/lib/amazon-creators/editorial-cohort'
 
 const { connection, prices } = vi.hoisted(() => ({ connection: vi.fn(), prices: vi.fn() }))
@@ -86,4 +87,23 @@ it('uses a named UK variant and an eligible link only inside the UK cohort', asy
   })
   expect(prices).toHaveBeenLastCalledWith('en', [offer.href])
   expect((await editorialAmazonOffers('/en/blog/other', 'en', [model])).size).toBe(0)
+})
+
+it.each([
+  ['Ninja AF400UK', 'B09BZR9JFG'],
+  ['Ninja AF500UK', 'B0C9JD2B4D'],
+])('only shows a verified UK price for the exact %s in the comparison', async (name, asin) => {
+  const slug = 'ninja-vs-philips-quel-choisir'
+  const pick = britishComparison(slug)!.picks.find(p => p.model === name)!
+  const url = pick.url!
+  const lookup = async () => editorialAmazonOffer(
+    await editorialAmazonOffers('/en/blog/' + slug, 'en', [{ name, url }]), name, url,
+  )
+  expect(url).toContain('/dp/' + asin)
+  for (const title of [name.replace('UK', 'EU'), 'Liners for ' + name]) {
+    prices.mockResolvedValueOnce({ [asin]: { ...OFFER, title, href: url } })
+    expect(await lookup()).toBeUndefined()
+  }
+  prices.mockResolvedValueOnce({ [asin]: { ...OFFER, title: name, href: url, displayAmount: '£99' } })
+  expect(await lookup()).toMatchObject({ asin, ukModel: name, href: url, displayAmount: '£99' })
 })

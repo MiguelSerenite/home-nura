@@ -39,7 +39,7 @@ export const article: BlogArticle = {
   },
   excerpt: {
     fr: 'Comment choisir une serrure connectée pour un cylindre européen en 2026 : compatibilité, Matter et Thread, alimentation, clavier à empreinte. Nuki, Tedee, Aqara, Yale et SwitchBot comparées sur fiches techniques et avis d’acheteurs.',
-    en: "Nuki Remote Access is included with the fifth-generation Pro. On the Go, budget for a separate upgrade if you need it.",
+    en: "Choose Nuki Go for local control or an existing Matter setup. Choose Pro if you want Nuki Remote Access included.",
     de: 'So finden Sie 2026 das passende Smart Lock für Ihren Euro-Profilzylinder: Kompatibilität, Matter und Thread, Stromversorgung, Fingerabdruck-Keypad. Nuki, Tedee, Aqara, Yale und SwitchBot im Vergleich, anhand von Datenblättern und Käuferbewertungen.',
     es: 'Cómo elegir una cerradura inteligente para bombín de perfil europeo en 2026: compatibilidad, Matter y Thread, alimentación y teclado con huella. Comparamos Nuki, Tedee, Aqara, Yale y SwitchBot según sus fichas técnicas y las opiniones de compradores.',
     it: 'Come scegliere una serratura smart per cilindro europeo nel 2026: compatibilità, Matter e Thread, alimentazione, tastierino con impronta. Nuki, Tedee, Aqara, Yale e SwitchBot a confronto su schede tecniche e opinioni degli acquirenti.',
@@ -136,7 +136,9 @@ export const article: BlogArticle = {
 <h2>Notre verdict</h2>
 <p><strong>La Nuki Smart Lock Pro (5e génération) est la serrure connectée la plus équilibrée en 2026</strong> : pose sur le cylindre existant, Wi-Fi et Matter over Thread intégrés, batterie rechargeable et application complète. La <strong>Nuki Smart Lock Go</strong> offre les mêmes fondations à un tarif d’entrée de gamme. L’<strong>Aqara Smart Lock U200</strong> est la meilleure option si vous voulez un clavier à empreinte dès le départ, la <strong>Tedee GO 2</strong> la plus discrète, le <strong>Yale Linus L2</strong> la plus simple en Wi-Fi, et la <strong>SwitchBot Lock Ultra</strong> la plus endurante. Pour compléter votre entrée, consultez notre guide des <a href="/fr/blog/sonnette-video-sans-abonnement">sonnettes vidéo sans abonnement</a>.</p>`,
 
-    en: `<h2>What is included with Nuki Go and Pro?</h2>
+    en: `<h2 id="lock-platform">Which smart lock platform works with Nuki Go or Pro?</h2>
+<p>If you already use Apple Home or Google Home, check the exact hub model in the <a href="https://help.nuki.io/hc/en-001/articles/14596795148561-Matter-over-Thread-integration">Nuki Matter guide</a>. You need a Matter controller and a Thread border router. One device may handle both jobs. Check whether your platform supports the remote actions you want, such as checking lock status while away.</p>
+<p>If you only want to open the door from a nearby phone, the Go can use Bluetooth. For the Nuki app away from home, compare the price difference between the two locks with the cost of the Go upgrade. Add a keypad to both quotes if guests need a PIN. On a door where you must lift the handle, confirm the mechanism can engage before choosing either model.</p>
 <p>Make two shopping lists. The first covers everyday access when you are at the door. The second covers what you want to do from elsewhere, such as granting a visitor access from the Nuki app.</p>
 <table>
 <caption>Nuki features and optional purchases</caption>
@@ -151,7 +153,7 @@ export const article: BlogArticle = {
 <p>Browse the full selection of <a href="/en/securite-maison/serrures-connectees">smart locks</a>.</p>
 
 <h2>How does a smart lock work on a European door?</h2>
-<p>In continental Europe, most front doors use a mortice lock with a <strong>Euro-profile cylinder</strong>. The locks in this guide are retrofit models: a motorised unit fits on the inside, over the cylinder, and turns the key or an adapter for you. Nothing changes on the outside, so your key still works.</p>
+<p>In continental Europe, most front doors use a mortice lock with a <strong>Euro-profile cylinder</strong>. The locks in this guide are retrofit models: a motorised unit fits on the inside, over the cylinder, and turns the key or an adapter for you. Check whether an outside key can still turn with another key inserted inside. Ask the cylinder maker if you are unsure.</p>
 <p>Some brands also sell models that replace the cylinder (the Nuki Smart Lock Ultra, for example). They are smaller and faster, but you have to swap part of the lock, which is less practical if you rent.</p>
 
 <h2>How to choose</h2>

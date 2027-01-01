@@ -496,7 +496,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "eclairage-connecte-comparatif": {
     fr: { title: "Ampoule connectée sans pont – Tapo ou Philips Hue ?", description: "Quelle ampoule connectée sans pont choisir ? Comparez Tapo L535E en Wi-Fi et Hue en Bluetooth selon le culot, la distance et les commandes souhaitées." },
-    en: { title: "Tapo vs Govee Smart Bulbs UK – B22, E27 and Hue", description: "Tapo L535B or Govee H6008 for a UK bayonet lamp? Compare lumens, B22 and E27 fittings, Wi-Fi and Matter, then see when a Hue Bridge is worth adding." },
+    en: { title: "Tapo vs Govee Smart Bulbs UK – B22, E27 and Hue", description: "Compare Govee H6008 and Tapo L535B for UK B22 lamps. Check brightness, Matter support and pack sizes, plus the L535E for an E27 screw fitting." },
     de: { title: "Smarte Beleuchtung 2026: Hue, IKEA, Tapo, Govee", description: "Philips Hue, IKEA KAJPLATS, Tapo L535E und Govee im Vergleich: Hub oder WLAN, Matter und Thread, Glühbirnen und LED-Strips. Unsere Empfehlung." },
     es: { title: "Iluminación inteligente 2026: Hue, IKEA, Tapo, Govee", description: "Philips Hue, IKEA KAJPLATS, Tapo L535E y Govee comparados: hub o wifi, Matter y Thread, bombillas y tiras LED. Nuestra elección según tu uso." },
     it: { title: "Illuminazione smart 2026: Hue, IKEA, Tapo e Govee", description: "Philips Hue, IKEA KAJPLATS, Tapo L535E e Govee a confronto: hub o Wi-Fi, Matter e Thread, lampadine e strisce LED. La nostra scelta per ogni uso." },
@@ -663,7 +663,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     ca: { title: "Air Fryer vs Deep Fryer: Which to Choose in 2026?", description: "Air fryer or deep fryer? Oil use, taste, speed, cleaning and safety compared, plus four air fryers that make a great deep fryer replacement in 2026." },
   },
   "alarme-maison-sans-abonnement": {
-    fr: { title: "Alarme maison sans abonnement 2026 : les 4 meilleures", description: "Alarmes en autosurveillance sans contrat de télésurveillance : Ajax StarterKit 4G en tête, Somfy pour détecter avant l’effraction, Ring pour Alexa, eufy." },
+    fr: { title: "Alarme maison sans abonnement – Somfy, Ajax ou Ring ?", description: "Comparez Somfy, Ajax et Ring sur six ans. Vérifiez le coût de la carte SIM, le secours en cas de panne internet et les capteurs inclus dans chaque kit." },
     en: { title: "Best Home Alarm With No Subscription 2026: Top 4", description: "Self-monitored home alarms with no monitoring contract: Ajax StarterKit 4G is our pick, Somfy for early break-in alerts, Ring for Alexa, eufy for cameras." },
     de: { title: "Alarmanlage ohne Abo 2026: Ajax, Somfy, Ring, eufy", description: "Ajax StarterKit 4G, Somfy Home Alarm Advanced, Ring Alarm und eufy HomeBase S380 im Vergleich 2026: Mobilfunk-Backup, Akku, Sirene und Haustiere." },
     es: { title: "Alarma para casa sin cuotas 2026: las 4 mejores", description: "Alarmas autogestionadas, sin central receptora: Ajax StarterKit 4G en cabeza, Somfy para detectar antes de la intrusión, Ring para Alexa y eufy." },
@@ -832,7 +832,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "comparatif-smart-plugs-mesure-energie": {
     fr: { title: "Prise connectée avec mesure de conso 2026 : comparatif", description: "Tapo P115, Meross MSS310, Shelly Plug S Gen3 ou Eve Energy : quelle prise connectée avec mesure de consommation choisir en 2026 ? 16 A, Matter, Thread." },
-    en: { title: "Best UK Smart Plugs for Energy Monitoring – Tapo", description: "Compare the Tapo P110, P110M and P100 for UK sockets. Check which smart plugs measure energy, how Matter affects app choice and what standby power costs." },
+    en: { title: "Best UK Smart Plugs for Energy Monitoring – Tapo", description: "Compare Tapo P110, P110M and P100 for UK sockets. Use a week of kWh readings to estimate annual costs and see whether a smart plug could pay for itself." },
     de: { title: "WLAN-Steckdose mit Energiemessung 2026: Vergleich", description: "Tapo P115, Meross MSS310, Shelly Plug S Gen3 und Eve Energy im Vergleich: Welche smarte Steckdose mit Strommessung passt 2026? Last, Matter, Thread." },
     es: { title: "Enchufe inteligente con medición de consumo 2026", description: "Tapo P115, Meross MSS310, Shelly Plug S Gen3 o Eve Energy: qué enchufe inteligente con medición de consumo elegir en 2026. 16 A, Matter, Thread y más." },
     it: { title: "Presa smart con misurazione dei consumi 2026: confronto", description: "Tapo P115, Meross MSS310, Shelly Plug S Gen3 ed Eve Energy a confronto: quale presa smart con misura dei consumi scegliere nel 2026? 16 A, Matter, Thread." },
@@ -916,7 +916,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "ninja-vs-philips-quel-choisir": {
     fr: { title: "Ninja vs Philips : quel airfryer choisir en 2026 ?", description: "Ninja ou Philips ? Double tiroir ou panier unique, capacité, connectivité : comparatif 2026 des FlexDrawer, Double Stack XL, Philips 3000 XL et Combi XXL." },
-    en: { title: "Ninja vs Philips Air Fryer | 3000 Series and Double Stack", description: "Compare Philips 3000 Series with Ninja FlexDrawer for one dish or two. See how the Philips 4000 and Ninja Double Stack XL fit under your kitchen cupboards." },
+    en: { title: "Ninja vs Philips Air Fryer | 3000 Series and Double Stack", description: "Ninja AF400UK or Philips NA352/00? Compare equal drawers with a 6 L and 3 L split, then check whether the AF500UK fits a wider tin on your worktop." },
     de: { title: "Ninja vs. Philips: Welcher Airfryer passt 2026 zu Ihnen?", description: "Ninja oder Philips? Doppelkammer oder Einzelkorb, Fassungsvermögen und App: FlexDrawer, Double Stack XL, Philips 3000 XL und Combi XXL im Vergleich." },
     es: { title: "Ninja vs Philips: ¿qué freidora de aire elegir en 2026?", description: "¿Ninja o Philips? Doble cajón o cesta única, capacidad y app: comparativa 2026 de FlexDrawer, Double Stack XL, Philips 3000 XL y Combi XXL para acertar." },
     it: { title: "Friggitrice ad aria Ninja o Philips? Guida ai modelli", description: "Meglio Ninja o Philips? Confronta la friggitrice ad aria FlexDrawer AF500EU con la Serie 3000 da 6,2 o 9 litri e controlla il codice prima di acquistare." },
@@ -940,7 +940,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
   },
   "serrure-connectee-guide": {
     fr: { title: "Meilleure serrure connectée 2026 : 6 modèles comparés", description: "La Nuki Smart Lock Pro est notre meilleure serrure connectée 2026, la Nuki Go le meilleur rapport qualité-prix, l’Aqara U200 le choix à clavier." },
-    en: { title: "Nuki Go vs Pro – Smart Locks for UK Doors", description: "Compare six smart locks for UK doors. Check Nuki Go and Pro remote access costs, Matter support, keypad options and how to assess a multipoint door." },
+    en: { title: "Nuki Go vs Pro – Smart Locks for UK Doors", description: "Compare smart lock platforms for UK doors. Check Nuki Go and Pro remote access, Matter hubs, keypad costs and whether you need to lift the handle." },
     de: { title: "Smart Lock Vergleich 2026: die 6 besten Türschlösser", description: "Das Nuki Smart Lock Pro ist 2026 unser bestes smartes Türschloss, das Nuki Go der Preis-Leistungs-Tipp, das Aqara U200 die Wahl mit Keypad. Matter, Thread." },
     es: { title: "Mejor cerradura inteligente 2026: 6 modelos comparados", description: "La Nuki Smart Lock Pro es nuestra cerradura inteligente favorita de 2026; la Nuki Go, la mejor en calidad-precio, y la Aqara U200, la opción con teclado." },
     it: { title: "Miglior serratura smart 2026: 6 modelli a confronto", description: "La Nuki Smart Lock Pro è la nostra miglior serratura smart del 2026, la Nuki Go il miglior rapporto qualità-prezzo, l’Aqara U200 la scelta con tastierino." },

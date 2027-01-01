@@ -39,7 +39,7 @@ export const article: BlogArticle = {
   },
   excerpt: {
     fr: 'TP-Link Tapo P115, Meross MSS310, Shelly Plug S Gen3 et Eve Energy : quelle prise connectée avec mesure de consommation choisir en 2026 ? Charge maximale, Wi-Fi ou Thread, Matter, Home Assistant et usages concrets pour traquer les appareils gourmands.',
-    en: "For UK sockets, choose the Tapo P110 to track kWh or the P110M for Matter. The P100 is for switching only.",
+    en: "Choose the Tapo P110 for energy monitoring or the P110M for Matter too. For a timer alone, the P100 will do.",
     de: 'TP-Link Tapo P115, Meross MSS310, Shelly Plug S Gen3 und Eve Energy: Welche smarte Steckdose mit Energiemessung passt 2026 zu Ihnen? Maximale Last, WLAN oder Thread, Matter, Home Assistant und konkrete Tipps, um Stromfresser aufzuspüren.',
     es: 'TP-Link Tapo P115, Meross MSS310, Shelly Plug S Gen3 y Eve Energy: ¿qué enchufe inteligente con medición de consumo elegir en 2026? Carga máxima, wifi o Thread, Matter, Home Assistant y usos prácticos para dar con los aparatos que más consumen.',
     it: 'TP-Link Tapo P115, Meross MSS310, Shelly Plug S Gen3 ed Eve Energy: quale presa smart con misurazione dei consumi scegliere nel 2026? Carico massimo, Wi-Fi o Thread, Matter, Home Assistant e usi concreti per scovare gli apparecchi che consumano di più.',
@@ -196,6 +196,9 @@ export const article: BlogArticle = {
 </tbody>
 </table>
 <p>A constant 5 W load uses 43.8 kWh over a 365-day year. At an illustrative 25p per kWh, that costs £10.95. Switching it off for eight hours a day saves at most £3.65 a year before the plug’s own consumption. Use a representative week of readings below to estimate the bill.</p>
+<h3>Is a smart plug worth buying for standby savings?</h3>
+<p>Suppose two comparable weeks show 0.84 kWh before scheduling and 0.56 kWh afterwards. The difference is 0.28 kWh a week. At 25p per kWh, that saves about £3.65 a year. Over three years the most you could recover is £10.95, before the plug’s own electricity use. If the plug costs more, buy it for the convenience or the readings, or use an existing timer.</p>
+<p>Enter the <strong>difference</strong> between the two weeks in the <a href="#annual-cost">annual cost calculator</a> to estimate savings. Enter a full week instead to estimate the appliance’s running cost. If the money is going on lighting, check the <a href="/en/blog/eclairage-connecte-comparatif">bulb fitting and light output</a> before replacing any lamps.</p>
 
 <h2>Why monitor each appliance separately?</h2>
 <p>Your electricity meter gives you a total, not a breakdown. An energy-monitoring smart plug sits between the wall socket and the appliance and shows how much power it is drawing right now (in watts) and how much energy it uses (in kWh) over time. It’s the simplest way to answer practical questions:</p>
