@@ -27,6 +27,9 @@ export default function DailyReading() {
         <Link prefetch={false} href={'/fr/blog/' + slug} className="mt-2 inline-block py-3 font-semibold text-brand-800 underline underline-offset-4">
           {action} <span aria-hidden="true">→</span>
         </Link>
+        <p><Link prefetch={false} href="/fr/carnet" className="inline-block py-3 font-semibold text-brand-800 underline underline-offset-4">
+          Lire les nouveaux guides et les relevés de prix
+        </Link></p>
       </div>
     </aside>
   )
