@@ -31,11 +31,26 @@ describe('Arlo France and Awin refusals', () => {
 
   it('recognises the confirmed French feed price format without accepting a bare or zero amount', () => {
     expect(hasMerchantPrice('EUR89.99')).toBe(true)
+    expect(hasMerchantPrice('1.499,99 EUR', 'EUR')).toBe(true)
+    expect(hasMerchantPrice('£1,099.00', 'GBP')).toBe(true)
+    expect(hasMerchantPrice('1,09,999 EUR', 'EUR')).toBe(false)
+    expect(hasMerchantPrice('EUR1.299,00', 'GBP')).toBe(false)
     expect(hasMerchantPrice('109.99 EUR')).toBe(true)
     expect(hasMerchantPrice('89,99 €')).toBe(true)
     expect(hasMerchantPrice('89.99')).toBe(false)
     expect(hasMerchantPrice('EUR0.00')).toBe(false)
     expect(hasMerchantPrice('EUR preorder')).toBe(false)
+  })
+
+  it('keeps Amazon first on conflicting stock, mismatched currency or stale import', () => {
+    for (const price of ['USD99.90', '£99.90', 'EUR9...9', '99.9000 EUR', '0 €']) {
+      expect(arloFrFeedProducts(header + '\n' + row.replace('99.90 EUR', price), imported, now).size).toBe(0)
+    }
+    const csv = header + ',in_stock,last_updated\n' + row + ',1,' + imported
+    expect(arloFrFeedProducts(csv, imported, now).size).toBe(1)
+    expect(arloFrFeedProducts(csv.replace(',1,', ',0,'), imported, now).size).toBe(0)
+    expect(arloFrFeedProducts(csv, '2026-12-08 18:00:00', now).size).toBe(0)
+    expect(arloFrFeedProducts(csv, '2026-12-09 19:00:00', now).size).toBe(0)
   })
 
   it('validates the market, variant and date and only keeps official feed imagery', () => {

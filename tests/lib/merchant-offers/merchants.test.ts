@@ -80,7 +80,7 @@ describe('merchant table', () => {
   })
 
   it('maps stores and advertisers', () => {
-    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com', 'fr.narwal.com', 'mi.com', 'bissell.co.uk', 'eu.govee.com', 'argendon.com', 'ankersolix.com', 'fr.beatbot.com', 'cosori.de', 'mibrofit.com', 'levoit.de', 'eu.narwal.com', 'yalehome.fr', 'yalehome.co.uk', 'samsung.com'])
+    expect(MERCHANT_STORES).toEqual(['coolblue.nl', 'coolblue.de', 'coolblue.be', 'shelly.com', 'arlo.com', 'icipresent.com', 'sharkninja.it', 'fr.eufy.com', 'emma-materasso.it', 'ecovacs.com', 'fr.narwal.com', 'mi.com', 'bissell.co.uk', 'eu.govee.com', 'argendon.com', 'ankersolix.com', 'fr.beatbot.com', 'cosori.de', 'mibrofit.com', 'levoit.de', 'eu.narwal.com', 'yalehome.fr', 'yalehome.co.uk', 'shop.meross.com', 'lg.com', 'samsung.com'])
     expect(langsOfStore('coolblue.be')).toEqual(['nl', 'fr'])
     expect(langsOfStore('coolblue.de')).toEqual(['de'])
     expect(langsOfStore('amazon.fr')).toEqual([])
@@ -103,6 +103,13 @@ describe('merchant table', () => {
     const ids = AWIN_APPLICATIONS.map(({ advertiserId }) => advertiserId)
     expect(new Set(ids).size).toBe(ids.length)
 
+    const joined = AWIN_APPLICATIONS.filter((app) => app.status === 'joined').map((app) => app.advertiserId)
+    expect(joined).toHaveLength(51)
+    expect(joined).toEqual(expect.arrayContaining(Object.keys(ADVERTISER_STORES)))
+    expect(ids).toHaveLength(311)
+    for (const [id] of Object.values(AWIN_APPLICATIONS_DEC_08).flat()) {
+      expect(['joined', 'pending']).toContain(AWIN_APPLICATIONS.find((app) => app.advertiserId === id)?.status)
+    }
     for (const { advertiserId, name } of AWIN_APPLICATIONS.filter(({status}) => status !== 'joined')) {
       expect(advertiserId).toMatch(/^\d+$/)
       expect(name).not.toBe('')
@@ -111,13 +118,24 @@ describe('merchant table', () => {
       const tracked = 'https://www.awin1.com/cread.php?awinaffid=1255925&awinmid=' + advertiserId
       expect(merchantStoreOf(tracked)).toBeNull()
       expect(isCoolblueAwinLink(tracked, advertiserId)).toBe(false)
-      expect(awinDeepLinkFor(advertiserId, 'fr', '/fr/guides/airfryers', 'card_1', new URL('https://fr.eufy.com/products/t8410'))).toBeNull()
+      expect(merchantStoreOf('https://www.awin1.com/pclick.php?a=1255925&m=' + advertiserId)).toBeNull()
+      expect(merchantStoreOf('https://www.awin1.com/cread.php?awinaffid=1255925&awinmid=85161&m=' + advertiserId)).toBeNull()
+      for (const lang of LANGUAGES) {
+        expect(awinDeepLinkFor(advertiserId, lang, '/' + lang + '/guides/airfryers', 'card_1', new URL('https://fr.eufy.com/products/t8410'))).toBeNull()
+      }
     }
   })
 
   it('records the refused programmes by advertiser and market', () => {
     const refused = AWIN_APPLICATIONS.filter(({ status }) => status === 'refused')
     expect(Object.fromEntries(refused.map(({ advertiserId, market }) => [advertiserId, market]))).toEqual({
+      '11667': 'CH', '15934': 'CH', '116345': 'FR', '116343': 'FR', '14021': 'FR',
+      '99887': 'DE', '121978': 'FR', '107055': 'GB', '122214': 'FR', '25183': 'SE',
+      '13877': 'DE/AT/CH', '25783': 'GB', '120431': 'FR', '105029': 'FR', '1528': 'GB',
+      '130039': 'FR', '21710': 'SE', '128673': 'FR', '99405': 'FR', '90851': 'GLOBAL',
+      '128039': 'DE', '7222': 'FR', '15613': 'CH', '10949': 'ES', '39622': 'GB',
+      '3090': 'GB',
+      '26720': 'NL', '123746': 'FR', '13348': 'FR',
       '18417': 'FR', '122208': 'GB', '20982': 'ES', '131906': 'DE',
       '104943': 'NL', '16503': 'DE', '57165': 'GB', '25779': 'GB', '74372': 'GB', '31651': 'PL',
       '6948': 'FR', '6964': 'FR', '20612': 'DE', '6878': 'GB',
@@ -135,8 +153,8 @@ describe('merchant table', () => {
       '9294': 'ES', '9322': 'IT', '19336': 'FR', '6901': 'FR', '81675': 'BE', '81677': 'NL', '12648': 'BE', '21707': 'ES',
       '77630': 'ES', '13301': 'FR', '23680': 'GB', '34687': 'GB', '115194': 'GB',
     })
-    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(97)
-    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '108890', '110966', '112896', '112902', '114674', '121792', '121796', '122884', '123172', '126513', '128137', '131578', '131716', '131783', '15685', '18530', '19571', '21198', '23675', '23676', '23677', '23678', '30761', '30763', '32299', '32623', '67898', '85161', '85165', '85171'])
+    expect(AWIN_APPLICATIONS.filter(({ status }) => status === 'pending')).toHaveLength(143)
+    expect(Object.keys(ADVERTISER_STORES).sort()).toEqual(['103269', '107077', '108890', '110966', '112896', '112902', '114674', '116027', '121792', '121796', '122884', '123172', '126513', '128137', '131578', '131716', '131783', '15685', '18530', '19571', '21198', '23675', '23676', '23677', '23678', '30761', '30763', '32299', '32623', '67898', '85161', '85165', '85171'])
   })
 
   it('records Vevor FR as joined and requires an exact product before authorizing links', () => {
@@ -168,7 +186,7 @@ describe('merchant table', () => {
 
   it('stages all ten editions and matches only complete, consistent product identifiers', () => {
     expect(Object.values(AWIN_MARKET_LANGUAGES).sort()).toEqual([...LANGUAGES].sort())
-    expect(Object.values(AWIN_APPLICATIONS_DEC_08).flat()).toHaveLength(65)
+    expect(Object.values(AWIN_APPLICATIONS_DEC_08).flat()).toHaveLength(46)
     const product = { brand: 'Philips', mpn: 'EP3347/90' }
     expect(sameAwinProduct(product, { brand: 'PHILIPS', mpn: 'ep3347/90' })).toBe(true)
     expect(sameAwinProduct(product, { brand: 'Philips', mpn: 'EP3347/91' })).toBe(false)

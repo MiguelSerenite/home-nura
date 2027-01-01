@@ -32,7 +32,11 @@ for (const item of CASES) {
     expect(url.searchParams.get('clickref')).toBe(awinClickref(item.path.slice(1, 3), item.path, slot!))
     expect(url.searchParams.get('ued')).toBe('https://' + item.store + item.productPath)
     await expect(links.first()).toHaveAttribute('rel', /sponsored nofollow/)
-    await expect(links.first().locator('..')).not.toHaveAttribute('data-merchant-primary', 'true')
+    const button = links.first().locator('..')
+    if (item.id === '18530') {
+      await expect(button).toHaveAttribute('data-merchant-primary', 'true')
+      await expect(button.locator('..').locator('[data-amazon-secondary] a')).toBeVisible()
+    } else await expect(button).not.toHaveAttribute('data-merchant-primary', 'true')
 
     await page.setExtraHTTPHeaders({ 'x-vercel-ip-country': item.other, DNT: '1' })
     await page.reload()

@@ -284,6 +284,8 @@ test.describe('merchant links', () => {
     await page.getByTestId('country-selector').click()
     await page.getByRole('link', { name: /Italia/ }).click()
     await expect(page).toHaveURL(/\/it\/guides\/airfryers$/)
+    // The URL changes before the streamed Italian offers have mounted.
+    await expect(page.locator('a[href*="amazon.it"]').first()).toBeAttached()
     const it = await tags(page)
     expect(it.length).toBeGreaterThan(0)
     expect(new Set(it)).toEqual(new Set(['https://www.amazon.it homenurait-21']))
