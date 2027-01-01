@@ -10,6 +10,8 @@
 import { getAllArticles } from '@/lib/blog'
 import { blackFridayPath, getBlackFridayPages } from '@/lib/black-friday'
 import { giftGuidePath, giftGuidesFor } from '@/lib/gift-guides'
+import { JANUARY_GUIDES, getJanuaryDealsGuide } from '@/lib/gift-guides/copy/january-2027'
+import { januaryGuidesArePublished } from '@/lib/gift-guides/seasonal-dates'
 import { CHRISTMAS_LOCALES, CHRISTMAS_PATH } from '@/lib/gift-guides/copy/christmas-gifts'
 import { CHRISTMAS_DETAIL_LOCALES, CHRISTMAS_DETAIL_SLUGS } from '@/lib/gift-guides/copy/christmas-detail'
 import { CHRISTMAS_PARENTS_LOCALES, CHRISTMAS_PARENTS_PATH, SECRET_SANTA_LOCALES, SECRET_SANTA_PATH } from '@/lib/i18n'
@@ -52,8 +54,9 @@ const GUIDE_LABELS: Readonly<Record<string, Readonly<Record<Lang, string>>>> = {
 }
 
 /** Path inside the locale prefix → label (null: a utility page). */
-function sharedPages(lang: Lang): [string, string | null][] {
+function sharedPages(lang: Lang, publishJanuary: boolean): [string, string | null][] {
   const kitchen = getMetaSilo('cuisine-connectee')
+  const january = lang === 'fr' ? JANUARY_GUIDES.fr : getJanuaryDealsGuide(lang)
   return [
     ...UTILITY_PATHS.map((path): [string, null] => [path, null]),
     // How the ranking is made: linked from every ranking box too.
@@ -78,6 +81,7 @@ function sharedPages(lang: Lang): [string, string | null][] {
     ...getBlackFridayPages(lang).map((page): [string, string] => [page.path, page.copy.name]),
     // Gift guides: one locale each (Sinterklaas, Boxing Day, Reyes).
     ...(lang === 'it' ? [[EMMA_GUIDE_PATH, 'Materassi Emma One e Original'] as [string, string]] : []),
+    ...(publishJanuary && january ? [[giftGuidePath(january), january.label] as [string, string]] : []),
     ...giftGuidesFor(lang).map((guide): [string, string] => [giftGuidePath(guide), guide.label]),
     ...((CHRISTMAS_LOCALES as readonly Lang[]).includes(lang) ? [[CHRISTMAS_PATH, null] as [string, null]] : []),
     ...((CHRISTMAS_DETAIL_LOCALES as readonly Lang[]).includes(lang)
@@ -87,7 +91,7 @@ function sharedPages(lang: Lang): [string, string | null][] {
   ]
 }
 
-const cache = new Map<Lang, ReadonlyMap<string, string | null>>()
+const cache = new Map<string, ReadonlyMap<string, string | null>>()
 
 /**
  * Indexed pages of `lang` (market pages apart), keyed by their path with
@@ -95,7 +99,9 @@ const cache = new Map<Lang, ReadonlyMap<string, string | null>>()
  * (null for a utility page).
  */
 export function sitePagesFor(lang: Lang): ReadonlyMap<string, string | null> {
-  const cached = cache.get(lang)
+  const publishJanuary = januaryGuidesArePublished()
+  const key = lang + ':' + publishJanuary
+  const cached = cache.get(key)
   if (cached) return cached
   const articles = getAllArticles()
     .filter((article) => article.content[lang])
@@ -103,8 +109,8 @@ export function sitePagesFor(lang: Lang): ReadonlyMap<string, string | null> {
   const floorCare = (FLOOR_CARE_MARKETS as readonly Lang[]).includes(lang)
     ? FLOOR_CARE_GUIDES.map((guide): [string, string] => [floorCarePath(guide), FLOOR_CARE_LABELS[guide]])
     : []
-  const pages = new Map([...sharedPages(lang), ...articles, ...floorCare].map(([path, label]) => [`/${lang}${path}`, label]))
-  cache.set(lang, pages)
+  const pages = new Map([...sharedPages(lang, publishJanuary), ...articles, ...floorCare].map(([path, label]) => [`/${lang}${path}`, label]))
+  cache.set(key, pages)
   return pages
 }
 

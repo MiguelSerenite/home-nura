@@ -5,6 +5,7 @@ import { parseCsvRecords } from './csv'
 import { awinFeedLastModified, createAFeedUrl, feedListUrl, parseFeedDate, parseFeedList, parsePrice } from './feed'
 import { brandProductPaths, ECOVACS_PRODUCT_PATHS } from './brand-offers'
 import { BRAND_PROGRAMMES, merchantStoreOf } from './types'
+import { freshMerchantDate } from './priority'
 import { freshEcovacsPrice, type EcovacsPrice } from './ecovacs-price'
 
 const FEED_ID = '119005'
@@ -36,15 +37,22 @@ function pathFromAwin(url: string, store: string, host: string, paths: ReadonlyS
 }
 
 function parseBrandPrices(csv: string, now: number, store: string, host: string,
-  paths: ReadonlySet<string>, feedImportedAt?: string,
+  paths: ReadonlySet<string>, feedImportedAt?: string, lastModified?: string | null,
 ) {
   const prices: Record<string, EcovacsPrice> = {}
+  // The directory may have re-imported an unchanged file. No newer timestamp
+  // (including the product row) can extend the lifetime of older evidence.
+  const dates = [parseFeedDate(feedImportedAt ?? ''), lastModified].filter((date): date is string => !!date)
+  if (dates.some(date => !freshMerchantDate(date, now))) return prices
+  const feedDate = dates.sort()[0]
   const conflicts = new Set<string>()
   for (const row of parseCsvRecords(csv)) {
     const path = officialProductPath(row.merchant_deep_link ?? '', host, paths) ?? pathFromAwin(row.aw_deep_link ?? '', store, host, paths)
     if (!path || row.currency?.toUpperCase() !== 'EUR' || !/^(?:1|yes|true|in stock)$/i.test(row.in_stock?.trim() ?? '')) continue
     const amount = parsePrice(row.search_price ?? '')
-    const checkedAt = parseFeedDate(row.last_updated ?? '') ?? (feedImportedAt ? parseFeedDate(feedImportedAt) : null)
+    const rowDate = parseFeedDate(row.last_updated ?? '')
+    if (rowDate && !freshMerchantDate(rowDate, now)) continue
+    const checkedAt = rowDate && (!feedDate || rowDate < feedDate) ? rowDate : feedDate
     const price = amount && checkedAt ? freshEcovacsPrice({ amount, checkedAt }, now) : undefined
     if (!price || conflicts.has(path)) continue
     if (prices[path] && prices[path].amount !== amount) {
@@ -77,14 +85,15 @@ export async function ecovacsFeedPrices() {
     const data = Buffer.from(await response.arrayBuffer())
     const csv = (data[0] === 0x1f && data[1] === 0x8b ? gunzipSync(data) : data).toString('utf8')
     const now = Date.now()
-    const parsed = parseEcovacsPrices(csv, now)
+    const lastModified = awinFeedLastModified(response.headers)
     const feedList = await fetch(feedListUrl(key), {
       next: { revalidate: 3600 },
       signal: AbortSignal.timeout(3000),
     }).then(async (source) => source.ok ? parseFeedList(await source.text()) : []).catch(() => [])
     const importedAt = feedList.find((entry) => entry.advertiserId === BRAND_PROGRAMMES.ecovacsFr.advertiserId &&
       entry.feedId === FEED_ID)?.lastImported
-    const prices = importedAt ? parseEcovacsPrices(csv, now, importedAt) : parsed
+    const { store, host } = BRAND_PROGRAMMES.ecovacsFr
+    const prices = parseBrandPrices(csv, now, store, host, paths, importedAt ?? undefined, lastModified)
     console.info('[ecovacs-awin] feed HTTP', response.status, 'eligible prices', Object.keys(prices).length)
     return prices
   } catch {
@@ -119,7 +128,7 @@ export async function brandFeedPrices(advertiser: string) {
         const csv = (data[0] === 0x1f && data[1] === 0x8b ? gunzipSync(data) : data).toString('utf8')
         const lastModified = awinFeedLastModified(feed.headers)
         const listedImport = parseFeedDate(entry.lastImported ?? '')
-        const prices = parseBrandPrices(csv, Date.now(), programme.store, programme.host, validPaths, entry.lastImported ?? lastModified ?? undefined)
+        const prices = parseBrandPrices(csv, Date.now(), programme.store, programme.host, validPaths, listedImport ?? undefined, lastModified)
         console.info(JSON.stringify({ event: 'awin_feed_import', programme: advertiser, feed: entry.feedId,
           lastModified, listedImport, matchedFresh: Object.keys(prices).length, inStockWithPrice: Object.keys(prices).length }))
         for (const [path, price] of Object.entries(prices)) {
