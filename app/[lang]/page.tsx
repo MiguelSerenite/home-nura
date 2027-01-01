@@ -1,4 +1,5 @@
 import { getDictionary } from './dictionaries'
+import DailyReading from '@/components/DailyReading'
 import ProductCard from '@/components/ProductCard'
 import ProductHeroVisual from '@/components/ProductHeroVisual'
 import ProductSceneBanner from '@/components/ProductSceneBanner'
@@ -262,6 +263,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <AmazonDisclosure lang={lang} className="mt-8 text-center text-xs text-slate-500" />
         </div>
       </section>
+
+      {lang === 'fr' && <DailyReading />}
 
       {/* Why Trust Us - Enhanced with stats */}
       <section className="max-w-3xl mx-auto px-6 pb-16">
