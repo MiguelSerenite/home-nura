@@ -1,3 +1,4 @@
+import type { CoolblueOffers } from '@/lib/merchant-offers/types'
 import QuickAnswer from '@/components/QuickAnswer'
 import type { CategoryPick } from '@/lib/catalog/category-guides'
 import type { NorthAmericanMarket } from '@/lib/market-models/config'
@@ -19,7 +20,16 @@ import ComparisonTable from './ComparisonTable'
 import { AnswerBox, IndependentTesters, JsonLd, PageHeader, Ranking, RelatedLinks, Sections, Sources } from './PageParts'
 import PickCards from './PickCards'
 
+const PARTNER_GUIDES = new Set([
+  '/fr/guides/narwal-flow-freo-z10-ultra-flow-2',
+  '/fr/guides/eufy-solocam-s340-e340-s3-pro',
+  '/fr/guides/station-meteo-vevor',
+  '/de/vs/delonghi-magnifica-evo-oder-philips-3300',
+  '/de/vs/anker-solix-solarbank-3-oder-c1000-gen-2',
+])
+
 const EARLY_MARKET_PICKS = new Set([
+  ...PARTNER_GUIDES,
   '/es/guides/brasero-electrico',
   '/en/guides/best-electric-heaters-uk',
   '/fr/guides/aspirateur-laveur',
@@ -27,6 +37,7 @@ const EARLY_MARKET_PICKS = new Set([
 ])
 
 interface MarketPageViewProps {
+  coolblue?: CoolblueOffers
   page: MarketPage
   regional?: { market: NorthAmericanMarket; picks: CategoryPick[] }
   amazonOffers?: ReadonlyMap<string, DatedAmazonOffer>
@@ -43,8 +54,9 @@ interface MarketPageViewProps {
  * screens → why this ranking → the sections → independent testers (no
  * buy button there) → FAQ (FAQPage) → sources → related pages.
  */
-export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers, regional }: MarketPageViewProps) {
+export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers, regional, coolblue }: MarketPageViewProps) {
   const thermomixDuel = page.locale === 'de' && page.slug === 'thermomix-oder-monsieur-cuisine'
+  const partnerGuide = PARTNER_GUIDES.has('/' + page.locale + page.path)
   const featured = thermomixDuel ? page.picks.find((pick) => pick.asin)
     : !regional && EARLY_MARKET_PICKS.has('/' + page.locale + page.path) ? page.picks[0] : undefined
   const name = featured ? pickName(featured) : ''
@@ -63,12 +75,20 @@ export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers,
             <div className="mt-2">
               <p className="text-sm font-bold text-slate-900">{name}</p>
               <AffiliateLink
+                coolblue={coolblue?.[name]}
                 href={href} asin={asin} productName={name} manufacturerUrl={featured.manufacturerUrl}
                 position={1} lang={page.locale} location="category_picks" placement="quick_answer" surface="market_page"
                 ariaLabel={buyLabel + ': ' + name}
                 className="mt-1 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white"
               >{buyLabel} →</AffiliateLink>
               <AmazonDatedPrice offer={offer} />
+              {partnerGuide && (
+                <p className="mt-2 text-xs text-slate-700">
+                  {page.locale === 'fr'
+                    ? 'Sans fiche Amazon confirmée, le bouton lance une recherche du modèle. Chaque prix est celui du vendeur indiqué. Vérifiez le contenu du pack.'
+                    : 'Ohne bestätigte Amazon-Produktseite öffnet die Schaltfläche eine Modellsuche. Preise gelten jeweils beim genannten Händler. Prüfen Sie den Lieferumfang.'}
+                </p>
+              )}
               <AmazonDisclosure lang={page.locale} className="mt-1 text-xs text-slate-600" />
             </div>
           )}
@@ -85,10 +105,10 @@ export default function MarketPageView({ page, buyLabel, faqTitle, amazonOffers,
             )}
           </div>
         )}
-        <PickCards page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} showAmazon={!regional} />
-        <ComparisonTable page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} showAmazon={!regional} />
+        <PickCards coolblue={coolblue} page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} showAmazon={!regional} />
+        <ComparisonTable coolblue={coolblue} page={page} buyLabel={buyLabel} amazonOffers={amazonOffers} showAmazon={!regional} />
         <Ranking page={page} />
-        <Sections page={page} contentsLabel={thermomixDuel ? 'Inhaltsverzeichnis' : page.slug === 'couverture-chauffante' && page.locale === 'fr' ? 'Sommaire du guide' : page.slug === 'brasero-electrico' && page.locale === 'es' ? 'Índice de la guía' : undefined} />
+        <Sections page={page} contentsLabel={partnerGuide ? (page.locale === 'de' ? 'Inhaltsverzeichnis' : 'Sommaire du guide') : thermomixDuel ? 'Inhaltsverzeichnis' : page.slug === 'couverture-chauffante' && page.locale === 'fr' ? 'Sommaire du guide' : page.slug === 'brasero-electrico' && page.locale === 'es' ? 'Índice de la guía' : undefined} />
         {page.locale === 'it' && page.slug === 'scaldasonno-coperta-elettrica' && <EmmaMattresses />}
         <IndependentTesters page={page} />
         {page.faq.length > 0 && (

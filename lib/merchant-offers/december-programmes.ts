@@ -14,6 +14,8 @@ export const DECEMBER_PROGRAMMES = {
   xiaomiDe: { ...XIAOMI, locale: 'de', advertiserId: '23675', country: 'DE' },
   xiaomiIt: { ...XIAOMI, locale: 'it', advertiserId: '23676', country: 'IT' },
   xiaomiEs: { ...XIAOMI, locale: 'es', advertiserId: '23677', country: 'ES' },
+  vevorFr: { locale: 'fr', advertiserId: '28835', store: 'vevor.fr', host: 'www.vevor.fr', brand: 'VEVOR',
+    country: null, currency: 'EUR', imageSources: [] },
   beatbotFr: { locale: 'fr', advertiserId: '123172', store: 'fr.beatbot.com', host: 'fr.beatbot.com', brand: 'Beatbot',
     country: 'FR', currency: 'EUR', feedOnly: true, imageSources: [] },
   narwalFr: { locale: 'fr', advertiserId: '114674', store: 'fr.narwal.com', host: 'fr.narwal.com', brand: 'Narwal', country: null, currency: 'EUR',
@@ -81,6 +83,14 @@ export const DECEMBER_PRODUCTS = {
   xiaomiDe: xiaomiProducts('de'),
   xiaomiIt: xiaomiProducts('it'),
   xiaomiEs: xiaomiProducts('es'),
+  vevorFr: [
+    { path: '/station-meteo-c_12074/vevor-station-meteo-sans-fil-wifi-7-en-1-station-meteo-solaire-interieur-exterieur-avec-ecran-tft-177-8-mm-capteur-temperature-humidite-precipitations-vitesse-et-direction-vent-ensoleillement-p_010330118061',
+      names: ['VEVOR YT60311'], mpn: 'TYNQXZWIFI75YOYUJ001V2' },
+    { path: '/station-meteo-c_12074/vevor-station-meteo-sans-fil-wifi-7-en-1-station-meteo-solaire-interieur-exterieur-avec-app-ecran-va-190-5-mm-capteur-thermometre-de-piscine-humidite-precipitations-vitesse-et-direction-vent-p_010276227240',
+      names: ['VEVOR YT60307'], mpn: 'TYNQXZWIFI75Q7O2N001V2' },
+    { path: '/station-meteo-c_12074/vevor-station-meteo-wifi-7-en-1-station-meteo-sans-fil-interieur-exterieur-solaire-grand-ecran-couleur-7-5-po-station-meteo-numerique-capteur-pour-temperature-humidite-vitesse-direction-de-vent-pluie-p_010713421113',
+      names: ['VEVOR YT60234'], mpn: 'TYNQ75VAWIFI7T9PDV2' },
+  ],
   beatbotFr: [
     { path: '/products/aquasense-2-pro', names: ['Beatbot AquaSense 2 Pro'], mpn: 'PRCFDS02-EU-G', feedVariant: '46113663058145' },
   ],

@@ -7,6 +7,8 @@
  * each route file).
  */
 
+import { connection } from 'next/server'
+import { coolblueOffersForPage } from '@/lib/merchant-offers/coolblue'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { editorialAmazonOffer, editorialAmazonOffers } from '@/lib/amazon-creators/editorial'
@@ -72,7 +74,12 @@ export function marketPageRoute(type: MarketPageType) {
         const offer = editorialAmazonOffer(verified, name, url)
         return offer ? [[id, offer] as const] : []
       }))
-      return <MarketPageView page={page} buyLabel={dict.buy_button} faqTitle={dict.faq_title} amazonOffers={amazonOffers} regional={offerMarket && { market: offerMarket, picks: regionalPicks }} />
+      const compareCoffee = path === '/de/vs/delonghi-magnifica-evo-oder-philips-3300'
+      if (compareCoffee) await connection()
+      const coolblue = compareCoffee ? await coolblueOffersForPage(page.locale,
+        page.picks.map((pick) => ({ name: pickName(pick), asin: pick.asin ?? undefined })),
+      ) : undefined
+      return <MarketPageView page={page} coolblue={coolblue} buyLabel={dict.buy_button} faqTitle={dict.faq_title} amazonOffers={amazonOffers} regional={offerMarket && { market: offerMarket, picks: regionalPicks }} />
     },
   }
 }

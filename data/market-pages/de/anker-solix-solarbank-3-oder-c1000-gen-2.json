@@ -1,0 +1,146 @@
+{
+  "locale": "de",
+  "type": "duel",
+  "slug": "anker-solix-solarbank-3-oder-c1000-gen-2",
+  "updated": "2026-12-21",
+  "metaTitle": "Anker SOLIX Solarbank 3 oder C1000 Gen 2?",
+  "metaDescription": "Strom am Abend oder unterwegs? Rechnen Sie mit dem eigenen Verbrauch nach, wann sich die Solarbank 3 E2700 Pro oder die mobile C1000 Gen 2 anbietet.",
+  "kicker": "Stromspeicher",
+  "h1": "Anker SOLIX Solarbank 3 oder C1000 Gen 2 für Balkon und unterwegs?",
+  "answer": "Bei regelmäßigem Solarüberschuss am Mittag und Verbrauch am Abend lohnt sich die Rechnung für die Solarbank 3 E2700 Pro. Wer seine Kühlbox und den Laptop direkt auf Reisen betreiben möchte, greift eher zur C1000 Gen 2. Messen Sie vorher den Bedarf über einen ganzen Tag.",
+  "picks": [
+    {
+      "brand": "Anker SOLIX",
+      "model": "Solarbank 3 E2700 Pro",
+      "role": "Für Solarüberschuss am Balkon",
+      "why": "Vier unabhängige MPPT-Eingänge helfen bei unterschiedlich ausgerichteten Modulen. Prüfen Sie die elektrischen Grenzwerte jedes Eingangs.",
+      "bestFor": "Haushalte mit messbarem Überschuss",
+      "asin": null,
+      "manufacturerUrl": "https://www.ankersolix.com/de/products/a17c5?o_c=de&s_main=A17C53Z1-20&varId=62616631574877&o_tab=1",
+      "specs": {
+        "Nennkapazität": "2.688 Wh",
+        "Einsatz": "Stationär",
+        "Wichtiger Messwert": "Überschuss pro Tag"
+      }
+    },
+    {
+      "brand": "Anker SOLIX",
+      "model": "C1000 Gen 2",
+      "role": "Für direkt angeschlossene Verbraucher",
+      "why": "Die mobile Station kann mehrere Aufgaben auf Reisen übernehmen. Berücksichtigen Sie auch kurzzeitige Leistungsspitzen der Geräte.",
+      "bestFor": "Camping und mobiler Arbeitsplatz",
+      "asin": null,
+      "manufacturerUrl": "https://www.ankersolix.com/de/products/c1000-gen2?variant=62459674984797",
+      "specs": {
+        "Nennkapazität": "1.024 Wh",
+        "Einsatz": "Mobil",
+        "Wichtiger Messwert": "Energie bis zum nächsten Laden"
+      }
+    }
+  ],
+  "comparison": {
+    "columns": [
+      "Modell",
+      "Nennkapazität",
+      "Einsatz",
+      "Wichtiger Messwert"
+    ],
+    "rows": [
+      [
+        "Anker SOLIX Solarbank 3 E2700 Pro",
+        "2.688 Wh",
+        "Stationär",
+        "Überschuss pro Tag"
+      ],
+      [
+        "Anker SOLIX C1000 Gen 2",
+        "1.024 Wh",
+        "Mobil",
+        "Energie bis zum nächsten Laden"
+      ]
+    ]
+  },
+  "criteria": [
+    {
+      "name": "Stromweg",
+      "weight": 45,
+      "explanation": "Entscheidend ist, wo die Energie am Ende gebraucht wird."
+    },
+    {
+      "name": "Nutzbares Zeitfenster",
+      "weight": 35,
+      "explanation": "Wir vergleichen den Tagesüberschuss beziehungsweise den Verbrauch zwischen zwei Lademöglichkeiten."
+    },
+    {
+      "name": "Lieferumfang",
+      "weight": 20,
+      "explanation": "Einzelgeräte und Pakete mit Modulen werden getrennt betrachtet."
+    }
+  ],
+  "sections": [
+    {
+      "h2": "Die erste Frage lautet, wohin der Strom soll",
+      "html": "<p>Am Mittag liefert die Solaranlage auf dem Balkon mehr Energie, als die Wohnung gerade benötigt. Abends laufen Licht, Rechner und Fernseher, während die Module kaum noch etwas liefern. Wer diese Lücke verkleinern möchte, sollte sich die Solarbank 3 E2700 Pro ansehen. Die entscheidende Größe ist die Menge an Solarstrom, die sich vom Mittag in die Stunden nach Sonnenuntergang verschieben lässt.</p><p>Auf dem Campingplatz sieht die Aufgabe anders aus. Die Kühlbox soll bis zum Frühstück weiterlaufen, zwei Telefone brauchen Strom und am nächsten Morgen muss der Akku der Kamera geladen sein. Hier ist die tragbare C1000 Gen 2 die passendere Kandidatin. Ihre Energie reist mit den Geräten. Dafür müssen Sie planen, wann und wo sich die Powerstation wieder laden lässt.</p><p>Die gemeinsame Marke und die ähnliche Darstellung in manchen Händlerangeboten verdecken diesen Unterschied. Legen Sie vor dem Kauf ein Blatt mit zwei Spalten an. Links stehen Verbraucher, die am üblichen Platz in der Wohnung bleiben. Rechts stehen Geräte, die Sie direkt an einer mobilen Stromquelle betreiben möchten. Markieren Sie in jeder Spalte den wichtigsten Einsatz. Er entscheidet darüber, welche Rechnung Sie zuerst durchführen sollten.</p>"
+    },
+    {
+      "h2": "Watt und Wattstunden an einem konkreten Arbeitstag",
+      "html": "<p>Anker nennt für die Solarbank 3 E2700 Pro eine Speicherkapazität von 2.688 Wattstunden. Für die C1000 Gen 2 stehen 1.024 Wattstunden und eine angegebene Ausgangsleistung von 2.000 Watt auf der deutschen Produktseite. Die Wattzahl beschreibt, welche Leistung in einem bestimmten Moment gefragt ist. Die Wattstunden sagen etwas über die Energiemenge aus, die über eine gewisse Zeit bereitgestellt werden kann.</p><p>Ein Arbeitsplatz mit einer durchschnittlichen Leistungsaufnahme von 80 Watt benötigt in sechs Stunden 480 Wattstunden. Ein zweiter Verbraucher mit 800 Watt benötigt bei einer Laufzeit von zwölf Minuten weitere 160 Wattstunden. Beide zusammen kommen auf 640 Wattstunden. Laufen sie gleichzeitig, muss die Quelle in dieser Zeit 880 Watt liefern können. Startströme und weitere angeschlossene Geräte sind in diesem vereinfachten Beispiel noch nicht berücksichtigt.</p><p>Wer nur die größte Wattzahl liest, übersieht leicht den Dauerläufer. Eine kleine Last von 25 Watt verbraucht in einem ganzen Tag 600 Wattstunden. Das ist fast so viel wie der gesamte Arbeitstag im ersten Beispiel. Für die Auswahl eines Speichers ist deshalb eine Liste mit den tatsächlichen Betriebszeiten oft aufschlussreicher als ein Foto der Typenschilder. Die Nennleistung eines Netzteils beschreibt außerdem selten den durchschnittlichen Bedarf des angeschlossenen Rechners.</p>"
+    },
+    {
+      "h2": "Wie viel Solarstrom bleibt am Mittag wirklich übrig?",
+      "html": "<p>Beginnen Sie mit den Daten von sieben aufeinanderfolgenden Tagen. Notieren Sie für jedes verfügbare Zeitintervall die erzeugte Energie und den gleichzeitigen Haushaltsverbrauch. Wer bereits Messwerte für die Abgabe ins öffentliche Netz besitzt, kann diese als Ausgangspunkt für den ungenutzten Überschuss verwenden. Verwechseln Sie dabei die Abgabe nicht mit der Gesamterzeugung des Wechselrichters. Ein Teil der erzeugten Energie wurde bereits im Haushalt genutzt.</p><p>Betrachten wir einen sonnigen Tag. Die Module liefern insgesamt 3,6 Kilowattstunden. Während der Erzeugung werden 2,1 Kilowattstunden direkt verbraucht. Im Beispiel bleiben 1,5 Kilowattstunden für einen möglichen Speicher. Zwischen Sonnenuntergang und dem nächsten Morgen benötigt der Haushalt weitere 1,1 Kilowattstunden. Selbst mit einem sehr großen Akku könnte an diesem Tag höchstens dieser spätere Bedarf aus dem gespeicherten Überschuss gedeckt werden.</p><p>Am nächsten Tag bleibt die Familie zu Hause. Die Waschmaschine läuft mittags und der Rechner ist mehrere Stunden eingeschaltet. Bei gleicher Erzeugung sinkt der Überschuss auf 0,6 Kilowattstunden. Abends wäre zwar wieder Platz für 1,1 Kilowattstunden, doch zum Speichern stand deutlich weniger Energie bereit. Eine größere Batterie könnte diesen Unterschied allein nicht ausgleichen.</p><p>Rechnen Sie für jeden Tag zunächst mit dem kleineren Wert aus Überschuss und späterem Bedarf. Begrenzen Sie ihn zusätzlich auf die nutzbare Speicherkapazität. Das Ergebnis ist eine grobe Obergrenze für einen Tageszyklus. Ladezeiten, Leistungsgrenzen, Verluste und ein möglicher Restbestand vom Vortag verändern das Ergebnis. Für eine Kaufentscheidung mit knappem finanziellen Spielraum lohnt sich eine Simulation mit kürzeren Zeitintervallen und einem fortlaufenden Ladezustand.</p>"
+    },
+    {
+      "h2": "Wann sich die Solarbank 3 sinnvoll auslasten lässt",
+      "html": "<p>Ein Paar verlässt werktags um acht Uhr die Wohnung und kehrt gegen achtzehn Uhr zurück. Die Grundlast bleibt niedrig, während die nach Süden ausgerichteten Module ihren höchsten Ertrag liefern. Genau hier kann ein Speicher einen Teil der Erzeugung für den Abend aufheben. Wo die Module häufig verschattet sind, sollte der Haushalt zuerst prüfen, ob überhaupt regelmäßig ein Überschuss entsteht.</p><p>Anker führt für die Solarbank 3 E2700 Pro vier unabhängige MPP-Tracker auf. Sie dienen dazu, die Arbeitspunkte angeschlossener Solarmodule beziehungsweise Modulgruppen zu regeln. Bei unterschiedlich ausgerichteten Flächen kann diese Aufteilung für die Planung relevant sein. Aus der Zahl der Eingänge lässt sich jedoch keine Freigabe für eine beliebige Kombination von Modulen ableiten. Vergleichen Sie die elektrischen Grenzwerte der konkreten Hardware mit den Angaben des Herstellers und lassen Sie offene Fragen fachlich klären.</p><p>Eine praktische Alternative vor dem Kauf ist ein Versuch mit dem eigenen Tagesablauf. Verlegen Sie einen ohnehin geplanten, beaufsichtigten Waschgang in eine Zeit mit guter Erzeugung, wenn Sie zu Hause sind. Beobachten Sie die Netzeinspeisung und den Bezug am Abend. Wenn kleine Änderungen bereits fast den gesamten Überschuss nutzen, sinkt der zusätzliche Nutzen eines Speichers. Wenn Sie tagsüber regelmäßig außer Haus sind, lässt sich dieses Ergebnis möglicherweise nur am Wochenende erreichen.</p>"
+    },
+    {
+      "h2": "Eine Nacht mit der C1000 Gen 2 durchrechnen",
+      "html": "<p>Für die Kühlbox ist eine Messung über eine ganze Nacht wertvoller als die Leistungsangabe des Kompressors. Die Kühlung schaltet sich abhängig von Umgebung, Beladung und Temperatureinstellung ein und aus. Wer nur den eingeschalteten Zustand betrachtet, überschätzt unter Umständen den Bedarf. Wer nur in einer kühlen Garage misst und später im Sommer unterwegs ist, kann ihn deutlich unterschätzen.</p><p>Setzen wir für eine Beispielnacht einen gemessenen Durchschnitt von 24 Watt über vierzehn Stunden an. Daraus ergeben sich 336 Wattstunden. Zwei Ladevorgänge für Telefone kommen zusammen auf angenommene 40 Wattstunden, die Beleuchtung benötigt bei acht Watt über fünf Stunden weitere 40 Wattstunden. Der geplante Verbrauch beträgt damit 416 Wattstunden. Die Zahlen dienen der Planung eines Beispiels und stammen aus keiner Messreihe an der Anker.</p><p>Nehmen wir für die Rechnung vorsichtig an, dass nach Umwandlung und eingeplanter Reserve 75 Prozent der Nennkapazität für die Verbraucher zur Verfügung stehen. Bei 1.024 Wattstunden wären das 768 Wattstunden. Nach der Beispielnacht blieben rechnerisch 352 Wattstunden dieses Budgets. Für eine zweite identische Nacht ohne Nachladen fehlen bereits 64 Wattstunden. Wer am ersten Morgen nur den prozentualen Ladestand betrachtet, könnte diese Lücke leicht übersehen.</p><p>Variieren Sie jetzt den Durchschnitt der Kühlbox auf 36 Watt. Allein diese Änderung erhöht den Bedarf über vierzehn Stunden um 168 Wattstunden. Der wichtigste nächste Kauf könnte deshalb eine verlässliche Lademöglichkeit für den folgenden Tag sein. Prüfen Sie beim Vergleich auch, welche Anschlüsse Sie verwenden wollen und wie viel Energie die jeweils benötigte Betriebsart im Leerlauf beansprucht.</p>"
+    },
+    {
+      "h2": "Stromausfall, Gartenhaus und mobiler Arbeitsplatz",
+      "html": "<p>Bei einem Stromausfall ist entscheidend, welche Ausgänge im vorgesehenen Betriebszustand tatsächlich funktionieren. Die Verbraucherzentrale beschreibt, dass ein übliches netzgekoppeltes Balkonkraftwerk bei fehlendem Netz keine reguläre Versorgung der Wohnung liefert. Prüfen Sie für eine Speicherlösung gesondert, welche unabhängigen Ausgänge die gelieferte Variante besitzt und welche Umschaltung laut Anleitung vorgesehen ist. Eine volle Batterie allein hält die Steckdosen der Wohnung nicht automatisch in Betrieb.</p><p>Für einen mobilen Arbeitsplatz können Sie die benötigten Einzelgeräte auflisten. Rechner, Bildschirm, Router und eventuell ein separates Glasfasermodem gehören in die Rechnung. Eine funktionsfähige Stromversorgung des eigenen Routers garantiert noch keine Verbindung zum Internet. Wer auf Erreichbarkeit angewiesen ist, sollte den alternativen Zugang ebenfalls planen und unter normalen Bedingungen ausprobieren.</p><p>Verwenden Sie eine tragbare Stromquelle nur an den dafür vorgesehenen Ausgängen und nach Herstelleranleitung. Speisen Sie ihren Ausgang niemals über eine Wandsteckdose in die Hausinstallation zurück. Für eine feste Ersatzstromversorgung braucht es eine dafür geplante Lösung durch einen qualifizierten Fachbetrieb. Verbindliche Anforderungen an Montage, Anschluss und Anmeldung der konkreten Anlage sollten Sie vor der Bestellung anhand der aktuellen Hinweise von VDE, Netzbetreiber und Hersteller klären.</p><p>Im Gartenhaus kommt der Aufstellort hinzu. Notieren Sie, wie warm der Raum im Sommer wird und ob er im Winter feucht ist. Vergleichen Sie diese Bedingungen mit den zulässigen Angaben für Betrieb, Laden und Lagerung. Diese drei Bereiche können unterschiedlich sein. Ein überdachter Platz ist keine automatische Freigabe für den dauerhaften Betrieb eines tragbaren Geräts im Freien.</p>"
+    },
+    {
+      "h2": "Den wirtschaftlichen Nutzen ohne Schönrechnung abschätzen",
+      "html": "<p>Ein Speicher spart nur dann Stromkosten, wenn seine abgegebene Energie einen sonst notwendigen Netzbezug ersetzt. Legen Sie für die erste Schätzung drei Tagesgruppen an. In unserem Beispiel gibt es 100 Tage mit jeweils 1,2 Kilowattstunden vermiedenem Bezug, 120 Tage mit 0,5 und 145 Tage mit 0,1. Die Summe beträgt 194,5 Kilowattstunden pro Jahr. Wir unterstellen hier bereits die am Verbraucher ankommende Energie nach Verlusten.</p><p>Multiplizieren Sie diese Menge mit dem tatsächlichen Arbeitspreis Ihres Stromtarifs. Die feste Grundgebühr bleibt in der Regel bestehen. Falls Sie für abgegebenen Solarstrom eine Vergütung erhalten, müssen Sie den entgangenen Betrag für den zum Laden verwendeten Strom berücksichtigen. Für die Berechnung ist die aufgenommene Energiemenge maßgeblich, die wegen der Verluste höher liegen kann als die später abgegebene Menge.</p><p>Vergleichen Sie anschließend zwei vollständige Angebote für dieselbe Anlage mit und ohne Speicher. Teilen Sie den zusätzlichen Anschaffungspreis durch die geschätzte jährliche Nettoersparnis, sofern diese positiv ist. Das Ergebnis ist eine einfache rechnerische Rücklaufzeit. Finanzierung, Veränderungen des Strompreises, nachlassende Kapazität und mögliche Reparaturen fehlen in diesem Modell. Wiederholen Sie die Rechnung mit einem Drittel weniger nutzbarer Energie. Wenn die Entscheidung dadurch kippt, sollten Sie vor dem Kauf länger messen.</p><p>Die Powerstation bewerten wir anders. Beim Camping oder bei einem Außentermin ist der Wert häufig die Möglichkeit, ein Gerät überhaupt betreiben zu können. Hier sind Mietkosten für eine gelegentliche Nutzung, die Zahl der Einsatztage und der Transportaufwand sinnvolle Vergleichsgrößen. Eine Berechnung mit dem Haushaltsstrompreis allein würde diesen Nutzen verfehlen.</p>"
+    },
+    {
+      "h2": "Den richtigen Warenkorb bei Anker und Amazon erkennen",
+      "html": "<p>Für die Solarbank führt unsere Auswahl zur deutschen Variante A17C53Z1-20. Prüfen Sie im Warenkorb die Bezeichnung der Haupteinheit und alle zusätzlich ausgewählten Komponenten. Ein Erweiterungsakku allein erfüllt eine andere Aufgabe als das Basissystem. Auch Angebote mit Modulen, Halterungen oder zusätzlicher Messtechnik lassen sich erst vergleichen, wenn Sie auf beiden Seiten dieselbe Ausstattung zugrunde legen.</p><p>Für die mobile Lösung lautet die gesuchte Bezeichnung C1000 Gen 2 mit der hier betrachteten Kennung A17633A1. Achten Sie auf die Generation und die regionale Ausführung der Steckdosen. Überprüfen Sie, ob die Produktbilder ein optionales Solarpanel zeigen oder ob es in der Lieferliste ausdrücklich genannt wird. Wenn Ihre Reise an einem festen Termin beginnt, kontrollieren Sie außerdem, ob Zubehör und Hauptgerät gemeinsam geliefert werden können.</p><p>Der Händlerpreis wird mit dem Zeitpunkt der verfügbaren Bestandsmeldung angezeigt. Ein ausverkauft gemeldetes Gerät erhält bei uns keinen aktiven Kaufknopf dieses Partners. Die alternative Suche kann gleichzeitig andere Zusammenstellungen enthalten. Lesen Sie den vollständigen Namen der ausgewählten Variante unmittelbar vor der Bestellung erneut. Diese Vorsicht lohnt sich besonders bei einem Preisunterschied, der ungefähr dem Wert eines zusätzlichen Akkus entspricht.</p>"
+    },
+    {
+      "h2": "Das Ergebnis für drei typische Haushalte",
+      "html": "<p>Wer viel Solarstrom am Mittag abgibt und abends regelmäßig Strom aus dem Netz bezieht, sollte mit einer Überschusswoche für die Solarbank beginnen. Wer tagsüber bereits fast alles unmittelbar verbraucht, wartet besser mit dem Kauf und misst noch einmal in einer anderen Jahreszeit. Eine einzelne sonnige Urlaubswoche bildet den gewöhnlichen Jahresverlauf nur schlecht ab.</p><p>Wer den Akku zwischen Wohnung, Auto und einem wechselnden Einsatzort bewegen möchte, beginnt mit der Lastliste der C1000 Gen 2. Rechnen Sie zuerst den längsten Zeitraum ohne Lademöglichkeit durch. Überprüfen Sie danach die höchste gleichzeitig benötigte Leistung. Beide Bedingungen müssen erfüllt sein. Bleibt nach der Rechnung kaum Reserve, hilft ein Plan für den nächsten Ladevorgang mehr als eine optimistische Annahme über Sonnenschein.</p><p>Diese Einordnung beruht auf Herstellerangaben, den verlinkten Verbraucherinformationen und offengelegten Rechenbeispielen. Wir haben weder die nutzbare Kapazität der Geräte vermessen noch einen Wirkungsgrad für Ihre Installation ermittelt. Heben Sie Ihre Lastliste auf. Nach einigen Wochen können Sie die angenommenen Werte durch eigene Beobachtungen ersetzen und fundiert entscheiden, ob weiteres Zubehör überhaupt nötig ist.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Reicht die Kapazität für eine ganze Nacht?",
+      "a": "Messen Sie den Verbrauch der angeschlossenen Geräte über die gewünschte Zeit. Rechnen Sie Verluste und eine Reserve hinzu. Ein Kühlschrank mit Kompressor zieht seine Nennleistung meist nur phasenweise."
+    },
+    {
+      "q": "Darf die C1000 Gen 2 über eine Steckdose die Wohnung versorgen?",
+      "a": "Verbinden Sie den Ausgang der Powerstation niemals mit einer Wandsteckdose. Nutzen Sie die vorgesehenen Ausgänge direkt für passende Geräte. Für eine Hausversorgung ist eine fachgerecht geplante Installation nötig."
+    },
+    {
+      "q": "Welcher Wert entscheidet über eine Speichererweiterung?",
+      "a": "Prüfen Sie, wie oft am selben Tag nach voller Ladung weiterer Überschuss anfällt und der Speicher später vor dem Morgen leer wird. Nur dann kann mehr Kapazität diese Lücke schließen."
+    }
+  ],
+  "independentTesters": [],
+  "sources": [
+    "https://www.ankersolix.com/de/products/a17c5?o_c=de&s_main=A17C53Z1-20&varId=62616631574877&o_tab=1",
+    "https://www.ankersolix.com/de/products/c1000-gen2?variant=62459674984797",
+    "https://www.ankersolix.com/de/blogs/balkonkraftwerk/balkonkraftwerk-800w-ertrag-pro-tag",
+    "https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/balkonkraftwerk-solarstrom-vom-balkon-direkt-in-die-steckdose-44715",
+    "https://www.vde.com/de/fnn/themen/tar/tar-niederspannung/erzeugungsanlagen-steckdose"
+  ],
+  "related": [
+    "/de/energie-domotique/solaire-balcon",
+    "/de/energie-domotique/batteries-domestiques",
+    "/de/blog/batterie-domestique-stockage-solaire",
+    "/de/outdoor-connecte/stations-recharge-outdoor"
+  ]
+}

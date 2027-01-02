@@ -25,7 +25,10 @@ export function marketPickUrl(pick: MarketPagePick, locale: Lang): string {
     if (Object.entries(pick.specs).some(([key, value]) => /voltage|tension/i.test(key) && isEuropeanVoltageModel(value))) return ''
     if (hasMarketDecision(locale, model) || isMarketName(locale, model)) return marketModelUrl(locale, model)
   }
-  return amazonMarketModelUrl({ model, asin: pick.asin }, locale)
+  const search = locale === 'fr' && pick.manufacturerUrl === 'https://fr.eufy.com/products/t88923w1'
+    ? model + ' 2 caméras HomeBase S380'
+    : locale === 'fr' && pick.brand === 'VEVOR' ? model + ' station météo' : model
+  return amazonMarketModelUrl({ model: search, asin: pick.asin }, locale)
 }
 
 /** Neutral card icon per category landing page (the last segment of a related path). */

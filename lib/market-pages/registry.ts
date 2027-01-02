@@ -4,6 +4,8 @@
  */
 
 import page_ca_best_furnace_humidifier from '@/data/market-pages/ca/best-furnace-humidifier.json'
+import page_de_anker_solix_solarbank_3_oder_c1000_gen_2 from '@/data/market-pages/de/anker-solix-solarbank-3-oder-c1000-gen-2.json'
+import page_de_delonghi_magnifica_evo_oder_philips_3300 from '@/data/market-pages/de/delonghi-magnifica-evo-oder-philips-3300.json'
 import page_de_dreame_oder_roborock from '@/data/market-pages/de/dreame-oder-roborock.json'
 import page_de_ninja_airfryer_welches_modell from '@/data/market-pages/de/ninja-airfryer-welches-modell.json'
 import page_de_philips_3300_oder_5500 from '@/data/market-pages/de/philips-3300-oder-5500.json'
@@ -24,8 +26,11 @@ import page_fr_aspirateur_laveur_dreame_ou_tineco from '@/data/market-pages/fr/a
 import page_fr_aspirateur_laveur from '@/data/market-pages/fr/aspirateur-laveur.json'
 import page_fr_cookeo_ou_thermomix from '@/data/market-pages/fr/cookeo-ou-thermomix.json'
 import page_fr_couverture_chauffante from '@/data/market-pages/fr/couverture-chauffante.json'
+import page_fr_eufy_solocam_s340_e340_s3_pro from '@/data/market-pages/fr/eufy-solocam-s340-e340-s3-pro.json'
+import page_fr_narwal_flow_freo_z10_ultra_flow_2 from '@/data/market-pages/fr/narwal-flow-freo-z10-ultra-flow-2.json'
 import page_fr_ninja_double_stack_ou_moulinex_dual_xxl from '@/data/market-pages/fr/ninja-double-stack-ou-moulinex-dual-xxl.json'
 import page_fr_robot_aspirateur_laveur_dreame_vs_roborock from '@/data/market-pages/fr/robot-aspirateur-laveur-dreame-vs-roborock.json'
+import page_fr_station_meteo_vevor from '@/data/market-pages/fr/station-meteo-vevor.json'
 import page_it_bimby_o_monsieur_cuisine from '@/data/market-pages/it/bimby-o-monsieur-cuisine.json'
 import page_it_dreame_o_roborock from '@/data/market-pages/it/dreame-o-roborock.json'
 import page_it_friggitrice_ad_aria_1_o_2_cestelli from '@/data/market-pages/it/friggitrice-ad-aria-1-o-2-cestelli.json'
@@ -52,6 +57,8 @@ import type { RawMarketPageFile } from './types'
 
 export const MARKET_PAGE_FILES: readonly RawMarketPageFile[] = [
   { locale: 'ca', slug: 'best-furnace-humidifier', raw: page_ca_best_furnace_humidifier },
+  { locale: 'de', slug: 'anker-solix-solarbank-3-oder-c1000-gen-2', raw: page_de_anker_solix_solarbank_3_oder_c1000_gen_2 },
+  { locale: 'de', slug: 'delonghi-magnifica-evo-oder-philips-3300', raw: page_de_delonghi_magnifica_evo_oder_philips_3300 },
   { locale: 'de', slug: 'dreame-oder-roborock', raw: page_de_dreame_oder_roborock },
   { locale: 'de', slug: 'ninja-airfryer-welches-modell', raw: page_de_ninja_airfryer_welches_modell },
   { locale: 'de', slug: 'philips-3300-oder-5500', raw: page_de_philips_3300_oder_5500 },
@@ -72,8 +79,11 @@ export const MARKET_PAGE_FILES: readonly RawMarketPageFile[] = [
   { locale: 'fr', slug: 'aspirateur-laveur', raw: page_fr_aspirateur_laveur },
   { locale: 'fr', slug: 'cookeo-ou-thermomix', raw: page_fr_cookeo_ou_thermomix },
   { locale: 'fr', slug: 'couverture-chauffante', raw: page_fr_couverture_chauffante },
+  { locale: 'fr', slug: 'eufy-solocam-s340-e340-s3-pro', raw: page_fr_eufy_solocam_s340_e340_s3_pro },
+  { locale: 'fr', slug: 'narwal-flow-freo-z10-ultra-flow-2', raw: page_fr_narwal_flow_freo_z10_ultra_flow_2 },
   { locale: 'fr', slug: 'ninja-double-stack-ou-moulinex-dual-xxl', raw: page_fr_ninja_double_stack_ou_moulinex_dual_xxl },
   { locale: 'fr', slug: 'robot-aspirateur-laveur-dreame-vs-roborock', raw: page_fr_robot_aspirateur_laveur_dreame_vs_roborock },
+  { locale: 'fr', slug: 'station-meteo-vevor', raw: page_fr_station_meteo_vevor },
   { locale: 'it', slug: 'bimby-o-monsieur-cuisine', raw: page_it_bimby_o_monsieur_cuisine },
   { locale: 'it', slug: 'dreame-o-roborock', raw: page_it_dreame_o_roborock },
   { locale: 'it', slug: 'friggitrice-ad-aria-1-o-2-cestelli', raw: page_it_friggitrice_ad_aria_1_o_2_cestelli },

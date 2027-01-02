@@ -16,7 +16,7 @@ export interface UkAwinProduct {
   price?: string
   availability?: string
   stock?: 'in' | 'out'
-  source?: 'narwal-website'
+  source?: 'narwal-website' | 'vevor-website'
 }
 
 export function httpsUrl(value: string) {

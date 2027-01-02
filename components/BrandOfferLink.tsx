@@ -89,7 +89,7 @@ function OfferButton({ offer, model, lang, position, placement, price, item, pri
       >{offer.button}</a>
       {item && (item.price || item.availability) && (
         <p data-merchant-feed-price={item.price && !item.source ? true : undefined} data-merchant-price-source={item.source} className="text-xs text-slate-700">
-          {item.price && <strong>{item.price}</strong>} {item.availability}{item.source === 'narwal-website' ? ' chez Narwal, relevé le ' : ' · '}
+          {item.price && <strong>{item.price}</strong>} {item.availability}{item.source === 'narwal-website' ? ' chez Narwal, relevé le ' : item.source === 'vevor-website' ? ' chez VEVOR, relevé le ' : ' · '}
           <time dateTime={item.checkedAt}>{date.format(new Date(item.checkedAt))}</time>
         </p>
       )}
@@ -179,7 +179,7 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, in
   let primary: string | undefined
   if (snapshot && now !== undefined) {
     // A named variation cannot be proved identical to a recommendation with no variation.
-    const priorityAt = brandPrice?.checkedAt ?? (provedStock ? feedItem?.checkedAt : undefined)
+    const priorityAt = brandPrice?.checkedAt ?? (provedStock && feedItem.source !== 'vevor-website' ? feedItem.checkedAt : undefined)
     const brandEpc = visibleOffer && !visibleOffer.variant && !visibleOffer.secondaryOnly
       ? eligibleMerchantEpc(visibleOffer.advertiserId, priorityAt, now) : 0
     let bestEpc = expectedEpc('amazon', now)

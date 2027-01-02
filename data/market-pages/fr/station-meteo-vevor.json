@@ -1,0 +1,160 @@
+{
+  "locale": "fr",
+  "type": "guide",
+  "slug": "station-meteo-vevor",
+  "updated": "2026-12-21",
+  "metaTitle": "Station météo VEVOR pour jardin ou piscine ?",
+  "metaDescription": "YT60311, YT60307 ou YT60234 ? Comparez les écrans, la sonde de piscine et les services météo VEVOR. Vérifiez la portée et préparez la pose au jardin.",
+  "kicker": "Météo au jardin",
+  "h1": "Quelle station météo VEVOR pour le jardin, la terrasse ou la piscine ?",
+  "answer": "Pour consulter le temps depuis le salon et sur Smart Life, regardez la YT60311. Pour connaître aussi la température de la piscine, choisissez la YT60307 avec sa sonde. Pour partager les relevés sur Weather Underground ou Weathercloud, vérifiez la référence YT60234 avant de commander.",
+  "picks": [
+    {
+      "brand": "VEVOR",
+      "model": "YT60311",
+      "role": "Lecture depuis la pièce de vie",
+      "why": "La console TFT et Smart Life permettent de lire les mesures sur place et sur téléphone. Vérifiez le contraste depuis votre siège habituel.",
+      "bestFor": "Séjour donnant sur le jardin",
+      "asin": null,
+      "manufacturerUrl": "https://www.vevor.fr/station-meteo-c_12074/vevor-station-meteo-sans-fil-wifi-7-en-1-station-meteo-solaire-interieur-exterieur-avec-ecran-tft-177-8-mm-capteur-temperature-humidite-precipitations-vitesse-et-direction-vent-ensoleillement-p_010330118061",
+      "specs": {
+        "Écran": "TFT 7 pouces",
+        "Service indiqué": "Smart Life",
+        "Usage distinctif": "Lecture sur la console"
+      }
+    },
+    {
+      "brand": "VEVOR",
+      "model": "YT60307",
+      "role": "Pour suivre également le bassin",
+      "why": "Le pack comprend une sonde de piscine. Testez sa réception séparément de celle du capteur extérieur.",
+      "bestFor": "Jardin avec piscine",
+      "asin": null,
+      "manufacturerUrl": "https://www.vevor.fr/station-meteo-c_12074/vevor-station-meteo-sans-fil-wifi-7-en-1-station-meteo-solaire-interieur-exterieur-avec-app-ecran-va-190-5-mm-capteur-thermometre-de-piscine-humidite-precipitations-vitesse-et-direction-vent-p_010276227240",
+      "specs": {
+        "Écran": "VA 7,5 pouces",
+        "Service indiqué": "Smart Life",
+        "Usage distinctif": "Thermomètre de piscine"
+      }
+    },
+    {
+      "brand": "VEVOR",
+      "model": "YT60234",
+      "role": "Pour partager les observations",
+      "why": "Les services indiqués par VEVOR conviennent si vous souhaitez publier vos observations. Contrôlez les paramètres de localisation du compte.",
+      "bestFor": "Observations météo suivies sur la durée",
+      "asin": null,
+      "manufacturerUrl": "https://www.vevor.fr/station-meteo-c_12074/vevor-station-meteo-wifi-7-en-1-station-meteo-sans-fil-interieur-exterieur-solaire-grand-ecran-couleur-7-5-po-station-meteo-numerique-capteur-pour-temperature-humidite-vitesse-direction-de-vent-pluie-p_010713421113",
+      "specs": {
+        "Écran": "VA 7,5 pouces",
+        "Service indiqué": "Weather Underground et Weathercloud",
+        "Usage distinctif": "Publication des mesures"
+      }
+    }
+  ],
+  "comparison": {
+    "columns": [
+      "Modèle",
+      "Écran",
+      "Service indiqué",
+      "Usage distinctif"
+    ],
+    "rows": [
+      [
+        "VEVOR YT60311",
+        "TFT 7 pouces",
+        "Smart Life",
+        "Lecture sur la console"
+      ],
+      [
+        "VEVOR YT60307",
+        "VA 7,5 pouces",
+        "Smart Life",
+        "Thermomètre de piscine"
+      ],
+      [
+        "VEVOR YT60234",
+        "VA 7,5 pouces",
+        "Weather Underground et Weathercloud",
+        "Publication des mesures"
+      ]
+    ]
+  },
+  "criteria": [
+    {
+      "name": "Mesures utiles",
+      "weight": 45,
+      "explanation": "Nous partons de la décision à prendre au jardin et des capteurs réellement fournis."
+    },
+    {
+      "name": "Réception",
+      "weight": 35,
+      "explanation": "Les obstacles entre le capteur et la console comptent autant que la portée annoncée."
+    },
+    {
+      "name": "Consultation",
+      "weight": 20,
+      "explanation": "Nous distinguons la lecture locale, le téléphone et le partage public."
+    }
+  ],
+  "sections": [
+    {
+      "h2": "Trois stations qui se ressemblent sur une petite photo",
+      "html": "<p>Vous partez travailler avant le lever du jour et vous voulez savoir s’il a suffisamment plu pour reporter l’arrosage. Votre voisin suit la température du bassin depuis sa cuisine. Un troisième jardinier tient un carnet des gelées et voudrait retrouver les mesures d’une nuit où il était absent. Une console très lisible peut satisfaire le premier, une sonde supplémentaire fera la différence pour le deuxième et le troisième doit surtout vérifier comment conserver ses relevés.</p><p>Les trois stations VEVOR retenues ici associent une console intérieure à un ensemble de capteurs extérieurs. La YT60311 propose un écran couleur TFT de sept pouces et une liaison avec Smart Life. La YT60307 associe une console VA de sept pouces et demi à un thermomètre de piscine. La YT60234 mérite votre attention si vous souhaitez publier vos observations sur Weather Underground ou Weathercloud, deux services cités sur sa fiche.</p><p>Le nombre de fonctions mis en avant dans les titres commerciaux n’est pas un bon moyen de reconnaître ces appareils. Pour la YT60307, la fiche française emploie plusieurs décomptes selon les endroits. Relevez plutôt le numéro de modèle, la forme de la console, le service de consultation à distance et la liste des capteurs inclus. Faites cette vérification dans le panier après avoir sélectionné une option. Un changement de vignette peut modifier plusieurs éléments à la fois.</p>"
+    },
+    {
+      "h2": "Faites le tour du jardin avant de choisir la console",
+      "html": "<p>Le premier emplacement qui vient à l’esprit est souvent le poteau de la terrasse. Il est proche, facile à surveiller et déjà solidement fixé. Observez pourtant ce qui l’entoure. Un débord de toiture peut intercepter la pluie, une haie peut atténuer les rafales et une façade chauffée par le soleil peut influencer la température. Ces trois effets peuvent se produire à quelques pas de la pelouse dont vous voulez suivre les conditions.</p><p>Le Met Office décrit les précautions prises pour limiter l’influence des bâtiments et des arbres sur les observations. Dans un jardin privé, l’idéal d’un site dégagé n’est pas toujours accessible. Il faut alors décider quelle mesure guidera réellement vos décisions. Pour l’arrosage d’un potager, la réception de la pluie au-dessus d’une surface dégagée est prioritaire. Pour repérer les nuits froides, l’écart entre le fond du jardin et la terrasse peut être plus utile que la vitesse du vent.</p><p>Préparez trois emplacements possibles sur un plan sommaire. Pour chacun, notez ce qui se trouve au-dessus du collecteur, les obstacles dans la direction du vent dominant et la surface située juste en dessous. Indiquez aussi si vous pouvez atteindre le capteur depuis le sol pour l’entretenir. Un emplacement qui exige une intervention difficile à chaque feuille coincée risque de produire de longues périodes de données inexploitables.</p><p>Le capteur combiné impose un compromis. Le point qui reçoit le mieux le vent n’est pas toujours représentatif de la température près des plantes. Lorsque les deux mesures sont essentielles, envisagez un thermomètre indépendant près des cultures. Vous pourrez alors réserver à la station principale un endroit plus favorable aux précipitations et au vent.</p>"
+    },
+    {
+      "h2": "YT60311, pour lire la météo depuis la pièce de vie",
+      "html": "<p>La YT60311 utilise un écran TFT de sept pouces. VEVOR annonce quatre niveaux de luminosité et une consultation via Smart Life. Pour juger la taille de l’affichage, rappelez-vous que la mesure en pouces correspond à la diagonale. Deux écrans de diagonales proches peuvent donner une place très différente aux chiffres de température, au cumul de pluie ou à la direction du vent.</p><p>Sur une feuille de papier, dessinez un rectangle proche des proportions visibles sur la fiche. Placez les trois informations que vous lisez le plus souvent aux mêmes endroits que sur la photo. Posez la feuille à l’emplacement prévu et reculez jusqu’à votre position habituelle. Si vous devez vous approcher pour lire la pluie, un écran plus grand ou une place plus proche peut être préférable. Cet exercice renseigne sur les distances, sans simuler le contraste réel de la dalle.</p><p>Regardez aussi où se trouve la fenêtre. Un écran posé face à une baie vitrée peut devenir difficile à consulter à certaines heures. À l’inverse, une console installée sur une table de nuit peut rester trop visible le soir. Si ce point compte, demandez au vendeur quelles possibilités de réduction de luminosité sont disponibles avec l’alimentation que vous utiliserez réellement.</p><p>La portée annoncée pour le capteur extérieur de cette référence est de 100 mètres. Considérez cette valeur comme un repère de la fiche technique. Une maison avec des persiennes métalliques, un mur épais et une dépendance entre les deux appareils demande un contrôle sur place. Gardez une possibilité de rapprocher la console du jardin sans perdre en confort de lecture.</p>"
+    },
+    {
+      "h2": "YT60307, ce que change la sonde de piscine",
+      "html": "<p>Sur cette version, la température de l’air et celle de l’eau proviennent de deux emplacements différents. Pour une piscine couverte la nuit, l’écart peut évoluer fortement au cours de la matinée. Le thermomètre de bassin permet de suivre cette évolution sans déduire la température de l’eau de celle de l’air. Une telle estimation serait particulièrement trompeuse après une nuit fraîche suivie d’un après-midi ensoleillé.</p><p>VEVOR indique une portée de 150 mètres pour le capteur extérieur et de 100 mètres pour le thermomètre de piscine. Imaginez une maison en longueur avec la console au milieu, le jardin à l’avant et le bassin au fond. Le signal du jardin traverse une fenêtre, celui de la piscine doit franchir deux cloisons puis le local technique. Le trajet le plus court sur le plan peut être le moins fiable. Vérifiez les deux liaisons séparément avant de retenir la place définitive de la console.</p><p>Pour rendre les relevés comparables, observez l’heure et la position de la sonde. Une mesure à proximité immédiate d’un refoulement peut représenter une zone très particulière du bassin. Suivez les instructions du fabricant pour placer et entretenir l’accessoire. Dans votre carnet, notez les jours où la couverture est restée en place et ceux où le chauffage a fonctionné. Vous comprendrez plus facilement un changement de température sans attribuer chaque variation à la météo.</p><p>Pour une maison sans bassin, l’intérêt de cette référence repose surtout sur la console VA et les autres éléments du lot. Avant de payer un supplément, vérifiez si vous pouvez obtenir une vue aussi lisible avec la YT60311. Une sonde laissée dans le carton ajoute peu de valeur, même lorsque le nombre de mesures annoncé est supérieur.</p>"
+    },
+    {
+      "h2": "YT60234, choisir le service où retrouver ses observations",
+      "html": "<p>La YT60234 intéresse surtout les personnes qui souhaitent alimenter une plateforme météo. VEVOR mentionne Weather Underground et Weathercloud pour cette version. Si vous utilisez déjà un service, consultez sa procédure d’ajout de station et vérifiez les données qu’il permet de récupérer. Une valeur visible sur la console ne figure pas nécessairement dans l’historique téléchargeable du compte.</p><p>Avant la commande, formulez un besoin précis. Retrouver la température minimale de la nuit dernière peut se faire avec une simple mémoire des extrêmes. Comparer les précipitations de plusieurs printemps demande des séries datées, une durée de conservation suffisante et une possibilité d’export. Si vous souhaitez tenir votre propre tableau, cherchez un exemple de fichier et vérifiez les unités, le fuseau horaire et l’intervalle entre deux lignes.</p><p>Prenez ensuite le temps de choisir quelles informations vous rendez publiques. Regardez la carte telle qu’un autre utilisateur la verrait et contrôlez la précision de la position affichée. Un nom de station qui mentionne votre adresse complète est rarement utile pour comparer deux quartiers. Conservez les identifiants de connexion dans un endroit sûr et notez comment réassocier la console en cas de changement de box.</p><p>Les deux autres versions retenues mettent en avant Smart Life. Posséder déjà des appareils dans cette application peut simplifier la consultation. Pour un projet d’automatisation, demandez néanmoins quelles valeurs de la station sont utilisables comme conditions de scénario. L’affichage d’une courbe sur un téléphone ne suffit pas à démontrer qu’un programmateur d’arrosage saura en tenir compte.</p>"
+    },
+    {
+      "h2": "Deux liaisons à diagnostiquer séparément",
+      "html": "<p>Les trois fiches indiquent un Wi-Fi à 2,4 GHz. Cette liaison concerne la connexion au réseau domestique. La communication entre le capteur du jardin et la console constitue un autre trajet. Si la température extérieure disparaît aussi de l’écran intérieur, examinez d’abord la liaison avec le capteur et son alimentation. Si les valeurs continuent à changer à l’écran tandis que le téléphone reste figé, regardez plutôt le réseau et le service distant.</p><p>À la première installation, associez les éléments conformément à la notice avant de les éloigner. Notez l’heure à laquelle chaque valeur apparaît. Déplacez ensuite le capteur vers l’emplacement prévu, en conservant la console au même endroit. Vérifiez le résultat avec la porte du garage fermée et les volets dans leur position du soir. Vous aurez ainsi une indication des conditions dans lesquelles les coupures risquent de se produire.</p><p>L’assistance solaire du bloc extérieur ne dispense pas de contrôler le système d’alimentation prévu pour chaque référence. La console, le groupe extérieur et la sonde de bassin éventuelle peuvent demander des sources différentes. Faites une liste séparée de ces éléments, des piles nécessaires et de ce qui est livré. Pour les pièces de rechange, vérifiez la fréquence et la compatibilité avec la console européenne avant de commander un émetteur supplémentaire.</p>"
+    },
+    {
+      "h2": "Transformer la pluie mesurée en décision d’arrosage",
+      "html": "<p>Un millimètre de pluie sur un mètre carré correspond à un litre d’eau. Si la console enregistre six millimètres sur une journée, une parcelle de douze mètres carrés a reçu théoriquement soixante-douze litres avec une répartition uniforme. Une plate-bande de quatre mètres carrés sous le même ciel en aurait reçu vingt-quatre. Ces valeurs donnent un ordre de grandeur du volume tombé.</p><p>La quantité disponible pour les racines dépend de ce qui s’est réellement passé sur la parcelle. Une pluie brève peut ruisseler sur un terrain en pente, tandis qu’un rang de tomates placé près d’un mur reste partiellement abrité. Vérifiez l’humidité du sol à plusieurs endroits avant de modifier le programme. Une jardinière située sous une avancée de balcon peut rester sèche alors que le collecteur affiche un cumul important.</p><p>Pour contrôler la cohérence du relevé, ajoutez temporairement un pluviomètre manuel dans un emplacement comparable. Relevez les deux appareils sur le même intervalle de temps et videz le modèle manuel selon sa notice. Comparez plusieurs épisodes. Un décalage sur une seule averse peut venir de la répartition des gouttes ou d’un démarrage à des heures différentes. Un écart répété dans le même sens justifie un contrôle de la mise à niveau et du collecteur.</p>"
+    },
+    {
+      "h2": "La première semaine et le coût de la deuxième saison",
+      "html": "<p>Pendant les deux premiers jours, notez une valeur le matin et une autre le soir sur la console et le téléphone. À la première pluie, contrôlez le cumul et l’heure de remise à zéro. Un jour plus venteux, vérifiez que la direction affichée reste cohérente avec l’orientation du capteur indiquée dans la notice. Prenez une photo de son emplacement. Elle servira de point de comparaison si vous le déplacez plus tard.</p><p>Au bout d’une semaine, relevez les périodes manquantes et vérifiez si elles coïncident avec la fermeture d’un volet, une interruption de la box ou une faiblesse de l’alimentation. Repérez aussi les premières feuilles et les dépôts au niveau du collecteur. Le nettoyage doit rester possible sans modifier l’orientation retenue. Notez chaque intervention dans votre carnet pour expliquer les éventuelles ruptures de série.</p><p>Pour départager les offres, additionnez le matériel de fixation compatible, les éléments d’alimentation à fournir et les éventuels frais du service d’historique choisi. Demandez si le bloc extérieur ou le thermomètre de piscine peut être remplacé séparément. Sur Amazon, cherchez le numéro YT complet et comparez la photo du contenu du carton avec la fiche VEVOR. Les boutons de recherche ne garantissent pas la présence de la variante exacte.</p><p>Si vous hésitez encore, choisissez la mesure qui vous manquerait le plus après une semaine. Pour suivre le bassin, elle désigne la YT60307. Pour retrouver des séries sur les plateformes météo citées, elle oriente vers la YT60234. Pour une lecture quotidienne sur écran TFT et une consultation dans Smart Life, la YT60311 est le point de départ. Ce guide rapproche les fiches françaises et des cas d’utilisation. Nous n’avons pas mesuré la précision ou la portée radio de ces stations en laboratoire.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quel modèle faut-il chercher pour la piscine ?",
+      "a": "Vérifiez la référence YT60307 et la présence du thermomètre de piscine dans la liste des accessoires. Un écran de 7,5 pouces seul ne suffit pas à identifier le pack."
+    },
+    {
+      "q": "Pourquoi le téléphone affiche-t-il une ancienne mesure ?",
+      "a": "Comparez l’heure du dernier relevé dans l’application et la valeur sur la console. Si celle-ci est récente, contrôlez le Wi-Fi 2,4 GHz et le service connecté avant de déplacer le capteur."
+    },
+    {
+      "q": "Peut-on comparer la pluie avec une station voisine ?",
+      "a": "Comparez le même intervalle horaire et contrôlez les obstacles autour de chaque collecteur. Une averse localisée peut donner des cumuls différents sur deux jardins proches."
+    }
+  ],
+  "independentTesters": [],
+  "sources": [
+    "https://www.vevor.fr/station-meteo-c_12074/vevor-station-meteo-sans-fil-wifi-7-en-1-station-meteo-solaire-interieur-exterieur-avec-ecran-tft-177-8-mm-capteur-temperature-humidite-precipitations-vitesse-et-direction-vent-ensoleillement-p_010330118061",
+    "https://www.vevor.fr/station-meteo-c_12074/vevor-station-meteo-sans-fil-wifi-7-en-1-station-meteo-solaire-interieur-exterieur-avec-app-ecran-va-190-5-mm-capteur-thermometre-de-piscine-humidite-precipitations-vitesse-et-direction-vent-p_010276227240",
+    "https://www.vevor.fr/station-meteo-c_12074/vevor-station-meteo-wifi-7-en-1-station-meteo-sans-fil-interieur-exterieur-solaire-grand-ecran-couleur-7-5-po-station-meteo-numerique-capteur-pour-temperature-humidite-vitesse-direction-de-vent-pluie-p_010713421113",
+    "https://weather.metoffice.gov.uk/learn-about/how-forecasts-are-made/observations/weather-stations"
+  ],
+  "related": [
+    "/fr/confort-air/stations-meteo",
+    "/fr/blog/station-meteo-connectee-comparatif",
+    "/fr/outdoor-connecte/arrosage-connecte"
+  ]
+}

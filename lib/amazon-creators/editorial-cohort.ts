@@ -4,6 +4,8 @@ export const EDITORIAL_PRICE_PATHS = [
   '/it/blog/ninja-vs-philips-quel-choisir',
   '/fr/blog/station-meteo-connectee-comparatif',
   '/fr/guides/couverture-chauffante',
+  '/fr/guides/narwal-flow-freo-z10-ultra-flow-2',
+  '/fr/guides/eufy-solocam-s340-e340-s3-pro',
   '/fr/blog/balance-cuisine-connectee-comparatif',
   '/fr/blog/sonnette-video-sans-abonnement',
   '/fr/guides/aspirateur-laveur',

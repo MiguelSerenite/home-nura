@@ -1,0 +1,164 @@
+{
+  "locale": "fr",
+  "type": "guide",
+  "slug": "narwal-flow-freo-z10-ultra-flow-2",
+  "updated": "2026-12-21",
+  "metaTitle": "Narwal Flow, Z10 Ultra ou Flow 2 chez vous ?",
+  "metaDescription": "Quel Narwal choisir selon vos tapis, vos sols et la place disponible ? Comparez les stations, le lavage et le coût des consommables avant de commander.",
+  "kicker": "Robots aspirateurs laveurs",
+  "h1": "Narwal Flow, Freo Z10 Ultra ou Flow 2 pour vos sols ?",
+  "answer": "Pour une cuisine ouverte sur un séjour carrelé, je privilégierais le Flow et sa bande de lavage. Le Freo Z10 Ultra convient si vous préférez deux tampons faciles à inspecter. Le Flow 2 mérite le surcoût si le lavage à chaud sur le sol répond à un besoin précis.",
+  "picks": [
+    {
+      "brand": "Narwal",
+      "model": "Flow",
+      "role": "Pour les passages fréquents",
+      "why": "La bande se renouvelle au fil du trajet. Pensez à contrôler le canal de récupération après une zone très sale.",
+      "bestFor": "Cuisine ouverte et couloir en sol dur",
+      "asin": "B0FMKJ7GPN",
+      "manufacturerUrl": "https://fr.narwal.com/products/narwal-flow-aspirateur-robot-laveur?variant=51730469355825",
+      "specs": {
+        "Lavage": "Bande de lavage",
+        "Aspiration annoncée": "22 000 Pa",
+        "À vérifier": "Accès au rouleau"
+      }
+    },
+    {
+      "brand": "Narwal",
+      "model": "Freo Z10 Ultra",
+      "role": "Pour entretenir les patins séparément",
+      "why": "Les deux tampons se contrôlent individuellement. Mesurez la hauteur réelle des tapis avant de compter sur le relevage.",
+      "bestFor": "Pièces séparées par des tapis fins",
+      "asin": null,
+      "manufacturerUrl": "https://fr.narwal.com/products/narwal-freo-z10-ultra-aspirateur-robot-laveur?variant=51248857121073",
+      "specs": {
+        "Lavage": "Deux tampons rotatifs",
+        "Aspiration annoncée": "18 000 Pa",
+        "À vérifier": "Relevage de 12 mm"
+      }
+    },
+    {
+      "brand": "Narwal",
+      "model": "Flow 2",
+      "role": "Pour les traces grasses récurrentes",
+      "why": "Le fabricant distingue la température de lavage sur le sol du cycle de nettoyage à la station. Vérifiez la compatibilité du revêtement.",
+      "bestFor": "Sols lavables compatibles avec la chaleur",
+      "asin": null,
+      "manufacturerUrl": "https://fr.narwal.com/products/narwal-flow-2-aspirateur-robot-laveur?variant=55577178734897",
+      "specs": {
+        "Lavage": "Bande avec lavage à chaud",
+        "Aspiration annoncée": "31 000 Pa",
+        "À vérifier": "Tenue du sol à la chaleur"
+      }
+    }
+  ],
+  "comparison": {
+    "columns": [
+      "Modèle",
+      "Lavage",
+      "Aspiration annoncée",
+      "À vérifier"
+    ],
+    "rows": [
+      [
+        "Narwal Flow",
+        "Bande de lavage",
+        "22 000 Pa",
+        "Accès au rouleau"
+      ],
+      [
+        "Narwal Freo Z10 Ultra",
+        "Deux tampons rotatifs",
+        "18 000 Pa",
+        "Relevage de 12 mm"
+      ],
+      [
+        "Narwal Flow 2",
+        "Bande avec lavage à chaud",
+        "31 000 Pa",
+        "Tenue du sol à la chaleur"
+      ]
+    ]
+  },
+  "criteria": [
+    {
+      "name": "Parcours",
+      "weight": 45,
+      "explanation": "Nous privilégions la capacité à atteindre les zones à laver sans mouiller les tapis."
+    },
+    {
+      "name": "Entretien",
+      "weight": 35,
+      "explanation": "La facilité de nettoyage des pièces humides pèse davantage que la puissance maximale annoncée."
+    },
+    {
+      "name": "Dépenses récurrentes",
+      "weight": 20,
+      "explanation": "Comparez les pièces d’usure et les packs à équipement égal."
+    }
+  ],
+  "sections": [
+    {
+      "h2": "Le trajet à regarder avant de choisir un robot",
+      "html": "<p>À huit heures, il y a des miettes sous les tabourets, trois traces de chaussures devant la porte et quelques poils sur le tapis. Le robot qui traverse le salon sans toucher les deux premières zones a beau indiquer une grande surface nettoyée, le balai reste de sortie. Pour départager le Freo Z10 Ultra, le Flow et le Flow 2, commencez par repérer les endroits où vous revenez avec une éponge après le passage de votre appareil actuel.</p><p>Dessinez le trajet entre la station envisagée et ces endroits. Tracez une croix à chaque passage étroit et un cercle à chaque changement de revêtement. Pour chaque croix, mesurez la largeur au sol, pieds de meubles compris. Pour chaque cercle, notez si le robot peut faire le détour en restant sur un sol dur. Cette seconde information est particulièrement utile avec un grand tapis devant la baie vitrée. Il peut barrer le seul chemin vers la table.</p><p>Notre préférence va au Flow pour une cuisine ouverte où les traces se répètent sur un carrelage continu. Le Z10 Ultra mérite de rester dans la sélection quand le travail se concentre autour des pieds de chaises et des plinthes. Le Flow 2 demande une justification plus précise. Cherchez une difficulté qui subsisterait avec les deux autres, puis vérifiez que la fonction supplémentaire répond bien à cette difficulté.</p>"
+    },
+    {
+      "h2": "Tampons ou bande de lavage, ce qui change dans la cuisine",
+      "html": "<p>Le Freo Z10 Ultra utilise deux serpillières triangulaires en rotation. Narwal décrit un mouvement qui rapproche la serpillière du bord. Imaginez une plinthe en retrait sous des meubles bas. Le résultat dépend de la distance entre le bord du robot et cette plinthe, mais aussi de la hauteur laissée par le meuble. Une poignée de tiroir très basse ou un pied décoratif peut empêcher le corps de s’approcher. Mesurez le retrait avant de miser sur le mouvement du tampon.</p><p>Sur les Flow, une surface de lavage défile sous le robot. Le constructeur explique comment le circuit renouvelle l’eau au cours du passage. Cet agencement a un intérêt concret le long d’un trajet qui va de la porte du jardin au coin repas. Une partie de la surface textile revient au contact du sol après avoir traversé le dispositif de nettoyage du robot. Il reste à entretenir le chemin de l’eau sale, y compris les endroits peu visibles lorsque la machine est garée.</p><p>Pour comparer ces mécanismes en magasin, demandez à voir les pièces démontées. Où se logent les cheveux longs ? Quelle partie doit sécher après un rinçage manuel ? Peut-on déposer le consommable sans déplacer la station ? Une personne qui possède déjà des tampons en réserve vérifiera leur compatibilité exacte. Une même marque peut commercialiser plusieurs générations de supports à l’allure voisine.</p>"
+    },
+    {
+      "h2": "Flow et Flow 2, interpréter les chiffres du fabricant",
+      "html": "<p>Narwal annonce une aspiration maximale de 18 000 Pa pour le Z10 Ultra, de 22 000 Pa pour le Flow et de 31 000 Pa pour le Flow 2. Ces chiffres décrivent une pression. Ils ne donnent ni la masse de poussière ramassée sur votre tapis ni le nombre de passages nécessaires pour sortir un grain coincé entre deux lames. La forme de la brosse, la circulation de l’air, le réglage choisi et la surface interviennent aussi.</p><p>La comparaison publiée par Narwal distingue sur le Flow 2 l’apport d’eau chaude pendant le lavage et le nettoyage du textile à la station. Le chiffre de 100 °C mis en avant pour la station ne décrit donc pas la température atteinte par votre parquet. Même les 60 °C annoncés pendant le lavage ne constituent pas une mesure de la température maintenue sur chaque centimètre de sol. Nous n’en déduisons aucune promesse de désinfection.</p><p>Pour un sol dont le fabricant limite l’humidité, vérifiez d’abord ses consignes et les réglages réellement accessibles dans l’application. Vous pouvez avoir besoin d’aspirer une pièce quotidiennement tout en limitant le lavage à une autre. Si votre usage consiste surtout à aspirer, le coût de la génération la plus récente doit se défendre sur cette tâche seule. La fonction de lavage la plus spectaculaire ne justifie alors qu’une faible part de votre décision.</p>"
+    },
+    {
+      "h2": "Le test du tapis qui sépare deux pièces",
+      "html": "<p>Prenez les dimensions du tapis, franges comprises, puis repérez la marche formée par sa bordure. Un tapis épais à poils souples se comporte différemment d’un seuil rigide de même hauteur. Le fabricant annonce un relevage de la serpillière de 12 mm sur le Freo Z10 Ultra. Il serait imprudent de retenir cette valeur comme épaisseur de tapis garantie. Les roues peuvent s’enfoncer, les fibres se redresser et une bordure roulée accrocher la brosse.</p><p>Sur votre dessin, essayez de rejoindre chaque chambre sans traverser les zones à garder sèches. Si ce trajet existe, un itinéraire d’évitement peut suffire. Sinon, réfléchissez à deux séances distinctes, l’une réservée à l’aspiration, l’autre aux sols lavables. Vérifiez le comportement du modèle choisi quand il rejoint sa base à la fin de la seconde séance. Le retour peut emprunter un passage différent du trajet aller.</p><p>Une petite descente de lit qui glisse et un grand tapis tenu sous le canapé n’appellent pas la même réponse. Dans le premier cas, le rangement prend quelques secondes et simplifie le parcours. Dans le second, exigez une démonstration de la gestion des zones et prévoyez de surveiller le premier passage. Pour une pièce de valeur, gardez une zone interdite suffisamment large autour des bords.</p>"
+    },
+    {
+      "h2": "La place nécessaire dépasse le rectangle de la station",
+      "html": "<p>Un emplacement sous un plan de travail paraît souvent idéal sur une photo. Avant de le retenir, découpez un carton aux dimensions de la station indiquées pour la version vendue. Posez ensuite deux objets à la place des réservoirs et simulez leur retrait par le haut. Ce geste révèle une contrainte que la simple largeur du meuble laisse échapper. Mesurez également le dégagement nécessaire pour tirer le bac de nettoyage vers vous.</p><p>Faites le trajet jusqu’à l’évier avec une carafe pleine, puis revenez en imaginant que vous transportez de l’eau sale. Comptez les portes à ouvrir et cherchez l’endroit où poser le couvercle. Quand le parcours coupe toute la cuisine, on finit parfois par retarder la vidange. Une station légèrement plus visible, placée près de l’évier et accessible des deux mains, peut rendre davantage de services qu’une installation parfaitement cachée.</p><p>Sur la fiche commerciale, distinguez la station à réservoirs des versions prévues pour un raccordement à l’eau. Les offres comparées ici visent les références indiquées sur les cartes. Une illustration montrant une station compacte ou un raccord ne suffit pas à confirmer son inclusion. Comparez le nom de la variante, la liste des éléments livrés et les exigences d’installation dans la notice. Écartez un ensemble dont vous ne pouvez pas identifier clairement la station.</p>"
+    },
+    {
+      "h2": "Chiffrer le travail restant, avec un exemple reproductible",
+      "html": "<p>Une famille envisage cinq cycles hebdomadaires. Elle estime qu’il faudra deux minutes avant chaque départ pour dégager les câbles et relever deux chaises, six minutes pour chaque entretien des réservoirs deux fois par semaine, et huit minutes le dimanche pour inspecter les brosses. Le total est de trente minutes par semaine. Ce sont des hypothèses de calcul choisies pour illustrer la méthode, sans mesure effectuée sur ces robots.</p><p>Supposons que cette famille passe actuellement quarante minutes deux fois par semaine à aspirer et laver. Si elle doit encore consacrer quinze minutes aux marches et aux angles, elle récupère trente-cinq minutes par semaine, soit environ trente heures sur cinquante-deux semaines. Si la préparation du sol prend cinq minutes par départ au lieu de deux, le gain tombe à vingt minutes hebdomadaires. Un simple rangement des câbles peut donc compter davantage que la durée du cycle automatique.</p><p>Refaites le calcul avec votre propre rythme. Dans une maison à étage, ajoutez le temps de déplacement, la remise en place et les zones impossibles à atteindre. Dans un petit appartement, comparez le résultat à une séance courte avec votre aspirateur actuel. La meilleure décision peut être de conserver cet appareil si vous passez déjà l’essentiel du temps à déplacer les objets.</p>"
+    },
+    {
+      "h2": "Animaux, cheveux longs et petites pièces oubliées",
+      "html": "<p>Préparez une liste des obstacles qui reviennent réellement. Une balle creuse roule devant la brosse, une ficelle peut s’enrouler, un lacet dépasse du meuble à chaussures. L’évitement annoncé par la marque n’offre pas de garantie pour chaque objet dans chaque éclairage. Commencez par un passage en votre présence, avec les jouets ramassés et les zones délicates exclues. Observez les endroits où le robot insiste ou renonce.</p><p>Dans un foyer avec un animal, regardez le dessous de la brosse après les premiers cycles. Les cheveux peuvent s’accumuler sur un axe alors que le rouleau lui-même paraît propre. Vérifiez les consignes de démontage avant toute intervention. Un système conçu pour limiter les enchevêtrements reste tributaire des tapis, du type de poil et du volume ramassé.</p><p>Prévoyez aussi un moment pour observer le comportement de l’animal lors du vidage en station. Il peut tolérer le passage dans le séjour et réagir vivement à un bruit bref près de sa gamelle. Déplacer la base ou changer l’horaire est alors plus utile qu’augmenter la puissance. Évitez les départs automatiques dans une pièce susceptible de contenir une déjection ou une flaque importante.</p>"
+    },
+    {
+      "h2": "Comparer deux paniers sur plusieurs années",
+      "html": "<p>Ouvrez les offres Amazon et Narwal dans deux onglets. Notez le modèle, la couleur, le type de station et les consommables inclus. Pour le Flow, recherchez la version standard si vous voulez reproduire notre comparaison. Pour le Flow 2 et le Z10 Ultra, contrôlez notamment les ensembles portant une durée de fourniture d’accessoires. Le prix d’un ensemble enrichi ne se compare correctement qu’après avoir estimé ce que vous utiliserez réellement.</p><p>Faites trois colonnes pour les sacs, les filtres et les éléments de lavage. Indiquez la quantité déjà fournie, puis le nombre de remplacements envisagés sur deux ans selon la notice et l’état constaté. Soustrayez les unités disponibles et arrondissez le besoin au nombre de paquets entiers vendus. Si vous avez besoin de cinq sacs supplémentaires et que le conditionnement en contient trois, il faudra compter deux paquets. Le sixième sac restera en réserve.</p><p>Ajoutez les frais de livraison réellement indiqués et vérifiez le vendeur chargé du service après-vente. Pour comparer une offre plus chère à une autre, divisez l’écart final par le nombre de séances prévues. À quatre cycles par semaine pendant deux ans, le dénominateur est de 416. Cette manière de lire le supplément aide à décider combien vous accordez à une finition des bords ou à une corvée évitée. Elle ne prédit pas la durée de vie de la machine.</p>"
+    },
+    {
+      "h2": "Les trois premiers passages à organiser chez vous",
+      "html": "<p>Lors du premier passage, consacrez votre attention à la carte. Vérifiez que le robot retrouve la base et que chaque pièce peut être appelée séparément. Nommez les espaces selon l’usage que vous en faites. Dans une grande pièce ouverte, distinguer la zone de préparation des repas et le coin canapé permet de lancer un entretien ciblé après le dîner sans déplacer toute la famille.</p><p>Au deuxième passage, conservez le même parcours et observez le résultat en lumière rasante une fois le sol sec. Photographiez un bord de plinthe, un pied de table et la jonction du tapis. Si une marque persiste, modifiez un seul réglage autorisé à la fois. Changer simultanément la quantité d’eau, la fréquence et le trajet empêche de savoir quel ajustement vous a aidé.</p><p>Au troisième passage, chronométrez uniquement votre intervention. Incluez la préparation, le dépannage éventuel, la vidange et le nettoyage manuel restant. Reprenez alors le calcul hebdomadaire. Un robot qui laisse systématiquement un couloir inaccessible n’est intéressant que si vous acceptez encore de nettoyer ce couloir. Notre comparaison repose sur les caractéristiques publiées par Narwal et sur ces scénarios domestiques. Les observations proposées sont à réaliser chez vous et ne constituent pas des résultats d’essai de Home Nura.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Peut-on mettre une station sous un meuble ?",
+      "a": "Mesurez la hauteur nécessaire pour sortir un réservoir plein et l’espace pour avancer la station. Prévoyez aussi le dégagement indiqué par Narwal dans la notice du modèle."
+    },
+    {
+      "q": "Les 100 °C du Flow 2 arrivent-ils sur le sol ?",
+      "a": "Non. Narwal attribue ce chiffre au nettoyage à la station. La marque indique 60 °C pour l’eau du lavage en cours de passage."
+    },
+    {
+      "q": "Un tapis de 12 mm convient-il forcément au Z10 Ultra ?",
+      "a": "Les 12 mm désignent la course de relevage des tampons. Les franges, les bords et les irrégularités peuvent encore les toucher. Excluez la zone de lavage en cas de doute."
+    }
+  ],
+  "independentTesters": [],
+  "sources": [
+    "https://fr.narwal.com/products/narwal-flow-aspirateur-robot-laveur?variant=51730469355825",
+    "https://fr.narwal.com/products/narwal-freo-z10-ultra-aspirateur-robot-laveur?variant=51248857121073",
+    "https://fr.narwal.com/products/narwal-flow-2-aspirateur-robot-laveur?variant=55577178734897",
+    "https://fr.narwal.com/blogs/guide-nettoyage/narwal-flow-2-vs-narwal-flow-comparaison"
+  ],
+  "related": [
+    "/fr/entretien-maison/aspirateurs-robots",
+    "/fr/blog/comparatif-robot-aspirateur-laveur",
+    "/fr/entretien-maison/aspirateurs-laveurs"
+  ]
+}

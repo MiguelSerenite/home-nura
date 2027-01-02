@@ -1,0 +1,160 @@
+{
+  "locale": "fr",
+  "type": "guide",
+  "slug": "eufy-solocam-s340-e340-s3-pro",
+  "updated": "2026-12-21",
+  "metaTitle": "Caméra eufy S340, sonnette E340 ou S3 Pro ?",
+  "metaDescription": "Colis, portail ou deux accès à surveiller ? Choisissez entre la SoloCam S340, la sonnette E340 et le kit S3 Pro selon le réseau, le champ et le stockage.",
+  "kicker": "Sécurité de la maison",
+  "h1": "Quelle caméra eufy choisir pour l’entrée, les colis et le jardin ?",
+  "answer": "Pour suivre une entrée depuis le jardin, choisissez la SoloCam S340 si son panneau reçoit assez de soleil. Pour voir un colis posé au seuil, préférez la sonnette E340. Si le garage et le portail doivent rester visibles ensemble, le kit S3 Pro offre deux points de vue indépendants.",
+  "picks": [
+    {
+      "brand": "eufy",
+      "model": "SoloCam S340",
+      "role": "Un point de vue orientable",
+      "why": "Le moteur aide à suivre un déplacement. Vérifiez le cadrage aux deux extrémités de la rotation.",
+      "bestFor": "Allée à surveiller depuis un seul support",
+      "asin": null,
+      "manufacturerUrl": "https://fr.eufy.com/products/t81703w1",
+      "specs": {
+        "Configuration": "Caméra orientable",
+        "Définition principale annoncée": "3K",
+        "Stockage local initial": "8 Go intégrés"
+      }
+    },
+    {
+      "brand": "Eufy",
+      "model": "Video Doorbell E340",
+      "role": "La porte et les colis",
+      "why": "Une seconde optique vise le bas de la porte. Contrôlez la vue à hauteur de fixation avec un carton au sol.",
+      "bestFor": "Perron abrité",
+      "asin": null,
+      "manufacturerUrl": "https://fr.eufy.com/products/t8214311",
+      "specs": {
+        "Configuration": "Sonnette double caméra",
+        "Définition principale annoncée": "2K",
+        "Stockage local initial": "8 Go intégrés"
+      }
+    },
+    {
+      "brand": "eufy",
+      "model": "eufyCam S3 Pro",
+      "role": "Kit de deux caméras avec HomeBase S380",
+      "why": "Deux angles restent surveillés sans attendre une rotation. Réservez un emplacement intérieur pour la base.",
+      "bestFor": "Garage et entrée éloignés",
+      "asin": null,
+      "manufacturerUrl": "https://fr.eufy.com/products/t88923w1",
+      "specs": {
+        "Configuration": "Deux caméras et base",
+        "Définition principale annoncée": "4K",
+        "Stockage local initial": "16 Go sur la base"
+      }
+    }
+  ],
+  "comparison": {
+    "columns": [
+      "Modèle",
+      "Configuration",
+      "Définition principale annoncée",
+      "Stockage local initial"
+    ],
+    "rows": [
+      [
+        "eufy SoloCam S340",
+        "Caméra orientable",
+        "3K",
+        "8 Go intégrés"
+      ],
+      [
+        "Eufy Video Doorbell E340",
+        "Sonnette double caméra",
+        "2K",
+        "8 Go intégrés"
+      ],
+      [
+        "eufyCam S3 Pro",
+        "Deux caméras et base",
+        "4K",
+        "16 Go sur la base"
+      ]
+    ]
+  },
+  "criteria": [
+    {
+      "name": "Champ utile",
+      "weight": 45,
+      "explanation": "La zone à couvrir doit rester dans la propriété et dans le cadre au bon moment."
+    },
+    {
+      "name": "Installation",
+      "weight": 35,
+      "explanation": "Nous tenons compte du support, du réseau à la porte et de l’exposition du panneau."
+    },
+    {
+      "name": "Conservation",
+      "weight": 20,
+      "explanation": "Vérifiez où sont enregistrées les séquences et comment les récupérer."
+    }
+  ],
+  "sections": [
+    {
+      "h2": "Une sonnette, une caméra orientable ou deux points fixes ?",
+      "html": "<p>Un livreur pose un paquet contre la porte, sonne et s’éloigne. Vous ouvrez la notification depuis votre travail. Vous voyez distinctement son visage, mais le colis disparaît sous le bord de l’image. Ce défaut de cadrage peut subsister avec une caméra très définie. Pour cette scène, notre premier choix est la sonnette vidéo E340, dont le second objectif vise la zone de dépôt. Pour une allée à observer depuis un seul emplacement, nous examinerions plutôt la SoloCam S340.</p><p>Imaginez maintenant que la porte de service donne sur l’autre côté du bâtiment. Aucune rotation de la caméra avant ne lui permettra de voir à travers le mur. Le kit eufyCam S3 Pro étudié ici réunit deux caméras et une base. Il devient intéressant quand chaque accès mérite son propre cadrage et que vous souhaitez réunir les enregistrements à l’intérieur de la maison.</p><p>Avant de comparer les prix, écrivez une question par scène. Le colis a-t-il été laissé au bon endroit ? Qui s’est présenté au portail privé ? La porte latérale était-elle fermée après le passage du jardinier ? Chaque question appelle une vue, un instant et parfois une position différente. Rayez les scènes auxquelles vous n’avez pas besoin de répondre. Vous venez de définir la taille de votre équipement avec davantage de précision qu’en comptant les mètres carrés du jardin.</p>"
+    },
+    {
+      "h2": "Commencer par les limites de la propriété",
+      "html": "<p>En France, la CNIL rappelle qu’un particulier doit limiter la prise de vue à sa propriété. Le trottoir, la chaussée et le jardin voisin sont à exclure. Le fait de garer sa propre voiture devant la maison ne donne pas le droit de filmer la rue. Une sonnette installée au ras d’un portail qui ouvre directement sur la voie publique mérite donc un examen particulièrement attentif.</p><p>Prenez un téléphone et affichez simplement l’aperçu à l’endroit envisagé, sans enregistrer le passage des voisins. Essayez plusieurs orientations. Une fixation sur le retour intérieur du mur, dirigée vers votre porte, permet parfois de surveiller l’accès privé sans inclure la circulation extérieure. Faites cet exercice de jour, puis lorsque la lumière du porche est allumée. Si vous ne trouvez aucun cadrage acceptable, choisissez un autre emplacement ou renoncez à la vidéo à cet endroit.</p><p>Distinguez le réglage de la détection et la limitation de l’image elle-même. Une zone qui réduit les notifications peut laisser le reste de la scène visible dans l’enregistrement. Pour la S340 orientable, vérifiez l’intégralité des positions accessibles, y compris pendant le suivi et le retour à la position habituelle. Le cadrage correct d’une seule position ne suffit pas à valider les autres.</p><p>Dans un immeuble, le palier commun ne fait pas partie de votre espace privé. Vérifiez la situation avec le syndic avant tout projet qui touche aux parties communes. Si des personnes travaillent régulièrement à votre domicile, consultez aussi les recommandations de la CNIL sur leur information et le respect de leur vie privée. Le choix technique vient après cette vérification.</p>"
+    },
+    {
+      "h2": "E340, vérifier la zone au pied de la porte",
+      "html": "<p>La Video Doorbell E340 associe un objectif frontal à une seconde vue tournée vers le bas. eufy annonce une définition de 2K pour la vue principale et un stockage embarqué de 8 Go. L’intérêt de la seconde vue dépend de l’endroit où les colis sont réellement déposés. Une marche profonde, un bac à fleurs ou la joue d’une boîte à lettres peuvent masquer précisément la zone qui vous intéresse.</p><p>Tracez trois repères amovibles au sol. Placez le premier contre le battant, le deuxième contre le mur du côté de la poignée et le troisième à l’écart de la pluie. Posez une boîte de chaussures sur chaque repère, puis une enveloppe plate. La boîte peut dépasser d’un seuil invisible sur lequel l’enveloppe disparaît totalement. Demandez à une personne de se tenir naturellement devant la porte. Vérifiez si ses jambes masquent le paquet au moment du dépôt, puis si le contenu redevient visible lorsqu’elle repart.</p><p>Regardez aussi où se place la main pour appuyer sur la sonnette. Si la personne doit se décaler derrière un pilier pour trouver le bouton, la caméra risque de voir son profil ou son épaule. Le bon emplacement est celui où le visiteur repère le bouton sans indication et où les deux scènes utiles restent lisibles. Avant d’acheter un support incliné, comparez son angle et sa compatibilité avec la référence T8214311.</p><p>Pour réutiliser un carillon existant, identifiez son modèle et consultez la notice eufy de la version vendue. Une alimentation disponible dans le mur ne garantit pas la compatibilité du carillon. Confiez la vérification d’un branchement fixe à un professionnel si vous ne disposez pas des informations nécessaires.</p>"
+    },
+    {
+      "h2": "S340, la différence entre tourner et tout voir",
+      "html": "<p>La SoloCam S340 combine deux objectifs, une vue principale annoncée en 3K et une tête orientable. La fiche de la marque indique une rotation horizontale de 360 degrés et une inclinaison de 70 degrés. Une caméra tournée vers le fond du jardin ne fournit pas nécessairement, au même instant, une image détaillée de ce qui se produit derrière elle. Cette distinction compte davantage que l’amplitude totale du mouvement.</p><p>Examinez un cas fréquent. Une personne entre par le portillon et marche jusqu’au garage pendant qu’une seconde s’approche du local à vélos. Si le premier déplacement oriente la caméra vers le garage, le local peut quitter le cadre. Pour décider, placez deux personnes consentantes à ces endroits et regardez la scène depuis le point choisi. Si vous devez tourner complètement la tête pour passer de l’une à l’autre, demandez-vous quelle information vous acceptez de perdre.</p><p>La S340 est plus convaincante lorsque les déplacements empruntent un même axe, par exemple une allée privée bordée de murs. Il reste alors à définir la direction prioritaire. En revenant de la consultation à distance, vous voudrez peut-être retrouver immédiatement le portillon plutôt que le dernier détail agrandi. Vérifiez la position de retour dans l’application et ce que vous voyez après une interruption de la connexion.</p><p>Le panneau solaire amovible offre une liberté intéressante. L’endroit favorable à l’image peut se trouver à l’ombre d’une avancée de toit, tandis que le soleil atteint le mur voisin. Mesurez la distance en suivant le trajet réel du câble, angles et fixations compris. Regardez l’ombre à plusieurs heures de la journée. La durée d’ensoleillement d’une façade en juin ne permet pas de promettre une autonomie identique en décembre.</p>"
+    },
+    {
+      "h2": "S3 Pro, quand la deuxième caméra justifie une base",
+      "html": "<p>La référence T88923W1 correspond à un kit de deux caméras eufyCam S3 Pro avec HomeBase S380. Le constructeur indique une définition 4K et un stockage local de 16 Go sur la base, extensible sous réserve d’un support compatible. Vérifiez le contenu du panier jusque dans le récapitulatif de commande. Une caméra additionnelle présentée sous le même nom peut s’adresser à une personne qui possède déjà la base.</p><p>L’intérêt de deux points fixes apparaît lorsqu’un événement se déplace entre deux zones. Dans une maison en angle, cadrez l’intérieur du portail sur la première vue et la porte du garage sur la seconde. Si le terrain le permet, conservez un court tronçon commun. Une personne qui disparaît du premier cadre devrait être facile à retrouver dans le second, sans devoir deviner quel chemin elle a pris.</p><p>La base demande une place à l’intérieur et une liaison adaptée à votre réseau. Avant d’arrêter le choix des emplacements, repérez les murs porteurs, la porte métallique du garage et les vitrages qui séparent chaque caméra du point central. Le meilleur emplacement pour le routeur n’est pas toujours celui qui dessert les deux extrémités de la maison. Vérifiez les possibilités d’installation de la base dans sa notice et prévoyez un essai avant la fixation définitive.</p><p>Les images nocturnes de présentation de la marque ont été réalisées dans des conditions particulières. Chez vous, le reflet d’un mur blanc, la lumière d’un véhicule entrant sur votre terrain et une vitre proche peuvent transformer l’image. Regardez une séquence avec du mouvement avant de juger la finesse d’un visage sur une image fixe. Notre comparaison documentaire ne comporte aucune mesure de vision nocturne réalisée sur place.</p>"
+    },
+    {
+      "h2": "Estimer les besoins de stockage avec ses propres clips",
+      "html": "<p>Un nombre de gigaoctets ne se traduit pas directement en jours d’historique. La fréquence des déclenchements, la durée de chaque vidéo et la compression changent le résultat. Commencez par définir votre délai de consultation. Si vous regardez les événements chaque soir, votre besoin diffère de celui d’une personne qui revient dans une maison de campagne tous les quinze jours.</p><p>Prenons un exemple fictif avec vingt vidéos quotidiennes de huit mégaoctets chacune. Cela représente 160 mégaoctets par jour et environ 2,24 gigaoctets sur deux semaines, en unités décimales. Si une zone très fréquentée porte le nombre à cent vidéos quotidiennes de même taille, les mêmes deux semaines demandent 11,2 gigaoctets. Ce calcul ne prédit la capacité d’aucun des trois équipements. Il montre combien un changement de fréquence peut modifier le résultat.</p><p>Après l’installation, relevez sur plusieurs jours le nombre de séquences et, si l’application le permet, l’espace réellement occupé. Séparez les jours ordinaires d’une journée venteuse où les ombres et les végétaux bougent beaucoup. Avec deux caméras, additionnez les volumes lorsqu’elles partagent la base. Gardez une marge pour le système et vérifiez les règles d’effacement des enregistrements les plus anciens.</p><p>Pour retrouver un événement au bon moment, entraînez-vous à exporter une courte séquence anodine et à retrouver son horodatage. Testez aussi le compte d’une seconde personne autorisée. Un accès partagé limité à la caméra nécessaire peut être préférable au partage du mot de passe principal.</p>"
+    },
+    {
+      "h2": "Le réseau se juge depuis la porte fermée",
+      "html": "<p>La S340 utilise le Wi-Fi à 2,4 GHz selon eufy. Un téléphone affichant toutes ses barres près de la fenêtre peut être connecté à une autre bande ou à un autre point d’accès. Répétez le contrôle depuis l’extérieur, porte et volet fermés, avec le réseau que l’appareil doit réellement utiliser. Le résultat du téléphone reste une indication. Seul le fonctionnement de la caméra à cet emplacement confirme la liaison.</p><p>Pour séparer un problème de détection d’un retard de notification, demandez à un proche de franchir un repère à une heure convenue. Notez le début visible du clip, l’heure de l’alerte et le moment où l’image s’ouvre sur le téléphone. Si le début de la scène est bien enregistré mais que l’alerte arrive tard, déplacer l’objectif risque de ne rien changer. Regardez alors la connexion et les réglages de notification du téléphone.</p><p>Recommencez une fois en utilisant les données mobiles du téléphone. Vous reproduirez mieux l’expérience d’un utilisateur absent du domicile. L’existence d’une mémoire locale ne signifie pas que toutes les fonctions de consultation à distance resteront disponibles pendant une interruption d’Internet. Demandez explicitement quelles opérations restent possibles dans ce cas pour la configuration retenue.</p>"
+    },
+    {
+      "h2": "Comparer les deux offres sans confondre les accessoires",
+      "html": "<p>Le bouton de marque vise une référence française précise. Du côté Amazon, une recherche peut afficher en tête un ensemble plus large, une génération antérieure ou une simple extension. Relevez le code vendeur sur la fiche et contrôlez le nombre d’unités. Pour la sonnette, vérifiez notamment la présence éventuelle d’un carillon. Pour la S340, cherchez le panneau et le matériel de fixation. Pour le kit S3 Pro, retrouvez les deux caméras et la base dans la liste des éléments livrés.</p><p>Ajoutez au panier théorique le support adapté au mur, le stockage supplémentaire nécessaire et les éventuels frais de pose. Séparez les options payantes dont vous voulez réellement profiter des fonctions de base décrites par le fabricant. Pour une option mensuelle, multipliez son montant par trente-six afin de la comparer à une dépense unique sur trois ans. Si vous choisissez le stockage local, estimez plutôt le coût du support compatible et l’espace disponible après installation.</p><p>Notre critère final reste la scène qui manque aujourd’hui. Pour voir un dépôt au pied de la porte, commencez par l’E340. Pour observer une allée depuis une façade bien exposée, retenez la S340 si une direction à la fois suffit. Pour deux accès indépendants, comparez le kit S3 Pro au coût complet de deux appareils autonomes. Lorsque le cadrage imposerait de voir chez les voisins, la première économie consiste à revoir le projet avant toute commande.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Une caméra à 360° remplace-t-elle deux caméras ?",
+      "a": "Une caméra motorisée peut se tourner vers plusieurs zones. Deux caméras fixes permettent de conserver simultanément les deux angles si leurs cadrages conviennent."
+    },
+    {
+      "q": "Faut-il acheter la HomeBase pour la E340 ?",
+      "a": "La sonnette E340 dispose de 8 Go intégrés pour le stockage local. Contrôlez séparément la compatibilité du carillon que vous souhaitez utiliser."
+    },
+    {
+      "q": "Où placer une caméra si le portail donne sur le trottoir ?",
+      "a": "Orientez-la vers l’intérieur de votre propriété. La CNIL précise que les particuliers ne peuvent pas filmer la voie publique. Si le cadre déborde, déplacez le support avant la mise en service."
+    }
+  ],
+  "independentTesters": [],
+  "sources": [
+    "https://fr.eufy.com/products/t81703w1",
+    "https://fr.eufy.com/products/t8214311",
+    "https://fr.eufy.com/products/t88923w1",
+    "https://www.cnil.fr/fr/la-videosurveillance-videoprotection-chez-soi"
+  ],
+  "related": [
+    "/fr/securite-maison/cameras-exterieur",
+    "/fr/securite-maison/sonnettes-video",
+    "/fr/blog/comparatif-camera-surveillance-exterieure"
+  ]
+}

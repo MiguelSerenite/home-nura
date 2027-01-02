@@ -1,3 +1,4 @@
+import type { CoolblueOffer } from '@/lib/merchant-offers/types'
 import type { DatedAmazonOffer } from '@/lib/amazon-creators/price'
 import type { ReactNode } from 'react'
 import AffiliateLink from '@/components/AffiliateLink'
@@ -82,15 +83,17 @@ interface TableBuyButtonProps {
   label: string
   placement: ClickPlacement
   surface: ClickSurface
+  coolblue?: readonly CoolblueOffer[]
   amazonOffer?: DatedAmazonOffer
 }
 
 /** The Amazon button of a table row (or column, on a duel). */
-export function TableBuyButton({ href, asin, name, position, lang, label, placement, surface, amazonOffer }: TableBuyButtonProps) {
+export function TableBuyButton({ href, asin, name, position, lang, label, placement, surface, amazonOffer, coolblue }: TableBuyButtonProps) {
   return (
     <AffiliateLink
       href={href}
       amazonOffer={amazonOffer}
+      coolblue={coolblue}
       asin={asin}
       productName={name}
       position={position}
