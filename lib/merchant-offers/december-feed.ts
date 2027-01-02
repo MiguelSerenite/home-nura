@@ -92,7 +92,13 @@ export async function decemberFeedProducts(advertiser: string) {
   if (narwal) console.info('[narwal-fr] Freo Z Ultra feed rows', zUltraStages)
   for (const [path, offer] of website) {
     const fromFeed = records.get(path)
-    if (offer.stock === 'out' || fromFeed?.stock !== 'in' || !parsePrice(fromFeed.price ?? '')) records.set(path, offer)
+    const feedPrice = parsePrice(fromFeed?.price ?? '')
+    if (offer.stock === 'out') records.set(path, offer)
+    else if (fromFeed?.stock === 'out') continue
+    else if (fromFeed?.stock === 'in' && feedPrice && feedPrice !== parsePrice(offer.price ?? '')) {
+      // Conflicting evidence cannot justify a price or a primary button.
+      records.delete(path)
+    } else if (fromFeed?.stock !== 'in' || !feedPrice) records.set(path, offer)
   }
   return Object.fromEntries(records)
 }

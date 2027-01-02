@@ -6,7 +6,7 @@ import { trackAffiliateClick } from '@/lib/analytics'
 import { brandOfferFor } from '@/lib/merchant-offers/brand-offers'
 import type { UkAwinProduct } from '@/lib/merchant-offers/uk-awin-feed'
 import { freshEcovacsPrice, type EcovacsPrice } from '@/lib/merchant-offers/ecovacs-price'
-import { eligibleMerchantEpc, expectedEpc, freshMerchantDate, hasMerchantPrice, MERCHANT_OFFER_MAX_AGE } from '@/lib/merchant-offers/priority'
+import { eligibleMerchantEpc, expectedEpc, freshMerchantDate, hasMerchantPrice, merchantExpiry } from '@/lib/merchant-offers/priority'
 import CoolblueOfferSlot from './CoolblueOfferSlot'
 import { awinProgrammeForStore, BRAND_PROGRAMMES, type CoolblueOffer } from '@/lib/merchant-offers/types'
 
@@ -133,9 +133,11 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, in
       const country = document.documentElement.dataset.hnCountry ?? null
       setSnapshot({ now, country, prices })
       if (expiry) clearTimeout(expiry)
-      const expiries = [prices[path]?.checkedAt, ...(coolblue ?? []).map(({ priorityPriceAt }) => priorityPriceAt)]
-        .filter((date): date is string => freshMerchantDate(date, now))
-        .map((date) => Date.parse(date) + MERCHANT_OFFER_MAX_AGE)
+      const current = prices[path]
+      const expiries = [
+        merchantExpiry(current?.checkedAt, current && 'source' in current ? current.source : undefined),
+        ...(coolblue ?? []).map(({ priorityPriceAt }) => merchantExpiry(priorityPriceAt)),
+      ].filter((expiry) => expiry > now)
       if (expiries.length) expiry = setTimeout(() => refresh(true), Math.min(...expiries) - now)
       // The country attribute can arrive after hydration, including on client navigation.
       if (advertiser && (!requested || revalidate) && (!onlyCountry || country === onlyCountry)) {
@@ -172,7 +174,7 @@ function PurchaseOptions({ offer, model, lang, position, placement, coolblue, in
   const now = snapshot?.now
   const data = snapshot?.prices[path]
   const brandPrice = now !== undefined && data && 'amount' in data ? freshEcovacsPrice(data, now) : undefined
-  const feedItem = now !== undefined && data && 'name' in data && freshMerchantDate(data.checkedAt, now) ? data : undefined
+  const feedItem = now !== undefined && data && 'name' in data && freshMerchantDate(data.checkedAt, now, data.source) ? data : undefined
   const provedStock = feedItem?.stock === 'in' && hasMerchantPrice(feedItem.price)
   const visibleOffer = offer && (!onlyCountry || snapshot?.country === onlyCountry) &&
     feedItem?.stock !== 'out' && (!(initialStock || offer.feedOnly) || provedStock) ? offer : null

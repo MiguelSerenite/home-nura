@@ -362,8 +362,16 @@ export const article: BlogArticle = {
 <p>Quando trovi due offerte, confronta lo stesso contenuto della confezione, la consegna e il venditore che gestisce il reso. Un pacchetto con teglie extra ha valore soltanto se userai quelle teglie. Per il costo d'uso tieni un conto separato per elettricità e ricambi: il primo cresce con le abitudini di cottura, i secondi dipendono da disponibilità e usura. Se la tua decisione cambia per un singolo accessorio, controlla subito il suo codice e la compatibilità, senza assumere che sia incluso nel prezzo della macchina.</p>
 <h2>Il nostro consiglio</h2><p>Scegli questo formato se useresti regolarmente sia il vano grande sia le due zone e puoi gestire il cassetto unico. Se estrai spesso le due preparazioni in momenti diversi, dai più peso ai cassetti separati. Controlla il codice AF500EU nell'offerta: un nome commerciale simile non basta a stabilire accessori e versione.</p><h2>Fonti e metodo</h2><p>Revisione documentale del 17 dicembre 2026: specifiche dei produttori e conseguenze pratiche della struttura. Non abbiamo misurato cottura, rumore, consumi o durata e non attribuiamo risultati a recensioni non identificate. <a href="/it/methodologie">Metodo editoriale</a>.</p><ul><li><a href="https://www.sharkninja.it/friggitrice-ad-aria-ninja-flexdrawer-da-104-l/AF500EU.html">Ninja AF500EU: specifiche e ricambi</a></li><li><a href="https://www.sharkninja.it/friggitrice-ad-aria-verticale-ninja-double-stack-xl-da-95-l/SL400EU.html">Ninja SL400EU: struttura e capacità</a></li><li><a href="https://www.home-appliances.philips/it/it/p/HD9880_90">Philips HD9880/90: termosonda e connettività</a></li><li><a href="https://cosori.it/products/cosori-dual-blaze-friggitrice-ad-aria-6-4-litri">Cosori Dual Blaze 6,4 L: struttura e app</a></li></ul><p>Fonti per la ventilazione, verificate il 5 dicembre 2026: <a href="https://static.unieuro.it/energylabel/mmo_121532427_1750081078_5569_1837128.pdf#page=53">libretto Ninja AF500EU (copia del manuale)</a>.</p>`,
 
-    nl: `<p><strong>De Ninja Foodi FlexDrawer 10,4 L (typenummer AF500EU) is een van de veelzijdigste airfryers voor gezinnen van vijf personen of meer: één grote lade van 10,4 liter die je met een uitneembaar tussenschot verdeelt in twee onafhankelijke zones van 5,2 liter.</strong> Zijn echte zwakke punten: hij neemt veel ruimte in, de lade is zwaar en groot om af te wassen, en er is geen app of wifi.</p>
-<p>Belangrijk om te weten: Home Nura test de apparaten niet zelf in een lab. Deze review is gebaseerd op de officiële specificaties van Ninja, op tests in de vakpers en op ervaringen van geverifieerde kopers. Een overzicht van de markt vind je in onze <a href="/nl/guides/airfryers">gids met de beste airfryers van 2026</a>.</p>
+    nl: `<p><strong>Past je ovenschaal in de Ninja AF500EU?</strong> De handgrepen kunnen de lade raken terwijl de bodem van de schaal nog ruim op de plaat past. Vergelijk daarom de vorm op drie hoogtes. Voor één brede schaal gebruik je de MegaZone zonder tussenschot.</p>
+<h2>Drie maten om aan de verkoper te vragen</h2>
+<ol>
+<li><strong>Op de plaat.</strong> Meet de lengte en breedte van de voet. Vraag hoeveel vlakke ruimte er tussen de afgeronde hoeken overblijft.</li>
+<li><strong>Bij de rand.</strong> Meet de buitenste punten van de grepen én de uitstekende rand. Vraag naar de binnenmaat op die hoogte. Een schaal van 28 cm met aan beide kanten een greep van 3 cm is bijvoorbeeld 34 cm breed. Dit is een rekenvoorbeeld.</li>
+<li><strong>Boven de schaal.</strong> Meet vanaf de onderkant tot de hoogste greep. Controleer of de lade vrij sluit en er rondom voldoende ruimte blijft voor lucht volgens de handleiding. Gebruik alleen een schaal die geschikt is voor het apparaat.</li>
+</ol>
+<p>Is de binnenmaat onbekend? Reken dan ook de prijs van een passende schaal en de eventuele retourkosten mee. Gebruik je vooral twee kleine porties die je apart wilt controleren, vergelijk dan een model met twee losse lades.</p>
+<p>Bron · <a href="https://www.sharkninja.nl/ninja-foodi-flexdrawer-xxl-airfryer-1-of-2-kookvakken-104-liter/AF500EU.html">Ninja Nederland, AF500EU</a>, geraadpleegd op 2 januari 2027. De vrije binnenmaat bij de handgrepen is niet bevestigd.</p>
+<p>Home Nura heeft dit apparaat niet zelf getest. Deze keuzehulp gebruikt de specificaties van Ninja en een meetvoorbeeld.</p>
 
 <h2>Specificaties van de Ninja Foodi FlexDrawer</h2>
 <table>
@@ -389,23 +397,9 @@ export const article: BlogArticle = {
 <p>Met het tussenschot erin krijg je twee vakken die je los van elkaar bedient, elk met een eigen functie, temperatuur en tijd. Sync stelt de start zo uit dat beide zones tegelijk klaar zijn, en Match kopieert de instellingen van de ene zone naar de andere. Volgens Ninja past in elke zone van 5,2 L tot 1,5 kg friet.</p>
 <p>Twijfel je of dit ontwerp beter bij je past dan een model met twee lades of één mand? Ons artikel over <a href="/nl/blog/airfryer-simple-vs-double-panier">airfryers met één of twee manden</a> zet de voordelen van elk op een rij.</p>
 
-<h2>Wat de vakpers en kopers zeggen</h2>
-<h3>De vaakst genoemde sterke punten</h3>
-<ul>
-<li><strong>De echte inhoud</strong>: eigenaars met een groot gezin noemen vooral dat ze nu in één keer klaarmaken waarvoor ze met een model van 5 of 6 L twee rondes nodig hadden.</li>
-<li><strong>Het flexibele tussenschot</strong>: je wisselt per maaltijd in een paar seconden van modus, zonder ander apparaat.</li>
-<li><strong>De Max Crisp-modus</strong>: Britse tests zijn lovend over hoe krokant diepvriesfriet en rösti worden.</li>
-<li><strong>De Sync-functie</strong>: kopers waarderen dat hoofd- en bijgerecht tegelijk warm op tafel komen.</li>
-<li><strong>Eenvoudige bediening</strong>: duidelijke knoppen en een draaiknop, met een aparte weergave voor zone 1, MegaZone en zone 2.</li>
-</ul>
-<h3>Terugkerende minpunten</h3>
-<ul>
-<li><strong>Het formaat</strong>: hij is merkbaar breder dan een gewone airfryer. Meet je aanrecht en de ruimte onder de bovenkastjes voordat je hem koopt.</li>
-<li><strong>Een zware, omvangrijke lade</strong>: de onderdelen zijn volgens Ninja vaatwasserbestendig, maar meerdere kopers merken op dat de grote lade veel plek inneemt in de vaatwasser.</li>
-<li><strong>Een tussenschot dat niet volledig isoleert</strong>: een Britse test stelde vast dat de lege zone warm wordt als maar één kant werkt, zonder zichtbaar effect op het resultaat.</li>
-<li><strong>Eén lade voor twee zones</strong>: wil je aan één kant de friet schudden, dan open je ook de andere kant.</li>
-<li><strong>Geen app</strong>: wil je de bereiding via je telefoon bedienen of volgen, kijk dan eerder naar Philips of Cosori.</li>
-</ul>
+<h2>Wanneer is de gedeelde lade handig?</h2>
+<p>Met Sync kun je twee bereidingen tegelijk laten eindigen. Wil je tussendoor de friet omschudden, dan schuift ook het andere vak mee naar buiten. Bij twee losse lades blijft het tweede vak dicht.</p>
+<p>Controleer ook of je de hele lade uit het apparaat kunt trekken op je aanrecht en of je hem gemakkelijk in de gootsteen kunt afwassen.</p>
 
 <h2>Vergeleken met andere airfryers voor gezinnen</h2>
 <table>
@@ -440,8 +434,8 @@ export const article: BlogArticle = {
 </ul>
 
 <h2>Ons oordeel</h2>
-<p>De Ninja Foodi FlexDrawer 10,4 L doet precies waarvoor hij bedoeld is: hij combineert een grote airfryer voor hele stukken en een model met twee zones voor dagelijkse maaltijden in één apparaat. Specificaties, tests in de vakpers en ervaringen van kopers wijzen dezelfde kant op: een royale inhoud, krokante resultaten en een handige Sync-functie. Daar staat tegenover dat hij veel ruimte inneemt, de lade lastig af te wassen is en er geen app of wifi is.</p>
-<p>Voor een gezin van vijf personen of meer met een ruim aanrecht is dit een van de meest logische keuzes van 2026. Heb je weinig ruimte in de breedte, dan is de Double Stack het voor de hand liggende alternatief. Al onze tips vind je in de <a href="/nl/guides/airfryers">airfryergids</a>.</p>`,
+<p>De meerwaarde zit in het uitneembare tussenschot. Heb je al een brede ovenvaste schaal, vergelijk dan eerst de maten. Bak je meestal in twee kleine vormen, dan is afzonderlijk openen wellicht belangrijker.</p>
+<p>Heb je weinig ruimte in de breedte, dan is de Double Stack het voor de hand liggende alternatief. Al onze tips vind je in de <a href="/nl/guides/airfryers">airfryergids</a>.</p>`,
     pl: `<p><strong>Ninja Foodi FlexDrawer 10,4 l (symbol AF500EU) to jedna z najbardziej wszechstronnych frytkownic beztłuszczowych dla rodzin pięcioosobowych i większych: ma jedną dużą szufladę o pojemności 10,4 litra, którą wyjmowana przegroda dzieli na dwie niezależne strefy po 5,2 litra.</strong> Jej prawdziwe słabe strony to gabaryty, ciężka i nieporęczna przy myciu szuflada oraz brak łączności.</p>
 <p>Ważna uwaga: Home Nura nie testuje urządzeń w laboratorium. To omówienie opiera się na oficjalnej specyfikacji Ninja, testach opublikowanych przez prasę specjalistyczną i opiniach zweryfikowanych kupujących. Szerszy przegląd rynku znajdziesz w naszym <a href="/pl/guides/airfryers">poradniku o najlepszych frytkownicach beztłuszczowych 2026</a>.</p>
 
