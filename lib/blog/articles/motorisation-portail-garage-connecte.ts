@@ -762,8 +762,16 @@ export const article: BlogArticle = {
 
 <h2>Omdöme</h2>
 <p>Ska du utrusta en grind från grunden är <strong>Somfy Ixengo L 3S io</strong> (slaggrind) och <strong>Elixo 500 3S io</strong> (skjutgrind) det mest genomarbetade paret, förutsatt att du accepterar TaHoma-ekosystemet och att en fackman sköter installationen. För en takskjutport sticker <strong>Hörmann SupraMatic E Serie 4</strong> ut med sin inbyggda Bluetooth. Fungerar din öppnare redan är <strong>Meross MSG100HK</strong> det enklaste och mest prisvärda sättet att göra den smart, <strong>Shelly 1 Gen4</strong> riktar sig till dig som använder Matter och <strong>Nice IT4WIFI</strong> till dig som har en öppnare från Nice.</p>`,
-    us: `<p>If you want to automate a gate or garage door and run it from your phone in 2026, the most complete option is a Somfy 3S io kit (Ixengo L for a swing gate, Elixo 500 for a sliding gate) paired with the TaHoma app, or the Hörmann SupraMatic E Series 4 for a sectional garage door. If your gate or garage door already has an opener, you don't need to replace anything: a retrofit module such as the Meross MSG100HK, the Shelly 1 Gen4 or the Nice IT4WIFI is all it takes to make it smart.</p>
-<p>This comparison draws on manufacturer specifications, independent reviews and verified owner feedback. It separates two product families that often get mixed up: <strong>complete opener kits</strong>, which physically drive the gate or door, and <strong>smart controllers</strong>, which connect to an opener you already have. You'll find the full lineup in our <a href="/us/outdoor-connecte/portails-garages">smart gate and garage door openers</a> section.</p>
+    us: `<p><strong>Will a Meross kit work with a three-button garage door opener?</strong> Check what each button does. Separate OPEN, STOP and CLOSE commands are a compatibility issue identified by Meross. A wall console with one door button plus controls for a light and a lock is a different case. Button count alone cannot confirm a fit.</p>
+<h2>Check the opener before choosing a controller</h2>
+<ol>
+<li>Note the manufacturer and model on the motor unit. A remote control model can identify the wrong device.</li>
+<li>Look up that exact opener in the <a href="https://www.meross.com/en-gc/compatibility-check/garage-door-opener">Meross compatibility checker</a>. If it is missing or uses separate commands, ask the manufacturer to confirm the combination before ordering.</li>
+<li>Match the full carton code. MSG100 is the base reference. For Apple Home, confirm the US listing says MSG100HK-US and supports your setup. MSG200HK is a separate multi-door option. Check each motor and count the sensors included in the box.</li>
+</ol>
+<p>Compare the delivered price of the controller, any required accessory, additional sensors and installation with the quote for the opener maker’s own module. For an incompatible motor, leave the kit off your order.</p>
+<p>Source · <a href="https://www.meross.com/en-gc/faq/226.html">Meross guidance on separate door controls</a>, checked January 2, 2027. This is a compatibility guide based on manufacturer information.</p>
+<p>This comparison separates two product families that often get mixed up: <strong>complete opener kits</strong>, which physically drive the gate or door, and <strong>smart controllers</strong>, which connect to an opener you already have. You'll find the full lineup in our <a href="/us/outdoor-connecte/portails-garages">smart gate and garage door openers</a> section.</p>
 
 <h2>How to choose a smart gate or garage door opener</h2>
 <h3>Type of gate or door: swing, sliding, sectional or tilt-up</h3>
@@ -796,10 +804,9 @@ export const article: BlogArticle = {
 <p><strong>Cons:</strong> Bluetooth on its own only works up close; remote access and voice assistants require the Wi-Fi accessory; no native Matter support announced.</p>
 <p><strong>Best for:</strong> anyone installing or replacing a sectional garage door, ideally a Hörmann door, who wants an all-in-one solution.</p>
 
-<h3>Meross MSG100HK: best value for upgrading an existing garage door opener</h3>
-<p>The Meross Smart Wi-Fi Garage Door Opener MSG100HK doesn't replace your opener: it connects to the wall-button terminals of most existing garage door openers and adds a magnetic open/close sensor. The HK version works with Apple HomeKit as well as Amazon Alexa, Google Assistant and SmartThings.</p>
-<p><strong>Pros:</strong> works with a very wide range of openers, older ones included; alerts when the door opens or is left open; simple low-voltage wiring; an entry-level product.</p>
-<p><strong>Cons:</strong> 2.4 GHz Wi-Fi only, so you need a decent signal in the garage; designed for garage doors rather than gates; no native Matter support on this model.</p>
+<h3>Meross MSG100HK for a compatible garage opener</h3>
+<p>The controller adds remote operation and a door sensor to an existing opener. Confirm 2.4 GHz Wi-Fi coverage in the garage and check the exact motor first.</p>
+
 <p><strong>Best for:</strong> households with a working garage door opener who just want to control and monitor the door remotely.</p>
 
 <h3>Shelly 1 Gen4: the Matter relay for experienced DIYers</h3>
@@ -964,7 +971,7 @@ export const article: BlogArticle = {
         nl: "Ja, in de meeste gevallen. Een controller zoals de Meross MSG100HK of een Shelly 1 Gen4-relais sluit je aan op de drukknop- of impulsingang van de besturing. De merken hebben ook hun eigen modules: de Nice IT4WIFI voor BusT4-motoren, de Connectivity Kit of TaHoma switch bij Somfy en de HCP-wifigateway bij Hörmann.",
         pl: "Tak, w większości przypadków. Sterownik taki jak Meross MSG100HK albo przekaźnik Shelly 1 Gen4 podłącza się do wejścia przyciskowego lub impulsowego w centrali sterującej napędu. Producenci oferują też własne moduły: Nice IT4WIFI do automatyki zgodnej z BusT4, Connectivity Kit lub centralkę TaHoma switch w przypadku Somfy oraz bramkę Wi-Fi HCP w przypadku Hörmann.",
         sv: "Ja, i de flesta fall. En styrenhet som Meross MSG100HK eller ett relä som Shelly 1 Gen4 kopplas till tryckknapps- eller impulsingången på öppnarens styrkort. Märkena har också egna moduler: Nice IT4WIFI för öppnare med BusT4, Connectivity Kit eller TaHoma switch hos Somfy och Hörmanns wifi-gateway för HCP.",
-        us: "Yes, in most cases. A controller such as the Meross MSG100HK or a Shelly 1 Gen4 relay connects to the push-button (or impulse) input on the opener's control board. Brands also sell their own modules: the Nice IT4WIFI for BusT4 openers, Somfy's Connectivity Kit or TaHoma switch, and Hörmann's HCP Wi-Fi gateway.",
+        us: "Sometimes. Check the motor model and the function of the wall buttons first. A garage controller is not a universal gate controller.",
         ca: "Yes, in most cases. A controller such as the Meross MSG100HK or a Shelly 1 Gen4 relay connects to the push-button or impulse input on the control board. Brands also sell their own modules: the Nice IT4WIFI for BusT4 operators, Somfy's Connectivity Kit or TaHoma switch, and Hörmann's HCP Wi-Fi gateway.",
       },
     },

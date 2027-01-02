@@ -6,7 +6,7 @@ import { type UkAwinProduct } from './uk-awin-feed'
 
 type Product = (typeof DECEMBER_PRODUCTS.narwalFr)[number]
 const ORIGIN = 'https://fr.narwal.com'
-const RECHECK_SECONDS = 60 * 60
+const RECHECK_SECONDS = 30 * 60
 const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -60,10 +60,12 @@ async function narwalOffer(product: Product) {
     // A cached response keeps its original date, including during revalidation failures.
     const originDate = Date.parse(response.headers.get('date') ?? '')
     const age = Math.max(0, Number(response.headers.get('age') ?? 0))
-    const observed = Math.min(originDate, Date.now() - age * 1000)
+    const now = Date.now()
+    if (originDate > now || !Number.isFinite(age)) return
+    const observed = Math.min(originDate, now - age * 1000)
     if (!Number.isFinite(observed)) return
     const checkedAt = new Date(observed).toISOString()
-    if (!freshMerchantDate(checkedAt)) return
+    if (!freshMerchantDate(checkedAt, Date.now(), 'narwal-website')) return
     const offer = parseNarwalOffer(await response.text(), product, checkedAt)
     if (!offer) console.info('[narwal-fr] variant', product.variantId, 'no verified offer')
     return offer

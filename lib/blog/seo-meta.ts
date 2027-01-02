@@ -323,7 +323,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     nl: { title: "Slimme poort- en garagedeuropeners 2026: de beste", description: "Somfy, Hörmann, Meross, Shelly of Nice: complete sets of modules om een poort of garagedeur slim te maken, met HomeKit, Alexa, Matter en veiligheid." },
     pl: { title: "Napęd do bramy i garażu z Wi-Fi: poradnik 2026", description: "Somfy, Hörmann, Meross, Shelly lub Nice: gotowe zestawy i moduły do inteligentnej bramy wjazdowej oraz garażowej. Zgodność z systemami i bezpieczeństwo." },
     sv: { title: "Bästa smarta grind- och garageportöppnare 2026", description: "Somfy, Hörmann, Meross, Shelly eller Nice: kompletta kit eller moduler som gör grinden eller garageporten smart, med HomeKit, Alexa, Matter och säkerhet." },
-    us: { title: "Best Smart Garage Door & Gate Openers of 2026", description: "Somfy, Hörmann, Meross, Shelly or Nice: complete kits or retrofit modules that make a garage door or gate smart, with HomeKit, Alexa, Matter and safety." },
+    us: { title: "Garage door openers • Meross three-button compatibility", description: "Check the motor model and wall controls before buying a Meross garage door controller. Compare retrofit costs with a new opener or a gate kit." },
     ca: { title: "Best Smart Gate & Garage Door Openers 2026", description: "Somfy, Hörmann, Meross, Shelly or Nice: complete kits or retrofit modules to make a gate or garage door smart, with HomeKit, Alexa, Matter and safety." },
   },
   "diffuseur-huiles-essentielles-connecte": {
@@ -992,7 +992,7 @@ export const BLOG_SEO_META: Record<string, Partial<Record<Lang, SeoMeta>>> = {
     de: { title: "Ninja Foodi FlexDrawer 10,4 L: Erfahrungen 2026", description: "Ninja Foodi FlexDrawer AF500EU im Überblick 2026: 10,4-L-Schublade oder zwei 5,2-L-Zonen, Stärken, Schwächen und Alternativen für große Familien." },
     es: { title: "Ninja Foodi FlexDrawer 10,4 L: opinión completa 2026", description: "Opinión 2026 sobre la Ninja Foodi FlexDrawer AF500EU: cajón de 10,4 L o dos zonas de 5,2 L, pros, contras y alternativas para familias grandes." },
     it: { title: "Ninja Foodi FlexDrawer 10,4 L: recensione 2026", description: "Ninja FlexDrawer AF500EU: cassetto da 10,4 L o due zone da 5,2 L. Confronta accesso, lavaggio, ricambi e limiti prima di scegliere per la tua cucina." },
-    nl: { title: "Ninja Foodi FlexDrawer 10,4 L: review en oordeel 2026", description: "Review 2026: Ninja Foodi FlexDrawer AF500EU, één lade van 10,4 L of twee zones van 5,2 L. Sterke punten, minpunten en alternatieven voor grote gezinnen." },
+    nl: { title: "Ninja AF500EU FlexDrawer • Past je ovenschaal?", description: "Meet de handgrepen, de rand en de hoogte van je ovenschaal. Vergelijk de MegaZone met twee vakken en bepaal of de Ninja AF500EU in je keuken past." },
     pl: { title: "Ninja Foodi FlexDrawer 10,4 l: opinie i recenzja 2026", description: "Opinie 2026 o Ninja Foodi FlexDrawer AF500EU: szuflada 10,4 l lub dwie strefy po 5,2 l, mocne strony, ograniczenia i alternatywy dla dużych rodzin." },
     sv: { title: "Ninja Foodi FlexDrawer 10.4L: recension och omdöme 2026", description: "Recension 2026 av Ninja Foodi FlexDrawer AF500EU: en låda på 10,4 liter eller två zoner på 5,2 liter, styrkor, svagheter och alternativ för storfamiljer." },
     us: { title: "Ninja Foodi FlexDrawer 10.4L Review: 2026 Verdict", description: "Our 2026 review of the Ninja Foodi FlexDrawer AF500EU: one 11 qt drawer or two 5.5 qt zones, pros, cons and the best alternatives for big families." },

@@ -1,9 +1,15 @@
 /** A confirmed Awin offer needs a fresh, positively dated price and stock signal. */
 export const MERCHANT_OFFER_MAX_AGE = 24 * 60 * 60 * 1000
 
-export function freshMerchantDate(checkedAt: string | undefined, now = Date.now()): boolean {
-  const age = now - Date.parse(checkedAt ?? '')
-  return age >= 0 && age < MERCHANT_OFFER_MAX_AGE
+// A cached shop page can outlive a promotion even while the daily feed is current.
+export const NARWAL_PAGE_MAX_AGE = 60 * 60 * 1000
+
+export function merchantExpiry(checkedAt?: string, source?: string): number {
+  return Date.parse(checkedAt ?? '') + (source === 'narwal-website' ? NARWAL_PAGE_MAX_AGE : MERCHANT_OFFER_MAX_AGE)
+}
+
+export function freshMerchantDate(checkedAt: string | undefined, now = Date.now(), source?: string): boolean {
+  return now >= Date.parse(checkedAt ?? '') && now < merchantExpiry(checkedAt, source)
 }
 
 // Awin can supply a currency code before the amount without whitespace.
